@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🪶 TinyB
+# 🐝 TinyB
 
 ### A tiny offline engine that understands how Bangladesh actually types.
 **Bangla · Banglish · English — structured understanding in ≤5 MB, no cloud, no giant LLM.**
