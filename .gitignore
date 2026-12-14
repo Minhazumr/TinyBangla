@@ -6,9 +6,22 @@ __pycache__/
 venv/
 .ipynb_checkpoints/
 
-# Training run artefacts (release weights are added deliberately,
-# with checksums — see PUBLISH-CHECKLIST.md; *.npz is NOT ignored)
+# Local run artefacts
 *.log
+
+# Binary weights and datasets are release assets, not git-tree files
+# (see CHECKSUMS.sha256). Candidate/intermediate weights never commit.
+*.npz
+*.bin
+*.jsonl.gz
+
+# Internal working notes — never publish
+DECISION.md
+MASTER-DIRECTIVE.md
+PRIVACY-COMPLIANCE.md
+PUBLISH-CHECKLIST.md
+PUBLISH-PACKAGE.md
+PUBLIC-FILES.txt
 
 # Secrets / local config — never commit
 .env
@@ -19,7 +32,7 @@ venv/
 credentials*.json
 local.properties
 
-# Kotlin / Android / Gradle (planned module)
+# Kotlin / Android / Gradle
 .gradle/
 build/
 */build/

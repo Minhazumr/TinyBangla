@@ -24,7 +24,7 @@ enum class ProposalStatus { EXISTING, NEEDS_MERGE_DECISION,
 
 enum class ProposalDecision { CREATE, MERGE, REJECT }
 
-class TaxonomyException(message: String) : Exception(message)
+open class TaxonomyException(message: String) : Exception(message)
 class UnknownCategory(message: String) : TaxonomyException(message)
 class ConfirmationRequired(message: String) : TaxonomyException(message)
 class BlockedNearDuplicate(message: String) : TaxonomyException(message)

@@ -5,8 +5,9 @@ package extracts amounts, quantities, dates and entities with explicit
 statuses (resolved / ambiguous / unresolved / unseen / none) so callers
 ask instead of guessing. Contract and measured audit: docs/EXTRACTION.md.
 """
+import bisect
 import re
-from datetime import date
+from datetime import date, datetime
 from decimal import Decimal
 
 from .dates import _extract_dates
@@ -32,21 +33,30 @@ def _in_spans(pos, spans):
 
 def _word_number_value(words):
     """[dui, lakh, ponchash, hajar] -> Decimal(250000); None if not numeric."""
-    total, current, sare = Decimal(0), None, False
+    # pending: sare = +1/2 of the following unit, paune = -1/4 of it.
+    # sare tin hajar = 3500, sare charsho = 450 (not 400.5: the half is
+    # of the attached hundred), paune tinsho = 275, paune tin hajar = 2750.
+    total, current, pending = Decimal(0), None, Decimal(0)
     for w in words:
         if w in ("sare", "সাড়ে"):
-            sare = True
+            pending = Decimal("0.5")
+        elif w in ("paune", "পৌনে"):
+            pending = Decimal("-0.25")
         elif w in FRACTIONS:
             current = FRACTIONS[w]
         elif w in ONES:
-            current = (current or Decimal(0)) + ONES[w]
+            v = Decimal(ONES[w])
+            if pending and v >= 100:      # attached sho/hajar/lakh compound
+                v += pending * (100 if v < 1000 else
+                                1000 if v < 100000 else 100000)
+                pending = Decimal(0)
+            current = (current or Decimal(0)) + v
         elif w in TENS:
             current = (current or Decimal(0)) + TENS[w]
         elif w in MULT:
             base = current if current is not None else Decimal(1)
-            if sare:
-                base += Decimal("0.5")
-                sare = False
+            base += pending
+            pending = Decimal(0)
             if MULT[w] == 100:
                 current = base * 100
             else:
@@ -54,14 +64,15 @@ def _word_number_value(words):
                 current = None
         else:
             return None
-    if sare and current is not None:
-        current += Decimal("0.5")
+    if pending and current is not None:
+        current += pending               # bare sare tin (taka) = 3.5
     return total + (current or Decimal(0))
 
 
 def _candidates(text, low, masked):
     """All numeric candidates with kind/role/status, in text order."""
     toks = _tokens(low)
+    tok_starts = [t[1] for t in toks]
     words = [t[0] for t in toks]
     out = []
 
@@ -74,7 +85,11 @@ def _candidates(text, low, masked):
         near = ctx(i)
         kind, role, status, unit, reason = "amount", "amount", "resolved", None, None
         mult_word = suffix if suffix in MULT else (nxt if nxt in MULT else "")
-        if suffix == "%" or nxt in ("percent", "শতাংশ"):
+        if suffix in ("poisha", "পয়সা") or nxt in ("poisha", "পয়সা"):
+            # lone "50 poisha" is 0.5 taka, not 50 (audit 2026-12-14);
+            # "450 taka 50 poisha" merges below via basis == "poisha"
+            value, basis = value / 100, "poisha"
+        elif suffix == "%" or nxt in ("percent", "শতাংশ"):
             kind, role = "percent", "percent"
         elif suffix in UNITS or nxt in UNITS:
             unit = UNITS[suffix or nxt]
@@ -123,13 +138,13 @@ def _candidates(text, low, masked):
             continue
         value = _num_value(m.group("num"))
         suffix = (m.group("suffix") or "").lower()
-        tok_i = next((j for j, t in enumerate(toks)
-                      if t[1] <= m.start() < t[2]), len(toks) - 1)
+        tok_i = min(bisect.bisect_right(tok_starts, m.start()) - 1,
+                    len(toks) - 1) if toks else 0
         surface = text[m.start():m.end()]
         if value is None or (suffix and suffix not in UNITS
                              and suffix not in CURRENCY and suffix not in MULT
                              and suffix not in ("k", "%", "tay", "টায়", "টার",
-                                                "am", "pm")):
+                                                "am", "pm", "poisha", "পয়সা")):
             out.append({"value": None, "kind": "unknown", "role": "unknown",
                         "status": "unresolved", "basis": "digit", "unit": None,
                         "sign": "positive", "surface": surface,
@@ -173,13 +188,25 @@ def _candidates(text, low, masked):
                 out.append(cand)
         i = j
     out.sort(key=lambda c: c["span"][0])
-    # poisha: "450 taka 50 poisha" is one amount, not two
+    # Ranges: "500-600 taka" is a range to ask about, never "600 resolved
+    # + 500 inferred quantity" (audit 2026-12-14). Date spans are masked,
+    # so ISO dates do not fire; "500/-" has no second number.
+    for m in re.finditer(r"(?<!\d)(\d[\d,]*(?:\.\d+)?)\s*[-\u2013\u2014]"
+                         r"\s*(\d[\d,]*(?:\.\d+)?)", low):
+        if _in_spans(m.start(), masked):
+            continue
+        for c in out:
+            if m.start() <= c["span"][0] and c["span"][1] <= m.end() \
+                    and c["kind"] in ("amount", "quantity"):
+                c["status"], c["reason"] = "ambiguous", "amount_range"
+    # poisha: "450 taka 50 poisha" is one amount, not two. The poisha
+    # candidate already carries value/100 (basis "poisha").
     for a, b in zip(out, out[1:]):
-        bw = words[b["_tok"] + 1] if b["_tok"] + 1 < len(words) else ""
-        if a["kind"] == b["kind"] == "amount" and bw in ("poisha", "পয়সা") \
-                and b["value"] is not None and b["value"] < 100:
+        if a["kind"] == b["kind"] == "amount" and b["basis"] == "poisha" \
+                and a["basis"] != "poisha" and b["value"] is not None \
+                and b["value"] < 1:
             a["value"] = _out(Decimal(str(a["value"]))
-                              + Decimal(str(b["value"])) / 100)
+                              + Decimal(str(b["value"])))
             a["basis"] = "taka_poisha"
             b["kind"] = b["role"] = "poisha_part"
     # bare number beside a currency-marked amount: likely the quantity
@@ -187,7 +214,8 @@ def _candidates(text, low, masked):
               and c["basis"] in ("currency_marker", "multiplier_word")]
     if marked:
         for c in out:
-            if c["kind"] == "amount" and c["basis"] == "digit" and any(
+            if c["kind"] == "amount" and c["basis"] == "digit" \
+                    and c["status"] == "resolved" and any(
                     (c["_tok"] + 1 == t or c["_tok"] + 2 == t)
                     and c["value"] < v for t, v in marked):
                 c.update(kind="quantity", role="quantity", unit="piece",
@@ -205,11 +233,22 @@ def extract(text, reference_date=None, mode=None):
     mode: 'personal'/'store' is accepted for caller symmetry; extraction
     rules are currently mode-independent.
     """
+    if not isinstance(text, str):
+        raise TypeError(f"text must be str, got {type(text).__name__}")
+    if mode not in (None, "personal", "store"):
+        raise ValueError(f"mode must be None/'personal'/'store', got {mode!r}")
     ref = reference_date
     if isinstance(ref, str):
         ref = date.fromisoformat(ref)
+    elif isinstance(ref, datetime):
+        ref = ref.date()
+    elif ref is not None and not isinstance(ref, date):
+        raise TypeError("reference_date must be date, datetime, ISO str or None")
     translated = text.translate(BN_DIGITS)
-    low = translated.lower()
+    # Length-preserving lower: str.lower() can change length (İ -> i̇),
+    # which shifted every span/surface after it (audit 2026-12-14).
+    low = "".join(ch.lower() if len(ch.lower()) == 1 else ch
+                  for ch in translated)
     dates, date_spans = _extract_dates(text, low, ref)
     masked = list(date_spans)
     masked += [m.span() for m in PHONE_RE.finditer(low)]
@@ -286,7 +325,7 @@ def extract(text, reference_date=None, mode=None):
          "span": None, "offset_days": None, "candidates": [], "reason": None})
 
     needs = [c["reason"] for c in numbers
-             if c["kind"] == "unknown" and c["reason"] == "malformed_number"]
+             if c["reason"] in ("malformed_number", "amount_range")]
     for label, slot in (("amount", amount), ("quantity", quantity or {}),
                         ("date", date_out), ("person", person),
                         ("account", account), ("brand", brand)):

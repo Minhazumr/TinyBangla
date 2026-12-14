@@ -1112,5 +1112,1262 @@
    "combined_acc": 0.9647619047619047
   },
   "note": "evaluated after selection; never trained on"
+ },
+ "round2": {
+  "retention_n": 4200,
+  "baseline_v5": {
+   "dev": {
+    "n": 5292,
+    "intent_acc": 0.7295918367346939,
+    "combined_acc": 0.7295918367346939
+   },
+   "heldout": {
+    "n": 684,
+    "intent_acc": 0.564327485380117,
+    "combined_acc": 0.5614035087719298
+   },
+   "retention": {
+    "n": 4200,
+    "intent_acc": 1.0,
+    "combined_acc": 1.0
+   }
+  },
+  "experiments": {
+   "F1_gentle_anchor": {
+    "dev": {
+     "n": 5292,
+     "intent_acc": 0.7794784580498866,
+     "combined_acc": 0.7794784580498866
+    },
+    "heldout": {
+     "n": 684,
+     "intent_acc": 0.6023391812865497,
+     "combined_acc": 0.6023391812865497
+    },
+    "unseen": {
+     "n": 144,
+     "intent_acc": 0.6875,
+     "combined_acc": 0.6875
+    },
+    "retention": {
+     "n": 4200,
+     "intent_acc": 1.0,
+     "combined_acc": 1.0
+    },
+    "selection_score": 0.7939392131121453
+   },
+   "F2_ordered_plus_shuffled_plus_replay": {
+    "dev": {
+     "n": 5292,
+     "intent_acc": 0.7668178382464097,
+     "combined_acc": 0.7668178382464097
+    },
+    "heldout": {
+     "n": 684,
+     "intent_acc": 0.6476608187134503,
+     "combined_acc": 0.6476608187134503
+    },
+    "unseen": {
+     "n": 144,
+     "intent_acc": 0.6666666666666666,
+     "combined_acc": 0.6666666666666666
+    },
+    "retention": {
+     "n": 4200,
+     "intent_acc": 1.0,
+     "combined_acc": 1.0
+    },
+    "selection_score": 0.8048262189866199
+   },
+   "F3_double_data": {
+    "dev": {
+     "n": 5292,
+     "intent_acc": 0.7683295540438397,
+     "combined_acc": 0.7683295540438397
+    },
+    "heldout": {
+     "n": 684,
+     "intent_acc": 0.6257309941520468,
+     "combined_acc": 0.6242690058479532
+    },
+    "unseen": {
+     "n": 144,
+     "intent_acc": 0.6666666666666666,
+     "combined_acc": 0.6666666666666666
+    },
+    "retention": {
+     "n": 4200,
+     "intent_acc": 1.0,
+     "combined_acc": 1.0
+    },
+    "selection_score": 0.7975328532972643
+   },
+   "F4_replay_heavy": {
+    "dev": {
+     "n": 5292,
+     "intent_acc": 0.7671957671957672,
+     "combined_acc": 0.7671957671957672
+    },
+    "heldout": {
+     "n": 684,
+     "intent_acc": 0.6374269005847953,
+     "combined_acc": 0.6374269005847953
+    },
+    "unseen": {
+     "n": 144,
+     "intent_acc": 0.6736111111111112,
+     "combined_acc": 0.6736111111111112
+    },
+    "retention": {
+     "n": 4200,
+     "intent_acc": 1.0,
+     "combined_acc": 1.0
+    },
+    "selection_score": 0.8015408892601875
+   },
+   "F5_gentle_double": {
+    "dev": {
+     "n": 5292,
+     "intent_acc": 0.7745653817082389,
+     "combined_acc": 0.7745653817082389
+    },
+    "heldout": {
+     "n": 684,
+     "intent_acc": 0.6023391812865497,
+     "combined_acc": 0.6008771929824561
+    },
+    "unseen": {
+     "n": 144,
+     "intent_acc": 0.6875,
+     "combined_acc": 0.6875
+    },
+    "retention": {
+     "n": 4200,
+     "intent_acc": 1.0,
+     "combined_acc": 1.0
+    },
+    "selection_score": 0.791814191563565
+   },
+   "F6_F2_ordered_plus_shuffled_plus_replay_alpha0.8": {
+    "dev": {
+     "n": 5292,
+     "intent_acc": 0.7656840513983371,
+     "combined_acc": 0.7656840513983371
+    },
+    "heldout": {
+     "n": 684,
+     "intent_acc": 0.6885964912280702,
+     "combined_acc": 0.6885964912280702
+    },
+    "unseen": {
+     "n": 144,
+     "intent_acc": 0.6597222222222222,
+     "combined_acc": 0.6597222222222222
+    },
+    "retention": {
+     "n": 4200,
+     "intent_acc": 1.0,
+     "combined_acc": 1.0
+    },
+    "selection_score": 0.8180935142088024
+   },
+   "F6_F2_ordered_plus_shuffled_plus_replay_alpha1.2": {
+    "dev": {
+     "n": 5292,
+     "intent_acc": 0.7656840513983371,
+     "combined_acc": 0.7656840513983371
+    },
+    "heldout": {
+     "n": 684,
+     "intent_acc": 0.6915204678362573,
+     "combined_acc": 0.6915204678362573
+    },
+    "unseen": {
+     "n": 144,
+     "intent_acc": 0.6597222222222222,
+     "combined_acc": 0.6597222222222222
+    },
+    "retention": {
+     "n": 4200,
+     "intent_acc": 1.0,
+     "combined_acc": 1.0
+    },
+    "selection_score": 0.8190681730781981
+   }
+  },
+  "selected": "F6_F2_ordered_plus_shuffled_plus_replay_alpha1.2",
+  "heldout_detail": {
+   "n": 684,
+   "intent_acc": 0.6915204678362573,
+   "category_acc": 0.827485380116959,
+   "combined_acc": 0.6915204678362573,
+   "per_lang": {
+    "bl": {
+     "n": 228,
+     "intent_acc": 0.7982456140350878,
+     "combined_acc": 0.7982456140350878
+    },
+    "bn": {
+     "n": 228,
+     "intent_acc": 0.631578947368421,
+     "combined_acc": 0.631578947368421
+    },
+    "en": {
+     "n": 228,
+     "intent_acc": 0.6447368421052632,
+     "combined_acc": 0.6447368421052632
+    }
+   },
+   "per_intent": {
+    "due": {
+     "n": 108,
+     "intent_acc": 0.12962962962962962,
+     "combined_acc": 0.12962962962962962
+    },
+    "payment_received": {
+     "n": 108,
+     "intent_acc": 0.7777777777777778,
+     "combined_acc": 0.7777777777777778
+    },
+    "purchase": {
+     "n": 108,
+     "intent_acc": 0.9814814814814815,
+     "combined_acc": 0.9814814814814815
+    },
+    "return": {
+     "n": 108,
+     "intent_acc": 0.7037037037037037,
+     "combined_acc": 0.7037037037037037
+    },
+    "sell": {
+     "n": 108,
+     "intent_acc": 0.7870370370370371,
+     "combined_acc": 0.7870370370370371
+    },
+    "stock_out": {
+     "n": 108,
+     "intent_acc": 0.6666666666666666,
+     "combined_acc": 0.6666666666666666
+    },
+    "store_expense": {
+     "n": 36,
+     "intent_acc": 1.0,
+     "combined_acc": 1.0
+    }
+   },
+   "per_axis": {
+    "cash_vs_credit": {
+     "n": 108,
+     "intent_acc": 0.7222222222222222,
+     "combined_acc": 0.7222222222222222
+    },
+    "dilam_pelam_roles": {
+     "n": 144,
+     "intent_acc": 0.6458333333333334,
+     "combined_acc": 0.6458333333333334
+    },
+    "due_created_vs_settled": {
+     "n": 72,
+     "intent_acc": 0.3333333333333333,
+     "combined_acc": 0.3333333333333333
+    },
+    "purchase_vs_stock": {
+     "n": 108,
+     "intent_acc": 0.9814814814814815,
+     "combined_acc": 0.9814814814814815
+    },
+    "refund_direction": {
+     "n": 72,
+     "intent_acc": 0.7222222222222222,
+     "combined_acc": 0.7222222222222222
+    },
+    "return_vs_adjustment": {
+     "n": 108,
+     "intent_acc": 0.5555555555555556,
+     "combined_acc": 0.5555555555555556
+    },
+    "sale_vs_payment": {
+     "n": 72,
+     "intent_acc": 0.8333333333333334,
+     "combined_acc": 0.8333333333333334
+    }
+   },
+   "intent_confusions": [
+    [
+     [
+      "due",
+      "sell"
+     ],
+     62
+    ],
+    [
+     [
+      "stock_out",
+      "return"
+     ],
+     36
+    ],
+    [
+     [
+      "return",
+      "sell"
+     ],
+     22
+    ],
+    [
+     [
+      "sell",
+      "stock_out"
+     ],
+     19
+    ],
+    [
+     [
+      "due",
+      "purchase"
+     ],
+     19
+    ],
+    [
+     [
+      "due",
+      "stock_out"
+     ],
+     13
+    ],
+    [
+     [
+      "payment_received",
+      "sell"
+     ],
+     12
+    ],
+    [
+     [
+      "return",
+      "purchase"
+     ],
+     10
+    ],
+    [
+     [
+      "payment_received",
+      "purchase"
+     ],
+     6
+    ],
+    [
+     [
+      "payment_received",
+      "return"
+     ],
+     6
+    ],
+    [
+     [
+      "sell",
+      "purchase"
+     ],
+     3
+    ],
+    [
+     [
+      "purchase",
+      "stock_out"
+     ],
+     2
+    ],
+    [
+     [
+      "sell",
+      "return"
+     ],
+     1
+    ]
+   ]
+  },
+  "unseen_detail": {
+   "n": 144,
+   "intent_acc": 0.6597222222222222,
+   "category_acc": 0.7291666666666666,
+   "combined_acc": 0.6597222222222222,
+   "per_lang": {
+    "bl": {
+     "n": 48,
+     "intent_acc": 0.6875,
+     "combined_acc": 0.6875
+    },
+    "bn": {
+     "n": 48,
+     "intent_acc": 0.625,
+     "combined_acc": 0.625
+    },
+    "en": {
+     "n": 48,
+     "intent_acc": 0.6666666666666666,
+     "combined_acc": 0.6666666666666666
+    }
+   },
+   "per_intent": {
+    "due": {
+     "n": 24,
+     "intent_acc": 0.041666666666666664,
+     "combined_acc": 0.041666666666666664
+    },
+    "payment_received": {
+     "n": 24,
+     "intent_acc": 0.3333333333333333,
+     "combined_acc": 0.3333333333333333
+    },
+    "purchase": {
+     "n": 24,
+     "intent_acc": 1.0,
+     "combined_acc": 1.0
+    },
+    "return": {
+     "n": 24,
+     "intent_acc": 1.0,
+     "combined_acc": 1.0
+    },
+    "sell": {
+     "n": 24,
+     "intent_acc": 0.9166666666666666,
+     "combined_acc": 0.9166666666666666
+    },
+    "stock_out": {
+     "n": 24,
+     "intent_acc": 0.6666666666666666,
+     "combined_acc": 0.6666666666666666
+    }
+   },
+   "per_axis": {
+    "due_created_vs_settled": {
+     "n": 48,
+     "intent_acc": 0.1875,
+     "combined_acc": 0.1875
+    },
+    "purchase_vs_stock": {
+     "n": 24,
+     "intent_acc": 1.0,
+     "combined_acc": 1.0
+    },
+    "return_vs_adjustment": {
+     "n": 48,
+     "intent_acc": 0.8333333333333334,
+     "combined_acc": 0.8333333333333334
+    },
+    "sale_vs_payment": {
+     "n": 24,
+     "intent_acc": 0.9166666666666666,
+     "combined_acc": 0.9166666666666666
+    }
+   },
+   "intent_confusions": [
+    [
+     [
+      "due",
+      "sell"
+     ],
+     23
+    ],
+    [
+     [
+      "payment_received",
+      "sell"
+     ],
+     8
+    ],
+    [
+     [
+      "stock_out",
+      "purchase"
+     ],
+     8
+    ],
+    [
+     [
+      "payment_received",
+      "purchase"
+     ],
+     4
+    ],
+    [
+     [
+      "payment_received",
+      "due"
+     ],
+     4
+    ],
+    [
+     [
+      "sell",
+      "purchase"
+     ],
+     2
+    ]
+   ]
+  },
+  "dev_error_groups_selected": {
+   "n": 5292,
+   "errors": 1240,
+   "intent_errors": 1240,
+   "category_only_errors": 0,
+   "top_pairs": [
+    [
+     [
+      "due",
+      "sell"
+     ],
+     311
+    ],
+    [
+     [
+      "payment_received",
+      "due"
+     ],
+     155
+    ],
+    [
+     [
+      "due",
+      "payment_received"
+     ],
+     154
+    ],
+    [
+     [
+      "return",
+      "sell"
+     ],
+     132
+    ],
+    [
+     [
+      "sell",
+      "stock_out"
+     ],
+     88
+    ],
+    [
+     [
+      "return",
+      "purchase"
+     ],
+     87
+    ],
+    [
+     [
+      "stock_out",
+      "sell"
+     ],
+     84
+    ],
+    [
+     [
+      "sell",
+      "return"
+     ],
+     49
+    ],
+    [
+     [
+      "sell",
+      "purchase"
+     ],
+     42
+    ],
+    [
+     [
+      "payment_received",
+      "sell"
+     ],
+     40
+    ],
+    [
+     [
+      "due",
+      "purchase"
+     ],
+     38
+    ],
+    [
+     [
+      "purchase",
+      "stock_out"
+     ],
+     29
+    ]
+   ],
+   "semantic_classes": {
+    "sale_credit_payment_triangle": 353,
+    "due_created_vs_settled": 309,
+    "goods_out_no_sale_read_as_sale": 216,
+    "stock_movement_direction": 131,
+    "goods_in_out_return": 116,
+    "other": 112,
+    "expense_vs_goods": 3
+   },
+   "worst_templates": [
+    {
+     "template": "store/stock_out/bn/4",
+     "err_rate": 1.0,
+     "errors": 42,
+     "n": 42
+    },
+    {
+     "template": "store/stock_out/bl/4",
+     "err_rate": 1.0,
+     "errors": 42,
+     "n": 42
+    },
+    {
+     "template": "store/sell/en/4",
+     "err_rate": 1.0,
+     "errors": 42,
+     "n": 42
+    },
+    {
+     "template": "store/sell/en/3",
+     "err_rate": 1.0,
+     "errors": 42,
+     "n": 42
+    },
+    {
+     "template": "store/return/bn/2",
+     "err_rate": 1.0,
+     "errors": 42,
+     "n": 42
+    },
+    {
+     "template": "store/return/bl/3",
+     "err_rate": 1.0,
+     "errors": 42,
+     "n": 42
+    },
+    {
+     "template": "store/return/bl/2",
+     "err_rate": 1.0,
+     "errors": 42,
+     "n": 42
+    },
+    {
+     "template": "store/payment_received/en/4",
+     "err_rate": 1.0,
+     "errors": 42,
+     "n": 42
+    },
+    {
+     "template": "store/payment_received/en/2",
+     "err_rate": 1.0,
+     "errors": 42,
+     "n": 42
+    },
+    {
+     "template": "store/payment_received/bn/5",
+     "err_rate": 1.0,
+     "errors": 42,
+     "n": 42
+    },
+    {
+     "template": "store/due/en/5",
+     "err_rate": 1.0,
+     "errors": 42,
+     "n": 42
+    },
+    {
+     "template": "store/due/en/3",
+     "err_rate": 1.0,
+     "errors": 42,
+     "n": 42
+    }
+   ],
+   "examples": {
+    "due->sell": [
+     "[MODE=STORE] খাতায় নোট: রহিম ২০ লিটার পাইপের বান্ডিল নিল, 10000 টাকা পরে মেটাবে",
+     "[MODE=STORE] local buyer walked out with towel dozen, 250 still to collect!"
+    ],
+    "payment_received->due": [
+     "[MODE=STORE] till up 10000 after a customer cleared what was owed.",
+     "[MODE=STORE] till up 60 after Hasan store cleared what was owed"
+    ],
+    "due->payment_received": [
+     "[MODE=STORE] Rahim walked out with saree bundle, 400 still to collect",
+     "[MODE=STORE] Unpaid tab opened for local buyer: paint gallon 10,000."
+    ],
+    "return->sell": [
+     "[MODE=STORE] kreta mobile charger box er lenden ulte dilo, cash theke firlo 600 taka",
+     "[MODE=STORE] Counter 10 kg plastic chair firiye nilo ar ber kore dilo 1000 taka"
+    ],
+    "sell->stock_out": [
+     "[MODE=STORE] 3 dozen shirt dozen moved off the shelf today for 250",
+     "[MODE=STORE] 5 pcs shirt dozen moved off the shelf today for 80"
+    ],
+    "return->purchase": [
+     "[MODE=STORE] ত্রুটিপূর্ণ ২ কার্টন ব্যান্ডেজ প্যাক পাইকার এর কাছে পাঠিয়ে দিলাম, ১০০ টাকা সমন্বয় আশা করছি",
+     "[MODE=STORE] ত্রুটিপূর্ণ ৩ ডজন ভিটামিনের বোতল ঢাকার ডিস্ট্রিবিউটর এর কাছে পাঠিয়ে দিলাম, 30 টাকা সমন্বয় আশা করছি"
+    ],
+    "stock_out->sell": [
+     "[MODE=STORE] বিক্রির অযোগ্য ক্ষতি: ১২ পিস ফাইল প্যাক, লোকসান লেখা 50 টাকা",
+     "[MODE=STORE] বিক্রির অযোগ্য ক্ষতি: ১২ পিস plastic chair, লোকসান লেখা 40 টাকা"
+    ],
+    "sell->return": [
+     "[MODE=STORE] ক্রেতা কাউন্টারে ৩০০০ টাকা দিয়ে ডিমের ট্রে ৩ ডজন নিয়ে বেরিয়ে গেল",
+     "[MODE=STORE] ক্রেতা কাউন্টারে 60 টাকা দিয়ে cement bag ২ কার্টন নিয়ে বেরিয়ে গেল"
+    ]
+   },
+   "mean_conf_correct": 0.9545194506645203,
+   "mean_conf_wrong": 0.8408923745155334
+  },
+  "final_test_second_look": {
+   "selected": {
+    "n": 9450,
+    "intent_acc": 0.9755555555555555,
+    "combined_acc": 0.9755555555555555
+   },
+   "note": "second final-test evaluation overall; selection used dev+heldout+retention only"
+  }
+ },
+ "selected_final": "round3_keyword_free_due_frames_alpha1.2",
+ "round3": {
+  "round2_v6": {
+   "dev": {
+    "n": 5292,
+    "intent_acc": 0.7656840513983371,
+    "combined_acc": 0.7656840513983371
+   },
+   "heldout": {
+    "n": 684,
+    "intent_acc": 0.6915204678362573,
+    "combined_acc": 0.6915204678362573
+   },
+   "unseen": {
+    "n": 144,
+    "intent_acc": 0.6597222222222222,
+    "combined_acc": 0.6597222222222222
+   },
+   "retention": {
+    "n": 4200,
+    "intent_acc": 1.0,
+    "combined_acc": 1.0
+   },
+   "selection_score": 0.8190681730781981
+  },
+  "round3_candidate": {
+   "dev": {
+    "n": 5292,
+    "intent_acc": 0.7828798185941043,
+    "combined_acc": 0.7828798185941043
+   },
+   "heldout": {
+    "n": 684,
+    "intent_acc": 0.7587719298245614,
+    "combined_acc": 0.7587719298245614
+   },
+   "unseen": {
+    "n": 144,
+    "intent_acc": 0.6875,
+    "combined_acc": 0.6875
+   },
+   "retention": {
+    "n": 4200,
+    "intent_acc": 1.0,
+    "combined_acc": 1.0
+   },
+   "selection_score": 0.8472172494728886
+  },
+  "heldout_detail": {
+   "n": 684,
+   "intent_acc": 0.7587719298245614,
+   "category_acc": 0.8918128654970761,
+   "combined_acc": 0.7587719298245614,
+   "per_lang": {
+    "bl": {
+     "n": 228,
+     "intent_acc": 0.8026315789473685,
+     "combined_acc": 0.8026315789473685
+    },
+    "bn": {
+     "n": 228,
+     "intent_acc": 0.7368421052631579,
+     "combined_acc": 0.7368421052631579
+    },
+    "en": {
+     "n": 228,
+     "intent_acc": 0.7368421052631579,
+     "combined_acc": 0.7368421052631579
+    }
+   },
+   "per_intent": {
+    "due": {
+     "n": 108,
+     "intent_acc": 0.4444444444444444,
+     "combined_acc": 0.4444444444444444
+    },
+    "payment_received": {
+     "n": 108,
+     "intent_acc": 0.9166666666666666,
+     "combined_acc": 0.9166666666666666
+    },
+    "purchase": {
+     "n": 108,
+     "intent_acc": 0.9722222222222222,
+     "combined_acc": 0.9722222222222222
+    },
+    "return": {
+     "n": 108,
+     "intent_acc": 0.4722222222222222,
+     "combined_acc": 0.4722222222222222
+    },
+    "sell": {
+     "n": 108,
+     "intent_acc": 1.0,
+     "combined_acc": 1.0
+    },
+    "stock_out": {
+     "n": 108,
+     "intent_acc": 0.6666666666666666,
+     "combined_acc": 0.6666666666666666
+    },
+    "store_expense": {
+     "n": 36,
+     "intent_acc": 1.0,
+     "combined_acc": 1.0
+    }
+   },
+   "per_axis": {
+    "cash_vs_credit": {
+     "n": 108,
+     "intent_acc": 0.9907407407407407,
+     "combined_acc": 0.9907407407407407
+    },
+    "dilam_pelam_roles": {
+     "n": 144,
+     "intent_acc": 0.7152777777777778,
+     "combined_acc": 0.7152777777777778
+    },
+    "due_created_vs_settled": {
+     "n": 72,
+     "intent_acc": 0.625,
+     "combined_acc": 0.625
+    },
+    "purchase_vs_stock": {
+     "n": 108,
+     "intent_acc": 0.9722222222222222,
+     "combined_acc": 0.9722222222222222
+    },
+    "refund_direction": {
+     "n": 72,
+     "intent_acc": 0.7083333333333334,
+     "combined_acc": 0.7083333333333334
+    },
+    "return_vs_adjustment": {
+     "n": 108,
+     "intent_acc": 0.3333333333333333,
+     "combined_acc": 0.3333333333333333
+    },
+    "sale_vs_payment": {
+     "n": 72,
+     "intent_acc": 1.0,
+     "combined_acc": 1.0
+    }
+   },
+   "intent_confusions": [
+    [
+     [
+      "return",
+      "sell"
+     ],
+     47
+    ],
+    [
+     [
+      "due",
+      "sell"
+     ],
+     42
+    ],
+    [
+     [
+      "stock_out",
+      "return"
+     ],
+     32
+    ],
+    [
+     [
+      "due",
+      "purchase"
+     ],
+     16
+    ],
+    [
+     [
+      "return",
+      "purchase"
+     ],
+     9
+    ],
+    [
+     [
+      "payment_received",
+      "due"
+     ],
+     9
+    ],
+    [
+     [
+      "stock_out",
+      "due"
+     ],
+     4
+    ],
+    [
+     [
+      "purchase",
+      "stock_out"
+     ],
+     3
+    ],
+    [
+     [
+      "due",
+      "stock_out"
+     ],
+     2
+    ],
+    [
+     [
+      "return",
+      "due"
+     ],
+     1
+    ]
+   ]
+  },
+  "unseen_detail": {
+   "n": 144,
+   "intent_acc": 0.6875,
+   "category_acc": 0.7430555555555556,
+   "combined_acc": 0.6875,
+   "per_lang": {
+    "bl": {
+     "n": 48,
+     "intent_acc": 0.7291666666666666,
+     "combined_acc": 0.7291666666666666
+    },
+    "bn": {
+     "n": 48,
+     "intent_acc": 0.6666666666666666,
+     "combined_acc": 0.6666666666666666
+    },
+    "en": {
+     "n": 48,
+     "intent_acc": 0.6666666666666666,
+     "combined_acc": 0.6666666666666666
+    }
+   },
+   "per_intent": {
+    "due": {
+     "n": 24,
+     "intent_acc": 0.125,
+     "combined_acc": 0.125
+    },
+    "payment_received": {
+     "n": 24,
+     "intent_acc": 0.3333333333333333,
+     "combined_acc": 0.3333333333333333
+    },
+    "purchase": {
+     "n": 24,
+     "intent_acc": 1.0,
+     "combined_acc": 1.0
+    },
+    "return": {
+     "n": 24,
+     "intent_acc": 1.0,
+     "combined_acc": 1.0
+    },
+    "sell": {
+     "n": 24,
+     "intent_acc": 1.0,
+     "combined_acc": 1.0
+    },
+    "stock_out": {
+     "n": 24,
+     "intent_acc": 0.6666666666666666,
+     "combined_acc": 0.6666666666666666
+    }
+   },
+   "per_axis": {
+    "due_created_vs_settled": {
+     "n": 48,
+     "intent_acc": 0.22916666666666666,
+     "combined_acc": 0.22916666666666666
+    },
+    "purchase_vs_stock": {
+     "n": 24,
+     "intent_acc": 1.0,
+     "combined_acc": 1.0
+    },
+    "return_vs_adjustment": {
+     "n": 48,
+     "intent_acc": 0.8333333333333334,
+     "combined_acc": 0.8333333333333334
+    },
+    "sale_vs_payment": {
+     "n": 24,
+     "intent_acc": 1.0,
+     "combined_acc": 1.0
+    }
+   },
+   "intent_confusions": [
+    [
+     [
+      "due",
+      "sell"
+     ],
+     21
+    ],
+    [
+     [
+      "payment_received",
+      "due"
+     ],
+     11
+    ],
+    [
+     [
+      "stock_out",
+      "purchase"
+     ],
+     8
+    ],
+    [
+     [
+      "payment_received",
+      "sell"
+     ],
+     5
+    ]
+   ]
+  },
+  "dev_error_groups_selected": {
+   "n": 5292,
+   "errors": 1149,
+   "intent_errors": 1149,
+   "category_only_errors": 0,
+   "top_pairs": [
+    [
+     [
+      "payment_received",
+      "due"
+     ],
+     361
+    ],
+    [
+     [
+      "return",
+      "sell"
+     ],
+     170
+    ],
+    [
+     [
+      "due",
+      "payment_received"
+     ],
+     113
+    ],
+    [
+     [
+      "due",
+      "sell"
+     ],
+     104
+    ],
+    [
+     [
+      "return",
+      "purchase"
+     ],
+     84
+    ],
+    [
+     [
+      "stock_out",
+      "sell"
+     ],
+     84
+    ],
+    [
+     [
+      "stock_out",
+      "due"
+     ],
+     81
+    ],
+    [
+     [
+      "sell",
+      "stock_out"
+     ],
+     69
+    ],
+    [
+     [
+      "purchase",
+      "stock_out"
+     ],
+     24
+    ],
+    [
+     [
+      "sell",
+      "purchase"
+     ],
+     19
+    ],
+    [
+     [
+      "sell",
+      "due"
+     ],
+     18
+    ],
+    [
+     [
+      "sell",
+      "payment_received"
+     ],
+     13
+    ]
+   ],
+   "semantic_classes": {
+    "due_created_vs_settled": 474,
+    "goods_out_no_sale_read_as_sale": 254,
+    "sale_credit_payment_triangle": 135,
+    "goods_in_out_return": 108,
+    "stock_movement_direction": 93,
+    "other": 85
+   },
+   "worst_templates": [
+    {
+     "template": "store/stock_out/bn/4",
+     "err_rate": 1.0,
+     "errors": 42,
+     "n": 42
+    },
+    {
+     "template": "store/stock_out/bn/0",
+     "err_rate": 1.0,
+     "errors": 42,
+     "n": 42
+    },
+    {
+     "template": "store/stock_out/bl/4",
+     "err_rate": 1.0,
+     "errors": 42,
+     "n": 42
+    },
+    {
+     "template": "store/sell/en/4",
+     "err_rate": 1.0,
+     "errors": 42,
+     "n": 42
+    },
+    {
+     "template": "store/sell/en/3",
+     "err_rate": 1.0,
+     "errors": 42,
+     "n": 42
+    },
+    {
+     "template": "store/return/en/4",
+     "err_rate": 1.0,
+     "errors": 42,
+     "n": 42
+    },
+    {
+     "template": "store/return/bn/2",
+     "err_rate": 1.0,
+     "errors": 42,
+     "n": 42
+    },
+    {
+     "template": "store/return/bl/4",
+     "err_rate": 1.0,
+     "errors": 42,
+     "n": 42
+    },
+    {
+     "template": "store/return/bl/3",
+     "err_rate": 1.0,
+     "errors": 42,
+     "n": 42
+    },
+    {
+     "template": "store/return/bl/2",
+     "err_rate": 1.0,
+     "errors": 42,
+     "n": 42
+    },
+    {
+     "template": "store/payment_received/en/4",
+     "err_rate": 1.0,
+     "errors": 42,
+     "n": 42
+    },
+    {
+     "template": "store/payment_received/en/2",
+     "err_rate": 1.0,
+     "errors": 42,
+     "n": 42
+    }
+   ],
+   "examples": {
+    "payment_received->due": [
+     "[MODE=STORE] খাতা বন্ধ: আগের ধারের জন্য একজন ক্রেতা হাতে দিল ১০০ টাকা",
+     "[MODE=STORE] ekjon kreta paona metanor por cash box e barlo 25,000 taka"
+    ],
+    "return->sell": [
+     "[MODE=STORE] কাউন্টার ৫ পিস প্লাস্টিক চেয়ার ফিরিয়ে নিল আর বের করে দিল 8000 টাকা",
+     "[MODE=STORE] কাউন্টার ২০ লিটার টি-শার্ট প্যাক ফিরিয়ে নিল আর বের করে দিল ২০ টাকা"
+    ],
+    "due->payment_received": [
+     "[MODE=STORE] Unpaid tab opened for local buyer: paint gallon 10,000.",
+     "[MODE=STORE] unpaid tab opened for Karim: flour bag 1200"
+    ],
+    "due->sell": [
+     "[MODE=STORE] towaler dozen dokan chere gelo ekjon kreta er songe, porishodh jhule ache 50000 taka.",
+     "[MODE=STORE] Unpaid tab opened for Rahim: paracetamol strip box 100"
+    ],
+    "return->purchase": [
+     "[MODE=STORE] ত্রুটিপূর্ণ ২ কার্টন ব্যান্ডেজ প্যাক পাইকার এর কাছে পাঠিয়ে দিলাম, ১০০ টাকা সমন্বয় আশা করছি",
+     "[MODE=STORE] ত্রুটিপূর্ণ ৩ ডজন ভিটামিনের বোতল ঢাকার ডিস্ট্রিবিউটর এর কাছে পাঠিয়ে দিলাম, 30 টাকা সমন্বয় আশা করছি"
+    ],
+    "stock_out->sell": [
+     "[MODE=STORE] বিক্রির অযোগ্য ক্ষতি: ১২ পিস ফাইল প্যাক, লোকসান লেখা 50 টাকা",
+     "[MODE=STORE] বিক্রির অযোগ্য ক্ষতি: ১২ পিস plastic chair, লোকসান লেখা 40 টাকা"
+    ],
+    "stock_out->due": [
+     "[MODE=STORE] মজুদ গুনে দেখলাম তাকে পারফিউম প্যাক একটাও বাকি নেই",
+     "[MODE=STORE] mojud gune dekhlam tak e dimer tray ektao baki nei"
+    ],
+    "sell->stock_out": [
+     "[MODE=STORE] 3 dozen shirt dozen moved off the shelf today for 250",
+     "[MODE=STORE] 5 pcs shirt dozen moved off the shelf today for 80"
+    ]
+   },
+   "mean_conf_correct": 0.9640607833862305,
+   "mean_conf_wrong": 0.868519127368927
+  },
+  "final_test_third_look": {
+   "selected": {
+    "n": 9450,
+    "intent_acc": 0.9802116402116402,
+    "combined_acc": 0.9802116402116402
+   },
+   "note": "third final-test evaluation; selection on validation only"
+  }
  }
 }

@@ -1,19 +1,20 @@
 ---
 language:
-  - en
   - bn
+  - en
 license: apache-2.0
 tags:
-  - text-classification
   - bangla
   - banglish
+  - structured-understanding
+  - text-classification
+  - information-extraction
   - on-device
+  - offline
   - int8
   - transaction-parsing
-  - personal-finance
-  - small-business
 model-index:
-  - name: TinyB (best combo, prototype)
+  - name: TinyB flagship transaction heads (prototype)
     results:
       - task:
           type: text-classification
@@ -39,130 +40,164 @@ model-index:
 
 # Model Card — TinyB (prototype)
 
-> ⚠️ **Synthetic data only.** All metrics below are measured on generated
-> data. They are not a real-world accuracy claim. On independently phrased
-> dev sets the system scores 91.7% (personal) / 73.0% (store) combined,
-> and unseen brands are weak. Read [Limitations](#limitations) before use.
+> ⚠️ **Synthetic / self-authored data only.** All metrics below are
+> measured on generated data. They are not a real-world accuracy claim.
+> On independently phrased dev sets the shipped transaction combination
+> scores 91.7% (personal) / 73.0% (store) combined, and unseen brands
+> are weak. Read [Limitations](#limitations) before use.
 
-## Model details
+## What TinyB is
 
-- **What it is:** Two small text classifiers (Personal head, Store head)
-  that map a short transaction phrase in English, Bangla (বাংলা), or
-  Banglish (Roman-script Bangla) to an **intent** and a **category**.
-  Amounts, dates, accounts, and person names are *not* predicted by the
-  model; they are extracted by deterministic rules in the host app.
+TinyB is a **lightweight offline structured-understanding engine for
+Bangla, Banglish (Roman-script Bangla), and English**: it converts short
+informal text into structured fields — intent, category, entities,
+amounts, dates, missing information, and an explicit
+understood/ambiguous/unknown decision — within a **≤5 MB shipped
+artifact**, with no cloud dependency and no large language model.
+
+**Transaction understanding is the flagship capability** and the only
+capability with shipped weights. The surrounding components are at
+different maturity levels and must not be conflated:
+
+| Component | Status |
+|---|---|
+| Transaction heads: Personal v5 + selective lexicon; Store v3 | Shipped weights (release assets); Kotlin inference compile- and parity-verified |
+| Deterministic extraction (amount/quantity/date/person/account/brand, unknown states) | Python implemented + tested; Kotlin port pending |
+| Normalisation v2; calibration/abstention state machine | Python implemented + tested; Kotlin port pending |
+| Canonical taxonomy (`cat.*`, 26 categories, 733 aliases) | Implemented; heads do not emit canonical IDs yet |
+| Intent / temporal / context shared heads | Python prototype; self-authored regression probe only; not in the 5 MB artifact |
+| Store v7 head | Candidate only (dev 83.6%, held-out 87.1%); not shipped |
+| On-device personal learning (explicit corrections only) | Kotlin core implemented + contract-tested |
+| Community correction-improvement pipeline | Proposed only; not launched; no server/telemetry in repo |
+
+## Model details (flagship heads)
+
 - **Architecture:** Hashed character n-grams + word unigrams/bigrams →
-  logistic regression, one intent head and one category head per mode,
-  joint decoding with an intent↔category compatibility mask. Personal
-  mode adds a curated brand/item lexicon (~50 KB) with a *selective*
-  override: it may replace the category only when the model's category
-  probability is below 0.85; ambiguous names abstain.
-- **Best current combination:** Personal v5 + selective lexicon;
-  Store v3. (Store v5 generalises better on dev phrasing but scores
-  lower on the held-out test; both are reported in `EVAL.md`.)
-- **Size:** 4.94 MB int8 raw weights (personal 2.24 MB + store 2.70 MB)
-  + ~50 KB lexicon ≈ 4.99 MB deployment budget. No GPU/NPU or ML runtime
-  required; inference is hash + sparse dot product + argmax.
+  logistic regression, one intent head and one category head per mode
+  (Personal / Store), joint decoding with an intent↔category
+  compatibility mask, int8-quantized weights. Personal mode adds a
+  curated brand/item lexicon (~50 KB) with a *selective* override: it may
+  replace the category only when model category probability is below
+  0.85; ambiguous names abstain.
+- **Slots are not predicted.** Amounts, quantities, dates, accounts, and
+  person names are extracted by deterministic rules with
+  resolved/ambiguous/unresolved/unseen/none statuses. The model never
+  invents money.
 - **Mode is explicit context.** The host app passes Personal or Store;
   the model never guesses the mode, and records never mix between modes.
-- **Confidence gate required.** Low-confidence or ambiguous predictions
-  must be confirmed by the user, not silently recorded.
-- **Taxonomy:** Categories map to stable canonical IDs (`cat.*`, 26
-  categories, 733 aliases) via `taxonomy/`. The heads do not emit
-  canonical IDs yet; an interim legacy-label mapping is provided.
-- **Kotlin module:** Planned (pure Kotlin, zero ML runtime). **Not yet
-  shipped** — this repo contains the Python reference implementation only.
-- **Licence:** Apache-2.0 (see `LICENSE`).
+- **Size:** complete shipped assets **4,997,795 B** (weights + minified
+  labels/lexicon/taxonomy), under 5 MB decimal by 2,205 B
+  (`size_manifest.py`). Prototype heads and unported Python layers are
+  not in that number and do not fit the remaining headroom without
+  compressed weights. No GPU/NPU or ML runtime is required.
+- **Confidence gate required.** Low-confidence or ambiguous output must
+  be confirmed by the user. **Store mode must not auto-record** at the
+  legacy 0.90 threshold — no threshold reaches 95% precision on
+  independently phrased store dev data.
+- **Kotlin module:** pure Kotlin, zero ML runtime; core + extras compile,
+  contract tests 36 PASS, Python parity verified
+  (`docs/KOTLIN-PARITY.md`). Normalisation v2, extraction, and
+  calibration states are not ported yet. No physical-device claim.
+- **Licence:** Apache-2.0 (see `LICENSE`), including release weights.
 
 ## Intended use
 
-- On-device parsing of short, user-typed money phrases for personal
-  finance and small-shop record keeping, with a confirmation step for
-  low-confidence predictions.
-- Research / prototyping on low-resource-language, tiny-model,
-  offline-first classification.
+- On-device structured understanding of short Bangla/Banglish/English
+  text, flagship use: personal-finance and small-shop transaction
+  recording with a confirmation step for low-confidence predictions.
+- Building blocks for reminders, orders, service requests, support
+  triage, form filling, and commitment capture — as those heads mature
+  past prototype status.
+- Research/prototyping on low-resource-language, tiny-model,
+  offline-first language understanding.
 
 ## Out of scope
 
 - Silent auto-recording of financial transactions without a confidence
-  gate and user confirmation.
-- Any use as a general Bangla/Banglish language model, translator, or
-  chatbot. It classifies short transaction phrases only.
+  gate and user confirmation; any Store-mode auto-record at current
+  calibration.
+- Use as a general Bangla/Banglish language model, translator, or
+  chatbot. TinyB classifies and extracts; it does not generate text.
 - Credit scoring, lending decisions, tax filing, or any regulated
   financial decision.
-- Children: correction donation (proposed, not shipped) must be
-  adult-only; see `PRIVACY-COMPLIANCE.md`.
+- Children: any future correction-donation feature must be adult-only.
 
 ## Training data
 
 - **Synthetic only; no user data.** Templates × lexicon × amounts /
-  accounts / people, with spelling noise (Banglish variants, vowel
-  drops) and ~15% mixed-language items. Languages balanced
-  EN / Bangla / Banglish. See `docs/DATASET.md`.
+  accounts / people, with spelling noise and mixed-language items,
+  balanced across English / Bangla / Banglish. See `docs/DATASET.md`.
 - Personal v5 train: 233,979 rows. Store v3 train: 87,729 rows.
 - Split by template family: held-out test phrasings are disjoint from
   train phrasings (personal test n=7,200; store test n=9,450).
 - **Honesty notes:** from iteration 3 onward, training-data expansion was
   informed by earlier test *error classes* (constructions, not copied
-  test rows), so test scores are not a fully blind estimate. One
-  hyperparameter (joint-decoding alpha) and the lexicon-override
-  threshold were tuned on dev sets, disclosed in `EVAL.md`.
+  rows), so test scores are not a fully blind estimate. Joint-decoding
+  alpha and the lexicon-override threshold were tuned on dev sets,
+  disclosed in `EVAL.md`. Dev/held-out/unseen slices used for candidate
+  selection are validation data, not blind data.
 
 ## Evaluation
 
-Held-out synthetic test (template-family split), combined
-intent+category accuracy:
+Flagship heads, held-out synthetic test (template-family split),
+combined intent+category accuracy:
 
-| Mode | Intent | Category | Combined | EN | বাংলা | Banglish |
-|---|---|---|---|---|---|---|
-| Personal v5 + selective lexicon | 99.0%¹ | 98.6%¹ | **99.0%** | 99.6%¹ | 97.5%¹ | 98.8%¹ |
-| Store v3 | 99.6% | 99.9% | **99.6%** | 98.9% | 99.9% | 100.0% |
+| Mode | Combined | EN | বাংলা | Banglish |
+|---|---:|---:|---:|---:|
+| Personal v5 + selective lexicon | **99.0%** | 99.6%¹ | 97.5%¹ | 98.8%¹ |
+| Store v3 | **99.6%** | 98.9% | 99.9% | 100.0% |
 
-¹ Model-only per-field/per-language figures; combined is the hybrid.
+¹ Model-only per-language figures; combined is the hybrid.
 
-- **Weighted combined: 99.3%.** Coverage at ≥99% precision on this test:
-  personal 99.0%, store 100%.
-- Full iteration history, confusions, calibration, and methods:
-  `EVAL.md`. Amount/date extraction is rule-based and is not measured
-  by these figures.
+- Independent dev phrasing families: **Personal 91.7%, Store 73.0%**
+  combined (store dev from v5 head; shipped store v3 dev is 71.0% —
+  same-head reporting is mandatory).
+- Store v7 candidate (not shipped): dev 83.6%, held-out direction
+  87.1%, final synthetic test 99.05%; unseen synonyms flat ~69% across
+  v6/v7/v8. See `docs/PLATEAU.md`.
+- Shared-heads probe: intent 80/80, temporal 40/40, context 30/30 —
+  self-authored regression set, not held-out evidence.
+- Full history, confusions, calibration, and methods: `EVAL.md`,
+  `docs/BASELINE.md`. Extraction accuracy is measured separately in
+  `docs/EXTRACTION.md` and is not included in the figures above.
 
 ## Limitations
 
-- **Dev generalisation gap:** independently phrased dev families score
-  **91.7% personal / 73.0% store** combined. Store intent
-  (sell / due / payment_received) on new phrasings is the weakest point,
-  and confidence does not reliably transfer to new store phrasings.
-- **Unseen brands/items are weak:** on a held-out brand slice (measured
-  against the earlier v2 model + lexicon), hybrid accuracy was 50.0%
-  overall, **12.5% for a bare unseen brand** with no generic cue word,
-  87.5% with a cue word. Unknown brands must trigger confirmation.
-- **Hard cases:** adversarial contexts score 91.3% model-only and
-  89.4% with the selective lexicon; the lexicon can over-fire in
-  bazar/medicine-bill contexts.
-- **Synthetic ceiling:** templates understate real-world diversity
-  (dialects, abbreviations, code-switching, voice-to-text errors).
-  Real-world accuracy will differ and is unknown until a consented,
-  anonymised real-world evaluation set exists.
+- **Dev generalisation gap** is the honest frontier, especially store
+  direction semantics (sell / due / payment_received) on new phrasings.
+  Confidence does not reliably transfer to new store phrasings.
+- **Unseen brands/items are weak** (12.5% bare unseen brand on an
+  earlier v2 slice). Unknown entities must trigger confirmation.
+- **Synthetic ceiling:** templates understate real diversity (dialects,
+  abbreviations, code-switching, voice-to-text errors). Real-world
+  accuracy is unknown until a consented, anonymised real-world set
+  exists. Bag-of-ngrams + synthetic templates has plateaued; further
+  gains need real phrasing, feature/model changes for
+  negation/future/roles, or taxonomy splits.
+- **Prototype heads are not shipped** and have no held-out evidence;
+  their cue-lexicon coverage is the ceiling and abstention is the
+  designed failure mode.
 - **Category granularity:** canonical taxonomy exists, but heads still
-  emit legacy labels; e.g. `cat.beverage` maps back to `dining`
-  (personal) until heads are retrained on canonical IDs.
+  emit legacy labels until retrained on canonical IDs.
+- **Size headroom is 2,205 B.** Nothing else ships inside 5 MB until
+  weights are compressed.
 
 ## Privacy and community-model disclosure
 
 - Inference is fully on-device; this repo contains no server, upload
   code, or telemetry, and collects nothing.
 - Official builds are *proposed* as a community model: using them would
-  require permission to upload anonymised correction patterns
-  (pattern + corrected intent/category only; names/amounts/accounts/
-  dates stripped on-device) to improve the model for everyone, with
-  BYOK/manual alternatives and decline given equal prominence. This is
-  **not launched and not yet legally reviewed**; counsel review is
-  required first. The Apache-2.0 code here (weights pending release asset) may be forked and
-  the pipeline removed. Design and open questions:
-  `PRIVACY-COMPLIANCE.md`; summary in `README.md`.
+  require permission to upload anonymised correction patterns (pattern +
+  corrected label only; names/amounts/accounts/dates stripped on-device)
+  to improve the model for everyone, with bring-your-own-key/manual
+  alternatives and decline given equal prominence. This is **not
+  launched and not yet legally reviewed**; counsel review is required
+  first. The Apache-2.0 code and release weights may be forked and any
+  pipeline removed. Summary: `README.md`.
 
 ## Versioning
 
-Prototype, pre-1.0. Weights, lexicon, and taxonomy will change.
-Pin exact files (and record their checksums) if you build on this;
-do not assume label stability until a tagged release declares it.
+Prototype, pre-1.0. Weights, lexicon, taxonomy, and head interfaces will
+change. Pin exact release assets and record their checksums
+(`CHECKSUMS.sha256`) if you build on this; do not assume label stability
+until a tagged release declares it.

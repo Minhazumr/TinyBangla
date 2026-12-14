@@ -19,8 +19,7 @@ Measured by probing the existing code, not by reading claims:
 1. **Amount/date/quantity extraction did not exist.** The only extractor
    was `hard_cases/slot_extractor.py` (person + account). README and
    ARCHITECTURE described a rule parser for amount/date/account; no such
-   code was in the repo, and `exp_devset/REPORT.md` noted "Amount/date
-   extraction not evaluated". Feature hashing masks digits to `#`, so the
+   code was in the repo, and amount/date extraction was not evaluated. Feature hashing masks digits to `#`, so the
    model cannot recover amounts either.
 2. **Silent first-pick on multiples.** `Arif ar Rahim ke 500 dilam` →
    person `Arif`; `bkash ar nagad e 500 dilam` → account `bKash`. No
@@ -136,7 +135,7 @@ The extractor never uses "today" implicitly — the caller owns the clock.
   candidates from the lexicon. No lexicon hit but an unknown
   capitalised/amount-adjacent word (`Frooto 60 taka`, `frooto 60 taka`)
   → `unseen`, surface only, **category never guessed** — this is the
-  ask-and-learn entry point (see `lexicon/REPORT.md` personal learning).
+  ask-and-learn entry point (personal learning, see README).
 
 ## Measured results
 
@@ -168,7 +167,7 @@ claim:
   amount-adjacent unknown word). It can flag a generic word the lexicon
   lacks, and can miss a lowercase brand not adjacent to the amount.
 - `mode` is accepted but currently does not change rules; store-mode
-  product lexicon mapping is still open (see `lexicon/REPORT.md`).
+  product lexicon mapping is still open.
 - **Kotlin port pending.** This is the Python reference; the Kotlin
   module does not extract amounts/dates yet. Port + parity tests are
   required before any on-device extraction claim.

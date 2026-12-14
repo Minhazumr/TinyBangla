@@ -26,10 +26,22 @@ for _words, _vals in [
 ]:
     TENS.update(zip(_words.split(), _vals))
 ONES.update({"panch": 5, "dash": 10})  # spelling variants
-# attached hundreds: duisho=200 ... pachsho=500, eksho=100
-for _w, _v in [("eksho", 100), ("duisho", 200), ("tinsho", 300),
-               ("charsho", 400), ("pachsho", 500), ("panchsho", 500), ("choy sho", 600)]:
-    ONES[_w] = _v
+# Attached compounds: eksho=100, duihajar=2000, পাঁচশো=500, দুইহাজার=2000.
+# (Previously only eksho..pachsho existed, so duihajar/পাঁচশো extracted
+# no amount at all -- audit 2026-12-14, tests/test_extraction_v2.py.)
+for _stem, _unit in [("ek", 1), ("dui", 2), ("tin", 3), ("char", 4),
+                     ("pach", 5), ("panch", 5), ("choy", 6), ("chhoy", 6),
+                     ("sat", 7), ("shat", 7), ("att", 8), ("aat", 8),
+                     ("noy", 9), ("dosh", 10),
+                     ("এক", 1), ("দুই", 2), ("তিন", 3), ("চার", 4),
+                     ("পাঁচ", 5), ("ছয়", 6), ("সাত", 7), ("আট", 8),
+                     ("নয়", 9), ("দশ", 10)]:
+    for _mult_word, _mult in (("sho", 100), ("hajar", 1000),
+                              ("lakh", 100000), ("শো", 100),
+                              ("হাজার", 1000), ("লাখ", 100000)):
+        # only same-script compounds are real spellings
+        if _stem.isascii() == _mult_word.isascii():
+            ONES[_stem + _mult_word] = _unit * _mult
 MULT = {"hundred": 100, "sho": 100, "shoto": 100, "শত": 100, "শো": 100,
         "thousand": 1000, "hajar": 1000, "hazar": 1000, "হাজার": 1000,
         "lakh": 100000, "lac": 100000, "লাখ": 100000, "লক্ষ": 100000,
@@ -39,8 +51,10 @@ FRACTIONS = {"der": Decimal("1.5"), "দেড়": Decimal("1.5"),
              "arai": Decimal("2.5"), "আড়াই": Decimal("2.5"),
              "ordhek": Decimal("0.5"), "অর্ধেক": Decimal("0.5"),
              "half": Decimal("0.5")}
-NUM_WORDS = set(ONES) | set(TENS) | set(MULT) | set(FRACTIONS) | {"sare", "সাড়ে"}
-CURRENCY = {"taka", "tk", "takay", "takar", "bdt", "টাকা", "টাকায়", "টাকার", "৳"}
+NUM_WORDS = set(ONES) | set(TENS) | set(MULT) | set(FRACTIONS) | \
+    {"sare", "সাড়ে", "paune", "পৌনে"}
+CURRENCY = {"taka", "tk", "takay", "takar", "bdt", "টাকা", "টাকায়", "টাকার", "৳",
+            "poisha", "পয়সা"}  # poisha anchors word numbers; value /100
 UNITS = {"ta": "piece", "ti": "piece", "টা": "piece", "টি": "piece",
          "pcs": "piece", "pc": "piece", "piece": "piece", "pieces": "piece",
          "kg": "kg", "kilo": "kg", "কেজি": "kg", "gram": "g", "gm": "g",
@@ -51,9 +65,10 @@ UNITS = {"ta": "piece", "ti": "piece", "টা": "piece", "টি": "piece",
 # quantity conversion to a base unit where the factor is exact
 UNIT_FACTOR = {"dozen": (12, "piece"), "pair": (2, "piece"), "hali": (4, "piece")}
 
-TOKEN_RE = re.compile(r"\d(?:[\d,]*\d)?(?:\.\d+)?|[^\s,.;:!?()\[\]{}'\"/]+")
-NUM_RE = re.compile(r"(?<![\w০-৯])(?P<sign>[-−])?(?:(?P<cur>৳)\s*)?"
-                    r"(?P<num>\d(?:[\d,]*\d)?(?:\.\d+)?)"
+TOKEN_RE = re.compile(r"\d(?:[\d,]*\d)?(?:\.\d+)?|\.\d+|[^\s,.;:!?()\[\]{}'\"/]+")
+# Leading-decimal alternative: ".5 kg" is 0.5, not 5 (audit 2026-12-14).
+NUM_RE = re.compile(r"(?<![\w০-৯.])(?P<sign>[-−])?(?:(?P<cur>৳)\s*)?"
+                    r"(?P<num>\d(?:[\d,]*\d)?(?:\.\d+)?|\.\d+)"
                     r"(?P<suffix>[a-zA-Z\u0980-\u09FF%]+)?")
 
 
@@ -61,6 +76,9 @@ def _num_value(raw):
     """'1,00,000' / '100,000' / '450.50' -> Decimal; None if malformed."""
     if raw.count(".") > 1:
         return None
+    if sum(ch.isdigit() for ch in raw) > 18:
+        return None  # identifier-length digit run, never a money magnitude;
+        # also keeps int()/JSON conversion far from Python's digit limit
     intpart = raw.split(".")[0]
     if "," in intpart:
         groups = intpart.split(",")

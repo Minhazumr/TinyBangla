@@ -73,7 +73,7 @@ Data regenerated deterministically, not read from results files:
 - Personal test: `train.gen(600, TEST_T, seed=777)` → 7,200. Verified
   identical multiset to shipped `test.jsonl.gz`.
 - Store test: `train_v2.relabel_store(train_store.gen_store(450, TEST_T,
-  seed=999))` → 9,450. Shipped `store_test.jsonl.gz` differs only by the
+  seed=999))` → 9,450. The v1 `store_test.jsonl.gz` differs only by the
   pre-v2 labels: 2,700 due/payment rows carry product categories there
   instead of `due_account`/`payment_account` (6,750/9,450 rows identical).
   Evaluating v3 against the shipped file as-is would be wrong.
@@ -127,8 +127,8 @@ P0 store-generalisation target; item/category work will not move it much.
 | Personal dev main | 3,600 | 2,782 | 1,200 each | 900 each × 4 |
 | Store dev main | 5,292 | 5,122 | 1,764 each | 756 each × 7 |
 | Dev all slices | 10,764 | 9,663 | 3,588 each | main + ambiguous 900 + unseen-item 972 |
-| Shipped `train.jsonl.gz` (v1 only) | 26,400 | 18,324 | 8,800 each | 6,600 each × 4 |
-| Shipped `store_train.jsonl.gz` (v1 only) | 33,600 | 26,134 | 11,200 each | 4,800 each × 7 |
+| v1 `train.jsonl.gz` (not in public tree) | 26,400 | 18,324 | 8,800 each | 6,600 each × 4 |
+| v1 `store_train.jsonl.gz` (not in public tree) | 33,600 | 26,134 | 11,200 each | 4,800 each × 7 |
 | Hard cases train/dev/test | 855 / 350 / 644 | all unique | ~balanced | expense+transfer only |
 
 Category distribution is **not** balanced — it follows intent structure:

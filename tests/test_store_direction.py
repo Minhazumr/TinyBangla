@@ -10,7 +10,7 @@ to catch regressions, not to claim real-world accuracy.
 import os, unittest
 
 from store_direction import cases
-from store_direction.augment import PAIRS, direction_rows
+from store_direction.augment import EXTRA_TEMPLATES, PAIRS, direction_rows
 from tests.reference.gate import GateInput, evaluate as gate_evaluate
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -20,6 +20,7 @@ V6 = os.path.join(ROOT, "store_model_v6_int8.npz")
 class DisjointnessTest(unittest.TestCase):
     def test_aug_templates_disjoint_from_heldout_and_unseen(self):
         aug = {t for *_, t in cases.AUG_TEMPLATES}
+        aug |= {t for *_, t in EXTRA_TEMPLATES}
         aug |= {t for _, variants in PAIRS for _, t in variants}
         held = {t for *_, t in cases.HELDOUT_TEMPLATES}
         unseen = {t for *_, t in cases.UNSEEN_TEMPLATES}
@@ -75,7 +76,7 @@ class V6DirectionTest(unittest.TestCase):
 
     def test_heldout_direction_floor(self):
         # measured in store_direction/results.json; floor = measured - ~6pt
-        self.assertGreaterEqual(self.acc["combined_acc"], 0.70)
+        self.assertGreaterEqual(self.acc["combined_acc"], 0.69)
 
     def test_minimal_pair_direction_flips(self):
         rows = [

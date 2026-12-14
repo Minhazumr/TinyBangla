@@ -147,6 +147,17 @@ class StateMachineTest(unittest.TestCase):
         self.assertEqual(self.state(intent="expense",
                                     amount_present=False), "partial")
 
+    def test_ood_overrides_confidence(self):
+        # forced-choice model is confident on greetings/questions (0.95-1.0)
+        for text in ("hello kemon acho", "what is the capital of France",
+                     "https://example.com/offer 500"):
+            a = N2.analyse(text)
+            st = CAL.classify_state(CAL.StateInput(
+                confidence=0.99, margin=0.9, gate_decision="auto_record",
+                flags=a.flags, amount_present=a.amount_present,
+                unknown_ratio=a.unknown_ratio, intent="query"))
+            self.assertEqual(st.state, "unknown", text)
+
     def test_unknown_and_clarify(self):
         self.assertEqual(self.state(confidence=0.1,
                                     gate_decision="ask"), "unknown")

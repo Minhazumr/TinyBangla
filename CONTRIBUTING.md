@@ -1,7 +1,7 @@
 # Contributing
 
-Thanks for helping a few-megabyte model understand how Bangladesh
-actually types. The most valuable contributions are **real phrasings**,
+Thanks for helping a few-megabyte Bangla/Banglish structured-
+understanding engine learn how Bangladesh actually types. The most valuable contributions are **real phrasings**,
 **spelling variants**, and **honest failure cases** — in that order.
 
 ## Ground rules
@@ -67,8 +67,8 @@ python3 -m unittest discover -s taxonomy -v
 ### Code
 - Small, single-purpose files; match the existing style; stdlib-first
   for anything meant to port to Kotlin.
-- The planned Kotlin module must stay pure Kotlin with zero ML runtime,
-  and needs parity tests against the Python reference before merge.
+- The Kotlin module must stay pure Kotlin with zero ML runtime, and
+  needs parity tests against the Python reference before merge.
 - Training changes: state the data recipe change, train size, and
   before/after test **and** dev numbers (rule 4). Expect to update
   `EVAL.md` in the same PR.
@@ -80,7 +80,7 @@ python3 -m unittest discover -s taxonomy -v
 
 Official builds are proposed as a community model (anonymised
 correction patterns improve the model for everyone; see the disclosure
-in `README.md` and `PRIVACY-COMPLIANCE.md`). That pipeline is **not
+in `README.md` and `MODEL-CARD.md`). That pipeline is **not
 launched** and needs counsel review first. Contributing to this repo
 does not enrol you in anything, and the Apache-2.0 licence lets anyone
 fork the code/weights and remove the pipeline.

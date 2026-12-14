@@ -16,9 +16,9 @@ for _i, _names in enumerate([
         MONTHS[_n] = _i
 WEEKDAYS = {}
 for _i, _names in enumerate([
-        "monday shombar সোমবার", "tuesday mongolbar মঙ্গলবার",
+        "monday shombar sombar সোমবার", "tuesday mongolbar মঙ্গলবার",
         "wednesday budhbar বুধবার", "thursday brihoshpotibar বৃহস্পতিবার",
-        "friday shukrobar শুক্রবার", "saturday shonibar শনিবার",
+        "friday shukrobar sukrobar শুক্রবার", "saturday shonibar sonibar শনিবার",
         "sunday robibar রবিবার"]):
     for _n in _names.split():
         WEEKDAYS[_n] = _i
@@ -105,8 +105,9 @@ def _extract_dates(text, low, ref):
             continue
         # N din age/pore, N days ago/later (digit or number word)
         n = None
-        if w.isdigit():
-            n = int(w)
+        if w.isdigit() and len(w) <= 6:
+            n = int(w)  # longer digit runs are IDs; int() also has a
+            # 4300-digit conversion limit that crashed extract()
         elif w in ONES or w in TENS:
             n = ONES.get(w, TENS.get(w))
         if n is not None and nxt in ("din", "day", "days", "দিন"):

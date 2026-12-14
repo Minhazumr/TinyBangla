@@ -72,7 +72,23 @@ def _extract_person(text, low):
     found = []  # (canonical, status, surface)
     for i, w in enumerate(words):
         stem = _stem(w)
-        if w in PERSON_DICT or stem in PERSON_DICT:
+        # Attached Banglish suffix: Rahimke / ammuke / Rahim-ke. Known
+        # stem -> known; capitalised unknown stem + ke -> unseen (mirrors
+        # normalisation.py's conservative split rule).
+        flat = w.replace("-", "")
+        attached = None
+        for suf in ("ke", "er"):
+            if flat.endswith(suf) and len(flat) > len(suf) + 2:
+                cand = flat[:-len(suf)]
+                if cand in PERSON_DICT:
+                    attached = (PERSON_DICT[cand], "known", raw[i][0])
+                elif suf == "ke" and raw[i][0][:1].isupper() \
+                        and cand not in STOP and cand.isalpha():
+                    attached = (cand.title(), "unseen", raw[i][0])
+                break
+        if attached:
+            found.append(attached)
+        elif w in PERSON_DICT or stem in PERSON_DICT:
             found.append((PERSON_DICT.get(w, PERSON_DICT.get(stem)),
                           "known", raw[i][0]))
         elif w in GENERIC_PERSON:
@@ -118,7 +134,14 @@ def _extract_account(text, low):
     found = []
     for i, w in enumerate(words):
         stem = _stem(w)
-        if w in ACCOUNT_DICT or stem in ACCOUNT_DICT:
+        # Attached Banglish suffix: bkashe / nagade / bkash-e / banke.
+        flat = w.replace("-", "")
+        latin_stem = next((flat[:-len(suf)] for suf in ("te", "ke", "er", "e")
+                           if flat.endswith(suf)
+                           and flat[:-len(suf)] in ACCOUNT_DICT), None)
+        if latin_stem:
+            found.append(ACCOUNT_DICT[latin_stem])
+        elif w in ACCOUNT_DICT or stem in ACCOUNT_DICT:
             found.append(ACCOUNT_DICT.get(w, ACCOUNT_DICT.get(stem)))
         elif stem == "নগদ" or w == "নগদ":
             # নগদে/নগদ দিয়ে/নগদ থেকে/নগদ একাউন্ট = Nagad rail;
@@ -184,7 +207,13 @@ def _extract_brand(text, low, person):
     toks = _tokens(text)
     lowtoks = _tokens(low)
     for i, (w, s, e) in enumerate(lowtoks):
+        flat = w.replace("-", "")
+        attached_known = any(
+            flat.endswith(suf) and flat[:-len(suf)] in
+            (PERSON_DICT.keys() | ACCOUNT_DICT.keys())
+            for suf in ("ke", "er", "te", "e") if len(flat) > len(suf) + 2)
         if w in STOP or w in PERSON_DICT or w in ACCOUNT_DICT or \
+                attached_known or \
                 w in NUM_WORDS or w in CURRENCY or w in UNITS or \
                 w in RELATIVE or w in WEEKDAYS or not w.isalpha() or len(w) < 3:
             continue
@@ -192,7 +221,10 @@ def _extract_brand(text, low, person):
         capitalised = toks[i][0][:1].isupper()
         before_number = bool(re.match(r"\d", nxt)) or nxt in NUM_WORDS
         if capitalised or before_number:
-            if person["value"] and w == person["value"].lower():
+            if person["value"] and w.replace("-", "") in (
+                    person["value"].lower(),
+                    person["value"].lower() + "ke",
+                    person["value"].lower() + "er"):
                 continue
             return {"value": toks[i][0], "status": "unseen", "category": None,
                     "candidates": [], "surface": toks[i][0],

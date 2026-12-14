@@ -46,6 +46,41 @@ PAIRS = [
 ]
 
 
+# Round-3 frames: due/payment expressed WITHOUT the baki/due keyword
+# (future payment, money-not-yet-received, ledger entry). Added after
+# validation showed due creation without "baki" reads as sell; frames are
+# new constructions, not copies of held-out templates (disclosed in
+# docs/STORE-ROOT-CAUSE.md; held-out set is validation from here on).
+EXTRA_TEMPLATES = [
+ ("due_created_vs_settled", "due", "bl", "{cust} {item} niye gelo, damer {amt} taka ekhono hate pai ni"),
+ ("due_created_vs_settled", "due", "bn", "{cust} {item} নিয়ে গেল, দামের {amt} টাকা এখনো হাতে পাই নি"),
+ ("due_created_vs_settled", "due", "en", "{cust} took {item} away, the {amt} price is not in my hand yet"),
+ ("due_created_vs_settled", "due", "bl", "{item} gelo {cust} er kache, {amt} taka pabo or kach theke"),
+ ("due_created_vs_settled", "due", "bn", "{item} গেল {cust} এর কাছে, {amt} টাকা পাব ওর কাছ থেকে"),
+ ("due_created_vs_settled", "due", "en", "{item} went to {cust}, I am to get {amt} from him"),
+ ("due_created_vs_settled", "due", "bl", "ajke {cust} ke {item} dilam, taka uthbe pore {amt}"),
+ ("due_created_vs_settled", "due", "bn", "আজকে {cust} কে {item} দিলাম, টাকা উঠবে পরে {amt}"),
+ ("due_created_vs_settled", "due", "en", "gave {cust} {item} today, the {amt} will come in later"),
+ ("due_created_vs_settled", "payment_received", "bl", "{cust} er kach theke {amt} taka uthlo, hisab miliye gelo"),
+ ("due_created_vs_settled", "payment_received", "bn", "{cust} এর কাছ থেকে {amt} টাকা উঠল, হিসাব মিলিয়ে গেল"),
+ ("due_created_vs_settled", "payment_received", "en", "the {amt} came in from {cust} and the account squared up"),
+ ("due_created_vs_settled", "payment_received", "bl", "pore deoyar kotha chilo, ajke {cust} {amt} taka diye dilo"),
+ ("due_created_vs_settled", "payment_received", "bn", "পরে দেওয়ার কথা ছিল, আজকে {cust} {amt} টাকা দিয়ে দিলো"),
+ ("due_created_vs_settled", "payment_received", "en", "it was to be paid later, today {cust} handed over {amt}"),
+ ("cash_vs_credit", "sell", "bl", "{cust} {item} niye gelo, damer {amt} taka hate diye gelo"),
+ ("cash_vs_credit", "sell", "bn", "{cust} {item} নিয়ে গেল, দামের {amt} টাকা হাতে দিয়ে গেল"),
+ ("cash_vs_credit", "sell", "en", "{cust} took {item} away and left the {amt} price in my hand"),
+]
+
+
+def extra_rows(n=12000, seed=7777):
+    rng = random.Random(seed); rows = []
+    for i in range(n):
+        axis, intent, lang, tmpl = EXTRA_TEMPLATES[i % len(EXTRA_TEMPLATES)]
+        rows.append(_row(rng, axis, intent, lang, tmpl))
+    rng.shuffle(rows); return rows
+
+
 def direction_rows(n=24000, seed=4242):
     """Balanced role-ordered rows: 60% AUG templates, 40% minimal pairs."""
     rng = random.Random(seed); rows = []

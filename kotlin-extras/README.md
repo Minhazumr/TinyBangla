@@ -88,8 +88,8 @@ queue.delete(id); queue.withdrawAll()    // deletion / withdrawal
   queue and turns opt-in/terms off.
 - **No network is performed anywhere in this module.** A real uploader,
   server-side quarantine/k-anonymity threshold, retention and deletion
-  endpoint are separate, counsel-reviewed work (see
-  `../PRIVACY-COMPLIANCE.md`, `../DECISION.md` community terms).
+  endpoint are separate, counsel-reviewed work (see the disclosure in
+  `../README.md` and `../MODEL-CARD.md`).
 
 ## Verification / limits
 
@@ -97,9 +97,11 @@ queue.delete(id); queue.withdrawAll()    // deletion / withdrawal
   `taxonomy.py`/`taxonomy.json`, gate + anonymiser against the mirror in
   `tests/reference/`, and Kotlin↔mirror parity (constants, disclosure,
   placeholders, no network APIs, line cap).
-- **Kotlin not compiled here**: no `kotlinc`/`java` on this VM. Syntax was
-  kept deliberately plain; first Android/Gradle build must confirm.
+- **Kotlin compile status**: core + extras compile and contract tests pass
+  (see `../docs/KOTLIN-PARITY.md`); extras behaviour beyond compilation is
+  covered by the Python mirror tests above. First Android/Gradle build
+  must still confirm on-device behaviour.
 - Anonymiser is heuristic: an unknown lowercase name with no slot/known-
   name entry can survive in the pattern. Mitigations before any real
   upload: pass person/account slots + known names, preview, server
-  quarantine, k-anonymity threshold (per privacy doc).
+  quarantine, k-anonymity threshold.
