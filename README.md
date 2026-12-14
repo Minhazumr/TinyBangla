@@ -30,13 +30,11 @@
 
 | You type | Mode | Structured output |
 |---|---|---|
-| `বাজারে ৫০০ টাকা খরচ` | Personal | `{intent: expense, category: groceries, amount: 500}` |
-| `rickshaw 80 taka` | Personal | `{intent: expense, category: transport, amount: 80}` |
-| `received 25000 salary` | Personal | `{intent: income, category: salary, amount: 25000}` |
-| `amar bank balance koto?` | Personal | `{intent: query, category: balance_query}` |
-| `5 pcs shirt dozen bikri 6000 taka` | Store | `{intent: sell, category: clothing, amount: 6000}` |
-| `রহিমের বাকি ১২০০ টাকা` | Store | `{intent: due, amount: 1200, customer: রহিম}` |
-| `supplier theke chaler bosta kinlam 45000 taka` | Store | `{intent: purchase, category: grocery_goods, amount: 45000}` |
+| `Ammur osudh 450 taka` | Personal | `{intent: expense, category: health, person: Ammu, amount: 450}` |
+| `Arif ke bkash e 200 pathailam` | Personal | `{intent: transfer, category: transfer, person: Arif, account: bKash, amount: 200}` |
+| `Bajar theke mach 800 taka` | Personal | `{intent: expense, category: groceries, item: mach, amount: 800}` |
+| `Dokane 10 ta shirt bikri 5000 taka` | Store | `{intent: sell, category: clothing, item: shirt, quantity: 10, amount: 5000}` |
+| `Customer baki 1200 taka` | Store | `{intent: due, amount: 1200, needs_confirmation: customer_name}` |
 
 Amounts and dates are extracted by deterministic rules — **the model never
 invents money**. Low-confidence predictions ask for confirmation instead of
