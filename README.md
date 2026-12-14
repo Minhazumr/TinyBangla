@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🐝 TinyB
+# 🪶 TinyBangla
 
 ### A tiny offline engine that understands how Bangladesh actually types.
 **Bangla · Banglish · English — structured understanding in ≤5 MB, no cloud, no giant LLM.**
@@ -13,14 +13,14 @@
 
 </div>
 
-TinyB turns short, informal Bangla, Banglish, and English text into
+TinyBangla turns short, informal Bangla, Banglish, and English text into
 **structured data an app can act on**: what the user wants, what it refers
 to, which values are present, what is missing, and whether the app should
 ask instead of guessing.
 
 **Transaction understanding is the flagship capability** — personal and
 small-shop money records are the first, most heavily tested head. Around
-that core, TinyB is growing shared normalisation, deterministic extraction,
+that core, TinyBangla is growing shared normalisation, deterministic extraction,
 intent, temporal, and context-resolution components so the same engine can
 serve reminders, orders, service requests, support messages, form filling,
 and commitments — offline, on inexpensive phones.
@@ -74,15 +74,15 @@ regression probe, not shipped in the ≤5 MB artifact yet
 | Capability | Status |
 |---|---|
 | Transaction intent + category (Personal v5 + selective lexicon, Store v3) | **Shipped weights** (release assets), Kotlin inference verified |
-| Deterministic extraction: amount, quantity, date, person, account, brand, unknown/ambiguous states | Implemented + tested in Python; Kotlin port pending |
-| Bangla/Banglish normalisation v2 + calibration/abstention states | Implemented + tested in Python; Kotlin port pending |
+| Deterministic extraction: amount, quantity, date, person, account, brand, unknown/ambiguous states | Implemented + tested in Python and Kotlin (parity-verified, opt-in APIs; brand lexicon host-injected) |
+| Bangla/Banglish normalisation v2 + calibration/abstention states | Implemented + tested in Python and Kotlin (parity-verified, opt-in APIs; brand lexicon host-injected) |
 | Canonical category taxonomy (`cat.*`, 26 categories, 733 aliases) | Implemented; heads do not emit canonical IDs yet |
 | Intent / temporal / context shared heads | Prototype (Python reference, regression probe only) |
 | Store v7 head (dev 83.6%, held-out 87.1%) | Candidate only — not shipped, owner decision pending |
 | On-device personal learning from explicit corrections | Kotlin core implemented + contract-tested |
 | Community correction-improvement pipeline | Proposed only — not launched, no server, no telemetry in this repo |
 
-## Why TinyB?
+## Why TinyBangla?
 
 - 📱 **Runs on any phone** — hashed character n-grams + linear classifiers,
   int8 weights, no GPU/NPU, no native ML runtime. Complete shipped assets
@@ -190,16 +190,23 @@ state machine. No physical-device claim is made.
 ## Quickstart
 
 ```bash
+pip install -r requirements.txt               # numpy + scipy; rest is stdlib
+./fetch_weights.sh                            # download v0.1.0 release weights,
+                                              # verified vs CHECKSUMS.sha256
 python3 -m unittest discover -s tests -v      # Python test suite
 python3 -m unittest discover -s taxonomy -v   # taxonomy tests (14)
 python3 size_manifest.py                      # shipped-asset size check
-python3 train_v5.py                           # retrain personal v5 (+ store v5)
-python3 train_v3.py                           # retrain store v3 (shipped store head)
-python3 eval_v6b.py                           # selective-lexicon hybrid evaluation
+python3 -m experiments.train_v5               # retrain personal v5 (+ store v5)
+python3 -m experiments.train_v3               # retrain store v3 (shipped store head)
+python3 -m experiments.eval_v6b               # selective-lexicon hybrid evaluation
+cd kotlin && gradle compileKotlin compileTestKotlin  # Kotlin core + extras
 ```
 
-Binary weights are release assets, not git-tree files; some tests skip
-cleanly when candidate weights are absent. Dataset generation:
+Binary weights are release assets, not git-tree files; without them,
+weight-dependent tests skip cleanly and `size_manifest.py` reports
+SKIPPED (budget not verified; `--strict` fails instead). Historical
+training/eval scripts live in [`experiments/`](experiments/README.md).
+Dataset generation:
 [docs/DATASET.md](docs/DATASET.md). Evaluation protocol: [EVAL.md](EVAL.md).
 
 ## Transaction regression gate
@@ -217,7 +224,7 @@ where practical and never silently alter the transaction heads.
 
 ## Community model — disclosure
 
-TinyB is intended to improve from the corrections of the people who use
+TinyBangla is intended to improve from the corrections of the people who use
 it. That intention is disclosed plainly, before any of it ships:
 
 - **This repo is Apache-2.0** ([LICENSE](LICENSE)), including release

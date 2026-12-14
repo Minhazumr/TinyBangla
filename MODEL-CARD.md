@@ -14,7 +14,7 @@ tags:
   - int8
   - transaction-parsing
 model-index:
-  - name: TinyB flagship transaction heads (prototype)
+  - name: TinyBangla flagship transaction heads (prototype)
     results:
       - task:
           type: text-classification
@@ -38,7 +38,7 @@ model-index:
             name: Combined intent+category accuracy (synthetic test)
 ---
 
-# Model Card — TinyB (prototype)
+# Model Card — TinyBangla (prototype)
 
 > ⚠️ **Synthetic / self-authored data only.** All metrics below are
 > measured on generated data. They are not a real-world accuracy claim.
@@ -46,9 +46,9 @@ model-index:
 > scores 91.7% (personal) / 73.0% (store) combined, and unseen brands
 > are weak. Read [Limitations](#limitations) before use.
 
-## What TinyB is
+## What TinyBangla is
 
-TinyB is a **lightweight offline structured-understanding engine for
+TinyBangla is a **lightweight offline structured-understanding engine for
 Bangla, Banglish (Roman-script Bangla), and English**: it converts short
 informal text into structured fields — intent, category, entities,
 amounts, dates, missing information, and an explicit
@@ -62,8 +62,8 @@ different maturity levels and must not be conflated:
 | Component | Status |
 |---|---|
 | Transaction heads: Personal v5 + selective lexicon; Store v3 | Shipped weights (release assets); Kotlin inference compile- and parity-verified |
-| Deterministic extraction (amount/quantity/date/person/account/brand, unknown states) | Python implemented + tested; Kotlin port pending |
-| Normalisation v2; calibration/abstention state machine | Python implemented + tested; Kotlin port pending |
+| Deterministic extraction (amount/quantity/date/person/account/brand, unknown states) | Python + Kotlin implemented, parity-tested (opt-in; brand lexicon host-injected) |
+| Normalisation v2; calibration/abstention state machine | Python + Kotlin implemented, parity-tested (opt-in; brand lexicon host-injected) |
 | Canonical taxonomy (`cat.*`, 26 categories, 733 aliases) | Implemented; heads do not emit canonical IDs yet |
 | Intent / temporal / context shared heads | Python prototype; self-authored regression probe only; not in the 5 MB artifact |
 | Store v7 head | Candidate only (dev 83.6%, held-out 87.1%); not shipped |
@@ -117,7 +117,7 @@ different maturity levels and must not be conflated:
   gate and user confirmation; any Store-mode auto-record at current
   calibration.
 - Use as a general Bangla/Banglish language model, translator, or
-  chatbot. TinyB classifies and extracts; it does not generate text.
+  chatbot. TinyBangla classifies and extracts; it does not generate text.
 - Credit scoring, lending decisions, tax filing, or any regulated
   financial decision.
 - Children: any future correction-donation feature must be adult-only.
