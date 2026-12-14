@@ -1,4 +1,4 @@
-# Publish checklist — Tiny Transaction Model
+# Publish checklist — TinyB
 
 Status: **not published. Nothing has been pushed.** Work through this
 list in order; do not make the repo public until every *blocking* item
@@ -21,12 +21,8 @@ is checked. (Prepared 2026-12-14.)
 
 ## Owner decisions (blocking)
 
-- [ ] Choose the repository name (proposed in README:
-      `tiny-transaction-model` recommended; also `bangla-tiny-transaction`,
-      `khata-tiny`, `taka-tiny-model`, `offline-khata-model`) and check
-      availability on GitHub / Hugging Face
-- [ ] Delete the "Proposed repository names" section from README once
-      the name is final
+- [x] Repository name locked: `TinyB`
+- [x] README naming cleaned to TinyB
 - [ ] Decide copyright holder line / `NOTICE` file for Apache-2.0
       attribution (licence text itself is complete as-is)
 - [ ] Decide which artefacts ship in-repo vs. release assets:

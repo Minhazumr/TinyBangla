@@ -1,0 +1,2611 @@
+{
+ "seed": 20261214,
+ "disjointness": {
+  "existing_string_literals_checked": 1028,
+  "dev_templates_checked": 234,
+  "exact_clashes": 0,
+  "novel_item_phrases_checked": 66
+ },
+ "exact_row_overlap_with_existing": 0,
+ "counts": {
+  "personal/ambiguous": 450,
+  "personal/main": 3600,
+  "personal/unseen_item": 540,
+  "store/ambiguous": 450,
+  "store/main": 5292,
+  "store/unseen_item": 432
+ },
+ "results": {
+  "personal": {
+   "main": {
+    "overall": {
+     "n": 3600,
+     "intent_acc": 0.9358333333333333,
+     "category_acc": 0.8747222222222222,
+     "combined_acc": 0.8747222222222222
+    },
+    "per_lang": {
+     "en": {
+      "n": 1200,
+      "intent_acc": 0.9291666666666667,
+      "category_acc": 0.9166666666666666,
+      "combined_acc": 0.9166666666666666
+     },
+     "bn": {
+      "n": 1200,
+      "intent_acc": 0.9341666666666667,
+      "category_acc": 0.845,
+      "combined_acc": 0.845
+     },
+     "bl": {
+      "n": 1200,
+      "intent_acc": 0.9441666666666667,
+      "category_acc": 0.8625,
+      "combined_acc": 0.8625
+     }
+    },
+    "per_intent_recall_combined": {
+     "expense": {
+      "n": 900,
+      "intent_acc": 0.8311111111111111,
+      "category_acc": 0.7955555555555556,
+      "combined_acc": 0.7955555555555556
+     },
+     "income": {
+      "n": 900,
+      "intent_acc": 0.9888888888888889,
+      "category_acc": 0.9888888888888889,
+      "combined_acc": 0.9888888888888889
+     },
+     "query": {
+      "n": 900,
+      "intent_acc": 0.9233333333333333,
+      "category_acc": 0.7144444444444444,
+      "combined_acc": 0.7144444444444444
+     },
+     "transfer": {
+      "n": 900,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     }
+    },
+    "coverage_at_precision": {
+     "0.99": 0.0175,
+     "0.98": 0.042777777777777776,
+     "0.95": 0.6155555555555555,
+     "0.9": 0.8891666666666667
+    },
+    "ece": 0.3674108799588349,
+    "mean_conf": 0.5073113422633873,
+    "mean_conf_correct": 0.5286725535208022,
+    "mean_conf_wrong": 0.35816177629975154,
+    "top_intent_confusions": [
+     [
+      [
+       "bl",
+       "expense",
+       "transfer"
+      ],
+      67
+     ],
+     [
+      [
+       "bn",
+       "expense",
+       "transfer"
+      ],
+      50
+     ],
+     [
+      [
+       "en",
+       "query",
+       "expense"
+      ],
+      31
+     ],
+     [
+      [
+       "bn",
+       "query",
+       "transfer"
+      ],
+      19
+     ],
+     [
+      [
+       "en",
+       "expense",
+       "transfer"
+      ],
+      18
+     ],
+     [
+      [
+       "en",
+       "expense",
+       "query"
+      ],
+      17
+     ],
+     [
+      [
+       "en",
+       "query",
+       "income"
+      ],
+      10
+     ],
+     [
+      [
+       "bn",
+       "query",
+       "income"
+      ],
+      9
+     ],
+     [
+      [
+       "en",
+       "income",
+       "transfer"
+      ],
+      9
+     ],
+     [
+      [
+       "bn",
+       "income",
+       "expense"
+      ],
+      1
+     ]
+    ],
+    "top_category_confusions": [
+     [
+      [
+       "bn",
+       "spending_query",
+       "balance_query"
+      ],
+      50
+     ],
+     [
+      [
+       "bl",
+       "spending_query",
+       "balance_query"
+      ],
+      50
+     ],
+     [
+      [
+       "bn",
+       "balance_query",
+       "spending_query"
+      ],
+      40
+     ],
+     [
+      [
+       "bl",
+       "balance_query",
+       "spending_query"
+      ],
+      40
+     ],
+     [
+      [
+       "en",
+       "balance_query",
+       "transport"
+      ],
+      31
+     ],
+     [
+      [
+       "bn",
+       "balance_query",
+       "transfer"
+      ],
+      19
+     ],
+     [
+      [
+       "bl",
+       "groceries",
+       "transfer"
+      ],
+      12
+     ],
+     [
+      [
+       "bl",
+       "transport",
+       "transfer"
+      ],
+      12
+     ],
+     [
+      [
+       "en",
+       "balance_query",
+       "refund"
+      ],
+      10
+     ],
+     [
+      [
+       "bn",
+       "groceries",
+       "transfer"
+      ],
+      9
+     ],
+     [
+      [
+       "bn",
+       "balance_query",
+       "remittance"
+      ],
+      9
+     ],
+     [
+      [
+       "bl",
+       "dining",
+       "transfer"
+      ],
+      8
+     ]
+    ],
+    "per_template": {
+     "personal/expense/bl/0": {
+      "n": 50,
+      "intent_acc": 1.0,
+      "category_acc": 0.86,
+      "combined_acc": 0.86
+     },
+     "personal/expense/bl/1": {
+      "n": 50,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "personal/expense/bl/2": {
+      "n": 50,
+      "intent_acc": 0.04,
+      "category_acc": 0.04,
+      "combined_acc": 0.04
+     },
+     "personal/expense/bl/3": {
+      "n": 50,
+      "intent_acc": 1.0,
+      "category_acc": 0.98,
+      "combined_acc": 0.98
+     },
+     "personal/expense/bl/4": {
+      "n": 50,
+      "intent_acc": 0.62,
+      "category_acc": 0.62,
+      "combined_acc": 0.62
+     },
+     "personal/expense/bl/5": {
+      "n": 50,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "personal/expense/bn/0": {
+      "n": 50,
+      "intent_acc": 1.0,
+      "category_acc": 0.78,
+      "combined_acc": 0.78
+     },
+     "personal/expense/bn/1": {
+      "n": 50,
+      "intent_acc": 1.0,
+      "category_acc": 0.98,
+      "combined_acc": 0.98
+     },
+     "personal/expense/bn/2": {
+      "n": 50,
+      "intent_acc": 0.0,
+      "category_acc": 0.0,
+      "combined_acc": 0.0
+     },
+     "personal/expense/bn/3": {
+      "n": 50,
+      "intent_acc": 1.0,
+      "category_acc": 0.92,
+      "combined_acc": 0.92
+     },
+     "personal/expense/bn/4": {
+      "n": 50,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "personal/expense/bn/5": {
+      "n": 50,
+      "intent_acc": 1.0,
+      "category_acc": 0.98,
+      "combined_acc": 0.98
+     },
+     "personal/expense/en/0": {
+      "n": 50,
+      "intent_acc": 1.0,
+      "category_acc": 0.94,
+      "combined_acc": 0.94
+     },
+     "personal/expense/en/1": {
+      "n": 50,
+      "intent_acc": 0.86,
+      "category_acc": 0.86,
+      "combined_acc": 0.86
+     },
+     "personal/expense/en/2": {
+      "n": 50,
+      "intent_acc": 0.88,
+      "category_acc": 0.84,
+      "combined_acc": 0.84
+     },
+     "personal/expense/en/3": {
+      "n": 50,
+      "intent_acc": 0.56,
+      "category_acc": 0.56,
+      "combined_acc": 0.56
+     },
+     "personal/expense/en/4": {
+      "n": 50,
+      "intent_acc": 1.0,
+      "category_acc": 0.96,
+      "combined_acc": 0.96
+     },
+     "personal/expense/en/5": {
+      "n": 50,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "personal/income/bl/0": {
+      "n": 50,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "personal/income/bl/1": {
+      "n": 50,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "personal/income/bl/2": {
+      "n": 50,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "personal/income/bl/3": {
+      "n": 50,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "personal/income/bl/4": {
+      "n": 50,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "personal/income/bl/5": {
+      "n": 50,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "personal/income/bn/0": {
+      "n": 50,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "personal/income/bn/1": {
+      "n": 50,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "personal/income/bn/2": {
+      "n": 50,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "personal/income/bn/3": {
+      "n": 50,
+      "intent_acc": 0.98,
+      "category_acc": 0.98,
+      "combined_acc": 0.98
+     },
+     "personal/income/bn/4": {
+      "n": 50,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "personal/income/bn/5": {
+      "n": 50,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "personal/income/en/0": {
+      "n": 50,
+      "intent_acc": 0.82,
+      "category_acc": 0.82,
+      "combined_acc": 0.82
+     },
+     "personal/income/en/1": {
+      "n": 50,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "personal/income/en/2": {
+      "n": 50,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "personal/income/en/3": {
+      "n": 50,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "personal/income/en/4": {
+      "n": 50,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "personal/income/en/5": {
+      "n": 50,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "personal/query/bl/0": {
+      "n": 50,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "personal/query/bl/1": {
+      "n": 50,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "personal/query/bl/2": {
+      "n": 50,
+      "intent_acc": 1.0,
+      "category_acc": 0.2,
+      "combined_acc": 0.2
+     },
+     "personal/query/bl/3": {
+      "n": 50,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "personal/query/bl/4": {
+      "n": 50,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "personal/query/bl/5": {
+      "n": 50,
+      "intent_acc": 1.0,
+      "category_acc": 0.0,
+      "combined_acc": 0.0
+     },
+     "personal/query/bn/0": {
+      "n": 50,
+      "intent_acc": 1.0,
+      "category_acc": 0.44,
+      "combined_acc": 0.44
+     },
+     "personal/query/bn/1": {
+      "n": 50,
+      "intent_acc": 0.8,
+      "category_acc": 0.8,
+      "combined_acc": 0.8
+     },
+     "personal/query/bn/2": {
+      "n": 50,
+      "intent_acc": 0.64,
+      "category_acc": 0.4,
+      "combined_acc": 0.4
+     },
+     "personal/query/bn/3": {
+      "n": 50,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "personal/query/bn/4": {
+      "n": 50,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "personal/query/bn/5": {
+      "n": 50,
+      "intent_acc": 1.0,
+      "category_acc": 0.0,
+      "combined_acc": 0.0
+     },
+     "personal/query/en/0": {
+      "n": 50,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "personal/query/en/1": {
+      "n": 50,
+      "intent_acc": 0.18,
+      "category_acc": 0.02,
+      "combined_acc": 0.02
+     },
+     "personal/query/en/2": {
+      "n": 50,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "personal/query/en/3": {
+      "n": 50,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "personal/query/en/4": {
+      "n": 50,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "personal/query/en/5": {
+      "n": 50,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "personal/transfer/bl/0": {
+      "n": 50,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "personal/transfer/bl/1": {
+      "n": 50,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "personal/transfer/bl/2": {
+      "n": 50,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "personal/transfer/bl/3": {
+      "n": 50,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "personal/transfer/bl/4": {
+      "n": 50,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "personal/transfer/bl/5": {
+      "n": 50,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "personal/transfer/bn/0": {
+      "n": 50,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "personal/transfer/bn/1": {
+      "n": 50,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "personal/transfer/bn/2": {
+      "n": 50,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "personal/transfer/bn/3": {
+      "n": 50,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "personal/transfer/bn/4": {
+      "n": 50,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "personal/transfer/bn/5": {
+      "n": 50,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "personal/transfer/en/0": {
+      "n": 50,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "personal/transfer/en/1": {
+      "n": 50,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "personal/transfer/en/2": {
+      "n": 50,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "personal/transfer/en/3": {
+      "n": 50,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "personal/transfer/en/4": {
+      "n": 50,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "personal/transfer/en/5": {
+      "n": 50,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     }
+    },
+    "worst_templates": [
+     [
+      "personal/expense/bn/2",
+      {
+       "n": 50,
+       "intent_acc": 0.0,
+       "category_acc": 0.0,
+       "combined_acc": 0.0
+      }
+     ],
+     [
+      "personal/query/bl/5",
+      {
+       "n": 50,
+       "intent_acc": 1.0,
+       "category_acc": 0.0,
+       "combined_acc": 0.0
+      }
+     ],
+     [
+      "personal/query/bn/5",
+      {
+       "n": 50,
+       "intent_acc": 1.0,
+       "category_acc": 0.0,
+       "combined_acc": 0.0
+      }
+     ],
+     [
+      "personal/query/en/1",
+      {
+       "n": 50,
+       "intent_acc": 0.18,
+       "category_acc": 0.02,
+       "combined_acc": 0.02
+      }
+     ],
+     [
+      "personal/expense/bl/2",
+      {
+       "n": 50,
+       "intent_acc": 0.04,
+       "category_acc": 0.04,
+       "combined_acc": 0.04
+      }
+     ],
+     [
+      "personal/query/bl/2",
+      {
+       "n": 50,
+       "intent_acc": 1.0,
+       "category_acc": 0.2,
+       "combined_acc": 0.2
+      }
+     ],
+     [
+      "personal/query/bn/2",
+      {
+       "n": 50,
+       "intent_acc": 0.64,
+       "category_acc": 0.4,
+       "combined_acc": 0.4
+      }
+     ],
+     [
+      "personal/query/bn/0",
+      {
+       "n": 50,
+       "intent_acc": 1.0,
+       "category_acc": 0.44,
+       "combined_acc": 0.44
+      }
+     ],
+     [
+      "personal/expense/en/3",
+      {
+       "n": 50,
+       "intent_acc": 0.56,
+       "category_acc": 0.56,
+       "combined_acc": 0.56
+      }
+     ],
+     [
+      "personal/expense/bl/4",
+      {
+       "n": 50,
+       "intent_acc": 0.62,
+       "category_acc": 0.62,
+       "combined_acc": 0.62
+      }
+     ]
+    ],
+    "error_examples": [
+     {
+      "text": "ডিম এর জন্য পকেটে ৪৫০ টাকার ধাক্কা লাগল",
+      "lang": "bn",
+      "intent": "expense",
+      "category": "groceries",
+      "pred_intent": "transfer",
+      "pred_category": "transfer",
+      "conf": 0.9217138290405273,
+      "template": "personal/expense/bn/2"
+     },
+     {
+      "text": "মাছ এর জন্য পকেটে 20 টাকার ধাক্কা লাগল",
+      "lang": "bn",
+      "intent": "expense",
+      "category": "groceries",
+      "pred_intent": "transfer",
+      "pred_category": "transfer",
+      "conf": 0.9102404117584229,
+      "template": "personal/expense/bn/2"
+     },
+     {
+      "text": "পাঠাও এর জন্য পকেটে ১০,০০০ টাকার ধাক্কা লাগল",
+      "lang": "bn",
+      "intent": "expense",
+      "category": "transport",
+      "pred_intent": "transfer",
+      "pred_category": "transfer",
+      "conf": 0.9028677940368652,
+      "template": "personal/expense/bn/2"
+     },
+     {
+      "text": "চা এর জন্য পকেটে ২০০ টাকার ধাক্কা লাগল",
+      "lang": "bn",
+      "intent": "expense",
+      "category": "dining",
+      "pred_intent": "transfer",
+      "pred_category": "transfer",
+      "conf": 0.8921050429344177,
+      "template": "personal/expense/bn/2"
+     },
+     {
+      "text": "sugar এর জন্য পকেটে 30 টাকার ধাক্কা লাগল.",
+      "lang": "bn",
+      "intent": "expense",
+      "category": "groceries",
+      "pred_intent": "transfer",
+      "pred_category": "transfer",
+      "conf": 0.8794868588447571,
+      "template": "personal/expense/bn/2"
+     },
+     {
+      "text": "কফি এর জন্য পকেটে ৮০০০ টাকার ধাক্কা লাগল!",
+      "lang": "bn",
+      "intent": "expense",
+      "category": "dining",
+      "pred_intent": "transfer",
+      "pred_category": "transfer",
+      "conf": 0.8693970441818237,
+      "template": "personal/expense/bn/2"
+     },
+     {
+      "text": "গেম এর জন্য পকেটে ১৫০ টাকার ধাক্কা লাগল",
+      "lang": "bn",
+      "intent": "expense",
+      "category": "entertainment",
+      "pred_intent": "transfer",
+      "pred_category": "transfer",
+      "conf": 0.8662365674972534,
+      "template": "personal/expense/bn/2"
+     },
+     {
+      "text": "বাজার এর জন্য পকেটে ৮০০০ টাকার ধাক্কা লাগল",
+      "lang": "bn",
+      "intent": "expense",
+      "category": "groceries",
+      "pred_intent": "transfer",
+      "pred_category": "transfer",
+      "conf": 0.8652954697608948,
+      "template": "personal/expense/bn/2"
+     },
+     {
+      "text": "বাজার এর জন্য পকেটে ২৫০০০ টাকার ধাক্কা লাগল",
+      "lang": "bn",
+      "intent": "expense",
+      "category": "groceries",
+      "pred_intent": "transfer",
+      "pred_category": "transfer",
+      "conf": 0.8652954697608948,
+      "template": "personal/expense/bn/2"
+     },
+     {
+      "text": "চাল এর জন্য পকেটে ২৫০০ টাকার ধাক্কা লাগল",
+      "lang": "bn",
+      "intent": "expense",
+      "category": "groceries",
+      "pred_intent": "transfer",
+      "pred_category": "transfer",
+      "conf": 0.8639169931411743,
+      "template": "personal/expense/bn/2"
+     },
+     {
+      "text": "Jalani er jonno pocket e 100 takar dhakka laglo",
+      "lang": "bl",
+      "intent": "expense",
+      "category": "transport",
+      "pred_intent": "transfer",
+      "pred_category": "transfer",
+      "conf": 0.858862042427063,
+      "template": "personal/expense/bl/2"
+     },
+     {
+      "text": "jalani er jonno pocket e 8000 takar dhakka laglo",
+      "lang": "bl",
+      "intent": "expense",
+      "category": "transport",
+      "pred_intent": "transfer",
+      "pred_category": "transfer",
+      "conf": 0.858862042427063,
+      "template": "personal/expense/bl/2"
+     },
+     {
+      "text": "ফোন কভার এর জন্য পকেটে 400 টাকার ধাক্কা লাগল.",
+      "lang": "bn",
+      "intent": "expense",
+      "category": "shopping",
+      "pred_intent": "transfer",
+      "pred_category": "transfer",
+      "conf": 0.8510186076164246,
+      "template": "personal/expense/bn/2"
+     },
+     {
+      "text": "সবজি এর জন্য পকেটে ৮০০০ টাকার ধাক্কা লাগল",
+      "lang": "bn",
+      "intent": "expense",
+      "category": "groceries",
+      "pred_intent": "transfer",
+      "pred_category": "transfer",
+      "conf": 0.8426418304443359,
+      "template": "personal/expense/bn/2"
+     },
+     {
+      "text": "ওষুধ এর জন্য পকেটে ২০০০ টাকার ধাক্কা লাগল",
+      "lang": "bn",
+      "intent": "expense",
+      "category": "health",
+      "pred_intent": "transfer",
+      "pred_category": "transfer",
+      "conf": 0.8421000838279724,
+      "template": "personal/expense/bn/2"
+     }
+    ]
+   },
+   "ambiguous": {
+    "overall": {
+     "n": 450,
+     "intent_acc": 0.7711111111111111,
+     "category_acc": 0.6022222222222222,
+     "combined_acc": 0.6022222222222222
+    },
+    "per_lang": {
+     "en": {
+      "n": 150,
+      "intent_acc": 0.6466666666666666,
+      "category_acc": 0.48,
+      "combined_acc": 0.48
+     },
+     "bn": {
+      "n": 150,
+      "intent_acc": 0.8333333333333334,
+      "category_acc": 0.66,
+      "combined_acc": 0.66
+     },
+     "bl": {
+      "n": 150,
+      "intent_acc": 0.8333333333333334,
+      "category_acc": 0.6666666666666666,
+      "combined_acc": 0.6666666666666666
+     }
+    },
+    "per_intent_recall_combined": {
+     "expense": {
+      "n": 225,
+      "intent_acc": 0.9866666666666667,
+      "category_acc": 0.8711111111111111,
+      "combined_acc": 0.8711111111111111
+     },
+     "income": {
+      "n": 75,
+      "intent_acc": 0.6666666666666666,
+      "category_acc": 0.0,
+      "combined_acc": 0.0
+     },
+     "query": {
+      "n": 75,
+      "intent_acc": 0.0,
+      "category_acc": 0.0,
+      "combined_acc": 0.0
+     },
+     "transfer": {
+      "n": 75,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     }
+    },
+    "note": "assigned label arbitrary; 'acc' = match rate to that arbitrary label, not accuracy",
+    "pred_intent_distribution": {
+     "expense": 322,
+     "transfer": 78,
+     "income": 50
+    },
+    "mean_conf": 0.3195652986400657,
+    "by_class": {
+     "A1_bare_person_amount": {
+      "n": 75,
+      "match_arbitrary_label_rate": 1.0,
+      "pred_intents": {
+       "transfer": 75
+      },
+      "mean_conf": 0.6402749890089035,
+      "example": "বাবা ১০০ টাকা",
+      "plausible_intents": [
+       "transfer",
+       "income",
+       "expense"
+      ]
+     },
+     "A2_bare_item_amount": {
+      "n": 75,
+      "match_arbitrary_label_rate": 0.9466666666666667,
+      "pred_intents": {
+       "expense": 72,
+       "transfer": 3
+      },
+      "mean_conf": 0.5507344609498978,
+      "example": "tuition fee 80 taka",
+      "plausible_intents": [
+       "expense",
+       "income"
+      ]
+     },
+     "A3_account_amount": {
+      "n": 75,
+      "match_arbitrary_label_rate": 0.0,
+      "pred_intents": {
+       "expense": 75
+      },
+      "mean_conf": 0.15889051745335261,
+      "example": "rocket 50000",
+      "plausible_intents": [
+       "query",
+       "transfer",
+       "income",
+       "expense"
+      ]
+     },
+     "A3_amount_only": {
+      "n": 75,
+      "match_arbitrary_label_rate": 1.0,
+      "pred_intents": {
+       "expense": 75
+      },
+      "mean_conf": 0.19764508306980133,
+      "example": "1,500 taka",
+      "plausible_intents": [
+       "expense",
+       "income",
+       "transfer"
+      ]
+     },
+     "A7_purpose_missing": {
+      "n": 75,
+      "match_arbitrary_label_rate": 0.6666666666666666,
+      "pred_intents": {
+       "expense": 75
+      },
+      "mean_conf": 0.17366975049177805,
+      "example": "paid 150",
+      "plausible_intents": [
+       "expense",
+       "transfer"
+      ]
+     },
+     "A7_source_missing": {
+      "n": 75,
+      "match_arbitrary_label_rate": 0.0,
+      "pred_intents": {
+       "income": 50,
+       "expense": 25
+      },
+      "mean_conf": 0.19617699086666107,
+      "example": "১২০ টাকা এলো",
+      "plausible_intents": [
+       "income",
+       "transfer"
+      ]
+     }
+    }
+   },
+   "unseen_item": {
+    "overall": {
+     "n": 540,
+     "intent_acc": 0.7296296296296296,
+     "category_acc": 0.3574074074074074,
+     "combined_acc": 0.3574074074074074
+    },
+    "per_lang": {
+     "en": {
+      "n": 180,
+      "intent_acc": 0.7888888888888889,
+      "category_acc": 0.2777777777777778,
+      "combined_acc": 0.2777777777777778
+     },
+     "bn": {
+      "n": 180,
+      "intent_acc": 0.8166666666666667,
+      "category_acc": 0.45,
+      "combined_acc": 0.45
+     },
+     "bl": {
+      "n": 180,
+      "intent_acc": 0.5833333333333334,
+      "category_acc": 0.34444444444444444,
+      "combined_acc": 0.34444444444444444
+     }
+    },
+    "per_intent_recall_combined": {
+     "expense": {
+      "n": 270,
+      "intent_acc": 0.7111111111111111,
+      "category_acc": 0.27037037037037037,
+      "combined_acc": 0.27037037037037037
+     },
+     "income": {
+      "n": 270,
+      "intent_acc": 0.7481481481481481,
+      "category_acc": 0.4444444444444444,
+      "combined_acc": 0.4444444444444444
+     }
+    }
+   }
+  },
+  "store": {
+   "main": {
+    "overall": {
+     "n": 5292,
+     "intent_acc": 0.608087679516251,
+     "category_acc": 0.7874149659863946,
+     "combined_acc": 0.6078987150415722
+    },
+    "per_lang": {
+     "en": {
+      "n": 1764,
+      "intent_acc": 0.6626984126984127,
+      "category_acc": 0.780045351473923,
+      "combined_acc": 0.6626984126984127
+     },
+     "bn": {
+      "n": 1764,
+      "intent_acc": 0.5867346938775511,
+      "category_acc": 0.8021541950113379,
+      "combined_acc": 0.5867346938775511
+     },
+     "bl": {
+      "n": 1764,
+      "intent_acc": 0.5748299319727891,
+      "category_acc": 0.780045351473923,
+      "combined_acc": 0.5742630385487528
+     }
+    },
+    "per_intent_recall_combined": {
+     "due": {
+      "n": 756,
+      "intent_acc": 0.30687830687830686,
+      "category_acc": 0.30687830687830686,
+      "combined_acc": 0.30687830687830686
+     },
+     "payment_received": {
+      "n": 756,
+      "intent_acc": 0.3333333333333333,
+      "category_acc": 0.3333333333333333,
+      "combined_acc": 0.3333333333333333
+     },
+     "purchase": {
+      "n": 756,
+      "intent_acc": 0.8478835978835979,
+      "category_acc": 1.0,
+      "combined_acc": 0.8478835978835979
+     },
+     "return": {
+      "n": 756,
+      "intent_acc": 0.4417989417989418,
+      "category_acc": 1.0,
+      "combined_acc": 0.4417989417989418
+     },
+     "sell": {
+      "n": 756,
+      "intent_acc": 0.66005291005291,
+      "category_acc": 0.9986772486772487,
+      "combined_acc": 0.6587301587301587
+     },
+     "stock_out": {
+      "n": 756,
+      "intent_acc": 0.7103174603174603,
+      "category_acc": 0.9166666666666666,
+      "combined_acc": 0.7103174603174603
+     },
+     "store_expense": {
+      "n": 756,
+      "intent_acc": 0.9563492063492064,
+      "category_acc": 0.9563492063492064,
+      "combined_acc": 0.9563492063492064
+     }
+    },
+    "coverage_at_precision": {
+     "0.99": 0.0,
+     "0.98": 0.0,
+     "0.95": 0.0,
+     "0.9": 0.0
+    },
+    "ece": 0.35634638038228067,
+    "mean_conf": 0.26502365244162507,
+    "mean_conf_correct": 0.29318354022305576,
+    "mean_conf_wrong": 0.2213656481077154,
+    "top_intent_confusions": [
+     [
+      [
+       "en",
+       "due",
+       "sell"
+      ],
+      170
+     ],
+     [
+      [
+       "bl",
+       "due",
+       "sell"
+      ],
+      165
+     ],
+     [
+      [
+       "bn",
+       "payment_received",
+       "due"
+      ],
+      159
+     ],
+     [
+      [
+       "bn",
+       "return",
+       "purchase"
+      ],
+      150
+     ],
+     [
+      [
+       "bl",
+       "payment_received",
+       "due"
+      ],
+      150
+     ],
+     [
+      [
+       "bn",
+       "sell",
+       "purchase"
+      ],
+      142
+     ],
+     [
+      [
+       "en",
+       "payment_received",
+       "due"
+      ],
+      135
+     ],
+     [
+      [
+       "bl",
+       "return",
+       "sell"
+      ],
+      130
+     ],
+     [
+      [
+       "bn",
+       "due",
+       "sell"
+      ],
+      129
+     ],
+     [
+      [
+       "bl",
+       "purchase",
+       "sell"
+      ],
+      106
+     ],
+     [
+      [
+       "bl",
+       "stock_out",
+       "sell"
+      ],
+      83
+     ],
+     [
+      [
+       "en",
+       "return",
+       "sell"
+      ],
+      73
+     ]
+    ],
+    "top_category_confusions": [
+     [
+      [
+       "bn",
+       "payment_account",
+       "due_account"
+      ],
+      159
+     ],
+     [
+      [
+       "bl",
+       "payment_account",
+       "due_account"
+      ],
+      150
+     ],
+     [
+      [
+       "en",
+       "payment_account",
+       "due_account"
+      ],
+      135
+     ],
+     [
+      [
+       "en",
+       "due_account",
+       "payment_account"
+      ],
+      34
+     ],
+     [
+      [
+       "en",
+       "due_account",
+       "grocery_goods"
+      ],
+      32
+     ],
+     [
+      [
+       "bl",
+       "due_account",
+       "cosmetics"
+      ],
+      29
+     ],
+     [
+      [
+       "en",
+       "due_account",
+       "medicine"
+      ],
+      28
+     ],
+     [
+      [
+       "en",
+       "due_account",
+       "cosmetics"
+      ],
+      26
+     ],
+     [
+      [
+       "bl",
+       "due_account",
+       "hardware"
+      ],
+      24
+     ],
+     [
+      [
+       "bl",
+       "due_account",
+       "grocery_goods"
+      ],
+      23
+     ],
+     [
+      [
+       "en",
+       "payment_account",
+       "hardware"
+      ],
+      22
+     ],
+     [
+      [
+       "bl",
+       "due_account",
+       "clothing"
+      ],
+      21
+     ]
+    ],
+    "per_template": {
+     "store/due/bl/0": {
+      "n": 42,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "store/due/bl/1": {
+      "n": 42,
+      "intent_acc": 0.09523809523809523,
+      "category_acc": 0.09523809523809523,
+      "combined_acc": 0.09523809523809523
+     },
+     "store/due/bl/2": {
+      "n": 42,
+      "intent_acc": 0.0,
+      "category_acc": 0.0,
+      "combined_acc": 0.0
+     },
+     "store/due/bl/3": {
+      "n": 42,
+      "intent_acc": 0.0,
+      "category_acc": 0.0,
+      "combined_acc": 0.0
+     },
+     "store/due/bl/4": {
+      "n": 42,
+      "intent_acc": 0.0,
+      "category_acc": 0.0,
+      "combined_acc": 0.0
+     },
+     "store/due/bl/5": {
+      "n": 42,
+      "intent_acc": 0.9285714285714286,
+      "category_acc": 0.9285714285714286,
+      "combined_acc": 0.9285714285714286
+     },
+     "store/due/bn/0": {
+      "n": 42,
+      "intent_acc": 0.9523809523809523,
+      "category_acc": 0.9523809523809523,
+      "combined_acc": 0.9523809523809523
+     },
+     "store/due/bn/1": {
+      "n": 42,
+      "intent_acc": 0.7380952380952381,
+      "category_acc": 0.7380952380952381,
+      "combined_acc": 0.7380952380952381
+     },
+     "store/due/bn/2": {
+      "n": 42,
+      "intent_acc": 0.0,
+      "category_acc": 0.0,
+      "combined_acc": 0.0
+     },
+     "store/due/bn/3": {
+      "n": 42,
+      "intent_acc": 0.047619047619047616,
+      "category_acc": 0.047619047619047616,
+      "combined_acc": 0.047619047619047616
+     },
+     "store/due/bn/4": {
+      "n": 42,
+      "intent_acc": 0.0,
+      "category_acc": 0.0,
+      "combined_acc": 0.0
+     },
+     "store/due/bn/5": {
+      "n": 42,
+      "intent_acc": 0.7619047619047619,
+      "category_acc": 0.7619047619047619,
+      "combined_acc": 0.7619047619047619
+     },
+     "store/due/en/0": {
+      "n": 42,
+      "intent_acc": 0.0,
+      "category_acc": 0.0,
+      "combined_acc": 0.0
+     },
+     "store/due/en/1": {
+      "n": 42,
+      "intent_acc": 0.0,
+      "category_acc": 0.0,
+      "combined_acc": 0.0
+     },
+     "store/due/en/2": {
+      "n": 42,
+      "intent_acc": 0.0,
+      "category_acc": 0.0,
+      "combined_acc": 0.0
+     },
+     "store/due/en/3": {
+      "n": 42,
+      "intent_acc": 0.0,
+      "category_acc": 0.0,
+      "combined_acc": 0.0
+     },
+     "store/due/en/4": {
+      "n": 42,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "store/due/en/5": {
+      "n": 42,
+      "intent_acc": 0.0,
+      "category_acc": 0.0,
+      "combined_acc": 0.0
+     },
+     "store/payment_received/bl/0": {
+      "n": 42,
+      "intent_acc": 0.0,
+      "category_acc": 0.0,
+      "combined_acc": 0.0
+     },
+     "store/payment_received/bl/1": {
+      "n": 42,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "store/payment_received/bl/2": {
+      "n": 42,
+      "intent_acc": 0.0,
+      "category_acc": 0.0,
+      "combined_acc": 0.0
+     },
+     "store/payment_received/bl/3": {
+      "n": 42,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "store/payment_received/bl/4": {
+      "n": 42,
+      "intent_acc": 0.0,
+      "category_acc": 0.0,
+      "combined_acc": 0.0
+     },
+     "store/payment_received/bl/5": {
+      "n": 42,
+      "intent_acc": 0.0,
+      "category_acc": 0.0,
+      "combined_acc": 0.0
+     },
+     "store/payment_received/bn/0": {
+      "n": 42,
+      "intent_acc": 0.14285714285714285,
+      "category_acc": 0.14285714285714285,
+      "combined_acc": 0.14285714285714285
+     },
+     "store/payment_received/bn/1": {
+      "n": 42,
+      "intent_acc": 0.7857142857142857,
+      "category_acc": 0.7857142857142857,
+      "combined_acc": 0.7857142857142857
+     },
+     "store/payment_received/bn/2": {
+      "n": 42,
+      "intent_acc": 0.07142857142857142,
+      "category_acc": 0.07142857142857142,
+      "combined_acc": 0.07142857142857142
+     },
+     "store/payment_received/bn/3": {
+      "n": 42,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "store/payment_received/bn/4": {
+      "n": 42,
+      "intent_acc": 0.0,
+      "category_acc": 0.0,
+      "combined_acc": 0.0
+     },
+     "store/payment_received/bn/5": {
+      "n": 42,
+      "intent_acc": 0.0,
+      "category_acc": 0.0,
+      "combined_acc": 0.0
+     },
+     "store/payment_received/en/0": {
+      "n": 42,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "store/payment_received/en/1": {
+      "n": 42,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "store/payment_received/en/2": {
+      "n": 42,
+      "intent_acc": 0.0,
+      "category_acc": 0.0,
+      "combined_acc": 0.0
+     },
+     "store/payment_received/en/3": {
+      "n": 42,
+      "intent_acc": 0.0,
+      "category_acc": 0.0,
+      "combined_acc": 0.0
+     },
+     "store/payment_received/en/4": {
+      "n": 42,
+      "intent_acc": 0.0,
+      "category_acc": 0.0,
+      "combined_acc": 0.0
+     },
+     "store/payment_received/en/5": {
+      "n": 42,
+      "intent_acc": 0.0,
+      "category_acc": 0.0,
+      "combined_acc": 0.0
+     },
+     "store/purchase/bl/0": {
+      "n": 42,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "store/purchase/bl/1": {
+      "n": 42,
+      "intent_acc": 0.0,
+      "category_acc": 1.0,
+      "combined_acc": 0.0
+     },
+     "store/purchase/bl/2": {
+      "n": 42,
+      "intent_acc": 0.6666666666666666,
+      "category_acc": 1.0,
+      "combined_acc": 0.6666666666666666
+     },
+     "store/purchase/bl/3": {
+      "n": 42,
+      "intent_acc": 0.7857142857142857,
+      "category_acc": 1.0,
+      "combined_acc": 0.7857142857142857
+     },
+     "store/purchase/bl/4": {
+      "n": 42,
+      "intent_acc": 0.023809523809523808,
+      "category_acc": 1.0,
+      "combined_acc": 0.023809523809523808
+     },
+     "store/purchase/bl/5": {
+      "n": 42,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "store/purchase/bn/0": {
+      "n": 42,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "store/purchase/bn/1": {
+      "n": 42,
+      "intent_acc": 0.8095238095238095,
+      "category_acc": 1.0,
+      "combined_acc": 0.8095238095238095
+     },
+     "store/purchase/bn/2": {
+      "n": 42,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "store/purchase/bn/3": {
+      "n": 42,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "store/purchase/bn/4": {
+      "n": 42,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "store/purchase/bn/5": {
+      "n": 42,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "store/purchase/en/0": {
+      "n": 42,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "store/purchase/en/1": {
+      "n": 42,
+      "intent_acc": 0.9761904761904762,
+      "category_acc": 1.0,
+      "combined_acc": 0.9761904761904762
+     },
+     "store/purchase/en/2": {
+      "n": 42,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "store/purchase/en/3": {
+      "n": 42,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "store/purchase/en/4": {
+      "n": 42,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "store/purchase/en/5": {
+      "n": 42,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "store/return/bl/0": {
+      "n": 42,
+      "intent_acc": 0.0,
+      "category_acc": 1.0,
+      "combined_acc": 0.0
+     },
+     "store/return/bl/1": {
+      "n": 42,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "store/return/bl/2": {
+      "n": 42,
+      "intent_acc": 0.0,
+      "category_acc": 1.0,
+      "combined_acc": 0.0
+     },
+     "store/return/bl/3": {
+      "n": 42,
+      "intent_acc": 0.0,
+      "category_acc": 1.0,
+      "combined_acc": 0.0
+     },
+     "store/return/bl/4": {
+      "n": 42,
+      "intent_acc": 0.0,
+      "category_acc": 1.0,
+      "combined_acc": 0.0
+     },
+     "store/return/bl/5": {
+      "n": 42,
+      "intent_acc": 0.9761904761904762,
+      "category_acc": 1.0,
+      "combined_acc": 0.9761904761904762
+     },
+     "store/return/bn/0": {
+      "n": 42,
+      "intent_acc": 0.0,
+      "category_acc": 1.0,
+      "combined_acc": 0.0
+     },
+     "store/return/bn/1": {
+      "n": 42,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "store/return/bn/2": {
+      "n": 42,
+      "intent_acc": 0.0,
+      "category_acc": 1.0,
+      "combined_acc": 0.0
+     },
+     "store/return/bn/3": {
+      "n": 42,
+      "intent_acc": 0.0,
+      "category_acc": 1.0,
+      "combined_acc": 0.0
+     },
+     "store/return/bn/4": {
+      "n": 42,
+      "intent_acc": 0.0,
+      "category_acc": 1.0,
+      "combined_acc": 0.0
+     },
+     "store/return/bn/5": {
+      "n": 42,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "store/return/en/0": {
+      "n": 42,
+      "intent_acc": 0.2857142857142857,
+      "category_acc": 1.0,
+      "combined_acc": 0.2857142857142857
+     },
+     "store/return/en/1": {
+      "n": 42,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "store/return/en/2": {
+      "n": 42,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "store/return/en/3": {
+      "n": 42,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "store/return/en/4": {
+      "n": 42,
+      "intent_acc": 0.16666666666666666,
+      "category_acc": 1.0,
+      "combined_acc": 0.16666666666666666
+     },
+     "store/return/en/5": {
+      "n": 42,
+      "intent_acc": 0.5238095238095238,
+      "category_acc": 1.0,
+      "combined_acc": 0.5238095238095238
+     },
+     "store/sell/bl/0": {
+      "n": 42,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "store/sell/bl/1": {
+      "n": 42,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "store/sell/bl/2": {
+      "n": 42,
+      "intent_acc": 0.9285714285714286,
+      "category_acc": 1.0,
+      "combined_acc": 0.9285714285714286
+     },
+     "store/sell/bl/3": {
+      "n": 42,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "store/sell/bl/4": {
+      "n": 42,
+      "intent_acc": 1.0,
+      "category_acc": 0.9761904761904762,
+      "combined_acc": 0.9761904761904762
+     },
+     "store/sell/bl/5": {
+      "n": 42,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "store/sell/bn/0": {
+      "n": 42,
+      "intent_acc": 0.0,
+      "category_acc": 1.0,
+      "combined_acc": 0.0
+     },
+     "store/sell/bn/1": {
+      "n": 42,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "store/sell/bn/2": {
+      "n": 42,
+      "intent_acc": 0.0,
+      "category_acc": 1.0,
+      "combined_acc": 0.0
+     },
+     "store/sell/bn/3": {
+      "n": 42,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "store/sell/bn/4": {
+      "n": 42,
+      "intent_acc": 0.0,
+      "category_acc": 1.0,
+      "combined_acc": 0.0
+     },
+     "store/sell/bn/5": {
+      "n": 42,
+      "intent_acc": 0.6190476190476191,
+      "category_acc": 1.0,
+      "combined_acc": 0.6190476190476191
+     },
+     "store/sell/en/0": {
+      "n": 42,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "store/sell/en/1": {
+      "n": 42,
+      "intent_acc": 0.0,
+      "category_acc": 1.0,
+      "combined_acc": 0.0
+     },
+     "store/sell/en/2": {
+      "n": 42,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "store/sell/en/3": {
+      "n": 42,
+      "intent_acc": 0.2619047619047619,
+      "category_acc": 1.0,
+      "combined_acc": 0.2619047619047619
+     },
+     "store/sell/en/4": {
+      "n": 42,
+      "intent_acc": 0.14285714285714285,
+      "category_acc": 1.0,
+      "combined_acc": 0.14285714285714285
+     },
+     "store/sell/en/5": {
+      "n": 42,
+      "intent_acc": 0.9285714285714286,
+      "category_acc": 1.0,
+      "combined_acc": 0.9285714285714286
+     },
+     "store/stock_out/bl/0": {
+      "n": 42,
+      "intent_acc": 0.2857142857142857,
+      "category_acc": 0.2857142857142857,
+      "combined_acc": 0.2857142857142857
+     },
+     "store/stock_out/bl/1": {
+      "n": 42,
+      "intent_acc": 0.42857142857142855,
+      "category_acc": 1.0,
+      "combined_acc": 0.42857142857142855
+     },
+     "store/stock_out/bl/2": {
+      "n": 42,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "store/stock_out/bl/3": {
+      "n": 42,
+      "intent_acc": 0.5476190476190477,
+      "category_acc": 1.0,
+      "combined_acc": 0.5476190476190477
+     },
+     "store/stock_out/bl/4": {
+      "n": 42,
+      "intent_acc": 0.0,
+      "category_acc": 1.0,
+      "combined_acc": 0.0
+     },
+     "store/stock_out/bl/5": {
+      "n": 42,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "store/stock_out/bn/0": {
+      "n": 42,
+      "intent_acc": 0.21428571428571427,
+      "category_acc": 0.21428571428571427,
+      "combined_acc": 0.21428571428571427
+     },
+     "store/stock_out/bn/1": {
+      "n": 42,
+      "intent_acc": 0.5238095238095238,
+      "category_acc": 1.0,
+      "combined_acc": 0.5238095238095238
+     },
+     "store/stock_out/bn/2": {
+      "n": 42,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "store/stock_out/bn/3": {
+      "n": 42,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "store/stock_out/bn/4": {
+      "n": 42,
+      "intent_acc": 0.0,
+      "category_acc": 1.0,
+      "combined_acc": 0.0
+     },
+     "store/stock_out/bn/5": {
+      "n": 42,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "store/stock_out/en/0": {
+      "n": 42,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "store/stock_out/en/1": {
+      "n": 42,
+      "intent_acc": 0.7857142857142857,
+      "category_acc": 1.0,
+      "combined_acc": 0.7857142857142857
+     },
+     "store/stock_out/en/2": {
+      "n": 42,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "store/stock_out/en/3": {
+      "n": 42,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "store/stock_out/en/4": {
+      "n": 42,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "store/stock_out/en/5": {
+      "n": 42,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "store/store_expense/bl/0": {
+      "n": 42,
+      "intent_acc": 0.8095238095238095,
+      "category_acc": 0.8095238095238095,
+      "combined_acc": 0.8095238095238095
+     },
+     "store/store_expense/bl/1": {
+      "n": 42,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "store/store_expense/bl/2": {
+      "n": 42,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "store/store_expense/bl/3": {
+      "n": 42,
+      "intent_acc": 0.6666666666666666,
+      "category_acc": 0.6666666666666666,
+      "combined_acc": 0.6666666666666666
+     },
+     "store/store_expense/bl/4": {
+      "n": 42,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "store/store_expense/bl/5": {
+      "n": 42,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "store/store_expense/bn/0": {
+      "n": 42,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "store/store_expense/bn/1": {
+      "n": 42,
+      "intent_acc": 0.9761904761904762,
+      "category_acc": 0.9761904761904762,
+      "combined_acc": 0.9761904761904762
+     },
+     "store/store_expense/bn/2": {
+      "n": 42,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "store/store_expense/bn/3": {
+      "n": 42,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "store/store_expense/bn/4": {
+      "n": 42,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "store/store_expense/bn/5": {
+      "n": 42,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "store/store_expense/en/0": {
+      "n": 42,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "store/store_expense/en/1": {
+      "n": 42,
+      "intent_acc": 0.7619047619047619,
+      "category_acc": 0.7619047619047619,
+      "combined_acc": 0.7619047619047619
+     },
+     "store/store_expense/en/2": {
+      "n": 42,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "store/store_expense/en/3": {
+      "n": 42,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "store/store_expense/en/4": {
+      "n": 42,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     },
+     "store/store_expense/en/5": {
+      "n": 42,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     }
+    },
+    "worst_templates": [
+     [
+      "store/due/bl/2",
+      {
+       "n": 42,
+       "intent_acc": 0.0,
+       "category_acc": 0.0,
+       "combined_acc": 0.0
+      }
+     ],
+     [
+      "store/due/bl/3",
+      {
+       "n": 42,
+       "intent_acc": 0.0,
+       "category_acc": 0.0,
+       "combined_acc": 0.0
+      }
+     ],
+     [
+      "store/due/bl/4",
+      {
+       "n": 42,
+       "intent_acc": 0.0,
+       "category_acc": 0.0,
+       "combined_acc": 0.0
+      }
+     ],
+     [
+      "store/due/bn/2",
+      {
+       "n": 42,
+       "intent_acc": 0.0,
+       "category_acc": 0.0,
+       "combined_acc": 0.0
+      }
+     ],
+     [
+      "store/due/bn/4",
+      {
+       "n": 42,
+       "intent_acc": 0.0,
+       "category_acc": 0.0,
+       "combined_acc": 0.0
+      }
+     ],
+     [
+      "store/due/en/0",
+      {
+       "n": 42,
+       "intent_acc": 0.0,
+       "category_acc": 0.0,
+       "combined_acc": 0.0
+      }
+     ],
+     [
+      "store/due/en/1",
+      {
+       "n": 42,
+       "intent_acc": 0.0,
+       "category_acc": 0.0,
+       "combined_acc": 0.0
+      }
+     ],
+     [
+      "store/due/en/2",
+      {
+       "n": 42,
+       "intent_acc": 0.0,
+       "category_acc": 0.0,
+       "combined_acc": 0.0
+      }
+     ],
+     [
+      "store/due/en/3",
+      {
+       "n": 42,
+       "intent_acc": 0.0,
+       "category_acc": 0.0,
+       "combined_acc": 0.0
+      }
+     ],
+     [
+      "store/due/en/5",
+      {
+       "n": 42,
+       "intent_acc": 0.0,
+       "category_acc": 0.0,
+       "combined_acc": 0.0
+      }
+     ]
+    ],
+    "error_examples": [
+     {
+      "text": "[MODE=STORE] ledger closed: Hasan store handed over 2500 for the earlier credit",
+      "lang": "en",
+      "intent": "payment_received",
+      "category": "payment_account",
+      "pred_intent": "due",
+      "pred_category": "due_account",
+      "conf": 0.9171363711357117,
+      "template": "store/payment_received/en/2"
+     },
+     {
+      "text": "[MODE=STORE] ledger closed: Hasan store handed over 20000 for the earlier credit",
+      "lang": "en",
+      "intent": "payment_received",
+      "category": "payment_account",
+      "pred_intent": "due",
+      "pred_category": "due_account",
+      "conf": 0.9171363711357117,
+      "template": "store/payment_received/en/2"
+     },
+     {
+      "text": "[MODE=STORE] ledger closed: Hasan store handed over 30,000 for the earlier credit",
+      "lang": "en",
+      "intent": "payment_received",
+      "category": "payment_account",
+      "pred_intent": "due",
+      "pred_category": "due_account",
+      "conf": 0.9171363711357117,
+      "template": "store/payment_received/en/2"
+     },
+     {
+      "text": "[MODE=STORE] ledger closed: Hasan store handed over 20000 for the earlier credit",
+      "lang": "en",
+      "intent": "payment_received",
+      "category": "payment_account",
+      "pred_intent": "due",
+      "pred_category": "due_account",
+      "conf": 0.9171363711357117,
+      "template": "store/payment_received/en/2"
+     },
+     {
+      "text": "[MODE=STORE] ledger closed: Hasan store handed over 100 for the earlier credit",
+      "lang": "en",
+      "intent": "payment_received",
+      "category": "payment_account",
+      "pred_intent": "due",
+      "pred_category": "due_account",
+      "conf": 0.9171363711357117,
+      "template": "store/payment_received/en/2"
+     },
+     {
+      "text": "[MODE=STORE] ledger closed: Hasan store handed over 50 for the earlier credit",
+      "lang": "en",
+      "intent": "payment_received",
+      "category": "payment_account",
+      "pred_intent": "due",
+      "pred_category": "due_account",
+      "conf": 0.9171363711357117,
+      "template": "store/payment_received/en/2"
+     },
+     {
+      "text": "[MODE=STORE] Ledger closed: Hasan store handed over 750 for the earlier credit",
+      "lang": "en",
+      "intent": "payment_received",
+      "category": "payment_account",
+      "pred_intent": "due",
+      "pred_category": "due_account",
+      "conf": 0.9171363711357117,
+      "template": "store/payment_received/en/2"
+     },
+     {
+      "text": "[MODE=STORE] Ledger closed: Hasan store handed over 120 for the earlier credit",
+      "lang": "en",
+      "intent": "payment_received",
+      "category": "payment_account",
+      "pred_intent": "due",
+      "pred_category": "due_account",
+      "conf": 0.9171363711357117,
+      "template": "store/payment_received/en/2"
+     },
+     {
+      "text": "[MODE=STORE] ledger closed: Hasan store handed over 400 for the earlier credit",
+      "lang": "en",
+      "intent": "payment_received",
+      "category": "payment_account",
+      "pred_intent": "due",
+      "pred_category": "due_account",
+      "conf": 0.9171363711357117,
+      "template": "store/payment_received/en/2"
+     },
+     {
+      "text": "[MODE=STORE] ledger closed: Hasan store handed over 450 for the earlier credit",
+      "lang": "en",
+      "intent": "payment_received",
+      "category": "payment_account",
+      "pred_intent": "due",
+      "pred_category": "due_account",
+      "conf": 0.9171363711357117,
+      "template": "store/payment_received/en/2"
+     },
+     {
+      "text": "[MODE=STORE] ledger closed: Rahim handed over 3,000 for the earlier credit",
+      "lang": "en",
+      "intent": "payment_received",
+      "category": "payment_account",
+      "pred_intent": "due",
+      "pred_category": "due_account",
+      "conf": 0.8975982069969177,
+      "template": "store/payment_received/en/2"
+     },
+     {
+      "text": "[MODE=STORE] ledger closed: Rahim handed over 100 for the earlier credit",
+      "lang": "en",
+      "intent": "payment_received",
+      "category": "payment_account",
+      "pred_intent": "due",
+      "pred_category": "due_account",
+      "conf": 0.8975982069969177,
+      "template": "store/payment_received/en/2"
+     },
+     {
+      "text": "[MODE=STORE] ledger closed: Rahim handed over 15000 for the earlier credit",
+      "lang": "en",
+      "intent": "payment_received",
+      "category": "payment_account",
+      "pred_intent": "due",
+      "pred_category": "due_account",
+      "conf": 0.8975982069969177,
+      "template": "store/payment_received/en/2"
+     },
+     {
+      "text": "[MODE=STORE] ledger closed: Rahim handed over 2000 for the earlier credit",
+      "lang": "en",
+      "intent": "payment_received",
+      "category": "payment_account",
+      "pred_intent": "due",
+      "pred_category": "due_account",
+      "conf": 0.8975982069969177,
+      "template": "store/payment_received/en/2"
+     },
+     {
+      "text": "[MODE=STORE] Ledger closed: Rahim handed over 50000 for the earlier credit",
+      "lang": "en",
+      "intent": "payment_received",
+      "category": "payment_account",
+      "pred_intent": "due",
+      "pred_category": "due_account",
+      "conf": 0.8975982069969177,
+      "template": "store/payment_received/en/2"
+     }
+    ]
+   },
+   "ambiguous": {
+    "overall": {
+     "n": 450,
+     "intent_acc": 0.76,
+     "category_acc": 0.6533333333333333,
+     "combined_acc": 0.5911111111111111
+    },
+    "per_lang": {
+     "en": {
+      "n": 150,
+      "intent_acc": 0.6866666666666666,
+      "category_acc": 0.8333333333333334,
+      "combined_acc": 0.6866666666666666
+     },
+     "bn": {
+      "n": 150,
+      "intent_acc": 0.8266666666666667,
+      "category_acc": 0.5466666666666666,
+      "combined_acc": 0.54
+     },
+     "bl": {
+      "n": 150,
+      "intent_acc": 0.7666666666666667,
+      "category_acc": 0.58,
+      "combined_acc": 0.5466666666666666
+     }
+    },
+    "per_intent_recall_combined": {
+     "due": {
+      "n": 150,
+      "intent_acc": 0.5,
+      "category_acc": 0.5,
+      "combined_acc": 0.5
+     },
+     "purchase": {
+      "n": 75,
+      "intent_acc": 0.76,
+      "category_acc": 0.5866666666666667,
+      "combined_acc": 0.41333333333333333
+     },
+     "sell": {
+      "n": 150,
+      "intent_acc": 0.9,
+      "category_acc": 0.6666666666666666,
+      "combined_acc": 0.5666666666666667
+     },
+     "stock_out": {
+      "n": 75,
+      "intent_acc": 1.0,
+      "category_acc": 1.0,
+      "combined_acc": 1.0
+     }
+    },
+    "note": "assigned label arbitrary; 'acc' = match rate to that arbitrary label, not accuracy",
+    "pred_intent_distribution": {
+     "sell": 140,
+     "stock_out": 83,
+     "payment_received": 80,
+     "due": 75,
+     "purchase": 63,
+     "return": 9
+    },
+    "mean_conf": 0.39488122711579005,
+    "by_class": {
+     "A2_bare_item_amount": {
+      "n": 75,
+      "match_arbitrary_label_rate": 0.8,
+      "pred_intents": {
+       "sell": 60,
+       "stock_out": 8,
+       "purchase": 6,
+       "return": 1
+      },
+      "mean_conf": 0.35428325792153675,
+      "example": "[MODE=STORE] towel dozen: 400",
+      "plausible_intents": [
+       "sell",
+       "purchase",
+       "return",
+       "stock_out"
+      ]
+     },
+     "A4_baki_no_direction": {
+      "n": 75,
+      "match_arbitrary_label_rate": 1.0,
+      "pred_intents": {
+       "due": 75
+      },
+      "mean_conf": 0.9654024640719095,
+      "example": "[MODE=STORE] baki 80 taka",
+      "plausible_intents": [
+       "due",
+       "payment_received"
+      ]
+     },
+     "A4_customer_amount_opposite_directions": {
+      "n": 75,
+      "match_arbitrary_label_rate": 0.0,
+      "pred_intents": {
+       "payment_received": 75
+      },
+      "mean_conf": 0.41254911065101624,
+      "example": "[MODE=STORE] হাসান স্টোর ৪০০ টাকা",
+      "plausible_intents": [
+       "due",
+       "payment_received",
+       "sell"
+      ]
+     },
+     "A5_supplier_amount": {
+      "n": 75,
+      "match_arbitrary_label_rate": 0.41333333333333333,
+      "pred_intents": {
+       "purchase": 57,
+       "return": 8,
+       "payment_received": 5,
+       "sell": 5
+      },
+      "mean_conf": 0.09345833301544189,
+      "example": "[MODE=STORE] company agent: 5000",
+      "plausible_intents": [
+       "purchase",
+       "return"
+      ]
+     },
+     "A6_quantity_item_no_verb": {
+      "n": 75,
+      "match_arbitrary_label_rate": 1.0,
+      "pred_intents": {
+       "stock_out": 75
+      },
+      "mean_conf": 0.4479912575085958,
+      "example": "[MODE=STORE] 12 pcs x bulb carton",
+      "plausible_intents": [
+       "stock_out",
+       "sell",
+       "purchase"
+      ]
+     },
+     "A7_source_missing": {
+      "n": 75,
+      "match_arbitrary_label_rate": 0.3333333333333333,
+      "pred_intents": {
+       "sell": 75
+      },
+      "mean_conf": 0.09560293952624004,
+      "example": "[MODE=STORE] 100 in the till",
+      "plausible_intents": [
+       "sell",
+       "payment_received"
+      ]
+     }
+    }
+   },
+   "unseen_item": {
+    "overall": {
+     "n": 432,
+     "intent_acc": 0.7152777777777778,
+     "category_acc": 0.2569444444444444,
+     "combined_acc": 0.19444444444444445
+    },
+    "per_lang": {
+     "en": {
+      "n": 144,
+      "intent_acc": 0.7152777777777778,
+      "category_acc": 0.2986111111111111,
+      "combined_acc": 0.24305555555555555
+     },
+     "bn": {
+      "n": 144,
+      "intent_acc": 0.6666666666666666,
+      "category_acc": 0.2361111111111111,
+      "combined_acc": 0.1527777777777778
+     },
+     "bl": {
+      "n": 144,
+      "intent_acc": 0.7638888888888888,
+      "category_acc": 0.2361111111111111,
+      "combined_acc": 0.1875
+     }
+    },
+    "per_intent_recall_combined": {
+     "purchase": {
+      "n": 216,
+      "intent_acc": 0.8194444444444444,
+      "category_acc": 0.2916666666666667,
+      "combined_acc": 0.25
+     },
+     "sell": {
+      "n": 216,
+      "intent_acc": 0.6111111111111112,
+      "category_acc": 0.2222222222222222,
+      "combined_acc": 0.1388888888888889
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,482 @@
+[
+ {
+  "text": "নগদ একাউন্ট এ কত টাকা আছে",
+  "lang": "bn",
+  "intent": "query",
+  "category": "balance_query",
+  "pred_intent": "transfer",
+  "pred_category": "transfer"
+ },
+ {
+  "text": "ব্যাংক এ কত টাকা আছে",
+  "lang": "bn",
+  "intent": "query",
+  "category": "balance_query",
+  "pred_intent": "income",
+  "pred_category": "salary"
+ },
+ {
+  "text": "ব্যাংক এ কত টাকা আছে",
+  "lang": "bn",
+  "intent": "query",
+  "category": "balance_query",
+  "pred_intent": "income",
+  "pred_category": "salary"
+ },
+ {
+  "text": "dim er jonno 25000 taka laglo",
+  "lang": "bl",
+  "intent": "expense",
+  "category": "groceries",
+  "pred_intent": "transfer",
+  "pred_category": "transfer"
+ },
+ {
+  "text": "নগদ এ কত টাকা আছে",
+  "lang": "bn",
+  "intent": "query",
+  "category": "balance_query",
+  "pred_intent": "income",
+  "pred_category": "salary"
+ },
+ {
+  "text": "নগদ এ কত টাকা আছে",
+  "lang": "bn",
+  "intent": "query",
+  "category": "balance_query",
+  "pred_intent": "income",
+  "pred_category": "salary"
+ },
+ {
+  "text": "বিকাশ এ কত টাকা আছে",
+  "lang": "bn",
+  "intent": "query",
+  "category": "balance_query",
+  "pred_intent": "income",
+  "pred_category": "salary"
+ },
+ {
+  "text": "ব্যাংক এ কত টাকা আছে",
+  "lang": "bn",
+  "intent": "query",
+  "category": "balance_query",
+  "pred_intent": "income",
+  "pred_category": "salary"
+ },
+ {
+  "text": "নগদ একাউন্ট এ কত টাকা আছে",
+  "lang": "bn",
+  "intent": "query",
+  "category": "balance_query",
+  "pred_intent": "transfer",
+  "pred_category": "transfer"
+ },
+ {
+  "text": "ব্যাংক এ কত টাকা আছে!",
+  "lang": "bn",
+  "intent": "query",
+  "category": "balance_query",
+  "pred_intent": "transfer",
+  "pred_category": "transfer"
+ },
+ {
+  "text": "বিকাশ এ কত টাকা আছে",
+  "lang": "bn",
+  "intent": "query",
+  "category": "balance_query",
+  "pred_intent": "income",
+  "pred_category": "salary"
+ },
+ {
+  "text": "নগদ একাউন্ট এ কত টাকা আছে",
+  "lang": "bn",
+  "intent": "query",
+  "category": "balance_query",
+  "pred_intent": "transfer",
+  "pred_category": "transfer"
+ },
+ {
+  "text": "বিকাশ এ কত টাকা আছে",
+  "lang": "bn",
+  "intent": "query",
+  "category": "balance_query",
+  "pred_intent": "income",
+  "pred_category": "salary"
+ },
+ {
+  "text": "রকেট এ কত টাকা আছে",
+  "lang": "bn",
+  "intent": "query",
+  "category": "balance_query",
+  "pred_intent": "income",
+  "pred_category": "remittance"
+ },
+ {
+  "text": "বিকাশ এ কত টাকা আছে please",
+  "lang": "bn",
+  "intent": "query",
+  "category": "balance_query",
+  "pred_intent": "query",
+  "pred_category": "spending_query"
+ },
+ {
+  "text": "রকেট এ কত টাকা আছে",
+  "lang": "bn",
+  "intent": "query",
+  "category": "balance_query",
+  "pred_intent": "income",
+  "pred_category": "remittance"
+ },
+ {
+  "text": "নগদ একাউন্ট এ কত টাকা আছে",
+  "lang": "bn",
+  "intent": "query",
+  "category": "balance_query",
+  "pred_intent": "transfer",
+  "pred_category": "transfer"
+ },
+ {
+  "text": "বিকাশ এ কত টাকা আছে",
+  "lang": "bn",
+  "intent": "query",
+  "category": "balance_query",
+  "pred_intent": "income",
+  "pred_category": "salary"
+ },
+ {
+  "text": "নগদ এ কত টাকা আছে",
+  "lang": "bn",
+  "intent": "query",
+  "category": "balance_query",
+  "pred_intent": "income",
+  "pred_category": "salary"
+ },
+ {
+  "text": "chini er jonno 1200 taka laglo bkash ajke",
+  "lang": "bl",
+  "intent": "expense",
+  "category": "groceries",
+  "pred_intent": "transfer",
+  "pred_category": "transfer"
+ },
+ {
+  "text": "নগদ একাউন্ট এ কত টাকা আছে",
+  "lang": "bn",
+  "intent": "query",
+  "category": "balance_query",
+  "pred_intent": "transfer",
+  "pred_category": "transfer"
+ },
+ {
+  "text": "নগদ একাউন্ট এ কত টাকা আছে",
+  "lang": "bn",
+  "intent": "query",
+  "category": "balance_query",
+  "pred_intent": "transfer",
+  "pred_category": "transfer"
+ },
+ {
+  "text": "নগদ এ কত টাকা আছে",
+  "lang": "bn",
+  "intent": "query",
+  "category": "balance_query",
+  "pred_intent": "income",
+  "pred_category": "salary"
+ },
+ {
+  "text": "রকেট এ কত টাকা আছে",
+  "lang": "bn",
+  "intent": "query",
+  "category": "balance_query",
+  "pred_intent": "income",
+  "pred_category": "remittance"
+ },
+ {
+  "text": "বিকাশ এ কত টাকা আছে",
+  "lang": "bn",
+  "intent": "query",
+  "category": "balance_query",
+  "pred_intent": "income",
+  "pred_category": "salary"
+ },
+ {
+  "text": "ব্যাংক এ কত টাকা আছে please",
+  "lang": "bn",
+  "intent": "query",
+  "category": "balance_query",
+  "pred_intent": "transfer",
+  "pred_category": "transfer"
+ },
+ {
+  "text": "নগদ এ কত টাকা আছে",
+  "lang": "bn",
+  "intent": "query",
+  "category": "balance_query",
+  "pred_intent": "income",
+  "pred_category": "salary"
+ },
+ {
+  "text": "ব্যাংক এ কত টাকা আছে!",
+  "lang": "bn",
+  "intent": "query",
+  "category": "balance_query",
+  "pred_intent": "transfer",
+  "pred_category": "transfer"
+ },
+ {
+  "text": "বিকাশ এ কত টাকা আছে",
+  "lang": "bn",
+  "intent": "query",
+  "category": "balance_query",
+  "pred_intent": "income",
+  "pred_category": "salary"
+ },
+ {
+  "text": "নগদ এ কত টাকা আছে",
+  "lang": "bn",
+  "intent": "query",
+  "category": "balance_query",
+  "pred_intent": "income",
+  "pred_category": "salary"
+ },
+ {
+  "text": "রকেট এ কত টাকা আছে",
+  "lang": "bn",
+  "intent": "query",
+  "category": "balance_query",
+  "pred_intent": "income",
+  "pred_category": "remittance"
+ },
+ {
+  "text": "বিকাশ এ কত টাকা আছে",
+  "lang": "bn",
+  "intent": "query",
+  "category": "balance_query",
+  "pred_intent": "income",
+  "pred_category": "salary"
+ },
+ {
+  "text": "নগদ এ কত টাকা আছে",
+  "lang": "bn",
+  "intent": "query",
+  "category": "balance_query",
+  "pred_intent": "income",
+  "pred_category": "salary"
+ },
+ {
+  "text": "বিকাশ এ কত টাকা আছে",
+  "lang": "bn",
+  "intent": "query",
+  "category": "balance_query",
+  "pred_intent": "income",
+  "pred_category": "salary"
+ },
+ {
+  "text": "রকেট এ কত টাকা আছে",
+  "lang": "bn",
+  "intent": "query",
+  "category": "balance_query",
+  "pred_intent": "income",
+  "pred_category": "remittance"
+ },
+ {
+  "text": "রকেট এ কত টাকা আছে",
+  "lang": "bn",
+  "intent": "query",
+  "category": "balance_query",
+  "pred_intent": "income",
+  "pred_category": "remittance"
+ },
+ {
+  "text": "নগদ একাউন্ট এ কত টাকা আছে",
+  "lang": "bn",
+  "intent": "query",
+  "category": "balance_query",
+  "pred_intent": "transfer",
+  "pred_category": "transfer"
+ },
+ {
+  "text": "ব্যাংক এ কত টাকা আছে",
+  "lang": "bn",
+  "intent": "query",
+  "category": "balance_query",
+  "pred_intent": "income",
+  "pred_category": "salary"
+ },
+ {
+  "text": "বিকাশ এ কত টাকা আছে",
+  "lang": "bn",
+  "intent": "query",
+  "category": "balance_query",
+  "pred_intent": "income",
+  "pred_category": "salary"
+ },
+ {
+  "text": "ব্যাংক এ কত টাকা আছে today",
+  "lang": "bn",
+  "intent": "query",
+  "category": "balance_query",
+  "pred_intent": "income",
+  "pred_category": "salary"
+ },
+ {
+  "text": "নগদ একাউন্ট এ কত টাকা আছে",
+  "lang": "bn",
+  "intent": "query",
+  "category": "balance_query",
+  "pred_intent": "transfer",
+  "pred_category": "transfer"
+ },
+ {
+  "text": "ব্যাংক এ কত টাকা আছে",
+  "lang": "bn",
+  "intent": "query",
+  "category": "balance_query",
+  "pred_intent": "income",
+  "pred_category": "salary"
+ },
+ {
+  "text": "নগদ একাউন্ট এ কত টাকা আছে",
+  "lang": "bn",
+  "intent": "query",
+  "category": "balance_query",
+  "pred_intent": "transfer",
+  "pred_category": "transfer"
+ },
+ {
+  "text": "নগদ এ কত টাকা আছে",
+  "lang": "bn",
+  "intent": "query",
+  "category": "balance_query",
+  "pred_intent": "income",
+  "pred_category": "salary"
+ },
+ {
+  "text": "রকেট এ কত টাকা আছে",
+  "lang": "bn",
+  "intent": "query",
+  "category": "balance_query",
+  "pred_intent": "income",
+  "pred_category": "remittance"
+ },
+ {
+  "text": "নগদ একাউন্ট এ কত টাকা আছে",
+  "lang": "bn",
+  "intent": "query",
+  "category": "balance_query",
+  "pred_intent": "transfer",
+  "pred_category": "transfer"
+ },
+ {
+  "text": "ব্যাংক এ কত টাকা আছে",
+  "lang": "bn",
+  "intent": "query",
+  "category": "balance_query",
+  "pred_intent": "income",
+  "pred_category": "salary"
+ },
+ {
+  "text": "রকেট এ কত টাকা আছে",
+  "lang": "bn",
+  "intent": "query",
+  "category": "balance_query",
+  "pred_intent": "income",
+  "pred_category": "remittance"
+ },
+ {
+  "text": "sobji er jonno 20000 taka laglo today",
+  "lang": "bl",
+  "intent": "expense",
+  "category": "groceries",
+  "pred_intent": "transfer",
+  "pred_category": "transfer"
+ },
+ {
+  "text": "আলু এর জন্য ৮০ টাকা লাগলো",
+  "lang": "bn",
+  "intent": "expense",
+  "category": "groceries",
+  "pred_intent": "transfer",
+  "pred_category": "transfer"
+ },
+ {
+  "text": "ব্যাংক এ কত টাকা আছে",
+  "lang": "bn",
+  "intent": "query",
+  "category": "balance_query",
+  "pred_intent": "income",
+  "pred_category": "salary"
+ },
+ {
+  "text": "রকেট এ কত টাকা আছে",
+  "lang": "bn",
+  "intent": "query",
+  "category": "balance_query",
+  "pred_intent": "income",
+  "pred_category": "remittance"
+ },
+ {
+  "text": "নগদ একাউন্ট এ কত টাকা আছে",
+  "lang": "bn",
+  "intent": "query",
+  "category": "balance_query",
+  "pred_intent": "transfer",
+  "pred_category": "transfer"
+ },
+ {
+  "text": "ব্যাংক এ কত টাকা আছে",
+  "lang": "bn",
+  "intent": "query",
+  "category": "balance_query",
+  "pred_intent": "income",
+  "pred_category": "salary"
+ },
+ {
+  "text": "বিকাশ এ কত টাকা আছে!",
+  "lang": "bn",
+  "intent": "query",
+  "category": "balance_query",
+  "pred_intent": "transfer",
+  "pred_category": "transfer"
+ },
+ {
+  "text": "ব্যাংক এ কত টাকা আছে",
+  "lang": "bn",
+  "intent": "query",
+  "category": "balance_query",
+  "pred_intent": "income",
+  "pred_category": "salary"
+ },
+ {
+  "text": "নগদ একাউন্ট এ কত টাকা আছে",
+  "lang": "bn",
+  "intent": "query",
+  "category": "balance_query",
+  "pred_intent": "transfer",
+  "pred_category": "transfer"
+ },
+ {
+  "text": "নগদ একাউন্ট এ কত টাকা আছে",
+  "lang": "bn",
+  "intent": "query",
+  "category": "balance_query",
+  "pred_intent": "transfer",
+  "pred_category": "transfer"
+ },
+ {
+  "text": "নগদ এ কত টাকা আছে",
+  "lang": "bn",
+  "intent": "query",
+  "category": "balance_query",
+  "pred_intent": "income",
+  "pred_category": "salary"
+ },
+ {
+  "text": "oil er jonno 80 tk laglo!",
+  "lang": "bl",
+  "intent": "expense",
+  "category": "groceries",
+  "pred_intent": "transfer",
+  "pred_category": "transfer"
+ }
+]

@@ -13,7 +13,7 @@ tags:
   - personal-finance
   - small-business
 model-index:
-  - name: tiny-transaction-model (best combo, prototype)
+  - name: TinyB (best combo, prototype)
     results:
       - task:
           type: text-classification
@@ -37,7 +37,7 @@ model-index:
             name: Combined intent+category accuracy (synthetic test)
 ---
 
-# Model Card — Tiny Transaction Model (prototype)
+# Model Card — TinyB (prototype)
 
 > ⚠️ **Synthetic data only.** All metrics below are measured on generated
 > data. They are not a real-world accuracy claim. On independently phrased
@@ -157,7 +157,7 @@ intent+category accuracy:
   dates stripped on-device) to improve the model for everyone, with
   BYOK/manual alternatives and decline given equal prominence. This is
   **not launched and not yet legally reviewed**; counsel review is
-  required first. The Apache-2.0 code/weights here may be forked and
+  required first. The Apache-2.0 code here (weights pending release asset) may be forked and
   the pipeline removed. Design and open questions:
   `PRIVACY-COMPLIANCE.md`; summary in `README.md`.
 

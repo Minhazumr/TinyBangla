@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🪶 Tiny Transaction Model
+# 🪶 TinyB
 
 ### Record money by typing how you actually talk.
 **English · বাংলা · Banglish — offline, on any phone, in a few megabytes.**
@@ -162,7 +162,7 @@ This project is intended to improve from the corrections of the people
 who use it. That intention is disclosed here, plainly, before any of it
 ships:
 
-- **Code and weights in this repo are Apache-2.0** (see [LICENSE](LICENSE)).
+- **Code in this repo is Apache-2.0; binary weights are pending release-asset upload and, when published, are Apache-2.0** (see [LICENSE](LICENSE)).
   Anyone may use, fork, and modify them, including removing any
   improvement pipeline. The licence grants that right; nothing below
   takes it away.
@@ -223,17 +223,28 @@ Model details, intended use, and limitations: [MODEL-CARD.md](MODEL-CARD.md).
 - [ ] Fresh blind template family + real-world (consented, anonymised) evaluation set
 - [ ] Hugging Face model card + release weights
 
-## Proposed repository names
+## Transaction regression gate
 
-Owner to choose before publishing (availability not yet checked — see
-[PUBLISH-CHECKLIST.md](PUBLISH-CHECKLIST.md); delete this section once
-the name is final):
+TinyB may expand beyond transactions only if transaction reliability does
+not regress. Every model, normalisation, lexicon, taxonomy, or shared-core
+change must be compared with the recorded baseline before merge or release:
 
-1. **`tiny-transaction-model`** — descriptive, searchable, matches this README. *(recommended)*
-2. `bangla-tiny-transaction` — foregrounds the language niche.
-3. `khata-tiny` — short, local flavour (খাতা = ledger), less discoverable.
-4. `taka-tiny-model` — memorable, currency-specific.
-5. `offline-khata-model` — stresses the offline/ledger angle.
+- Personal synthetic combined accuracy: **99.0%**; independent dev:
+  **91.7%**.
+- Store synthetic combined accuracy: **99.6%**; independent dev:
+  **73.0%**.
+- Transaction-direction adversarial cases, hard-case slice, spelling
+  slices, calibration, abstention behaviour, and shipped size
+  (**≤5 MB complete artifact**) must also be reported.
+- A drop in any protected transaction metric, a new direction-reversal
+  failure, weaker abstention, or size overrun blocks the change unless the
+  owner explicitly approves a documented trade-off.
+- New capabilities use separate lightweight heads where practical and may
+  share normalisation/features, but they do not replace or silently alter
+  the transaction heads.
+
+Expansion is therefore additive: broader Bangla understanding must not make
+BASE transaction recording less accurate or less safe.
 
 ## Contributing
 

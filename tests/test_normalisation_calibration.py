@@ -1,0 +1,162 @@
+"""Normalisation v2 + calibration/abstention tests (specialist D)."""
+import math
+import unittest
+
+import calibration as CAL
+import normalisation as N2
+
+
+class AmountWordsTest(unittest.TestCase):
+    def amounts(self, text, tier="full"):
+        return [a.value for a in N2.analyse(text, tier).amounts
+                if "quantity" not in a.flags]
+
+    def test_banglish_amount_words(self):
+        for text, want in [("bazar pachsho taka", 500),
+                           ("bazar 5sho taka", 500),
+                           ("panch sho taka bazar", 500),
+                           ("duihajar taka beton", 2000),
+                           ("2hajar tk salary", 2000),
+                           ("arai hajar taka vara", 2500),
+                           ("dedh hajar taka", 1500),
+                           ("sare tin hajar taka", 3500),
+                           ("charsho ponchash taka", 450),
+                           ("tin hajar pachsho taka", 3500),
+                           ("pach taka cha", 5),
+                           ("five hundred taka bazar", 500),
+                           ("bikri 5k taka", 5000),
+                           ("bikri 1.5k taka", 1500)]:
+            self.assertIn(want, self.amounts(text), text)
+
+    def test_bangla_amount_words(self):
+        for text, want in [("পাঁচশো টাকা বাজার", 500),
+                           ("বাজার ৫শো টাকা", 500),
+                           ("দুই হাজার টাকা বেতন", 2000),
+                           ("আড়াই হাজার টাকা ভাড়া", 2500),
+                           ("সাড়ে তিন হাজার টাকা", 3500)]:
+            self.assertIn(want, self.amounts(text), text)
+
+    def test_quantity_is_not_money(self):
+        # bare number word without multiplier/currency: no amount invented
+        self.assertEqual(self.amounts("tin ta shirt kinlam"), [])
+        self.assertEqual(self.amounts("5kg chal kinlam 500 taka"), [500.0])
+
+    def test_currency_and_digit_forms(self):
+        for text in ["500taka bazar", "৳500 bazar", "bazar 500/-",
+                     "５００ taka bazar", "৫00 taka bazar",
+                     "৫০০টাকা বাজার"]:
+            self.assertIn(500.0, self.amounts(text), text)
+
+    def test_flags_not_guesses(self):
+        r = N2.analyse("bazar 500-600 taka")
+        self.assertIn("range", r.flags)
+        r = N2.analyse("phone 01712345678 recharge 100 taka")
+        self.assertIn("phone_like", r.flags)
+        self.assertIn("multi_amount",
+                      N2.analyse("bazar 500, rickshaw 80").flags)
+
+
+class ProtectedWordsTest(unittest.TestCase):
+    """v1 edit-distance-1 harms must not recur."""
+
+    def test_negation_future_survive(self):
+        self.assertEqual(N2.normalize("taka paini"), "taka paini")
+        self.assertIn("negation", N2.analyse("taka paini").flags)
+        self.assertEqual(N2.normalize("kalke bazar kinbo 500 taka"),
+                         "kalke bazar kinbo 500 taka")
+        self.assertIn("future",
+                      N2.analyse("kalke bazar kinbo 500").flags)
+
+    def test_no_edit1_miscorrections(self):
+        self.assertEqual(N2.normalize("new shirt kinlam 800"),
+                         "new shirt kinlam 800")
+        self.assertNotIn("water", N2.normalize("ajke weather kemon"))
+        self.assertNotIn("বাজার", N2.normalize("সাড়ে তিন হাজার টাকা"))
+
+    def test_phonetic_and_abbrev_still_work(self):
+        self.assertEqual(N2.normalize("bajar e khoroc 500 tk"),
+                         "bazar e khoroch 500 taka")
+        self.assertEqual(N2.normalize("bal kto ase bksh e"),
+                         "balance koto ache bkash e")
+        self.assertEqual(N2.normalize("cust baki 1200 taka"),
+                         "customer baki 1200 taka")
+
+    def test_attached_suffix_and_compound(self):
+        self.assertEqual(N2.normalize("bajare 500 taka"), "bazar e 500 taka")
+        self.assertEqual(N2.normalize("bkashe 500 pathalam"),
+                         "bkash e 500 pathalam")
+        self.assertEqual(N2.normalize("Rahimke 500 dilam"),
+                         "Rahim ke 500 dilam")
+        self.assertEqual(N2.normalize("rickshawvara 80"), "rickshaw vara 80")
+        self.assertEqual(N2.normalize("আমার বিকাশে কত টাকা আছে"),
+                         "আমার বিকাশ এ কত টাকা আছে")
+
+    def test_safe_tier_does_not_rewrite_words(self):
+        # store head trained with no normalisation: safe = unicode/amount
+        self.assertEqual(N2.normalize("bajar pachsho tk", "safe"),
+                         "bajar 500 tk")
+        self.assertEqual(N2.normalize("[MODE=STORE] shirt bikri 5k", "safe"),
+                         "[MODE=STORE] shirt bikri 5000")
+
+
+class CalibrationMetricsTest(unittest.TestCase):
+    def test_ece_perfect_and_bad(self):
+        self.assertAlmostEqual(CAL.ece([1.0, 0.0], [1, 0]), 0.0)
+        self.assertAlmostEqual(CAL.ece([0.9] * 10, [1] * 9 + [0]), 0.0)
+        self.assertGreater(CAL.ece([0.99] * 10, [0] * 10), 0.9)
+
+    def test_precision_coverage_and_threshold(self):
+        conf = [0.99, 0.98, 0.6, 0.55]
+        correct = [1, 1, 0, 1]
+        self.assertEqual(CAL.coverage_at_precision(conf, correct, 0.99), 0.5)
+        thr, cov, prec = CAL.threshold_for_precision(conf, correct, 0.99)
+        self.assertIsNotNone(thr)
+        self.assertGreaterEqual(prec, 0.99)
+
+    def test_fit_temperature_sharpens_underconfident(self):
+        rows = [[0.0, -1.0]] * 100
+        correct = [1] * 90 + [0] * 10
+        t, _, _ = CAL.fit_temperature(rows, correct)
+        self.assertLess(t, 1.0)
+        self.assertTrue(math.isfinite(CAL.brier([0.9], [1])))
+
+
+class StateMachineTest(unittest.TestCase):
+    def state(self, **kw):
+        kw.setdefault("confidence", 0.99)
+        kw.setdefault("margin", 0.9)
+        kw.setdefault("amount_present", True)
+        return CAL.classify_state(CAL.StateInput(**kw)).state
+
+    def test_understood(self):
+        self.assertEqual(self.state(gate_decision="auto_record"),
+                         "understood")
+
+    def test_ambiguous_overrides_confidence(self):
+        self.assertEqual(self.state(gate_decision="ask",
+                                    gate_question="baki_direction"),
+                         "ambiguous")
+        self.assertEqual(self.state(flags={"negation"}), "ambiguous")
+        self.assertEqual(self.state(flags={"future"}), "ambiguous")
+        self.assertEqual(self.state(flags={"multi_amount"}), "ambiguous")
+
+    def test_partial_missing_slot(self):
+        self.assertEqual(self.state(gate_decision="ask",
+                                    gate_question="amount",
+                                    amount_present=False), "partial")
+        self.assertEqual(self.state(intent="expense",
+                                    amount_present=False), "partial")
+
+    def test_unknown_and_clarify(self):
+        self.assertEqual(self.state(confidence=0.1,
+                                    gate_decision="ask"), "unknown")
+        self.assertEqual(self.state(flags={"empty"}, confidence=0.99),
+                         "unknown")
+        self.assertEqual(self.state(confidence=0.7,
+                                    gate_decision="confirm"), "clarify")
+        self.assertEqual(self.state(margin=0.1,
+                                    gate_decision="confirm"), "clarify")
+
+
+if __name__ == "__main__":
+    unittest.main()
