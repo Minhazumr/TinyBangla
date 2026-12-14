@@ -1,0 +1,542 @@
+[
+ {
+  "text": "15000 taka gone for uber",
+  "lang": "en",
+  "intent": "expense",
+  "category": "transport",
+  "pred_intent": "expense",
+  "pred_category": "health",
+  "conf": 0.49308207631111145
+ },
+ {
+  "text": "সবজি বাবদ 2500 টাকা গেল today",
+  "lang": "bn",
+  "intent": "expense",
+  "category": "groceries",
+  "pred_intent": "expense",
+  "pred_category": "health",
+  "conf": 0.6079884171485901
+ },
+ {
+  "text": "rater khabar er jonno 500 taka laglo via bkash",
+  "lang": "bl",
+  "intent": "expense",
+  "category": "dining",
+  "pred_intent": "expense",
+  "pred_category": "health",
+  "conf": 0.8584729433059692
+ },
+ {
+  "text": "স্পটিফাই এর জন্য ২০০০ টাকা লাগলো via ব্যাংক",
+  "lang": "bn",
+  "intent": "expense",
+  "category": "entertainment",
+  "pred_intent": "transfer",
+  "pred_category": "transfer",
+  "conf": 0.9435251951217651
+ },
+ {
+  "text": "cha এর জন্য ৫০ টাকা লাগলো from নগদ একাউন্ট",
+  "lang": "bn",
+  "intent": "expense",
+  "category": "dining",
+  "pred_intent": "transfer",
+  "pred_category": "transfer",
+  "conf": 0.62068772315979
+ },
+ {
+  "text": "spotify এর জন্য ৪০ টাকা লাগলো",
+  "lang": "bn",
+  "intent": "expense",
+  "category": "entertainment",
+  "pred_intent": "transfer",
+  "pred_category": "transfer",
+  "conf": 0.5035143494606018
+ },
+ {
+  "text": "dim er jonno 25000 taka laglo",
+  "lang": "bl",
+  "intent": "expense",
+  "category": "groceries",
+  "pred_intent": "transfer",
+  "pred_category": "transfer",
+  "conf": 0.9760410189628601
+ },
+ {
+  "text": "tea took 50 from me rocket",
+  "lang": "en",
+  "intent": "expense",
+  "category": "dining",
+  "pred_intent": "transfer",
+  "pred_category": "transfer",
+  "conf": 0.6837823390960693
+ },
+ {
+  "text": "potato took 2,500 from me",
+  "lang": "en",
+  "intent": "expense",
+  "category": "groceries",
+  "pred_intent": "transfer",
+  "pred_category": "transfer",
+  "conf": 0.9994996786117554
+ },
+ {
+  "text": "বাজার বাবদ ৫০০ টাকা গেল",
+  "lang": "bn",
+  "intent": "expense",
+  "category": "groceries",
+  "pred_intent": "expense",
+  "pred_category": "health",
+  "conf": 0.7654398679733276
+ },
+ {
+  "text": "জুতা বাবদ ৪০০ টাকা গেল please",
+  "lang": "bn",
+  "intent": "expense",
+  "category": "shopping",
+  "pred_intent": "expense",
+  "pred_category": "health",
+  "conf": 0.5910497903823853
+ },
+ {
+  "text": "bazar babod 15000 taka glo today",
+  "lang": "bl",
+  "intent": "expense",
+  "category": "groceries",
+  "pred_intent": "expense",
+  "pred_category": "health",
+  "conf": 0.6090197563171387
+ },
+ {
+  "text": "ajke cha e 20000 khoroch holo",
+  "lang": "bl",
+  "intent": "expense",
+  "category": "dining",
+  "pred_intent": "expense",
+  "pred_category": "groceries",
+  "conf": 0.3976268470287323
+ },
+ {
+  "text": "400 taka gone for ata",
+  "lang": "en",
+  "intent": "expense",
+  "category": "groceries",
+  "pred_intent": "expense",
+  "pred_category": "health",
+  "conf": 0.6860902905464172
+ },
+ {
+  "text": "boi er jnno 250 tk laglo",
+  "lang": "bl",
+  "intent": "expense",
+  "category": "education",
+  "pred_intent": "expense",
+  "pred_category": "health",
+  "conf": 0.5778318643569946
+ },
+ {
+  "text": "বিরিয়ানি এর জন্য ৩০০০ টাকা লাগলো",
+  "lang": "bn",
+  "intent": "expense",
+  "category": "dining",
+  "pred_intent": "transfer",
+  "pred_category": "transfer",
+  "conf": 0.9981766939163208
+ },
+ {
+  "text": "বই এর জন্য ২৫,০০০ টাকা লাগলো via নগদ একাউন্ট.",
+  "lang": "bn",
+  "intent": "expense",
+  "category": "education",
+  "pred_intent": "transfer",
+  "pred_category": "transfer",
+  "conf": 0.9919713735580444
+ },
+ {
+  "text": "juta বাবদ ৫০০ টাকা গেল",
+  "lang": "bn",
+  "intent": "expense",
+  "category": "shopping",
+  "pred_intent": "expense",
+  "pred_category": "health",
+  "conf": 0.5593841671943665
+ },
+ {
+  "text": "burger er jonno 400 taka laglo",
+  "lang": "bl",
+  "intent": "expense",
+  "category": "dining",
+  "pred_intent": "expense",
+  "pred_category": "health",
+  "conf": 0.9522399306297302
+ },
+ {
+  "text": "cng er jonno 3000 taka laglo",
+  "lang": "bl",
+  "intent": "expense",
+  "category": "transport",
+  "pred_intent": "expense",
+  "pred_category": "health",
+  "conf": 0.9622471332550049
+ },
+ {
+  "text": "মাছ বাবদ ৩০০ টাকা গেল",
+  "lang": "bn",
+  "intent": "expense",
+  "category": "groceries",
+  "pred_intent": "expense",
+  "pred_category": "health",
+  "conf": 0.7445992827415466
+ },
+ {
+  "text": "গেম এর জন্য ৩০০ টাকা লাগলো",
+  "lang": "bn",
+  "intent": "expense",
+  "category": "entertainment",
+  "pred_intent": "transfer",
+  "pred_category": "transfer",
+  "conf": 0.9999796152114868
+ },
+ {
+  "text": "restaurant er jonno 5000 taka laglo",
+  "lang": "bl",
+  "intent": "expense",
+  "category": "dining",
+  "pred_intent": "expense",
+  "pred_category": "health",
+  "conf": 0.5532939434051514
+ },
+ {
+  "text": "potato took 2500 from me",
+  "lang": "en",
+  "intent": "expense",
+  "category": "groceries",
+  "pred_intent": "transfer",
+  "pred_category": "transfer",
+  "conf": 0.9994996786117554
+ },
+ {
+  "text": "chini er jonno 1200 taka laglo bkash ajke",
+  "lang": "bl",
+  "intent": "expense",
+  "category": "groceries",
+  "pred_intent": "expense",
+  "pred_category": "health",
+  "conf": 0.9417080283164978
+ },
+ {
+  "text": "পেট্রোল এর জন্য ১২০০ টাকা লাগলো from নগদ একাউন্ট",
+  "lang": "bn",
+  "intent": "expense",
+  "category": "transport",
+  "pred_intent": "transfer",
+  "pred_category": "transfer",
+  "conf": 0.5970466732978821
+ },
+ {
+  "text": "rater khabar er jonno 50 taka laglo",
+  "lang": "bl",
+  "intent": "expense",
+  "category": "dining",
+  "pred_intent": "expense",
+  "pred_category": "health",
+  "conf": 0.8949562311172485
+ },
+ {
+  "text": "ঘড়ি babod 15000 taka gelo",
+  "lang": "bl",
+  "intent": "expense",
+  "category": "shopping",
+  "pred_intent": "expense",
+  "pred_category": "health",
+  "conf": 0.7563645243644714
+ },
+ {
+  "text": "150 taka gone for eggs",
+  "lang": "en",
+  "intent": "expense",
+  "category": "groceries",
+  "pred_intent": "expense",
+  "pred_category": "health",
+  "conf": 0.5057188868522644
+ },
+ {
+  "text": "ajke bus vara e 2000 khoroch holo",
+  "lang": "bl",
+  "intent": "expense",
+  "category": "transport",
+  "pred_intent": "expense",
+  "pred_category": "rent",
+  "conf": 0.7452059984207153
+ },
+ {
+  "text": "সবজি বাবদ ২৫০০ টাকা গেল",
+  "lang": "bn",
+  "intent": "expense",
+  "category": "groceries",
+  "pred_intent": "expense",
+  "pred_category": "health",
+  "conf": 0.5980880856513977
+ },
+ {
+  "text": "ফার্মেসি এর জন্য ২০ টাকা লাগলো",
+  "lang": "bn",
+  "intent": "expense",
+  "category": "health",
+  "pred_intent": "transfer",
+  "pred_category": "transfer",
+  "conf": 0.8956364393234253
+ },
+ {
+  "text": "খাতা কলম এর জন্য 450 টাকা লাগলো from বিকাশ",
+  "lang": "bn",
+  "intent": "expense",
+  "category": "education",
+  "pred_intent": "transfer",
+  "pred_category": "transfer",
+  "conf": 0.8931931853294373
+ },
+ {
+  "text": "peyaj er jonno 40 taka laglo",
+  "lang": "bl",
+  "intent": "expense",
+  "category": "groceries",
+  "pred_intent": "expense",
+  "pred_category": "health",
+  "conf": 0.9733438491821289
+ },
+ {
+  "text": "মাংস বাবদ ২০০০ টাকা গেল",
+  "lang": "bn",
+  "intent": "expense",
+  "category": "groceries",
+  "pred_intent": "expense",
+  "pred_category": "health",
+  "conf": 0.5722026824951172
+ },
+ {
+  "text": "dudh babod 60 tk gelo rocket",
+  "lang": "bl",
+  "intent": "expense",
+  "category": "groceries",
+  "pred_intent": "expense",
+  "pred_category": "health",
+  "conf": 0.5179459452629089
+ },
+ {
+  "text": "গেম বাবদ 2,000 টাকা গেল",
+  "lang": "bn",
+  "intent": "expense",
+  "category": "entertainment",
+  "pred_intent": "expense",
+  "pred_category": "health",
+  "conf": 0.6300141215324402
+ },
+ {
+  "text": "potato বাবদ 80 টাকা গেল",
+  "lang": "bn",
+  "intent": "expense",
+  "category": "groceries",
+  "pred_intent": "expense",
+  "pred_category": "health",
+  "conf": 0.7347765564918518
+ },
+ {
+  "text": "burger er jonno 30 taka laglo from nagad",
+  "lang": "bl",
+  "intent": "expense",
+  "category": "dining",
+  "pred_intent": "expense",
+  "pred_category": "health",
+  "conf": 0.7721018195152283
+ },
+ {
+  "text": "boi babod 200 taka gelo",
+  "lang": "bl",
+  "intent": "expense",
+  "category": "education",
+  "pred_intent": "income",
+  "pred_category": "salary",
+  "conf": 0.7051119804382324
+ },
+ {
+  "text": "ajke nouka vara e 400 khoroc holo",
+  "lang": "bl",
+  "intent": "expense",
+  "category": "transport",
+  "pred_intent": "expense",
+  "pred_category": "rent",
+  "conf": 0.8387172222137451
+ },
+ {
+  "text": "game er jonno 1500 taka laglo",
+  "lang": "bl",
+  "intent": "expense",
+  "category": "entertainment",
+  "pred_intent": "expense",
+  "pred_category": "health",
+  "conf": 0.9465745687484741
+ },
+ {
+  "text": "nasta er jonno 300 taka laglo",
+  "lang": "bl",
+  "intent": "expense",
+  "category": "dining",
+  "pred_intent": "expense",
+  "pred_category": "health",
+  "conf": 0.9725059866905212
+ },
+ {
+  "text": "uber took 450 from me",
+  "lang": "en",
+  "intent": "expense",
+  "category": "transport",
+  "pred_intent": "transfer",
+  "pred_category": "transfer",
+  "conf": 0.9923305511474609
+ },
+ {
+  "text": "চাল এর জন্য 40 টাকা লাগলো",
+  "lang": "bn",
+  "intent": "expense",
+  "category": "groceries",
+  "pred_intent": "transfer",
+  "pred_category": "transfer",
+  "conf": 0.9999821186065674
+ },
+ {
+  "text": "নৌকা ভাড়া বাবদ ৮০০০ টাকা গেল",
+  "lang": "bn",
+  "intent": "expense",
+  "category": "transport",
+  "pred_intent": "expense",
+  "pred_category": "rent",
+  "conf": 0.9793074131011963
+ },
+ {
+  "text": "নেটফ্লিক্স এর জন্য ১০০০০ টাকা লাগলো",
+  "lang": "bn",
+  "intent": "expense",
+  "category": "entertainment",
+  "pred_intent": "transfer",
+  "pred_category": "transfer",
+  "conf": 0.7443230748176575
+ },
+ {
+  "text": "কফি বাবদ 3000 টাকা গেল ajke",
+  "lang": "bn",
+  "intent": "expense",
+  "category": "dining",
+  "pred_intent": "expense",
+  "pred_category": "health",
+  "conf": 0.5017544031143188
+ },
+ {
+  "text": "dim babod 100 taka gelo",
+  "lang": "bl",
+  "intent": "expense",
+  "category": "groceries",
+  "pred_intent": "expense",
+  "pred_category": "health",
+  "conf": 0.9120681285858154
+ },
+ {
+  "text": "জুতা বাবদ ৪০ টাকা গেল via ব্যাংক",
+  "lang": "bn",
+  "intent": "expense",
+  "category": "shopping",
+  "pred_intent": "expense",
+  "pred_category": "health",
+  "conf": 0.4719044864177704
+ },
+ {
+  "text": "alu er jonno 800 taka laglo from cash",
+  "lang": "bl",
+  "intent": "expense",
+  "category": "groceries",
+  "pred_intent": "expense",
+  "pred_category": "health",
+  "conf": 0.99201500415802
+ },
+ {
+  "text": "স্পটিফাই এর জন্য ৪০০ টাকা লাগলো via রকেট",
+  "lang": "bn",
+  "intent": "expense",
+  "category": "entertainment",
+  "pred_intent": "transfer",
+  "pred_category": "transfer",
+  "conf": 0.9769759774208069
+ },
+ {
+  "text": "খাতা কলম এর জন্য 120 টাকা লাগলো from নগদ একাউন্ট",
+  "lang": "bn",
+  "intent": "expense",
+  "category": "education",
+  "pred_intent": "transfer",
+  "pred_category": "transfer",
+  "conf": 0.8946846723556519
+ },
+ {
+  "text": "shirt er jonno 50 taka laglo",
+  "lang": "bl",
+  "intent": "expense",
+  "category": "shopping",
+  "pred_intent": "expense",
+  "pred_category": "health",
+  "conf": 0.7982511520385742
+ },
+ {
+  "text": "বাস ভাড়া বাবদ ৩০০০ টাকা গেল",
+  "lang": "bn",
+  "intent": "expense",
+  "category": "transport",
+  "pred_intent": "expense",
+  "pred_category": "rent",
+  "conf": 0.9946961402893066
+ },
+ {
+  "text": "alu babod 1200 taka gelo",
+  "lang": "bl",
+  "intent": "expense",
+  "category": "groceries",
+  "pred_intent": "expense",
+  "pred_category": "health",
+  "conf": 0.7396032214164734
+ },
+ {
+  "text": "ঘড়ি এর জন্য ১২০ টাকা লাগলো",
+  "lang": "bn",
+  "intent": "expense",
+  "category": "shopping",
+  "pred_intent": "transfer",
+  "pred_category": "transfer",
+  "conf": 0.9999603033065796
+ },
+ {
+  "text": "bazar er jonno 50 tk laglo via nagad",
+  "lang": "bl",
+  "intent": "expense",
+  "category": "groceries",
+  "pred_intent": "expense",
+  "pred_category": "health",
+  "conf": 0.6502246260643005
+ },
+ {
+  "text": "just paid for wifi bll 3,000 tk from rocket",
+  "lang": "en",
+  "intent": "expense",
+  "category": "bills",
+  "pred_intent": "expense",
+  "pred_category": "transport",
+  "conf": 0.3308012783527374
+ },
+ {
+  "text": "game er jonno 20000 taka laglo ajke",
+  "lang": "bl",
+  "intent": "expense",
+  "category": "entertainment",
+  "pred_intent": "expense",
+  "pred_category": "health",
+  "conf": 0.8846745491027832
+ }
+]

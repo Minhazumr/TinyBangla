@@ -1,0 +1,804 @@
+{
+ "disjoint_check": {
+  "lexicon_variants": 897,
+  "train_items": 227,
+  "unseen_brand_token_exceptions": [
+   {
+    "item": "Burger Lab burger",
+    "brand_token": "burger",
+    "why": "brand-internal generic cue word (full brand still held out)"
+   },
+   {
+    "item": "Burger Lab",
+    "brand_token": "burger",
+    "why": "brand-internal generic cue word (full brand still held out)"
+   },
+   {
+    "item": "Saintmartin Paribahan ticket",
+    "brand_token": "paribahan",
+    "why": "brand-internal generic cue word (full brand still held out)"
+   },
+   {
+    "item": "Sakura Paribahan ticket",
+    "brand_token": "paribahan",
+    "why": "brand-internal generic cue word (full brand still held out)"
+   }
+  ],
+  "lexicon_variants_also_in_train": 159
+ },
+ "slices": {
+  "seen_all": {
+   "n": 511,
+   "model_intent_acc": 0.7593,
+   "model_cat_acc_current_schema": 0.3346,
+   "model_cat_acc_proposed_schema": 0.3209,
+   "lexicon_hit_rate": 0.9687,
+   "lexicon_ambiguous_rate": 0.0313,
+   "hybrid_cat_acc_current_schema": 0.9687,
+   "hybrid_cat_acc_new_schema": 0.9687,
+   "model_combined_current": 0.3346,
+   "hybrid_combined_current": 0.9687,
+   "mean_model_conf": 0.2291,
+   "model_conf_ge_0.5_coverage": 0.047,
+   "model_precision_at_conf_ge_0.5_current": 0.9583
+  },
+  "ambiguous": {
+   "n": 16,
+   "model_intent_acc": 0.75,
+   "model_cat_acc_current_schema": 0.0,
+   "model_cat_acc_proposed_schema": 0.0,
+   "lexicon_hit_rate": 0.0,
+   "lexicon_ambiguous_rate": 1.0,
+   "hybrid_cat_acc_current_schema": 0.0,
+   "hybrid_cat_acc_new_schema": 0.0,
+   "model_combined_current": 0.0,
+   "hybrid_combined_current": 0.0,
+   "mean_model_conf": 0.1953,
+   "model_conf_ge_0.5_coverage": 0.0,
+   "model_precision_at_conf_ge_0.5_current": null
+  },
+  "seen": {
+   "n": 495,
+   "model_intent_acc": 0.7596,
+   "model_cat_acc_current_schema": 0.3455,
+   "model_cat_acc_proposed_schema": 0.3313,
+   "lexicon_hit_rate": 1.0,
+   "lexicon_ambiguous_rate": 0.0,
+   "hybrid_cat_acc_current_schema": 1.0,
+   "hybrid_cat_acc_new_schema": 1.0,
+   "model_combined_current": 0.3455,
+   "hybrid_combined_current": 1.0,
+   "mean_model_conf": 0.2302,
+   "model_conf_ge_0.5_coverage": 0.0485,
+   "model_precision_at_conf_ge_0.5_current": 0.9583
+  },
+  "unseen_all": {
+   "n": 96,
+   "model_intent_acc": 0.8021,
+   "model_cat_acc_current_schema": 0.3854,
+   "model_cat_acc_proposed_schema": 0.3646,
+   "lexicon_hit_rate": 0.4167,
+   "lexicon_ambiguous_rate": 0.0,
+   "hybrid_cat_acc_current_schema": 0.5,
+   "hybrid_cat_acc_new_schema": 0.5,
+   "model_combined_current": 0.3854,
+   "hybrid_combined_current": 0.5,
+   "mean_model_conf": 0.2448,
+   "model_conf_ge_0.5_coverage": 0.0625,
+   "model_precision_at_conf_ge_0.5_current": 1.0
+  },
+  "unseen_bare": {
+   "n": 48,
+   "model_intent_acc": 0.8125,
+   "model_cat_acc_current_schema": 0.125,
+   "model_cat_acc_proposed_schema": 0.125,
+   "lexicon_hit_rate": 0.0208,
+   "lexicon_ambiguous_rate": 0.0,
+   "hybrid_cat_acc_current_schema": 0.125,
+   "hybrid_cat_acc_new_schema": 0.125,
+   "model_combined_current": 0.125,
+   "hybrid_combined_current": 0.125,
+   "mean_model_conf": 0.2042,
+   "model_conf_ge_0.5_coverage": 0.0,
+   "model_precision_at_conf_ge_0.5_current": null
+  },
+  "unseen_cue": {
+   "n": 48,
+   "model_intent_acc": 0.7917,
+   "model_cat_acc_current_schema": 0.6458,
+   "model_cat_acc_proposed_schema": 0.6042,
+   "lexicon_hit_rate": 0.8125,
+   "lexicon_ambiguous_rate": 0.0,
+   "hybrid_cat_acc_current_schema": 0.875,
+   "hybrid_cat_acc_new_schema": 0.875,
+   "model_combined_current": 0.6458,
+   "hybrid_combined_current": 0.875,
+   "mean_model_conf": 0.2855,
+   "model_conf_ge_0.5_coverage": 0.125,
+   "model_precision_at_conf_ge_0.5_current": 1.0
+  },
+  "variant_all": {
+   "n": 392,
+   "model_intent_acc": 0.9643,
+   "model_cat_acc_current_schema": 0.4592,
+   "model_cat_acc_proposed_schema": 0.4286,
+   "lexicon_hit_rate": 0.7551,
+   "lexicon_ambiguous_rate": 0.0,
+   "hybrid_cat_acc_current_schema": 0.8495,
+   "hybrid_cat_acc_new_schema": 0.8444,
+   "model_combined_current": 0.4592,
+   "hybrid_combined_current": 0.8495,
+   "mean_model_conf": 0.1977,
+   "model_conf_ge_0.5_coverage": 0.0128,
+   "model_precision_at_conf_ge_0.5_current": 1.0
+  },
+  "variant_hyphen_upper": {
+   "n": 148,
+   "model_intent_acc": 0.9662,
+   "model_cat_acc_current_schema": 0.4797,
+   "model_cat_acc_proposed_schema": 0.4527,
+   "lexicon_hit_rate": 1.0,
+   "lexicon_ambiguous_rate": 0.0,
+   "hybrid_cat_acc_current_schema": 1.0,
+   "hybrid_cat_acc_new_schema": 1.0,
+   "model_combined_current": 0.4797,
+   "hybrid_combined_current": 1.0,
+   "mean_model_conf": 0.2016,
+   "model_conf_ge_0.5_coverage": 0.0135,
+   "model_precision_at_conf_ge_0.5_current": 1.0
+  },
+  "variant_nospace": {
+   "n": 148,
+   "model_intent_acc": 0.9595,
+   "model_cat_acc_current_schema": 0.4865,
+   "model_cat_acc_proposed_schema": 0.4459,
+   "lexicon_hit_rate": 1.0,
+   "lexicon_ambiguous_rate": 0.0,
+   "hybrid_cat_acc_current_schema": 1.0,
+   "hybrid_cat_acc_new_schema": 1.0,
+   "model_combined_current": 0.4865,
+   "hybrid_combined_current": 1.0,
+   "mean_model_conf": 0.2058,
+   "model_conf_ge_0.5_coverage": 0.0203,
+   "model_precision_at_conf_ge_0.5_current": 1.0
+  },
+  "variant_voweldrop": {
+   "n": 96,
+   "model_intent_acc": 0.9688,
+   "model_cat_acc_current_schema": 0.3854,
+   "model_cat_acc_proposed_schema": 0.3646,
+   "lexicon_hit_rate": 0.0,
+   "lexicon_ambiguous_rate": 0.0,
+   "hybrid_cat_acc_current_schema": 0.3854,
+   "hybrid_cat_acc_new_schema": 0.3646,
+   "model_combined_current": 0.3854,
+   "hybrid_combined_current": 0.3854,
+   "mean_model_conf": 0.179,
+   "model_conf_ge_0.5_coverage": 0.0,
+   "model_precision_at_conf_ge_0.5_current": null
+  }
+ },
+ "per_category_unseen": {
+  "bills/unseen_cue": {
+   "n": 6,
+   "model_intent_acc": 1.0,
+   "model_cat_acc_current_schema": 1.0,
+   "model_cat_acc_proposed_schema": 1.0,
+   "lexicon_hit_rate": 0.8333,
+   "lexicon_ambiguous_rate": 0.0,
+   "hybrid_cat_acc_current_schema": 1.0,
+   "hybrid_cat_acc_new_schema": 1.0,
+   "model_combined_current": 1.0,
+   "hybrid_combined_current": 1.0,
+   "mean_model_conf": 0.6111,
+   "model_conf_ge_0.5_coverage": 0.6667,
+   "model_precision_at_conf_ge_0.5_current": 1.0
+  },
+  "bills/unseen_bare": {
+   "n": 6,
+   "model_intent_acc": 0.8333,
+   "model_cat_acc_current_schema": 0.0,
+   "model_cat_acc_proposed_schema": 0.0,
+   "lexicon_hit_rate": 0.0,
+   "lexicon_ambiguous_rate": 0.0,
+   "hybrid_cat_acc_current_schema": 0.0,
+   "hybrid_cat_acc_new_schema": 0.0,
+   "model_combined_current": 0.0,
+   "hybrid_combined_current": 0.0,
+   "mean_model_conf": 0.1973,
+   "model_conf_ge_0.5_coverage": 0.0,
+   "model_precision_at_conf_ge_0.5_current": null
+  },
+  "dining/unseen_cue": {
+   "n": 6,
+   "model_intent_acc": 0.6667,
+   "model_cat_acc_current_schema": 0.3333,
+   "model_cat_acc_proposed_schema": 0.3333,
+   "lexicon_hit_rate": 1.0,
+   "lexicon_ambiguous_rate": 0.0,
+   "hybrid_cat_acc_current_schema": 1.0,
+   "hybrid_cat_acc_new_schema": 1.0,
+   "model_combined_current": 0.3333,
+   "hybrid_combined_current": 1.0,
+   "mean_model_conf": 0.2416,
+   "model_conf_ge_0.5_coverage": 0.1667,
+   "model_precision_at_conf_ge_0.5_current": 1.0
+  },
+  "dining/unseen_bare": {
+   "n": 6,
+   "model_intent_acc": 0.8333,
+   "model_cat_acc_current_schema": 0.1667,
+   "model_cat_acc_proposed_schema": 0.1667,
+   "lexicon_hit_rate": 0.1667,
+   "lexicon_ambiguous_rate": 0.0,
+   "hybrid_cat_acc_current_schema": 0.1667,
+   "hybrid_cat_acc_new_schema": 0.1667,
+   "model_combined_current": 0.1667,
+   "hybrid_combined_current": 0.1667,
+   "mean_model_conf": 0.2377,
+   "model_conf_ge_0.5_coverage": 0.0,
+   "model_precision_at_conf_ge_0.5_current": null
+  },
+  "education/unseen_cue": {
+   "n": 3,
+   "model_intent_acc": 1.0,
+   "model_cat_acc_current_schema": 1.0,
+   "model_cat_acc_proposed_schema": 1.0,
+   "lexicon_hit_rate": 0.3333,
+   "lexicon_ambiguous_rate": 0.0,
+   "hybrid_cat_acc_current_schema": 1.0,
+   "hybrid_cat_acc_new_schema": 1.0,
+   "model_combined_current": 1.0,
+   "hybrid_combined_current": 1.0,
+   "mean_model_conf": 0.4146,
+   "model_conf_ge_0.5_coverage": 0.3333,
+   "model_precision_at_conf_ge_0.5_current": 1.0
+  },
+  "education/unseen_bare": {
+   "n": 3,
+   "model_intent_acc": 0.6667,
+   "model_cat_acc_current_schema": 0.0,
+   "model_cat_acc_proposed_schema": 0.0,
+   "lexicon_hit_rate": 0.0,
+   "lexicon_ambiguous_rate": 0.0,
+   "hybrid_cat_acc_current_schema": 0.0,
+   "hybrid_cat_acc_new_schema": 0.0,
+   "model_combined_current": 0.0,
+   "hybrid_combined_current": 0.0,
+   "mean_model_conf": 0.2235,
+   "model_conf_ge_0.5_coverage": 0.0,
+   "model_precision_at_conf_ge_0.5_current": null
+  },
+  "entertainment/unseen_cue": {
+   "n": 3,
+   "model_intent_acc": 0.6667,
+   "model_cat_acc_current_schema": 0.0,
+   "model_cat_acc_proposed_schema": 0.0,
+   "lexicon_hit_rate": 0.0,
+   "lexicon_ambiguous_rate": 0.0,
+   "hybrid_cat_acc_current_schema": 0.0,
+   "hybrid_cat_acc_new_schema": 0.0,
+   "model_combined_current": 0.0,
+   "hybrid_combined_current": 0.0,
+   "mean_model_conf": 0.1791,
+   "model_conf_ge_0.5_coverage": 0.0,
+   "model_precision_at_conf_ge_0.5_current": null
+  },
+  "entertainment/unseen_bare": {
+   "n": 3,
+   "model_intent_acc": 0.6667,
+   "model_cat_acc_current_schema": 0.0,
+   "model_cat_acc_proposed_schema": 0.0,
+   "lexicon_hit_rate": 0.0,
+   "lexicon_ambiguous_rate": 0.0,
+   "hybrid_cat_acc_current_schema": 0.0,
+   "hybrid_cat_acc_new_schema": 0.0,
+   "model_combined_current": 0.0,
+   "hybrid_combined_current": 0.0,
+   "mean_model_conf": 0.166,
+   "model_conf_ge_0.5_coverage": 0.0,
+   "model_precision_at_conf_ge_0.5_current": null
+  },
+  "groceries/unseen_cue": {
+   "n": 6,
+   "model_intent_acc": 0.6667,
+   "model_cat_acc_current_schema": 0.6667,
+   "model_cat_acc_proposed_schema": 0.6667,
+   "lexicon_hit_rate": 0.8333,
+   "lexicon_ambiguous_rate": 0.0,
+   "hybrid_cat_acc_current_schema": 0.8333,
+   "hybrid_cat_acc_new_schema": 0.8333,
+   "model_combined_current": 0.6667,
+   "hybrid_combined_current": 0.8333,
+   "mean_model_conf": 0.2122,
+   "model_conf_ge_0.5_coverage": 0.0,
+   "model_precision_at_conf_ge_0.5_current": null
+  },
+  "groceries/unseen_bare": {
+   "n": 6,
+   "model_intent_acc": 0.8333,
+   "model_cat_acc_current_schema": 0.6667,
+   "model_cat_acc_proposed_schema": 0.6667,
+   "lexicon_hit_rate": 0.0,
+   "lexicon_ambiguous_rate": 0.0,
+   "hybrid_cat_acc_current_schema": 0.6667,
+   "hybrid_cat_acc_new_schema": 0.6667,
+   "model_combined_current": 0.6667,
+   "hybrid_combined_current": 0.6667,
+   "mean_model_conf": 0.1856,
+   "model_conf_ge_0.5_coverage": 0.0,
+   "model_precision_at_conf_ge_0.5_current": null
+  },
+  "health/unseen_cue": {
+   "n": 6,
+   "model_intent_acc": 0.8333,
+   "model_cat_acc_current_schema": 0.6667,
+   "model_cat_acc_proposed_schema": 0.6667,
+   "lexicon_hit_rate": 0.6667,
+   "lexicon_ambiguous_rate": 0.0,
+   "hybrid_cat_acc_current_schema": 0.6667,
+   "hybrid_cat_acc_new_schema": 0.6667,
+   "model_combined_current": 0.6667,
+   "hybrid_combined_current": 0.6667,
+   "mean_model_conf": 0.2365,
+   "model_conf_ge_0.5_coverage": 0.0,
+   "model_precision_at_conf_ge_0.5_current": null
+  },
+  "health/unseen_bare": {
+   "n": 6,
+   "model_intent_acc": 0.8333,
+   "model_cat_acc_current_schema": 0.0,
+   "model_cat_acc_proposed_schema": 0.0,
+   "lexicon_hit_rate": 0.0,
+   "lexicon_ambiguous_rate": 0.0,
+   "hybrid_cat_acc_current_schema": 0.0,
+   "hybrid_cat_acc_new_schema": 0.0,
+   "model_combined_current": 0.0,
+   "hybrid_combined_current": 0.0,
+   "mean_model_conf": 0.238,
+   "model_conf_ge_0.5_coverage": 0.0,
+   "model_precision_at_conf_ge_0.5_current": null
+  },
+  "shopping/unseen_cue": {
+   "n": 6,
+   "model_intent_acc": 0.8333,
+   "model_cat_acc_current_schema": 0.8333,
+   "model_cat_acc_proposed_schema": 0.8333,
+   "lexicon_hit_rate": 1.0,
+   "lexicon_ambiguous_rate": 0.0,
+   "hybrid_cat_acc_current_schema": 1.0,
+   "hybrid_cat_acc_new_schema": 1.0,
+   "model_combined_current": 0.8333,
+   "hybrid_combined_current": 1.0,
+   "mean_model_conf": 0.2716,
+   "model_conf_ge_0.5_coverage": 0.0,
+   "model_precision_at_conf_ge_0.5_current": null
+  },
+  "shopping/unseen_bare": {
+   "n": 6,
+   "model_intent_acc": 0.8333,
+   "model_cat_acc_current_schema": 0.0,
+   "model_cat_acc_proposed_schema": 0.0,
+   "lexicon_hit_rate": 0.0,
+   "lexicon_ambiguous_rate": 0.0,
+   "hybrid_cat_acc_current_schema": 0.0,
+   "hybrid_cat_acc_new_schema": 0.0,
+   "model_combined_current": 0.0,
+   "hybrid_combined_current": 0.0,
+   "mean_model_conf": 0.1965,
+   "model_conf_ge_0.5_coverage": 0.0,
+   "model_precision_at_conf_ge_0.5_current": null
+  },
+  "soft_drink/unseen_cue": {
+   "n": 6,
+   "model_intent_acc": 0.6667,
+   "model_cat_acc_current_schema": 0.3333,
+   "model_cat_acc_proposed_schema": 0.0,
+   "lexicon_hit_rate": 1.0,
+   "lexicon_ambiguous_rate": 0.0,
+   "hybrid_cat_acc_current_schema": 1.0,
+   "hybrid_cat_acc_new_schema": 1.0,
+   "model_combined_current": 0.3333,
+   "hybrid_combined_current": 1.0,
+   "mean_model_conf": 0.1552,
+   "model_conf_ge_0.5_coverage": 0.0,
+   "model_precision_at_conf_ge_0.5_current": null
+  },
+  "soft_drink/unseen_bare": {
+   "n": 6,
+   "model_intent_acc": 0.8333,
+   "model_cat_acc_current_schema": 0.0,
+   "model_cat_acc_proposed_schema": 0.0,
+   "lexicon_hit_rate": 0.0,
+   "lexicon_ambiguous_rate": 0.0,
+   "hybrid_cat_acc_current_schema": 0.0,
+   "hybrid_cat_acc_new_schema": 0.0,
+   "model_combined_current": 0.0,
+   "hybrid_combined_current": 0.0,
+   "mean_model_conf": 0.2005,
+   "model_conf_ge_0.5_coverage": 0.0,
+   "model_precision_at_conf_ge_0.5_current": null
+  },
+  "transport/unseen_cue": {
+   "n": 6,
+   "model_intent_acc": 0.8333,
+   "model_cat_acc_current_schema": 0.8333,
+   "model_cat_acc_proposed_schema": 0.8333,
+   "lexicon_hit_rate": 1.0,
+   "lexicon_ambiguous_rate": 0.0,
+   "hybrid_cat_acc_current_schema": 1.0,
+   "hybrid_cat_acc_new_schema": 1.0,
+   "model_combined_current": 0.8333,
+   "hybrid_combined_current": 1.0,
+   "mean_model_conf": 0.259,
+   "model_conf_ge_0.5_coverage": 0.0,
+   "model_precision_at_conf_ge_0.5_current": null
+  },
+  "transport/unseen_bare": {
+   "n": 6,
+   "model_intent_acc": 0.8333,
+   "model_cat_acc_current_schema": 0.1667,
+   "model_cat_acc_proposed_schema": 0.1667,
+   "lexicon_hit_rate": 0.0,
+   "lexicon_ambiguous_rate": 0.0,
+   "hybrid_cat_acc_current_schema": 0.1667,
+   "hybrid_cat_acc_new_schema": 0.1667,
+   "model_combined_current": 0.1667,
+   "hybrid_combined_current": 0.1667,
+   "mean_model_conf": 0.1832,
+   "model_conf_ge_0.5_coverage": 0.0,
+   "model_precision_at_conf_ge_0.5_current": null
+  }
+ },
+ "failures": {
+  "seen": {
+   "count": 0,
+   "examples": []
+  },
+  "unseen": {
+   "count": 48,
+   "examples": [
+    {
+     "text": "Golden Harvest paratha babod 500 taka gelo",
+     "slice": "unseen_cue",
+     "category_proposed": "groceries",
+     "pred_category_model": "salary",
+     "conf": 0.1753,
+     "matched_canonical": null,
+     "hybrid_current": "salary"
+    },
+    {
+     "text": "Milkman babod 540 taka gelo",
+     "slice": "unseen_bare",
+     "category_proposed": "groceries",
+     "pred_category_model": "salary",
+     "conf": 0.2338,
+     "matched_canonical": null,
+     "hybrid_current": "salary"
+    },
+    {
+     "text": "Sena Kalyan 510 টাকা খরচ",
+     "slice": "unseen_bare",
+     "category_proposed": "groceries",
+     "pred_category_model": "dining",
+     "conf": 0.18,
+     "matched_canonical": null,
+     "hybrid_current": "dining"
+    },
+    {
+     "text": "spent 90 on Uro",
+     "slice": "unseen_bare",
+     "category_proposed": "soft_drink",
+     "pred_category_model": "groceries",
+     "conf": 0.2316,
+     "matched_canonical": null,
+     "hybrid_current": "groceries"
+    },
+    {
+     "text": "Shezan 100 টাকা খরচ",
+     "slice": "unseen_bare",
+     "category_proposed": "soft_drink",
+     "pred_category_model": "groceries",
+     "conf": 0.1911,
+     "matched_canonical": null,
+     "hybrid_current": "groceries"
+    },
+    {
+     "text": "Frooto 60 taka",
+     "slice": "unseen_bare",
+     "category_proposed": "soft_drink",
+     "pred_category_model": "groceries",
+     "conf": 0.1287,
+     "matched_canonical": null,
+     "hybrid_current": "groceries"
+    },
+    {
+     "text": "Red Bull babod 70 taka gelo",
+     "slice": "unseen_bare",
+     "category_proposed": "soft_drink",
+     "pred_category_model": "refund",
+     "conf": 0.2532,
+     "matched_canonical": null,
+     "hybrid_current": "refund"
+    },
+    {
+     "text": "spent 80 on Burn",
+     "slice": "unseen_bare",
+     "category_proposed": "soft_drink",
+     "pred_category_model": "groceries",
+     "conf": 0.2066,
+     "matched_canonical": null,
+     "hybrid_current": "groceries"
+    },
+    {
+     "text": "Kinley 90 টাকা খরচ",
+     "slice": "unseen_bare",
+     "category_proposed": "soft_drink",
+     "pred_category_model": "groceries",
+     "conf": 0.1915,
+     "matched_canonical": null,
+     "hybrid_current": "groceries"
+    },
+    {
+     "text": "spent 250 on All Time",
+     "slice": "unseen_bare",
+     "category_proposed": "dining",
+     "pred_category_model": "groceries",
+     "conf": 0.2047,
+     "matched_canonical": null,
+     "hybrid_current": "groceries"
+    },
+    {
+     "text": "Fu-Wang 260 টাকা খরচ",
+     "slice": "unseen_bare",
+     "category_proposed": "dining",
+     "pred_category_model": "transport",
+     "conf": 0.1869,
+     "matched_canonical": null,
+     "hybrid_current": "transport"
+    },
+    {
+     "text": "Dekko 270 taka",
+     "slice": "unseen_bare",
+     "category_proposed": "dining",
+     "pred_category_model": "groceries",
+     "conf": 0.1513,
+     "matched_canonical": null,
+     "hybrid_current": "groceries"
+    },
+    {
+     "text": "Bisk Club babod 280 taka gelo",
+     "slice": "unseen_bare",
+     "category_proposed": "dining",
+     "pred_category_model": "refund",
+     "conf": 0.2254,
+     "matched_canonical": null,
+     "hybrid_current": "refund"
+    },
+    {
+     "text": "spent 290 on Nanna",
+     "slice": "unseen_bare",
+     "category_proposed": "dining",
+     "pred_category_model": "groceries",
+     "conf": 0.202,
+     "matched_canonical": null,
+     "hybrid_current": "groceries"
+    },
+    {
+     "text": "spent 330 on Sergel tablet",
+     "slice": "unseen_cue",
+     "category_proposed": "health",
+     "pred_category_model": "groceries",
+     "conf": 0.2269,
+     "matched_canonical": null,
+     "hybrid_current": "groceries"
+    }
+   ]
+  },
+  "variant": {
+   "count": 59,
+   "examples": [
+    {
+     "text": "mniket 500 taka",
+     "slice": "variant_voweldrop",
+     "category_proposed": "groceries",
+     "pred_category_model": "entertainment",
+     "conf": 0.1614,
+     "matched_canonical": null,
+     "hybrid_current": "entertainment"
+    },
+    {
+     "text": "lbon 500 taka",
+     "slice": "variant_voweldrop",
+     "category_proposed": "groceries",
+     "pred_category_model": "salary",
+     "conf": 0.1564,
+     "matched_canonical": null,
+     "hybrid_current": "salary"
+    },
+    {
+     "text": "rpchanda 500 taka",
+     "slice": "variant_voweldrop",
+     "category_proposed": "groceries",
+     "pred_category_model": "dining",
+     "conf": 0.1574,
+     "matched_canonical": null,
+     "hybrid_current": "dining"
+    },
+    {
+     "text": "mxcola 60 taka",
+     "slice": "variant_voweldrop",
+     "category_proposed": "soft_drink",
+     "pred_category_model": "groceries",
+     "conf": 0.1378,
+     "matched_canonical": null,
+     "hybrid_current": "groceries"
+    },
+    {
+     "text": "ppsi 60 taka",
+     "slice": "variant_voweldrop",
+     "category_proposed": "soft_drink",
+     "pred_category_model": "groceries",
+     "conf": 0.1434,
+     "matched_canonical": null,
+     "hybrid_current": "groceries"
+    },
+    {
+     "text": "sprte 60 taka",
+     "slice": "variant_voweldrop",
+     "category_proposed": "soft_drink",
+     "pred_category_model": "groceries",
+     "conf": 0.152,
+     "matched_canonical": null,
+     "hybrid_current": "groceries"
+    },
+    {
+     "text": "fnta 60 taka",
+     "slice": "variant_voweldrop",
+     "category_proposed": "soft_drink",
+     "pred_category_model": "groceries",
+     "conf": 0.1586,
+     "matched_canonical": null,
+     "hybrid_current": "groceries"
+    },
+    {
+     "text": "clmon 60 taka",
+     "slice": "variant_voweldrop",
+     "category_proposed": "soft_drink",
+     "pred_category_model": "salary",
+     "conf": 0.1659,
+     "matched_canonical": null,
+     "hybrid_current": "salary"
+    },
+    {
+     "text": "mngolee 60 taka",
+     "slice": "variant_voweldrop",
+     "category_proposed": "soft_drink",
+     "pred_category_model": "groceries",
+     "conf": 0.1385,
+     "matched_canonical": null,
+     "hybrid_current": "groceries"
+    },
+    {
+     "text": "slce 60 taka",
+     "slice": "variant_voweldrop",
+     "category_proposed": "soft_drink",
+     "pred_category_model": "groceries",
+     "conf": 0.1441,
+     "matched_canonical": null,
+     "hybrid_current": "groceries"
+    },
+    {
+     "text": "blckhorse 60 taka",
+     "slice": "variant_voweldrop",
+     "category_proposed": "soft_drink",
+     "pred_category_model": "shopping",
+     "conf": 0.133,
+     "matched_canonical": null,
+     "hybrid_current": "shopping"
+    },
+    {
+     "text": "lssi 60 taka",
+     "slice": "variant_voweldrop",
+     "category_proposed": "soft_drink",
+     "pred_category_model": "groceries",
+     "conf": 0.1479,
+     "matched_canonical": null,
+     "hybrid_current": "groceries"
+    },
+    {
+     "text": "shrbot 60 taka",
+     "slice": "variant_voweldrop",
+     "category_proposed": "soft_drink",
+     "pred_category_model": "groceries",
+     "conf": 0.1362,
+     "matched_canonical": null,
+     "hybrid_current": "groceries"
+    },
+    {
+     "text": "thnda 60 taka",
+     "slice": "variant_voweldrop",
+     "category_proposed": "soft_drink",
+     "pred_category_model": "groceries",
+     "conf": 0.1145,
+     "matched_canonical": null,
+     "hybrid_current": "groceries"
+    },
+    {
+     "text": "jice 60 taka",
+     "slice": "variant_voweldrop",
+     "category_proposed": "soft_drink",
+     "pred_category_model": "groceries",
+     "conf": 0.1475,
+     "matched_canonical": null,
+     "hybrid_current": "groceries"
+    }
+   ]
+  }
+ },
+ "soft_drink_schema": {
+  "subset_n": 184,
+  "soft_n": 90,
+  "dining_n": 94,
+  "A_current_dining_model_only": 0.163,
+  "A_current_dining_hybrid": 0.9402,
+  "B_new_category_model_only": 0.1141,
+  "B_new_category_hybrid": 0.9402,
+  "B_soft_recall_hybrid": 0.9333,
+  "B_soft_recall_seen": 1.0,
+  "B_soft_recall_unseen_cue": 1.0,
+  "B_soft_recall_unseen_bare": 0.0,
+  "C_subcategory_top_level_hybrid": 0.9402,
+  "C_subcategory_soft_coverage": 0.9333,
+  "C_subcategory_soft_precision_when_tagged": 1.0,
+  "cost_new_category_row_bytes_int8": 106504,
+  "personal_model_v2_bytes_reported": 2236584
+ },
+ "lexicon_size": {
+  "entries": 177,
+  "variants": 904,
+  "by_category": {
+   "groceries": 33,
+   "soft_drink": 27,
+   "dining": 28,
+   "health": 20,
+   "transport": 20,
+   "bills": 15,
+   "shopping": 19,
+   "education": 3,
+   "entertainment": 3,
+   "rent": 1,
+   "ambiguous": 8
+  },
+  "json_bytes": 50231,
+  "gzip_bytes": 8131,
+  "avg_entry_json_bytes": 283.8
+ },
+ "fuzzy_ed1_experiment": {
+  "variant_voweldrop": {
+   "n": 96,
+   "unique_hit": 96,
+   "correct": 96
+  },
+  "unseen_bare_false_hit_check": {
+   "n": 48,
+   "unique_hit": 1,
+   "correct": 1
+  }
+ },
+ "personal_learning_size": {
+  "sample_record": {
+   "k": "maxpro",
+   "c": "health",
+   "s": "",
+   "n": 3,
+   "src": "user",
+   "v": 1
+  },
+  "bytes_per_entry_compact_json": 59,
+  "entries_100_bytes": 5900,
+  "entries_500_bytes": 29500,
+  "entries_1000_bytes": 59000,
+  "note": "key length varies; Bangla keys ~3 bytes/char UTF-8. Excludes DB overhead."
+ }
+}

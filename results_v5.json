@@ -1,0 +1,287 @@
+{
+ "personal": {
+  "intent_acc": 0.9904166666666666,
+  "category_acc": 0.98625,
+  "combined_acc": 0.98625,
+  "coverage_at_precision": {
+   "0.99": 0.9902777777777778,
+   "0.98": 1.0,
+   "0.95": 1.0
+  },
+  "per_lang": {
+   "en": {
+    "combined": 0.99625,
+    "intent": 0.99625,
+    "category": 0.99625
+   },
+   "bn": {
+    "combined": 0.975,
+    "intent": 0.975,
+    "category": 0.975
+   },
+   "bl": {
+    "combined": 0.9875,
+    "intent": 1.0,
+    "category": 0.9875
+   }
+  },
+  "dim": 106496,
+  "bytes": 2236584,
+  "train": 233979,
+  "test": 7200,
+  "alpha_dev_tuned": 0.8,
+  "dev": {
+   "intent_acc": 0.9636111111111111,
+   "category_acc": 0.9172222222222223,
+   "combined_acc": 0.9172222222222223,
+   "coverage_at_precision": {
+    "0.99": 0.6822222222222222,
+    "0.98": 0.6938888888888889,
+    "0.95": 0.9413888888888889
+   },
+   "per_lang": {
+    "en": {
+     "combined": 0.9258333333333333,
+     "intent": 0.9691666666666666,
+     "category": 0.9258333333333333
+    },
+    "bn": {
+     "combined": 0.8925,
+     "intent": 0.9358333333333333,
+     "category": 0.8925
+    },
+    "bl": {
+     "combined": 0.9333333333333333,
+     "intent": 0.9858333333333333,
+     "category": 0.9333333333333333
+    }
+   }
+  },
+  "top_category_confusions": [
+   [
+    [
+     "bl",
+     "groceries",
+     "health"
+    ],
+    24
+   ],
+   [
+    [
+     "bn",
+     "groceries",
+     "transfer"
+    ],
+    24
+   ],
+   [
+    [
+     "bn",
+     "shopping",
+     "transfer"
+    ],
+    11
+   ],
+   [
+    [
+     "bn",
+     "transport",
+     "transfer"
+    ],
+    10
+   ],
+   [
+    [
+     "bn",
+     "dining",
+     "transfer"
+    ],
+    8
+   ],
+   [
+    [
+     "en",
+     "groceries",
+     "transfer"
+    ],
+    6
+   ],
+   [
+    [
+     "bn",
+     "education",
+     "transfer"
+    ],
+    4
+   ],
+   [
+    [
+     "bl",
+     "dining",
+     "health"
+    ],
+    3
+   ],
+   [
+    [
+     "bn",
+     "entertainment",
+     "transfer"
+    ],
+    2
+   ],
+   [
+    [
+     "en",
+     "dining",
+     "transfer"
+    ],
+    1
+   ]
+  ]
+ },
+ "store": {
+  "intent_acc": 0.9859259259259259,
+  "category_acc": 0.9915343915343915,
+  "combined_acc": 0.9859259259259259,
+  "coverage_at_precision": {
+   "0.99": 0.9913227513227513,
+   "0.98": 1.0,
+   "0.95": 1.0
+  },
+  "per_lang": {
+   "en": {
+    "combined": 0.9717460317460317,
+    "intent": 0.9717460317460317,
+    "category": 0.9746031746031746
+   },
+   "bn": {
+    "combined": 0.9888888888888889,
+    "intent": 0.9888888888888889,
+    "category": 1.0
+   },
+   "bl": {
+    "combined": 0.9971428571428571,
+    "intent": 0.9971428571428571,
+    "category": 1.0
+   }
+  },
+  "dim": 122880,
+  "bytes": 2703536,
+  "train": 242369,
+  "test": 9450,
+  "alpha_dev_tuned": 2.4,
+  "dev": {
+   "intent_acc": 0.7295918367346939,
+   "category_acc": 0.8471277399848829,
+   "combined_acc": 0.7295918367346939,
+   "coverage_at_precision": {
+    "0.99": 0.0,
+    "0.98": 0.0,
+    "0.95": 0.0
+   },
+   "per_lang": {
+    "en": {
+     "combined": 0.6848072562358276,
+     "intent": 0.6848072562358276,
+     "category": 0.8117913832199547
+    },
+    "bn": {
+     "combined": 0.7250566893424036,
+     "intent": 0.7250566893424036,
+     "category": 0.8514739229024944
+    },
+    "bl": {
+     "combined": 0.7789115646258503,
+     "intent": 0.7789115646258503,
+     "category": 0.8781179138321995
+    }
+   }
+  },
+  "top_category_confusions": [
+   [
+    [
+     "bn",
+     "cosmetics",
+     "cosmetics"
+    ],
+    18
+   ],
+   [
+    [
+     "en",
+     "due_account",
+     "grocery_goods"
+    ],
+    16
+   ],
+   [
+    [
+     "en",
+     "due_account",
+     "cosmetics"
+    ],
+    15
+   ],
+   [
+    [
+     "en",
+     "due_account",
+     "medicine"
+    ],
+    11
+   ],
+   [
+    [
+     "en",
+     "due_account",
+     "electronics"
+    ],
+    10
+   ],
+   [
+    [
+     "bn",
+     "grocery_goods",
+     "grocery_goods"
+    ],
+    10
+   ],
+   [
+    [
+     "en",
+     "due_account",
+     "hardware"
+    ],
+    9
+   ],
+   [
+    [
+     "en",
+     "due_account",
+     "general_goods"
+    ],
+    9
+   ],
+   [
+    [
+     "bl",
+     "stationery",
+     "stationery"
+    ],
+    8
+   ],
+   [
+    [
+     "en",
+     "due_account",
+     "clothing"
+    ],
+    7
+   ]
+  ]
+ },
+ "total_bytes": 4940120,
+ "total_mb": 4.94012,
+ "weighted_combined": 0.9860660660660661
+}

@@ -1,0 +1,602 @@
+[
+ {
+  "text": "[MODE=STORE] new stock arrived broom bundle cost 400",
+  "lang": "en",
+  "mode": "store",
+  "intent": "purchase",
+  "category": "general_goods",
+  "pred_intent": "stock_out",
+  "pred_category": "general_goods",
+  "conf": 0.36624136567115784
+ },
+ {
+  "text": "[MODE=STORE] ধারে বিক্রি করিম ২৫০ টাকা",
+  "lang": "bn",
+  "mode": "store",
+  "intent": "due",
+  "category": "due_account",
+  "pred_intent": "sell",
+  "pred_category": "stationery",
+  "conf": 0.19499221444129944
+ },
+ {
+  "text": "[MODE=STORE] notun mal elo plastic chair dam 40",
+  "lang": "bl",
+  "mode": "store",
+  "intent": "purchase",
+  "category": "general_goods",
+  "pred_intent": "stock_out",
+  "pred_category": "general_goods",
+  "conf": 0.2761574387550354
+ },
+ {
+  "text": "[MODE=STORE] notun mal elo sabaner carton dam 8,000",
+  "lang": "bl",
+  "mode": "store",
+  "intent": "purchase",
+  "category": "cosmetics",
+  "pred_intent": "stock_out",
+  "pred_category": "cosmetics",
+  "conf": 0.19834500551223755
+ },
+ {
+  "text": "[MODE=STORE] notun mal elo shampoo pack dam 750",
+  "lang": "bl",
+  "mode": "store",
+  "intent": "purchase",
+  "category": "cosmetics",
+  "pred_intent": "stock_out",
+  "pred_category": "cosmetics",
+  "conf": 0.26215219497680664
+ },
+ {
+  "text": "[MODE=STORE] ধারে বিক্রি স্থানীয় ক্রেতা ৪৫০ টাকা",
+  "lang": "bn",
+  "mode": "store",
+  "intent": "due",
+  "category": "due_account",
+  "pred_intent": "sell",
+  "pred_category": "grocery_goods",
+  "conf": 0.17457084357738495
+ },
+ {
+  "text": "[MODE=STORE] new stock arrived plastic chair cost 10000",
+  "lang": "en",
+  "mode": "store",
+  "intent": "purchase",
+  "category": "general_goods",
+  "pred_intent": "stock_out",
+  "pred_category": "general_goods",
+  "conf": 0.49943357706069946
+ },
+ {
+  "text": "[MODE=STORE] new stock arrived t-shirt pack cost 25,000",
+  "lang": "en",
+  "mode": "store",
+  "intent": "purchase",
+  "category": "clothing",
+  "pred_intent": "stock_out",
+  "pred_category": "clothing",
+  "conf": 0.47434473037719727
+ },
+ {
+  "text": "[MODE=STORE] new stock arrived nail kg pack cost 150",
+  "lang": "en",
+  "mode": "store",
+  "intent": "purchase",
+  "category": "hardware",
+  "pred_intent": "stock_out",
+  "pred_category": "hardware",
+  "conf": 0.3823656141757965
+ },
+ {
+  "text": "[MODE=STORE] Rahim owes 25,000",
+  "lang": "en",
+  "mode": "store",
+  "intent": "due",
+  "category": "due_account",
+  "pred_intent": "payment_received",
+  "pred_category": "payment_account",
+  "conf": 0.37762197852134705
+ },
+ {
+  "text": "[MODE=STORE] Karim owes 1200",
+  "lang": "en",
+  "mode": "store",
+  "intent": "due",
+  "category": "due_account",
+  "pred_intent": "payment_received",
+  "pred_category": "payment_account",
+  "conf": 0.3708661198616028
+ },
+ {
+  "text": "[MODE=STORE] new stock arrived paracetamol strip box cost 250 ajke",
+  "lang": "en",
+  "mode": "store",
+  "intent": "purchase",
+  "category": "medicine",
+  "pred_intent": "stock_out",
+  "pred_category": "medicine",
+  "conf": 0.4533931314945221
+ },
+ {
+  "text": "[MODE=STORE] new stock arrived notebook bundle cost 8000",
+  "lang": "en",
+  "mode": "store",
+  "intent": "purchase",
+  "category": "stationery",
+  "pred_intent": "stock_out",
+  "pred_category": "stationery",
+  "conf": 0.40547677874565125
+ },
+ {
+  "text": "[MODE=STORE] ধারে বিক্রি একজন ক্রেতা ৫০ টাকা",
+  "lang": "bn",
+  "mode": "store",
+  "intent": "due",
+  "category": "due_account",
+  "pred_intent": "sell",
+  "pred_category": "grocery_goods",
+  "conf": 0.1650942713022232
+ },
+ {
+  "text": "[MODE=STORE] ধারে বিক্রি করিম ৫০০০০ টাকা ajke",
+  "lang": "bn",
+  "mode": "store",
+  "intent": "due",
+  "category": "due_account",
+  "pred_intent": "sell",
+  "pred_category": "stationery",
+  "conf": 0.18057489395141602
+ },
+ {
+  "text": "[MODE=STORE] notun mal elo daler bosta dam 1,500",
+  "lang": "bl",
+  "mode": "store",
+  "intent": "purchase",
+  "category": "grocery_goods",
+  "pred_intent": "return",
+  "pred_category": "grocery_goods",
+  "conf": 0.23147046566009521
+ },
+ {
+  "text": "[MODE=STORE] notun mal elo shirter dozen dam 800 today",
+  "lang": "bl",
+  "mode": "store",
+  "intent": "purchase",
+  "category": "clothing",
+  "pred_intent": "stock_out",
+  "pred_category": "clothing",
+  "conf": 0.24711845815181732
+ },
+ {
+  "text": "[MODE=STORE] Hasan store owes 50",
+  "lang": "en",
+  "mode": "store",
+  "intent": "due",
+  "category": "due_account",
+  "pred_intent": "payment_received",
+  "pred_category": "payment_account",
+  "conf": 0.3979377746582031
+ },
+ {
+  "text": "[MODE=STORE] Rahim owes 30000",
+  "lang": "en",
+  "mode": "store",
+  "intent": "due",
+  "category": "due_account",
+  "pred_intent": "payment_received",
+  "pred_category": "payment_account",
+  "conf": 0.37762197852134705
+ },
+ {
+  "text": "[MODE=STORE] notun mal elo sabaner carton dam 600",
+  "lang": "bl",
+  "mode": "store",
+  "intent": "purchase",
+  "category": "cosmetics",
+  "pred_intent": "stock_out",
+  "pred_category": "cosmetics",
+  "conf": 0.19834500551223755
+ },
+ {
+  "text": "[MODE=STORE] notun mal elo kolomer box dam 100",
+  "lang": "bl",
+  "mode": "store",
+  "intent": "purchase",
+  "category": "stationery",
+  "pred_intent": "return",
+  "pred_category": "stationery",
+  "conf": 0.25008389353752136
+ },
+ {
+  "text": "[MODE=STORE] notun mal elo kolomer box dam 750 please",
+  "lang": "bl",
+  "mode": "store",
+  "intent": "purchase",
+  "category": "stationery",
+  "pred_intent": "return",
+  "pred_category": "stationery",
+  "conf": 0.2121574729681015
+ },
+ {
+  "text": "[MODE=STORE] ধারে বিক্রি করিম 600 টাকা",
+  "lang": "bn",
+  "mode": "store",
+  "intent": "due",
+  "category": "due_account",
+  "pred_intent": "sell",
+  "pred_category": "stationery",
+  "conf": 0.19499221444129944
+ },
+ {
+  "text": "[MODE=STORE] সরবরাহকারী মাল দিল রঙের গ্যালন বিল ৭৫০",
+  "lang": "bn",
+  "mode": "store",
+  "intent": "purchase",
+  "category": "hardware",
+  "pred_intent": "return",
+  "pred_category": "hardware",
+  "conf": 0.28799039125442505
+ },
+ {
+  "text": "[MODE=STORE] dhare bikri sthanio krta 60 taka",
+  "lang": "bl",
+  "mode": "store",
+  "intent": "due",
+  "category": "due_account",
+  "pred_intent": "sell",
+  "pred_category": "grocery_goods",
+  "conf": 0.14704814553260803
+ },
+ {
+  "text": "[MODE=STORE] notun mal elo chaler bosta 25kg dam 80 today",
+  "lang": "bl",
+  "mode": "store",
+  "intent": "purchase",
+  "category": "grocery_goods",
+  "pred_intent": "return",
+  "pred_category": "grocery_goods",
+  "conf": 0.23352447152137756
+ },
+ {
+  "text": "[MODE=STORE] Rahim owes 1000",
+  "lang": "en",
+  "mode": "store",
+  "intent": "due",
+  "category": "due_account",
+  "pred_intent": "payment_received",
+  "pred_category": "payment_account",
+  "conf": 0.37762197852134705
+ },
+ {
+  "text": "[MODE=STORE] new stock arrived mobile charger box cost 250",
+  "lang": "en",
+  "mode": "store",
+  "intent": "purchase",
+  "category": "electronics",
+  "pred_intent": "stock_out",
+  "pred_category": "electronics",
+  "conf": 0.527186393737793
+ },
+ {
+  "text": "[MODE=STORE] ধারে বিক্রি স্থানীয় ক্রেতা ২৫০০ টাকা",
+  "lang": "bn",
+  "mode": "store",
+  "intent": "due",
+  "category": "due_account",
+  "pred_intent": "sell",
+  "pred_category": "grocery_goods",
+  "conf": 0.17457084357738495
+ },
+ {
+  "text": "[MODE=STORE] ধারে বিক্রি করিম ৪০ টাকা",
+  "lang": "bn",
+  "mode": "store",
+  "intent": "due",
+  "category": "due_account",
+  "pred_intent": "sell",
+  "pred_category": "stationery",
+  "conf": 0.19499221444129944
+ },
+ {
+  "text": "[MODE=STORE] a customer owes 10000 please",
+  "lang": "en",
+  "mode": "store",
+  "intent": "due",
+  "category": "due_account",
+  "pred_intent": "payment_received",
+  "pred_category": "payment_account",
+  "conf": 0.21453428268432617
+ },
+ {
+  "text": "[MODE=STORE] ধারে বিক্রি হাসান স্টোর 30 টাকা",
+  "lang": "bn",
+  "mode": "store",
+  "intent": "due",
+  "category": "due_account",
+  "pred_intent": "sell",
+  "pred_category": "electronics",
+  "conf": 0.1346455216407776
+ },
+ {
+  "text": "[MODE=STORE] new stock arrived paint gallon cost 1,000",
+  "lang": "en",
+  "mode": "store",
+  "intent": "purchase",
+  "category": "hardware",
+  "pred_intent": "stock_out",
+  "pred_category": "hardware",
+  "conf": 0.4643200635910034
+ },
+ {
+  "text": "[MODE=STORE] ধারে বিক্রি হাসান স্টোর ৩০০০০ টাকা",
+  "lang": "bn",
+  "mode": "store",
+  "intent": "due",
+  "category": "due_account",
+  "pred_intent": "sell",
+  "pred_category": "electronics",
+  "conf": 0.1346455216407776
+ },
+ {
+  "text": "[MODE=STORE] notun mal elo baltir pack dam 500",
+  "lang": "bl",
+  "mode": "store",
+  "intent": "purchase",
+  "category": "general_goods",
+  "pred_intent": "return",
+  "pred_category": "general_goods",
+  "conf": 0.22854681313037872
+ },
+ {
+  "text": "[MODE=STORE] dhare bikri Hasan store 80 taka today",
+  "lang": "bl",
+  "mode": "store",
+  "intent": "due",
+  "category": "due_account",
+  "pred_intent": "payment_received",
+  "pred_category": "payment_account",
+  "conf": 0.13246013224124908
+ },
+ {
+  "text": "[MODE=STORE] ধারে বিক্রি হাসান স্টোর ৪০০ টাকা",
+  "lang": "bn",
+  "mode": "store",
+  "intent": "due",
+  "category": "due_account",
+  "pred_intent": "sell",
+  "pred_category": "electronics",
+  "conf": 0.1346455216407776
+ },
+ {
+  "text": "[MODE=STORE] notun mal elo vitamin bottle dam 80",
+  "lang": "bl",
+  "mode": "store",
+  "intent": "purchase",
+  "category": "medicine",
+  "pred_intent": "stock_out",
+  "pred_category": "medicine",
+  "conf": 0.2838047444820404
+ },
+ {
+  "text": "[MODE=STORE] Karim owes 15000",
+  "lang": "en",
+  "mode": "store",
+  "intent": "due",
+  "category": "due_account",
+  "pred_intent": "payment_received",
+  "pred_category": "payment_account",
+  "conf": 0.3708661198616028
+ },
+ {
+  "text": "[MODE=STORE] new stock arrived plastic chair cost 5,000",
+  "lang": "en",
+  "mode": "store",
+  "intent": "purchase",
+  "category": "general_goods",
+  "pred_intent": "stock_out",
+  "pred_category": "general_goods",
+  "conf": 0.49943357706069946
+ },
+ {
+  "text": "[MODE=STORE] ধারে বিক্রি হাসান স্টোর ১০০০০ টাকা",
+  "lang": "bn",
+  "mode": "store",
+  "intent": "due",
+  "category": "due_account",
+  "pred_intent": "sell",
+  "pred_category": "electronics",
+  "conf": 0.1346455216407776
+ },
+ {
+  "text": "[MODE=STORE] new stock arrived perfume pack cost 5000",
+  "lang": "en",
+  "mode": "store",
+  "intent": "purchase",
+  "category": "cosmetics",
+  "pred_intent": "stock_out",
+  "pred_category": "cosmetics",
+  "conf": 0.468732625246048
+ },
+ {
+  "text": "[MODE=STORE] rahim owes 450",
+  "lang": "en",
+  "mode": "store",
+  "intent": "due",
+  "category": "due_account",
+  "pred_intent": "payment_received",
+  "pred_category": "payment_account",
+  "conf": 0.37762197852134705
+ },
+ {
+  "text": "[MODE=STORE] নতুন মাল এলো তোয়ালের ডজন দাম ১৫০",
+  "lang": "bn",
+  "mode": "store",
+  "intent": "purchase",
+  "category": "general_goods",
+  "pred_intent": "stock_out",
+  "pred_category": "general_goods",
+  "conf": 0.24140185117721558
+ },
+ {
+  "text": "[MODE=STORE] new stock arrived paint gallon cost 60",
+  "lang": "en",
+  "mode": "store",
+  "intent": "purchase",
+  "category": "hardware",
+  "pred_intent": "stock_out",
+  "pred_category": "hardware",
+  "conf": 0.4643200635910034
+ },
+ {
+  "text": "[MODE=STORE] notun mal elo sharir bundle dam 200",
+  "lang": "bl",
+  "mode": "store",
+  "intent": "purchase",
+  "category": "clothing",
+  "pred_intent": "stock_out",
+  "pred_category": "clothing",
+  "conf": 0.19788123667240143
+ },
+ {
+  "text": "[MODE=STORE] notun mal elo earphone pack dam 2000",
+  "lang": "bl",
+  "mode": "store",
+  "intent": "purchase",
+  "category": "electronics",
+  "pred_intent": "stock_out",
+  "pred_category": "electronics",
+  "conf": 0.2522394061088562
+ },
+ {
+  "text": "[MODE=STORE] a customer owes 300",
+  "lang": "en",
+  "mode": "store",
+  "intent": "due",
+  "category": "due_account",
+  "pred_intent": "payment_received",
+  "pred_category": "payment_account",
+  "conf": 0.325885534286499
+ },
+ {
+  "text": "[MODE=STORE] new stock arrived shampoo bottle pack cost 5000",
+  "lang": "en",
+  "mode": "store",
+  "intent": "purchase",
+  "category": "cosmetics",
+  "pred_intent": "stock_out",
+  "pred_category": "cosmetics",
+  "conf": 0.48072350025177
+ },
+ {
+  "text": "[MODE=STORE] ধারে বিক্রি একজন ক্রেতা ১৫০০ টাকা",
+  "lang": "bn",
+  "mode": "store",
+  "intent": "due",
+  "category": "due_account",
+  "pred_intent": "sell",
+  "pred_category": "grocery_goods",
+  "conf": 0.1650942713022232
+ },
+ {
+  "text": "[MODE=STORE] notun mal elo pereker packet dam 500",
+  "lang": "bl",
+  "mode": "store",
+  "intent": "purchase",
+  "category": "hardware",
+  "pred_intent": "return",
+  "pred_category": "hardware",
+  "conf": 0.2841193974018097
+ },
+ {
+  "text": "[MODE=STORE] notun mal elo atar bosta dam 200",
+  "lang": "bl",
+  "mode": "store",
+  "intent": "purchase",
+  "category": "grocery_goods",
+  "pred_intent": "return",
+  "pred_category": "grocery_goods",
+  "conf": 0.23304076492786407
+ },
+ {
+  "text": "[MODE=STORE] ধারে বিক্রি স্থানীয় ক্রেতা 600 টাকা",
+  "lang": "bn",
+  "mode": "store",
+  "intent": "due",
+  "category": "due_account",
+  "pred_intent": "sell",
+  "pred_category": "grocery_goods",
+  "conf": 0.17457084357738495
+ },
+ {
+  "text": "[MODE=STORE] Karim owes 8000 ajke",
+  "lang": "en",
+  "mode": "store",
+  "intent": "due",
+  "category": "due_account",
+  "pred_intent": "payment_received",
+  "pred_category": "payment_account",
+  "conf": 0.3161291778087616
+ },
+ {
+  "text": "[MODE=STORE] Hasan store owes 20",
+  "lang": "en",
+  "mode": "store",
+  "intent": "due",
+  "category": "due_account",
+  "pred_intent": "payment_received",
+  "pred_category": "payment_account",
+  "conf": 0.3979377746582031
+ },
+ {
+  "text": "[MODE=STORE] notun mal elo perfume pack dam 1,000",
+  "lang": "bl",
+  "mode": "store",
+  "intent": "purchase",
+  "category": "cosmetics",
+  "pred_intent": "stock_out",
+  "pred_category": "cosmetics",
+  "conf": 0.2538348436355591
+ },
+ {
+  "text": "[MODE=STORE] new stock arrived shirt dozen cost 8000",
+  "lang": "en",
+  "mode": "store",
+  "intent": "purchase",
+  "category": "clothing",
+  "pred_intent": "stock_out",
+  "pred_category": "clothing",
+  "conf": 0.557243824005127
+ },
+ {
+  "text": "[MODE=STORE] সরবরাহকারী মাল দিল তোয়ালের ডজন বিল ৬০০",
+  "lang": "bn",
+  "mode": "store",
+  "intent": "purchase",
+  "category": "general_goods",
+  "pred_intent": "return",
+  "pred_category": "general_goods",
+  "conf": 0.24655772745609283
+ },
+ {
+  "text": "[MODE=STORE] নতুন মাল এলো ব্যান্ডেজ প্যাক দাম 1500",
+  "lang": "bn",
+  "mode": "store",
+  "intent": "purchase",
+  "category": "medicine",
+  "pred_intent": "stock_out",
+  "pred_category": "medicine",
+  "conf": 0.2066688984632492
+ },
+ {
+  "text": "[MODE=STORE] new stock arrived bandage pack cost 450",
+  "lang": "en",
+  "mode": "store",
+  "intent": "purchase",
+  "category": "medicine",
+  "pred_intent": "stock_out",
+  "pred_category": "medicine",
+  "conf": 0.43238067626953125
+ }
+]

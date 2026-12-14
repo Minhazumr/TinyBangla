@@ -1,0 +1,9 @@
+[
+ {"text":"বাজারে ৫০০ টাকা খরচ","mode":"personal","intent":"expense","category":"groceries","amount":500},
+ {"text":"rickshaw 80 taka","mode":"personal","intent":"expense","category":"transport","amount":80},
+ {"text":"received 25000 salary","mode":"personal","intent":"income","category":"salary","amount":25000},
+ {"text":"amar bank balance koto?","mode":"personal","intent":"query","category":"balance_query"},
+ {"text":"5 pcs shirt dozen bikri 6000 taka","mode":"store","intent":"sell","category":"clothing","amount":6000},
+ {"text":"রহিমের বাকি ১২০০ টাকা","mode":"store","intent":"due","amount":1200},
+ {"text":"supplier theke chaler bosta kinlam 45000 taka","mode":"store","intent":"purchase","category":"grocery_goods","amount":45000}
+]

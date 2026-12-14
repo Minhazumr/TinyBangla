@@ -1,0 +1,170 @@
+{
+ "format": "TMDL",
+ "format_version": 1,
+ "feature_spec": "features_v3 (train_v3.py, overrides train.py features): lowercase, whitespace-collapse, amount mask [0-9\\u09e6-\\u09ef,]+ -> '#', char 2-6 grams over space-padded text, word uni/bi-grams, suf3/suf4/pre3 for words len>=4, shape=bn/shape=lat, first=/last=, md5(feature utf8) first 8 hex % dim, counts, L2 norm",
+ "models": {
+  "personal_v5": {
+   "file": "personal_v5.bin",
+   "source_npz": "personal_model_v5_int8.npz",
+   "mode": "personal_v5",
+   "dim": 106496,
+   "alpha": 0.8,
+   "alpha_source": "npz alpha",
+   "temperature": 0.35,
+   "temperature_source": "train_v5.py hard-coded temp=0.35 (absent from npz)",
+   "apply_spelling_normalize": true,
+   "prepend_store_prefix": false,
+   "intents": [
+    "expense",
+    "income",
+    "transfer",
+    "query"
+   ],
+   "categories": [
+    "groceries",
+    "dining",
+    "transport",
+    "bills",
+    "rent",
+    "health",
+    "education",
+    "shopping",
+    "entertainment",
+    "salary",
+    "business_income",
+    "remittance",
+    "gift",
+    "refund",
+    "transfer",
+    "balance_query",
+    "spending_query"
+   ],
+   "compat_intent_to_categories": {
+    "expense": [
+     "groceries",
+     "dining",
+     "transport",
+     "bills",
+     "rent",
+     "health",
+     "education",
+     "shopping",
+     "entertainment"
+    ],
+    "income": [
+     "salary",
+     "business_income",
+     "remittance",
+     "gift",
+     "refund"
+    ],
+    "transfer": [
+     "transfer"
+    ],
+    "query": [
+     "balance_query",
+     "spending_query"
+    ]
+   },
+   "bytes": 2236628,
+   "sha256": "b3bf6051ac0cf9167d6bc292ab602c881574bac7bee955871de9044ef59a456b",
+   "crc32": 81910996
+  },
+  "store_v3": {
+   "file": "store_v3.bin",
+   "source_npz": "store_model_v3_int8.npz",
+   "mode": "store_v3",
+   "dim": 122880,
+   "alpha": 2.6,
+   "alpha_source": "npz alpha",
+   "temperature": 0.3,
+   "temperature_source": "npz temperature",
+   "apply_spelling_normalize": false,
+   "prepend_store_prefix": true,
+   "intents": [
+    "sell",
+    "purchase",
+    "stock_out",
+    "due",
+    "payment_received",
+    "store_expense",
+    "return"
+   ],
+   "categories": [
+    "grocery_goods",
+    "clothing",
+    "electronics",
+    "medicine",
+    "stationery",
+    "hardware",
+    "cosmetics",
+    "general_goods",
+    "shop_rent",
+    "staff_salary",
+    "transport_cost",
+    "utility_bill",
+    "other_store",
+    "due_account",
+    "payment_account"
+   ],
+   "compat_intent_to_categories": {
+    "sell": [
+     "grocery_goods",
+     "clothing",
+     "electronics",
+     "medicine",
+     "stationery",
+     "hardware",
+     "cosmetics",
+     "general_goods"
+    ],
+    "purchase": [
+     "grocery_goods",
+     "clothing",
+     "electronics",
+     "medicine",
+     "stationery",
+     "hardware",
+     "cosmetics",
+     "general_goods"
+    ],
+    "stock_out": [
+     "grocery_goods",
+     "clothing",
+     "electronics",
+     "medicine",
+     "stationery",
+     "hardware",
+     "cosmetics",
+     "general_goods"
+    ],
+    "due": [
+     "due_account"
+    ],
+    "payment_received": [
+     "payment_account"
+    ],
+    "store_expense": [
+     "shop_rent",
+     "staff_salary",
+     "transport_cost",
+     "utility_bill",
+     "other_store"
+    ],
+    "return": [
+     "grocery_goods",
+     "clothing",
+     "electronics",
+     "medicine",
+     "stationery",
+     "hardware",
+     "cosmetics",
+     "general_goods"
+    ]
+   },
+   "bytes": 2703582,
+   "sha256": "e2e5bb82db261dcef0ae8bab502a2adfdca4fb26b88358e092be01049c614294",
+   "crc32": 1680529158
+  }
+ }
+}

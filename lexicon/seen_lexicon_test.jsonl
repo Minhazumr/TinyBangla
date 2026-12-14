@@ -1,0 +1,511 @@
+{"text": "bazar 500 taka", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "bazar", "cue": ""}
+{"text": "bajare babod 510 taka gelo", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "bazar", "cue": ""}
+{"text": "spent 520 on bajar e", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "bazar", "cue": ""}
+{"text": "groceries 530 টাকা খরচ", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "groceries", "cue": ""}
+{"text": "mudi bajar 540 taka", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "groceries", "cue": ""}
+{"text": "kacha bajar babod 500 taka gelo", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "groceries", "cue": ""}
+{"text": "spent 510 on chal", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "chal", "cue": ""}
+{"text": "nazirshail 520 টাকা খরচ", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "chal", "cue": ""}
+{"text": "কাটারিভোগ 530 taka", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "chal", "cue": ""}
+{"text": "atta babod 540 taka gelo", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "atta", "cue": ""}
+{"text": "spent 500 on flour", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "atta", "cue": ""}
+{"text": "maida 510 টাকা খরচ", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "atta", "cue": ""}
+{"text": "sobji 520 taka", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "sobji", "cue": ""}
+{"text": "peyaj babod 530 taka gelo", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "sobji", "cue": ""}
+{"text": "spent 540 on মরিচ", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "sobji", "cue": ""}
+{"text": "mach 500 টাকা খরচ", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "mach", "cue": ""}
+{"text": "rui mach 510 taka", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "mach", "cue": ""}
+{"text": "চিংড়ি babod 520 taka gelo", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "mach", "cue": ""}
+{"text": "spent 530 on mangsho", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "mangsho", "cue": ""}
+{"text": "murgi 540 টাকা খরচ", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "mangsho", "cue": ""}
+{"text": "খাসি 500 taka", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "mangsho", "cue": ""}
+{"text": "dim babod 510 taka gelo", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "dim", "cue": ""}
+{"text": "spent 520 on eggs", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "dim", "cue": ""}
+{"text": "মুরগির ডিম 530 টাকা খরচ", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "dim", "cue": ""}
+{"text": "dudh 540 taka", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "dudh", "cue": ""}
+{"text": "liquid milk babod 500 taka gelo", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "dudh", "cue": ""}
+{"text": "spent 510 on gorur dudh", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "dudh", "cue": ""}
+{"text": "tel 520 টাকা খরচ", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "tel", "cue": ""}
+{"text": "soybean oil 530 taka", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "tel", "cue": ""}
+{"text": "mustard oil babod 540 taka gelo", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "tel", "cue": ""}
+{"text": "spent 500 on chini", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "chini", "cue": ""}
+{"text": "gur 510 টাকা খরচ", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "chini", "cue": ""}
+{"text": "খেজুর গুড় 520 taka", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "chini", "cue": ""}
+{"text": "lobon babod 530 taka gelo", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "lobon", "cue": ""}
+{"text": "spent 540 on হলুদ", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "lobon", "cue": ""}
+{"text": "masala 500 টাকা খরচ", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "lobon", "cue": ""}
+{"text": "dal 510 taka", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "dal", "cue": ""}
+{"text": "মসুর ডাল babod 520 taka gelo", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "dal", "cue": ""}
+{"text": "spent 530 on lentil", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "dal", "cue": ""}
+{"text": "cha pata 540 টাকা খরচ", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "cha pata", "cue": ""}
+{"text": "চা পাতা 500 taka", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "cha pata", "cue": ""}
+{"text": "tea leaves babod 510 taka gelo", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "cha pata", "cue": ""}
+{"text": "spent 520 on rupchanda", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "Rupchanda", "cue": ""}
+{"text": "rup chanda 530 টাকা খরচ", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "Rupchanda", "cue": ""}
+{"text": "rupchanda tel 540 taka", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "Rupchanda", "cue": ""}
+{"text": "teer babod 500 taka gelo", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "Teer", "cue": ""}
+{"text": "spent 510 on teer atta", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "Teer", "cue": ""}
+{"text": "teer chini 520 টাকা খরচ", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "Teer", "cue": ""}
+{"text": "pusti 530 taka", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "Pusti", "cue": ""}
+{"text": "pusti tel babod 540 taka gelo", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "Pusti", "cue": ""}
+{"text": "spent 500 on pusti atta", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "Pusti", "cue": ""}
+{"text": "aci pure 510 টাকা খরচ", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "ACI Pure", "cue": ""}
+{"text": "aci pure atta 520 taka", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "ACI Pure", "cue": ""}
+{"text": "aci pure chal babod 530 taka gelo", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "ACI Pure", "cue": ""}
+{"text": "spent 540 on fresh atta", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "Fresh Atta", "cue": ""}
+{"text": "fresh moyda 500 টাকা খরচ", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "Fresh Atta", "cue": ""}
+{"text": "fresh chini 510 taka", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "Fresh Atta", "cue": ""}
+{"text": "milk vita babod 520 taka gelo", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "Milk Vita", "cue": ""}
+{"text": "spent 530 on milkvita", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "Milk Vita", "cue": ""}
+{"text": "milk-vita 540 টাকা খরচ", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "Milk Vita", "cue": ""}
+{"text": "aarong dairy 500 taka", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "Aarong Dairy", "cue": ""}
+{"text": "aarong dudh babod 510 taka gelo", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "Aarong Dairy", "cue": ""}
+{"text": "spent 520 on aarong milk", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "Aarong Dairy", "cue": ""}
+{"text": "pran milk 530 টাকা খরচ", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "Pran Milk", "cue": ""}
+{"text": "pran dudh 540 taka", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "Pran Milk", "cue": ""}
+{"text": "pran powder milk babod 500 taka gelo", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "Pran Milk", "cue": ""}
+{"text": "spent 510 on igloo", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "Igloo", "cue": ""}
+{"text": "igloo ice cream 520 টাকা খরচ", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "Igloo", "cue": ""}
+{"text": "igloo icecream 530 taka", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "Igloo", "cue": ""}
+{"text": "polar babod 540 taka gelo", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "Polar", "cue": ""}
+{"text": "spent 500 on polar ice cream", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "Polar", "cue": ""}
+{"text": "polar icecream 510 টাকা খরচ", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "Polar", "cue": ""}
+{"text": "shwapno 520 taka", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "Shwapno", "cue": ""}
+{"text": "swapno babod 530 taka gelo", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "Shwapno", "cue": ""}
+{"text": "spent 540 on shwapno super shop", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "Shwapno", "cue": ""}
+{"text": "meena bazar 500 টাকা খরচ", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "Meena Bazar", "cue": ""}
+{"text": "meena bajar 510 taka", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "Meena Bazar", "cue": ""}
+{"text": "meenabazar babod 520 taka gelo", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "Meena Bazar", "cue": ""}
+{"text": "spent 530 on agora", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "Agora", "cue": ""}
+{"text": "আগোরা 540 টাকা খরচ", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "Agora", "cue": ""}
+{"text": "agora super shop 500 taka", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "Agora", "cue": ""}
+{"text": "unimart babod 510 taka gelo", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "Unimart", "cue": ""}
+{"text": "spent 520 on ইউনিমার্ট", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "Unimart", "cue": ""}
+{"text": "uni mart 530 টাকা খরচ", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "Unimart", "cue": ""}
+{"text": "chaldal 540 taka", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "Chaldal", "cue": ""}
+{"text": "chal dal babod 500 taka gelo", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "Chaldal", "cue": ""}
+{"text": "spent 510 on chaldal.com", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "Chaldal", "cue": ""}
+{"text": "khaas food 520 টাকা খরচ", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "Khaas Food", "cue": ""}
+{"text": "খাস ফুড 530 taka", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "Khaas Food", "cue": ""}
+{"text": "khas food babod 540 taka gelo", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "Khaas Food", "cue": ""}
+{"text": "spent 500 on radhuni", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "Radhuni", "cue": ""}
+{"text": "radhuni moshla 510 টাকা খরচ", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "Radhuni", "cue": ""}
+{"text": "radhuni masala 520 taka", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "Radhuni", "cue": ""}
+{"text": "square food babod 530 taka gelo", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "Square Food", "cue": ""}
+{"text": "spent 540 on স্কয়ার ফুড", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "Square Food", "cue": ""}
+{"text": "bashundhara food 500 টাকা খরচ", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "Bashundhara Food", "cue": ""}
+{"text": "bashundhara atta 510 taka", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "Bashundhara Food", "cue": ""}
+{"text": "bashundhara moyda babod 520 taka gelo", "intent": "expense", "category_proposed": "groceries", "category_current": "groceries", "slice": "seen", "item": "Bashundhara Food", "cue": ""}
+{"text": "spent 90 on coca-cola", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "Coca-Cola", "cue": ""}
+{"text": "কোকা-কোলা 100 টাকা খরচ", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "Coca-Cola", "cue": ""}
+{"text": "কোক 60 taka", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "Coca-Cola", "cue": ""}
+{"text": "maxcola babod 70 taka gelo", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "MaxCola", "cue": ""}
+{"text": "spent 80 on max-cola", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "MaxCola", "cue": ""}
+{"text": "ম্যাক্স কোলা 90 টাকা খরচ", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "MaxCola", "cue": ""}
+{"text": "akher rosh 100 taka", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "Akher rosh", "cue": ""}
+{"text": "akher juice babod 60 taka gelo", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "Akher rosh", "cue": ""}
+{"text": "spent 70 on akher shorbot", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "Akher rosh", "cue": ""}
+{"text": "pepsi 80 টাকা খরচ", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "Pepsi", "cue": ""}
+{"text": "পেপসি 90 taka", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "Pepsi", "cue": ""}
+{"text": "sprite babod 100 taka gelo", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "Sprite", "cue": ""}
+{"text": "spent 60 on স্প্রাইট", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "Sprite", "cue": ""}
+{"text": "fanta 70 টাকা খরচ", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "Fanta", "cue": ""}
+{"text": "ফান্টা 80 taka", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "Fanta", "cue": ""}
+{"text": "7up babod 90 taka gelo", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "7UP", "cue": ""}
+{"text": "spent 100 on seven up", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "7UP", "cue": ""}
+{"text": "7-up 60 টাকা খরচ", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "7UP", "cue": ""}
+{"text": "mountain dew 70 taka", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "Mountain Dew", "cue": ""}
+{"text": "dew babod 80 taka gelo", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "Mountain Dew", "cue": ""}
+{"text": "spent 90 on ডিউ", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "Mountain Dew", "cue": ""}
+{"text": "mojo 100 টাকা খরচ", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "Mojo", "cue": ""}
+{"text": "মোজো 60 taka", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "Mojo", "cue": ""}
+{"text": "mojo cola babod 70 taka gelo", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "Mojo", "cue": ""}
+{"text": "spent 80 on clemon", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "Clemon", "cue": ""}
+{"text": "ক্লেমন 90 টাকা খরচ", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "Clemon", "cue": ""}
+{"text": "ক্লিমন 100 taka", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "Clemon", "cue": ""}
+{"text": "rc cola babod 60 taka gelo", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "RC Cola", "cue": ""}
+{"text": "spent 70 on rc", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "RC Cola", "cue": ""}
+{"text": "আরসি 80 টাকা খরচ", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "RC Cola", "cue": ""}
+{"text": "pran up 90 taka", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "Pran Up", "cue": ""}
+{"text": "প্রাণ আপ babod 100 taka gelo", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "Pran Up", "cue": ""}
+{"text": "spent 60 on up drink", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "Pran Up", "cue": ""}
+{"text": "frutika 70 টাকা খরচ", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "Frutika", "cue": ""}
+{"text": "ফ্রুটিকা 80 taka", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "Frutika", "cue": ""}
+{"text": "pran frutika babod 90 taka gelo", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "Frutika", "cue": ""}
+{"text": "spent 100 on mangolee", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "Mangolee", "cue": ""}
+{"text": "pran mangolee 60 টাকা খরচ", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "Mangolee", "cue": ""}
+{"text": "mangoli 70 taka", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "Mangolee", "cue": ""}
+{"text": "slice babod 80 taka gelo", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "Slice", "cue": ""}
+{"text": "spent 90 on স্লাইস", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "Slice", "cue": ""}
+{"text": "slice mango 100 টাকা খরচ", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "Slice", "cue": ""}
+{"text": "speed energy 60 taka", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "Speed", "cue": ""}
+{"text": "speed drink babod 70 taka gelo", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "Speed", "cue": ""}
+{"text": "spent 80 on speed can", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "Speed", "cue": ""}
+{"text": "tiger energy 90 টাকা খরচ", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "Tiger", "cue": ""}
+{"text": "টাইগার 100 taka", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "Tiger", "cue": ""}
+{"text": "tiger drink babod 60 taka gelo", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "Tiger", "cue": ""}
+{"text": "spent 70 on black horse", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "Black Horse", "cue": ""}
+{"text": "ব্ল্যাক হর্স 80 টাকা খরচ", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "Black Horse", "cue": ""}
+{"text": "blackhorse 90 taka", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "Black Horse", "cue": ""}
+{"text": "virgin cola babod 100 taka gelo", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "Virgin", "cue": ""}
+{"text": "spent 60 on ভার্জিন কোলা", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "Virgin", "cue": ""}
+{"text": "virgin drink 70 টাকা খরচ", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "Virgin", "cue": ""}
+{"text": "dab 80 taka", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "Dab", "cue": ""}
+{"text": "ডাবের পানি babod 90 taka gelo", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "Dab", "cue": ""}
+{"text": "spent 100 on নারকেল পানি", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "Dab", "cue": ""}
+{"text": "lassi 60 টাকা খরচ", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "Lassi", "cue": ""}
+{"text": "matha 70 taka", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "Lassi", "cue": ""}
+{"text": "বোরহানি babod 80 taka gelo", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "Lassi", "cue": ""}
+{"text": "spent 90 on shorbot", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "Shorbot", "cue": ""}
+{"text": "lebu shorbot 100 টাকা খরচ", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "Shorbot", "cue": ""}
+{"text": "lebur shorbot 60 taka", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "Shorbot", "cue": ""}
+{"text": "mineral water babod 70 taka gelo", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "Mineral water", "cue": ""}
+{"text": "spent 80 on পানির বোতল", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "Mineral water", "cue": ""}
+{"text": "মাম পানি 90 টাকা খরচ", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "Mineral water", "cue": ""}
+{"text": "cold drinks 100 taka", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "Cold drinks", "cue": ""}
+{"text": "সফট ড্রিংক babod 60 taka gelo", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "Cold drinks", "cue": ""}
+{"text": "spent 70 on পানীয়", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "Cold drinks", "cue": ""}
+{"text": "cola 80 টাকা খরচ", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "cola", "cue": ""}
+{"text": "energy drink 90 taka", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "cola", "cue": ""}
+{"text": "এনার্জি ড্রিংক babod 100 taka gelo", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "cola", "cue": ""}
+{"text": "spent 60 on juice", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "Juice", "cue": ""}
+{"text": "আমের জুস 70 টাকা খরচ", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "Juice", "cue": ""}
+{"text": "কমলার জুস 80 taka", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "Juice", "cue": ""}
+{"text": "cold coffee babod 90 taka gelo", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "Coffee drink", "cue": ""}
+{"text": "spent 100 on iced coffee", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "Coffee drink", "cue": ""}
+{"text": "pran coffee 60 টাকা খরচ", "intent": "expense", "category_proposed": "soft_drink", "category_current": "dining", "slice": "seen", "item": "Coffee drink", "cue": ""}
+{"text": "biryani 260 taka", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "biryani", "cue": ""}
+{"text": "কাচ্চি babod 270 taka gelo", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "biryani", "cue": ""}
+{"text": "spent 280 on মোরগ পোলাও", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "biryani", "cue": ""}
+{"text": "bhat 290 টাকা খরচ", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "bhat", "cue": ""}
+{"text": "রাতের খাবার 250 taka", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "bhat", "cue": ""}
+{"text": "নাস্তা babod 260 taka gelo", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "bhat", "cue": ""}
+{"text": "spent 270 on restaurant", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "restaurant", "cue": ""}
+{"text": "hotel khabar 280 টাকা খরচ", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "restaurant", "cue": ""}
+{"text": "khabar hotel 290 taka", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "restaurant", "cue": ""}
+{"text": "fuchka babod 250 taka gelo", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "fuchka", "cue": ""}
+{"text": "spent 260 on ঝালমুড়ি", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "fuchka", "cue": ""}
+{"text": "পুরি 270 টাকা খরচ", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "fuchka", "cue": ""}
+{"text": "burger 280 taka", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "burger", "cue": ""}
+{"text": "ফ্রাইড চিকেন babod 290 taka gelo", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "burger", "cue": ""}
+{"text": "spent 250 on স্যান্ডউইচ", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "burger", "cue": ""}
+{"text": "star kabab 260 টাকা খরচ", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "Star Kabab", "cue": ""}
+{"text": "স্টার কাবাব 270 taka", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "Star Kabab", "cue": ""}
+{"text": "star kebab babod 280 taka gelo", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "Star Kabab", "cue": ""}
+{"text": "spent 290 on sultan's dine", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "Sultan's Dine", "cue": ""}
+{"text": "সুলতানস ডাইন 250 টাকা খরচ", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "Sultan's Dine", "cue": ""}
+{"text": "sultan dine 260 taka", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "Sultan's Dine", "cue": ""}
+{"text": "kacchi bhai babod 270 taka gelo", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "Kacchi Bhai", "cue": ""}
+{"text": "spent 280 on কাচ্চি ভাই", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "Kacchi Bhai", "cue": ""}
+{"text": "kacchi vai 290 টাকা খরচ", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "Kacchi Bhai", "cue": ""}
+{"text": "chillox 250 taka", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "Chillox", "cue": ""}
+{"text": "চিলক্স babod 260 taka gelo", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "Chillox", "cue": ""}
+{"text": "spent 270 on madchef", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "Madchef", "cue": ""}
+{"text": "ম্যাডশেফ 280 টাকা খরচ", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "Madchef", "cue": ""}
+{"text": "mad chef 290 taka", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "Madchef", "cue": ""}
+{"text": "bfc babod 250 taka gelo", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "BFC", "cue": ""}
+{"text": "spent 260 on বিএফসি", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "BFC", "cue": ""}
+{"text": "best fried chicken 270 টাকা খরচ", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "BFC", "cue": ""}
+{"text": "cp five star 280 taka", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "CP Five Star", "cue": ""}
+{"text": "cp chicken babod 290 taka gelo", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "CP Five Star", "cue": ""}
+{"text": "spent 250 on cp five-star", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "CP Five Star", "cue": ""}
+{"text": "takeout 260 টাকা খরচ", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "Takeout", "cue": ""}
+{"text": "টেকআউট 270 taka", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "Takeout", "cue": ""}
+{"text": "take out burger babod 280 taka gelo", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "Takeout", "cue": ""}
+{"text": "spent 290 on snacks", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "snacks", "cue": ""}
+{"text": "snack 250 টাকা খরচ", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "snacks", "cue": ""}
+{"text": "হালকা খাবার 260 taka", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "snacks", "cue": ""}
+{"text": "chanachur babod 270 taka gelo", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "chanachur", "cue": ""}
+{"text": "spent 280 on bombay sweets chanachur", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "chanachur", "cue": ""}
+{"text": "pran chanachur 290 টাকা খরচ", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "chanachur", "cue": ""}
+{"text": "biscuit 250 taka", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "biscuit", "cue": ""}
+{"text": "biskut babod 260 taka gelo", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "biscuit", "cue": ""}
+{"text": "spent 270 on biscuits", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "biscuit", "cue": ""}
+{"text": "olympic biscuit 280 টাকা খরচ", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "Olympic biscuit", "cue": ""}
+{"text": "olympic energy plus 290 taka", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "Olympic biscuit", "cue": ""}
+{"text": "energy plus biscuit babod 250 taka gelo", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "Olympic biscuit", "cue": ""}
+{"text": "spent 260 on danish biscuit", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "Danish biscuit", "cue": ""}
+{"text": "ড্যানিশ বিস্কুট 270 টাকা খরচ", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "Danish biscuit", "cue": ""}
+{"text": "danish foods 280 taka", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "Danish biscuit", "cue": ""}
+{"text": "haque biscuit babod 290 taka gelo", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "Haque biscuit", "cue": ""}
+{"text": "spent 250 on হক বিস্কুট", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "Haque biscuit", "cue": ""}
+{"text": "nabisco 260 টাকা খরচ", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "Nabisco biscuit", "cue": ""}
+{"text": "ন্যাবিস্কো 270 taka", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "Nabisco biscuit", "cue": ""}
+{"text": "nabisco biscuit babod 280 taka gelo", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "Nabisco biscuit", "cue": ""}
+{"text": "spent 290 on pran potato crackers", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "Pran Potato Crackers", "cue": ""}
+{"text": "potato crackers 250 টাকা খরচ", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "Pran Potato Crackers", "cue": ""}
+{"text": "pran crackers 260 taka", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "Pran Potato Crackers", "cue": ""}
+{"text": "mr noodles babod 270 taka gelo", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "Mr Noodles", "cue": ""}
+{"text": "spent 280 on mr. noodles", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "Mr Noodles", "cue": ""}
+{"text": "mr noodle 290 টাকা খরচ", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "Mr Noodles", "cue": ""}
+{"text": "maggi 250 taka", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "Maggi", "cue": ""}
+{"text": "ম্যাগি babod 260 taka gelo", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "Maggi", "cue": ""}
+{"text": "spent 270 on maggi noodles", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "Maggi", "cue": ""}
+{"text": "cocola 280 টাকা খরচ", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "Cocola noodles", "cue": ""}
+{"text": "cocola noodles 290 taka", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "Cocola noodles", "cue": ""}
+{"text": "cocola biscuit babod 250 taka gelo", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "Cocola noodles", "cue": ""}
+{"text": "spent 260 on chips", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "chips", "cue": ""}
+{"text": "alu chips 270 টাকা খরচ", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "chips", "cue": ""}
+{"text": "potato chips 280 taka", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "chips", "cue": ""}
+{"text": "cake babod 290 taka gelo", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "cake", "cue": ""}
+{"text": "spent 250 on bun", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "cake", "cue": ""}
+{"text": "পাউরুটি 260 টাকা খরচ", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "cake", "cue": ""}
+{"text": "mishti 270 taka", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "mishti", "cue": ""}
+{"text": "চমচম babod 280 taka gelo", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "mishti", "cue": ""}
+{"text": "spent 290 on মিষ্টি দই", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "mishti", "cue": ""}
+{"text": "cha stall 250 টাকা খরচ", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "cha stall", "cue": ""}
+{"text": "cha khawa 260 taka", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "cha stall", "cue": ""}
+{"text": "কফি babod 270 taka gelo", "intent": "expense", "category_proposed": "dining", "category_current": "dining", "slice": "seen", "item": "cha stall", "cue": ""}
+{"text": "spent 330 on oshudh", "intent": "expense", "category_proposed": "health", "category_current": "health", "slice": "seen", "item": "oshudh", "cue": ""}
+{"text": "ঔষধ 340 টাকা খরচ", "intent": "expense", "category_proposed": "health", "category_current": "health", "slice": "seen", "item": "oshudh", "cue": ""}
+{"text": "farmacy 300 taka", "intent": "expense", "category_proposed": "health", "category_current": "health", "slice": "seen", "item": "oshudh", "cue": ""}
+{"text": "doctor babod 310 taka gelo", "intent": "expense", "category_proposed": "health", "category_current": "health", "slice": "seen", "item": "doctor", "cue": ""}
+{"text": "spent 320 on হাসপাতাল", "intent": "expense", "category_proposed": "health", "category_current": "health", "slice": "seen", "item": "doctor", "cue": ""}
+{"text": "ডায়াগনস্টিক 330 টাকা খরচ", "intent": "expense", "category_proposed": "health", "category_current": "health", "slice": "seen", "item": "doctor", "cue": ""}
+{"text": "blood test 340 taka", "intent": "expense", "category_proposed": "health", "category_current": "health", "slice": "seen", "item": "blood test", "cue": ""}
+{"text": "x-ray babod 300 taka gelo", "intent": "expense", "category_proposed": "health", "category_current": "health", "slice": "seen", "item": "blood test", "cue": ""}
+{"text": "spent 310 on আল্ট্রাসনোগ্রাম", "intent": "expense", "category_proposed": "health", "category_current": "health", "slice": "seen", "item": "blood test", "cue": ""}
+{"text": "napa 320 টাকা খরচ", "intent": "expense", "category_proposed": "health", "category_current": "health", "slice": "seen", "item": "Napa", "cue": ""}
+{"text": "নাপা এক্সট্রা 330 taka", "intent": "expense", "category_proposed": "health", "category_current": "health", "slice": "seen", "item": "Napa", "cue": ""}
+{"text": "প্যারাসিটামল babod 340 taka gelo", "intent": "expense", "category_proposed": "health", "category_current": "health", "slice": "seen", "item": "Napa", "cue": ""}
+{"text": "spent 300 on ace tablet", "intent": "expense", "category_proposed": "health", "category_current": "health", "slice": "seen", "item": "Ace", "cue": ""}
+{"text": "ace plus 310 টাকা খরচ", "intent": "expense", "category_proposed": "health", "category_current": "health", "slice": "seen", "item": "Ace", "cue": ""}
+{"text": "ace paracetamol 320 taka", "intent": "expense", "category_proposed": "health", "category_current": "health", "slice": "seen", "item": "Ace", "cue": ""}
+{"text": "seclo babod 330 taka gelo", "intent": "expense", "category_proposed": "health", "category_current": "health", "slice": "seen", "item": "Seclo", "cue": ""}
+{"text": "spent 340 on omeprazole", "intent": "expense", "category_proposed": "health", "category_current": "health", "slice": "seen", "item": "Seclo", "cue": ""}
+{"text": "ওমিপ্রাজল 300 টাকা খরচ", "intent": "expense", "category_proposed": "health", "category_current": "health", "slice": "seen", "item": "Seclo", "cue": ""}
+{"text": "fexo 310 taka", "intent": "expense", "category_proposed": "health", "category_current": "health", "slice": "seen", "item": "Fexo", "cue": ""}
+{"text": "ফেক্সো babod 320 taka gelo", "intent": "expense", "category_proposed": "health", "category_current": "health", "slice": "seen", "item": "Fexo", "cue": ""}
+{"text": "spent 330 on fexofenadine", "intent": "expense", "category_proposed": "health", "category_current": "health", "slice": "seen", "item": "Fexo", "cue": ""}
+{"text": "alatrol 340 টাকা খরচ", "intent": "expense", "category_proposed": "health", "category_current": "health", "slice": "seen", "item": "Alatrol", "cue": ""}
+{"text": "cetirizine 300 taka", "intent": "expense", "category_proposed": "health", "category_current": "health", "slice": "seen", "item": "Alatrol", "cue": ""}
+{"text": "সেটিরিজিন babod 310 taka gelo", "intent": "expense", "category_proposed": "health", "category_current": "health", "slice": "seen", "item": "Alatrol", "cue": ""}
+{"text": "spent 320 on histacin", "intent": "expense", "category_proposed": "health", "category_current": "health", "slice": "seen", "item": "Histacin", "cue": ""}
+{"text": "হিস্টাসিন 330 টাকা খরচ", "intent": "expense", "category_proposed": "health", "category_current": "health", "slice": "seen", "item": "Histacin", "cue": ""}
+{"text": "orsaline 340 taka", "intent": "expense", "category_proposed": "health", "category_current": "health", "slice": "seen", "item": "Orsaline", "cue": ""}
+{"text": "স্যালাইন babod 300 taka gelo", "intent": "expense", "category_proposed": "health", "category_current": "health", "slice": "seen", "item": "Orsaline", "cue": ""}
+{"text": "spent 310 on khabar saline", "intent": "expense", "category_proposed": "health", "category_current": "health", "slice": "seen", "item": "Orsaline", "cue": ""}
+{"text": "antacid 320 টাকা খরচ", "intent": "expense", "category_proposed": "health", "category_current": "health", "slice": "seen", "item": "Antacid", "cue": ""}
+{"text": "antacid plus 330 taka", "intent": "expense", "category_proposed": "health", "category_current": "health", "slice": "seen", "item": "Antacid", "cue": ""}
+{"text": "গ্যাস্ট্রিকের ওষুধ babod 340 taka gelo", "intent": "expense", "category_proposed": "health", "category_current": "health", "slice": "seen", "item": "Antacid", "cue": ""}
+{"text": "spent 300 on savlon", "intent": "expense", "category_proposed": "health", "category_current": "health", "slice": "seen", "item": "Savlon", "cue": ""}
+{"text": "viodin 310 টাকা খরচ", "intent": "expense", "category_proposed": "health", "category_current": "health", "slice": "seen", "item": "Savlon", "cue": ""}
+{"text": "হেক্সিসল 320 taka", "intent": "expense", "category_proposed": "health", "category_current": "health", "slice": "seen", "item": "Savlon", "cue": ""}
+{"text": "bandage babod 330 taka gelo", "intent": "expense", "category_proposed": "health", "category_current": "health", "slice": "seen", "item": "Bandage", "cue": ""}
+{"text": "spent 340 on ব্যান্ড এইড", "intent": "expense", "category_proposed": "health", "category_current": "health", "slice": "seen", "item": "Bandage", "cue": ""}
+{"text": "cotton 300 টাকা খরচ", "intent": "expense", "category_proposed": "health", "category_current": "health", "slice": "seen", "item": "Bandage", "cue": ""}
+{"text": "square pharma 310 taka", "intent": "expense", "category_proposed": "health", "category_current": "health", "slice": "seen", "item": "Square Pharma", "cue": ""}
+{"text": "স্কয়ার ফার্মা babod 320 taka gelo", "intent": "expense", "category_proposed": "health", "category_current": "health", "slice": "seen", "item": "Square Pharma", "cue": ""}
+{"text": "spent 330 on square pharmaceuticals", "intent": "expense", "category_proposed": "health", "category_current": "health", "slice": "seen", "item": "Square Pharma", "cue": ""}
+{"text": "beximco pharma 340 টাকা খরচ", "intent": "expense", "category_proposed": "health", "category_current": "health", "slice": "seen", "item": "Beximco Pharma", "cue": ""}
+{"text": "বেক্সিমকো ফার্মা 300 taka", "intent": "expense", "category_proposed": "health", "category_current": "health", "slice": "seen", "item": "Beximco Pharma", "cue": ""}
+{"text": "beximco pharmaceuticals babod 310 taka gelo", "intent": "expense", "category_proposed": "health", "category_current": "health", "slice": "seen", "item": "Beximco Pharma", "cue": ""}
+{"text": "spent 320 on incepta", "intent": "expense", "category_proposed": "health", "category_current": "health", "slice": "seen", "item": "Incepta", "cue": ""}
+{"text": "ইনসেপ্টা 330 টাকা খরচ", "intent": "expense", "category_proposed": "health", "category_current": "health", "slice": "seen", "item": "Incepta", "cue": ""}
+{"text": "incepta pharma 340 taka", "intent": "expense", "category_proposed": "health", "category_current": "health", "slice": "seen", "item": "Incepta", "cue": ""}
+{"text": "renata babod 300 taka gelo", "intent": "expense", "category_proposed": "health", "category_current": "health", "slice": "seen", "item": "Renata", "cue": ""}
+{"text": "spent 310 on রেনাটা", "intent": "expense", "category_proposed": "health", "category_current": "health", "slice": "seen", "item": "Renata", "cue": ""}
+{"text": "renata pharma 320 টাকা খরচ", "intent": "expense", "category_proposed": "health", "category_current": "health", "slice": "seen", "item": "Renata", "cue": ""}
+{"text": "lazz pharma 330 taka", "intent": "expense", "category_proposed": "health", "category_current": "health", "slice": "seen", "item": "Lazz Pharma", "cue": ""}
+{"text": "লাজ ফার্মা babod 340 taka gelo", "intent": "expense", "category_proposed": "health", "category_current": "health", "slice": "seen", "item": "Lazz Pharma", "cue": ""}
+{"text": "spent 300 on laz pharma", "intent": "expense", "category_proposed": "health", "category_current": "health", "slice": "seen", "item": "Lazz Pharma", "cue": ""}
+{"text": "model pharmacy 310 টাকা খরচ", "intent": "expense", "category_proposed": "health", "category_current": "health", "slice": "seen", "item": "Model Pharmacy", "cue": ""}
+{"text": "মডেল ফার্মেসি 320 taka", "intent": "expense", "category_proposed": "health", "category_current": "health", "slice": "seen", "item": "Model Pharmacy", "cue": ""}
+{"text": "dental babod 330 taka gelo", "intent": "expense", "category_proposed": "health", "category_current": "health", "slice": "seen", "item": "dental", "cue": ""}
+{"text": "spent 340 on দাঁতের চিকিৎসা", "intent": "expense", "category_proposed": "health", "category_current": "health", "slice": "seen", "item": "dental", "cue": ""}
+{"text": "চোখের ডাক্তার 300 টাকা খরচ", "intent": "expense", "category_proposed": "health", "category_current": "health", "slice": "seen", "item": "dental", "cue": ""}
+{"text": "rickshaw 130 taka", "intent": "expense", "category_proposed": "transport", "category_current": "transport", "slice": "seen", "item": "rickshaw", "cue": ""}
+{"text": "riksha babod 140 taka gelo", "intent": "expense", "category_proposed": "transport", "category_current": "transport", "slice": "seen", "item": "rickshaw", "cue": ""}
+{"text": "spent 150 on van rickshaw", "intent": "expense", "category_proposed": "transport", "category_current": "transport", "slice": "seen", "item": "rickshaw", "cue": ""}
+{"text": "cng 160 টাকা খরচ", "intent": "expense", "category_proposed": "transport", "category_current": "transport", "slice": "seen", "item": "CNG", "cue": ""}
+{"text": "অটোরিকশা 120 taka", "intent": "expense", "category_proposed": "transport", "category_current": "transport", "slice": "seen", "item": "CNG", "cue": ""}
+{"text": "মিশুক babod 130 taka gelo", "intent": "expense", "category_proposed": "transport", "category_current": "transport", "slice": "seen", "item": "CNG", "cue": ""}
+{"text": "spent 140 on bus fare", "intent": "expense", "category_proposed": "transport", "category_current": "transport", "slice": "seen", "item": "bus fare", "cue": ""}
+{"text": "bus ticket 150 টাকা খরচ", "intent": "expense", "category_proposed": "transport", "category_current": "transport", "slice": "seen", "item": "bus fare", "cue": ""}
+{"text": "bus er ticket 160 taka", "intent": "expense", "category_proposed": "transport", "category_current": "transport", "slice": "seen", "item": "bus fare", "cue": ""}
+{"text": "pathao babod 120 taka gelo", "intent": "expense", "category_proposed": "transport", "category_current": "transport", "slice": "seen", "item": "Pathao", "cue": ""}
+{"text": "spent 130 on pathao ride", "intent": "expense", "category_proposed": "transport", "category_current": "transport", "slice": "seen", "item": "Pathao", "cue": ""}
+{"text": "pathao bike 140 টাকা খরচ", "intent": "expense", "category_proposed": "transport", "category_current": "transport", "slice": "seen", "item": "Pathao", "cue": ""}
+{"text": "uber 150 taka", "intent": "expense", "category_proposed": "transport", "category_current": "transport", "slice": "seen", "item": "Uber", "cue": ""}
+{"text": "উবার babod 160 taka gelo", "intent": "expense", "category_proposed": "transport", "category_current": "transport", "slice": "seen", "item": "Uber", "cue": ""}
+{"text": "spent 120 on uber ride", "intent": "expense", "category_proposed": "transport", "category_current": "transport", "slice": "seen", "item": "Uber", "cue": ""}
+{"text": "indrive 130 টাকা খরচ", "intent": "expense", "category_proposed": "transport", "category_current": "transport", "slice": "seen", "item": "inDrive", "cue": ""}
+{"text": "ইনড্রাইভ 140 taka", "intent": "expense", "category_proposed": "transport", "category_current": "transport", "slice": "seen", "item": "inDrive", "cue": ""}
+{"text": "in drive babod 150 taka gelo", "intent": "expense", "category_proposed": "transport", "category_current": "transport", "slice": "seen", "item": "inDrive", "cue": ""}
+{"text": "spent 160 on obhai", "intent": "expense", "category_proposed": "transport", "category_current": "transport", "slice": "seen", "item": "Obhai", "cue": ""}
+{"text": "ওভাই 120 টাকা খরচ", "intent": "expense", "category_proposed": "transport", "category_current": "transport", "slice": "seen", "item": "Obhai", "cue": ""}
+{"text": "o bhai ride 130 taka", "intent": "expense", "category_proposed": "transport", "category_current": "transport", "slice": "seen", "item": "Obhai", "cue": ""}
+{"text": "metro rail babod 140 taka gelo", "intent": "expense", "category_proposed": "transport", "category_current": "transport", "slice": "seen", "item": "metro rail", "cue": ""}
+{"text": "spent 150 on মেট্রো", "intent": "expense", "category_proposed": "transport", "category_current": "transport", "slice": "seen", "item": "metro rail", "cue": ""}
+{"text": "র‍্যাপিড পাস 160 টাকা খরচ", "intent": "expense", "category_proposed": "transport", "category_current": "transport", "slice": "seen", "item": "metro rail", "cue": ""}
+{"text": "train ticket 120 taka", "intent": "expense", "category_proposed": "transport", "category_current": "transport", "slice": "seen", "item": "train ticket", "cue": ""}
+{"text": "rail ticket babod 130 taka gelo", "intent": "expense", "category_proposed": "transport", "category_current": "transport", "slice": "seen", "item": "train ticket", "cue": ""}
+{"text": "spent 140 on বাংলাদেশ রেলওয়ে", "intent": "expense", "category_proposed": "transport", "category_current": "transport", "slice": "seen", "item": "train ticket", "cue": ""}
+{"text": "launch fare 150 টাকা খরচ", "intent": "expense", "category_proposed": "transport", "category_current": "transport", "slice": "seen", "item": "launch", "cue": ""}
+{"text": "nouka vara 160 taka", "intent": "expense", "category_proposed": "transport", "category_current": "transport", "slice": "seen", "item": "launch", "cue": ""}
+{"text": "ফেরি babod 120 taka gelo", "intent": "expense", "category_proposed": "transport", "category_current": "transport", "slice": "seen", "item": "launch", "cue": ""}
+{"text": "spent 130 on hanif paribahan", "intent": "expense", "category_proposed": "transport", "category_current": "transport", "slice": "seen", "item": "Hanif Paribahan", "cue": ""}
+{"text": "হানিফ পরিবহন 140 টাকা খরচ", "intent": "expense", "category_proposed": "transport", "category_current": "transport", "slice": "seen", "item": "Hanif Paribahan", "cue": ""}
+{"text": "hanif bus 150 taka", "intent": "expense", "category_proposed": "transport", "category_current": "transport", "slice": "seen", "item": "Hanif Paribahan", "cue": ""}
+{"text": "shyamoli paribahan babod 160 taka gelo", "intent": "expense", "category_proposed": "transport", "category_current": "transport", "slice": "seen", "item": "Shyamoli Paribahan", "cue": ""}
+{"text": "spent 120 on shyamoli bus", "intent": "expense", "category_proposed": "transport", "category_current": "transport", "slice": "seen", "item": "Shyamoli Paribahan", "cue": ""}
+{"text": "shyamoli nr 130 টাকা খরচ", "intent": "expense", "category_proposed": "transport", "category_current": "transport", "slice": "seen", "item": "Shyamoli Paribahan", "cue": ""}
+{"text": "green line paribahan 140 taka", "intent": "expense", "category_proposed": "transport", "category_current": "transport", "slice": "seen", "item": "Green Line", "cue": ""}
+{"text": "গ্রীন লাইন babod 150 taka gelo", "intent": "expense", "category_proposed": "transport", "category_current": "transport", "slice": "seen", "item": "Green Line", "cue": ""}
+{"text": "spent 160 on greenline bus", "intent": "expense", "category_proposed": "transport", "category_current": "transport", "slice": "seen", "item": "Green Line", "cue": ""}
+{"text": "shohagh paribahan 120 টাকা খরচ", "intent": "expense", "category_proposed": "transport", "category_current": "transport", "slice": "seen", "item": "Shohagh Paribahan", "cue": ""}
+{"text": "সোহাগ পরিবহন 130 taka", "intent": "expense", "category_proposed": "transport", "category_current": "transport", "slice": "seen", "item": "Shohagh Paribahan", "cue": ""}
+{"text": "sohag bus babod 140 taka gelo", "intent": "expense", "category_proposed": "transport", "category_current": "transport", "slice": "seen", "item": "Shohagh Paribahan", "cue": ""}
+{"text": "spent 150 on paribahan", "intent": "expense", "category_proposed": "transport", "category_current": "transport", "slice": "seen", "item": "paribahan", "cue": ""}
+{"text": "পরিবহন 160 টাকা খরচ", "intent": "expense", "category_proposed": "transport", "category_current": "transport", "slice": "seen", "item": "paribahan", "cue": ""}
+{"text": "ena transport 120 taka", "intent": "expense", "category_proposed": "transport", "category_current": "transport", "slice": "seen", "item": "ENA Transport", "cue": ""}
+{"text": "এনা পরিবহন babod 130 taka gelo", "intent": "expense", "category_proposed": "transport", "category_current": "transport", "slice": "seen", "item": "ENA Transport", "cue": ""}
+{"text": "spent 140 on ena bus", "intent": "expense", "category_proposed": "transport", "category_current": "transport", "slice": "seen", "item": "ENA Transport", "cue": ""}
+{"text": "fuel 150 টাকা খরচ", "intent": "expense", "category_proposed": "transport", "category_current": "transport", "slice": "seen", "item": "fuel", "cue": ""}
+{"text": "octane 160 taka", "intent": "expense", "category_proposed": "transport", "category_current": "transport", "slice": "seen", "item": "fuel", "cue": ""}
+{"text": "গ্যাস রিফিল babod 120 taka gelo", "intent": "expense", "category_proposed": "transport", "category_current": "transport", "slice": "seen", "item": "fuel", "cue": ""}
+{"text": "spent 130 on padma oil", "intent": "expense", "category_proposed": "transport", "category_current": "transport", "slice": "seen", "item": "Padma Oil", "cue": ""}
+{"text": "যমুনা অয়েল 140 টাকা খরচ", "intent": "expense", "category_proposed": "transport", "category_current": "transport", "slice": "seen", "item": "Padma Oil", "cue": ""}
+{"text": "মেঘনা পেট্রোলিয়াম 150 taka", "intent": "expense", "category_proposed": "transport", "category_current": "transport", "slice": "seen", "item": "Padma Oil", "cue": ""}
+{"text": "biman ticket babod 160 taka gelo", "intent": "expense", "category_proposed": "transport", "category_current": "transport", "slice": "seen", "item": "biman ticket", "cue": ""}
+{"text": "spent 120 on flight ticket", "intent": "expense", "category_proposed": "transport", "category_current": "transport", "slice": "seen", "item": "biman ticket", "cue": ""}
+{"text": "বিমান বাংলাদেশ 130 টাকা খরচ", "intent": "expense", "category_proposed": "transport", "category_current": "transport", "slice": "seen", "item": "biman ticket", "cue": ""}
+{"text": "parking 140 taka", "intent": "expense", "category_proposed": "transport", "category_current": "transport", "slice": "seen", "item": "parking", "cue": ""}
+{"text": "টোল babod 150 taka gelo", "intent": "expense", "category_proposed": "transport", "category_current": "transport", "slice": "seen", "item": "parking", "cue": ""}
+{"text": "spent 160 on car rent", "intent": "expense", "category_proposed": "transport", "category_current": "transport", "slice": "seen", "item": "parking", "cue": ""}
+{"text": "electricity bill 800 টাকা খরচ", "intent": "expense", "category_proposed": "bills", "category_current": "bills", "slice": "seen", "item": "electricity bill", "cue": ""}
+{"text": "bidyut bill 810 taka", "intent": "expense", "category_proposed": "bills", "category_current": "bills", "slice": "seen", "item": "electricity bill", "cue": ""}
+{"text": "কারেন্ট বিল babod 820 taka gelo", "intent": "expense", "category_proposed": "bills", "category_current": "bills", "slice": "seen", "item": "electricity bill", "cue": ""}
+{"text": "spent 830 on desco", "intent": "expense", "category_proposed": "bills", "category_current": "bills", "slice": "seen", "item": "DESCO", "cue": ""}
+{"text": "ডেসকো 840 টাকা খরচ", "intent": "expense", "category_proposed": "bills", "category_current": "bills", "slice": "seen", "item": "DESCO", "cue": ""}
+{"text": "desco bill 800 taka", "intent": "expense", "category_proposed": "bills", "category_current": "bills", "slice": "seen", "item": "DESCO", "cue": ""}
+{"text": "dpdc babod 810 taka gelo", "intent": "expense", "category_proposed": "bills", "category_current": "bills", "slice": "seen", "item": "DPDC", "cue": ""}
+{"text": "spent 820 on ডিপিডিসি", "intent": "expense", "category_proposed": "bills", "category_current": "bills", "slice": "seen", "item": "DPDC", "cue": ""}
+{"text": "dpdc bill 830 টাকা খরচ", "intent": "expense", "category_proposed": "bills", "category_current": "bills", "slice": "seen", "item": "DPDC", "cue": ""}
+{"text": "nesco 840 taka", "intent": "expense", "category_proposed": "bills", "category_current": "bills", "slice": "seen", "item": "NESCO", "cue": ""}
+{"text": "নেসকো babod 800 taka gelo", "intent": "expense", "category_proposed": "bills", "category_current": "bills", "slice": "seen", "item": "NESCO", "cue": ""}
+{"text": "spent 810 on nesco bill", "intent": "expense", "category_proposed": "bills", "category_current": "bills", "slice": "seen", "item": "NESCO", "cue": ""}
+{"text": "wasa 820 টাকা খরচ", "intent": "expense", "category_proposed": "bills", "category_current": "bills", "slice": "seen", "item": "WASA", "cue": ""}
+{"text": "panir bill 830 taka", "intent": "expense", "category_proposed": "bills", "category_current": "bills", "slice": "seen", "item": "WASA", "cue": ""}
+{"text": "water bill babod 840 taka gelo", "intent": "expense", "category_proposed": "bills", "category_current": "bills", "slice": "seen", "item": "WASA", "cue": ""}
+{"text": "spent 800 on gas bill", "intent": "expense", "category_proposed": "bills", "category_current": "bills", "slice": "seen", "item": "gas bill", "cue": ""}
+{"text": "তিতাস গ্যাস 810 টাকা খরচ", "intent": "expense", "category_proposed": "bills", "category_current": "bills", "slice": "seen", "item": "gas bill", "cue": ""}
+{"text": "বাখরাবাদ গ্যাস 820 taka", "intent": "expense", "category_proposed": "bills", "category_current": "bills", "slice": "seen", "item": "gas bill", "cue": ""}
+{"text": "internet bill babod 830 taka gelo", "intent": "expense", "category_proposed": "bills", "category_current": "bills", "slice": "seen", "item": "internet bill", "cue": ""}
+{"text": "spent 840 on ওয়াইফাই বিল", "intent": "expense", "category_proposed": "bills", "category_current": "bills", "slice": "seen", "item": "internet bill", "cue": ""}
+{"text": "ব্রডব্যান্ড বিল 800 টাকা খরচ", "intent": "expense", "category_proposed": "bills", "category_current": "bills", "slice": "seen", "item": "internet bill", "cue": ""}
+{"text": "carnival internet 810 taka", "intent": "expense", "category_proposed": "bills", "category_current": "bills", "slice": "seen", "item": "Carnival Internet", "cue": ""}
+{"text": "কার্নিভাল ইন্টারনেট babod 820 taka gelo", "intent": "expense", "category_proposed": "bills", "category_current": "bills", "slice": "seen", "item": "Carnival Internet", "cue": ""}
+{"text": "spent 830 on carnival wifi", "intent": "expense", "category_proposed": "bills", "category_current": "bills", "slice": "seen", "item": "Carnival Internet", "cue": ""}
+{"text": "amber it 840 টাকা খরচ", "intent": "expense", "category_proposed": "bills", "category_current": "bills", "slice": "seen", "item": "Amber IT", "cue": ""}
+{"text": "অ্যাম্বার আইটি 800 taka", "intent": "expense", "category_proposed": "bills", "category_current": "bills", "slice": "seen", "item": "Amber IT", "cue": ""}
+{"text": "amber internet babod 810 taka gelo", "intent": "expense", "category_proposed": "bills", "category_current": "bills", "slice": "seen", "item": "Amber IT", "cue": ""}
+{"text": "spent 820 on mobile recharge", "intent": "expense", "category_proposed": "bills", "category_current": "bills", "slice": "seen", "item": "mobile recharge", "cue": ""}
+{"text": "রিচার্জ 830 টাকা খরচ", "intent": "expense", "category_proposed": "bills", "category_current": "bills", "slice": "seen", "item": "mobile recharge", "cue": ""}
+{"text": "balance recharge 840 taka", "intent": "expense", "category_proposed": "bills", "category_current": "bills", "slice": "seen", "item": "mobile recharge", "cue": ""}
+{"text": "grameenphone babod 800 taka gelo", "intent": "expense", "category_proposed": "bills", "category_current": "bills", "slice": "seen", "item": "Grameenphone", "cue": ""}
+{"text": "spent 810 on gp recharge", "intent": "expense", "category_proposed": "bills", "category_current": "bills", "slice": "seen", "item": "Grameenphone", "cue": ""}
+{"text": "gp bill 820 টাকা খরচ", "intent": "expense", "category_proposed": "bills", "category_current": "bills", "slice": "seen", "item": "Grameenphone", "cue": ""}
+{"text": "banglalink 830 taka", "intent": "expense", "category_proposed": "bills", "category_current": "bills", "slice": "seen", "item": "Banglalink", "cue": ""}
+{"text": "বাংলালিংক babod 840 taka gelo", "intent": "expense", "category_proposed": "bills", "category_current": "bills", "slice": "seen", "item": "Banglalink", "cue": ""}
+{"text": "spent 800 on bangla link recharge", "intent": "expense", "category_proposed": "bills", "category_current": "bills", "slice": "seen", "item": "Banglalink", "cue": ""}
+{"text": "robi 810 টাকা খরচ", "intent": "expense", "category_proposed": "bills", "category_current": "bills", "slice": "seen", "item": "Robi", "cue": ""}
+{"text": "robi recharge 820 taka", "intent": "expense", "category_proposed": "bills", "category_current": "bills", "slice": "seen", "item": "Robi", "cue": ""}
+{"text": "এয়ারটেল রিচার্জ babod 830 taka gelo", "intent": "expense", "category_proposed": "bills", "category_current": "bills", "slice": "seen", "item": "Robi", "cue": ""}
+{"text": "spent 840 on teletalk", "intent": "expense", "category_proposed": "bills", "category_current": "bills", "slice": "seen", "item": "Teletalk", "cue": ""}
+{"text": "টেলিটক 800 টাকা খরচ", "intent": "expense", "category_proposed": "bills", "category_current": "bills", "slice": "seen", "item": "Teletalk", "cue": ""}
+{"text": "teletalk recharge 810 taka", "intent": "expense", "category_proposed": "bills", "category_current": "bills", "slice": "seen", "item": "Teletalk", "cue": ""}
+{"text": "bkash charge babod 820 taka gelo", "intent": "expense", "category_proposed": "bills", "category_current": "bills", "slice": "seen", "item": "bKash charge", "cue": ""}
+{"text": "spent 830 on ক্যাশ আউট চার্জ", "intent": "expense", "category_proposed": "bills", "category_current": "bills", "slice": "seen", "item": "bKash charge", "cue": ""}
+{"text": "নগদ চার্জ 840 টাকা খরচ", "intent": "expense", "category_proposed": "bills", "category_current": "bills", "slice": "seen", "item": "bKash charge", "cue": ""}
+{"text": "shirt 1200 taka", "intent": "expense", "category_proposed": "shopping", "category_current": "shopping", "slice": "seen", "item": "shirt", "cue": ""}
+{"text": "poshak babod 1210 taka gelo", "intent": "expense", "category_proposed": "shopping", "category_current": "shopping", "slice": "seen", "item": "shirt", "cue": ""}
+{"text": "spent 1220 on থ্রি পিস", "intent": "expense", "category_proposed": "shopping", "category_current": "shopping", "slice": "seen", "item": "shirt", "cue": ""}
+{"text": "juta 1230 টাকা খরচ", "intent": "expense", "category_proposed": "shopping", "category_current": "shopping", "slice": "seen", "item": "juta", "cue": ""}
+{"text": "sandal 1240 taka", "intent": "expense", "category_proposed": "shopping", "category_current": "shopping", "slice": "seen", "item": "juta", "cue": ""}
+{"text": "চপ্পল babod 1200 taka gelo", "intent": "expense", "category_proposed": "shopping", "category_current": "shopping", "slice": "seen", "item": "juta", "cue": ""}
+{"text": "spent 1210 on bag", "intent": "expense", "category_proposed": "shopping", "category_current": "shopping", "slice": "seen", "item": "bag", "cue": ""}
+{"text": "watch 1220 টাকা খরচ", "intent": "expense", "category_proposed": "shopping", "category_current": "shopping", "slice": "seen", "item": "bag", "cue": ""}
+{"text": "কসমেটিকস 1230 taka", "intent": "expense", "category_proposed": "shopping", "category_current": "shopping", "slice": "seen", "item": "bag", "cue": ""}
+{"text": "aarong babod 1240 taka gelo", "intent": "expense", "category_proposed": "shopping", "category_current": "shopping", "slice": "seen", "item": "Aarong", "cue": ""}
+{"text": "spent 1200 on aarong panjabi", "intent": "expense", "category_proposed": "shopping", "category_current": "shopping", "slice": "seen", "item": "Aarong", "cue": ""}
+{"text": "aarong shari 1210 টাকা খরচ", "intent": "expense", "category_proposed": "shopping", "category_current": "shopping", "slice": "seen", "item": "Aarong", "cue": ""}
+{"text": "yellow fashion 1220 taka", "intent": "expense", "category_proposed": "shopping", "category_current": "shopping", "slice": "seen", "item": "Yellow", "cue": ""}
+{"text": "ইয়েলো babod 1230 taka gelo", "intent": "expense", "category_proposed": "shopping", "category_current": "shopping", "slice": "seen", "item": "Yellow", "cue": ""}
+{"text": "spent 1240 on yellow shirt", "intent": "expense", "category_proposed": "shopping", "category_current": "shopping", "slice": "seen", "item": "Yellow", "cue": ""}
+{"text": "ecstasy 1200 টাকা খরচ", "intent": "expense", "category_proposed": "shopping", "category_current": "shopping", "slice": "seen", "item": "Ecstasy", "cue": ""}
+{"text": "এক্সট্যাসি 1210 taka", "intent": "expense", "category_proposed": "shopping", "category_current": "shopping", "slice": "seen", "item": "Ecstasy", "cue": ""}
+{"text": "infinity mega mall babod 1220 taka gelo", "intent": "expense", "category_proposed": "shopping", "category_current": "shopping", "slice": "seen", "item": "Infinity", "cue": ""}
+{"text": "spent 1230 on ইনফিনিটি", "intent": "expense", "category_proposed": "shopping", "category_current": "shopping", "slice": "seen", "item": "Infinity", "cue": ""}
+{"text": "infinity shirt 1240 টাকা খরচ", "intent": "expense", "category_proposed": "shopping", "category_current": "shopping", "slice": "seen", "item": "Infinity", "cue": ""}
+{"text": "sailor 1200 taka", "intent": "expense", "category_proposed": "shopping", "category_current": "shopping", "slice": "seen", "item": "Sailor", "cue": ""}
+{"text": "সেইলর babod 1210 taka gelo", "intent": "expense", "category_proposed": "shopping", "category_current": "shopping", "slice": "seen", "item": "Sailor", "cue": ""}
+{"text": "spent 1220 on sailor fashion", "intent": "expense", "category_proposed": "shopping", "category_current": "shopping", "slice": "seen", "item": "Sailor", "cue": ""}
+{"text": "gentle park 1230 টাকা খরচ", "intent": "expense", "category_proposed": "shopping", "category_current": "shopping", "slice": "seen", "item": "Gentle Park", "cue": ""}
+{"text": "জেন্টল পার্ক 1240 taka", "intent": "expense", "category_proposed": "shopping", "category_current": "shopping", "slice": "seen", "item": "Gentle Park", "cue": ""}
+{"text": "cats eye babod 1200 taka gelo", "intent": "expense", "category_proposed": "shopping", "category_current": "shopping", "slice": "seen", "item": "Cats Eye", "cue": ""}
+{"text": "spent 1210 on ক্যাটস আই", "intent": "expense", "category_proposed": "shopping", "category_current": "shopping", "slice": "seen", "item": "Cats Eye", "cue": ""}
+{"text": "catseye 1220 টাকা খরচ", "intent": "expense", "category_proposed": "shopping", "category_current": "shopping", "slice": "seen", "item": "Cats Eye", "cue": ""}
+{"text": "bata 1230 taka", "intent": "expense", "category_proposed": "shopping", "category_current": "shopping", "slice": "seen", "item": "Bata", "cue": ""}
+{"text": "bata juta babod 1240 taka gelo", "intent": "expense", "category_proposed": "shopping", "category_current": "shopping", "slice": "seen", "item": "Bata", "cue": ""}
+{"text": "spent 1200 on bata shoes", "intent": "expense", "category_proposed": "shopping", "category_current": "shopping", "slice": "seen", "item": "Bata", "cue": ""}
+{"text": "apex 1210 টাকা খরচ", "intent": "expense", "category_proposed": "shopping", "category_current": "shopping", "slice": "seen", "item": "Apex", "cue": ""}
+{"text": "apex juta 1220 taka", "intent": "expense", "category_proposed": "shopping", "category_current": "shopping", "slice": "seen", "item": "Apex", "cue": ""}
+{"text": "apex shoes babod 1230 taka gelo", "intent": "expense", "category_proposed": "shopping", "category_current": "shopping", "slice": "seen", "item": "Apex", "cue": ""}
+{"text": "spent 1240 on bay emporium", "intent": "expense", "category_proposed": "shopping", "category_current": "shopping", "slice": "seen", "item": "Bay", "cue": ""}
+{"text": "বে এম্পোরিয়াম 1200 টাকা খরচ", "intent": "expense", "category_proposed": "shopping", "category_current": "shopping", "slice": "seen", "item": "Bay", "cue": ""}
+{"text": "bay juta 1210 taka", "intent": "expense", "category_proposed": "shopping", "category_current": "shopping", "slice": "seen", "item": "Bay", "cue": ""}
+{"text": "daraz babod 1220 taka gelo", "intent": "expense", "category_proposed": "shopping", "category_current": "shopping", "slice": "seen", "item": "Daraz", "cue": ""}
+{"text": "spent 1230 on দারাজ", "intent": "expense", "category_proposed": "shopping", "category_current": "shopping", "slice": "seen", "item": "Daraz", "cue": ""}
+{"text": "daraz order 1240 টাকা খরচ", "intent": "expense", "category_proposed": "shopping", "category_current": "shopping", "slice": "seen", "item": "Daraz", "cue": ""}
+{"text": "pickaboo 1200 taka", "intent": "expense", "category_proposed": "shopping", "category_current": "shopping", "slice": "seen", "item": "Pickaboo", "cue": ""}
+{"text": "পিকাবু babod 1210 taka gelo", "intent": "expense", "category_proposed": "shopping", "category_current": "shopping", "slice": "seen", "item": "Pickaboo", "cue": ""}
+{"text": "spent 1220 on star tech", "intent": "expense", "category_proposed": "shopping", "category_current": "shopping", "slice": "seen", "item": "Star Tech", "cue": ""}
+{"text": "স্টার টেক 1230 টাকা খরচ", "intent": "expense", "category_proposed": "shopping", "category_current": "shopping", "slice": "seen", "item": "Star Tech", "cue": ""}
+{"text": "startech 1240 taka", "intent": "expense", "category_proposed": "shopping", "category_current": "shopping", "slice": "seen", "item": "Star Tech", "cue": ""}
+{"text": "ryans computers babod 1200 taka gelo", "intent": "expense", "category_proposed": "shopping", "category_current": "shopping", "slice": "seen", "item": "Ryans", "cue": ""}
+{"text": "spent 1210 on রায়ান্স", "intent": "expense", "category_proposed": "shopping", "category_current": "shopping", "slice": "seen", "item": "Ryans", "cue": ""}
+{"text": "ryans computer 1220 টাকা খরচ", "intent": "expense", "category_proposed": "shopping", "category_current": "shopping", "slice": "seen", "item": "Ryans", "cue": ""}
+{"text": "mobile phone 1230 taka", "intent": "expense", "category_proposed": "shopping", "category_current": "shopping", "slice": "seen", "item": "mobile phone", "cue": ""}
+{"text": "হেডফোন babod 1240 taka gelo", "intent": "expense", "category_proposed": "shopping", "category_current": "shopping", "slice": "seen", "item": "mobile phone", "cue": ""}
+{"text": "spent 1200 on ইয়ারফোন", "intent": "expense", "category_proposed": "shopping", "category_current": "shopping", "slice": "seen", "item": "mobile phone", "cue": ""}
+{"text": "new market 1210 টাকা খরচ", "intent": "expense", "category_proposed": "shopping", "category_current": "shopping", "slice": "seen", "item": "New Market", "cue": ""}
+{"text": "বসুন্ধরা সিটি 1220 taka", "intent": "expense", "category_proposed": "shopping", "category_current": "shopping", "slice": "seen", "item": "New Market", "cue": ""}
+{"text": "যমুনা ফিউচার পার্ক babod 1230 taka gelo", "intent": "expense", "category_proposed": "shopping", "category_current": "shopping", "slice": "seen", "item": "New Market", "cue": ""}
+{"text": "spent 2040 on tuition fee", "intent": "expense", "category_proposed": "education", "category_current": "education", "slice": "seen", "item": "tuition fee", "cue": ""}
+{"text": "কলেজ ফি 2000 টাকা খরচ", "intent": "expense", "category_proposed": "education", "category_current": "education", "slice": "seen", "item": "tuition fee", "cue": ""}
+{"text": "কোর্স ফি 2010 taka", "intent": "expense", "category_proposed": "education", "category_current": "education", "slice": "seen", "item": "tuition fee", "cue": ""}
+{"text": "boi babod 2020 taka gelo", "intent": "expense", "category_proposed": "education", "category_current": "education", "slice": "seen", "item": "boi", "cue": ""}
+{"text": "spent 2030 on khata", "intent": "expense", "category_proposed": "education", "category_current": "education", "slice": "seen", "item": "boi", "cue": ""}
+{"text": "স্টেশনারি 2040 টাকা খরচ", "intent": "expense", "category_proposed": "education", "category_current": "education", "slice": "seen", "item": "boi", "cue": ""}
+{"text": "10 minute school 2000 taka", "intent": "expense", "category_proposed": "education", "category_current": "education", "slice": "seen", "item": "10 Minute School", "cue": ""}
+{"text": "টেন মিনিট স্কুল babod 2010 taka gelo", "intent": "expense", "category_proposed": "education", "category_current": "education", "slice": "seen", "item": "10 Minute School", "cue": ""}
+{"text": "spent 2020 on ten minute school", "intent": "expense", "category_proposed": "education", "category_current": "education", "slice": "seen", "item": "10 Minute School", "cue": ""}
+{"text": "movie ticket 430 টাকা খরচ", "intent": "expense", "category_proposed": "entertainment", "category_current": "entertainment", "slice": "seen", "item": "movie ticket", "cue": ""}
+{"text": "star cineplex 440 taka", "intent": "expense", "category_proposed": "entertainment", "category_current": "entertainment", "slice": "seen", "item": "movie ticket", "cue": ""}
+{"text": "সিনেপ্লেক্স babod 400 taka gelo", "intent": "expense", "category_proposed": "entertainment", "category_current": "entertainment", "slice": "seen", "item": "movie ticket", "cue": ""}
+{"text": "spent 410 on netflix", "intent": "expense", "category_proposed": "entertainment", "category_current": "entertainment", "slice": "seen", "item": "Netflix", "cue": ""}
+{"text": "hoichoi 420 টাকা খরচ", "intent": "expense", "category_proposed": "entertainment", "category_current": "entertainment", "slice": "seen", "item": "Netflix", "cue": ""}
+{"text": "ইউটিউব প্রিমিয়াম 430 taka", "intent": "expense", "category_proposed": "entertainment", "category_current": "entertainment", "slice": "seen", "item": "Netflix", "cue": ""}
+{"text": "game babod 440 taka gelo", "intent": "expense", "category_proposed": "entertainment", "category_current": "entertainment", "slice": "seen", "item": "game", "cue": ""}
+{"text": "spent 400 on pubg", "intent": "expense", "category_proposed": "entertainment", "category_current": "entertainment", "slice": "seen", "item": "game", "cue": ""}
+{"text": "ডায়মন্ড টপ আপ 410 টাকা খরচ", "intent": "expense", "category_proposed": "entertainment", "category_current": "entertainment", "slice": "seen", "item": "game", "cue": ""}
+{"text": "basa vara 15020 taka", "intent": "expense", "category_proposed": "rent", "category_current": "rent", "slice": "seen", "item": "basa vara", "cue": ""}
+{"text": "রুম ভাড়া babod 15030 taka gelo", "intent": "expense", "category_proposed": "rent", "category_current": "rent", "slice": "seen", "item": "basa vara", "cue": ""}
+{"text": "spent 15040 on বাড়ি ভাড়া", "intent": "expense", "category_proposed": "rent", "category_current": "rent", "slice": "seen", "item": "basa vara", "cue": ""}
+{"text": "pran 200 টাকা খরচ", "intent": "expense", "category_proposed": "ambiguous", "category_current": "ambiguous", "slice": "ambiguous", "item": "Pran", "cue": ""}
+{"text": "প্রাণ 210 taka", "intent": "expense", "category_proposed": "ambiguous", "category_current": "ambiguous", "slice": "ambiguous", "item": "Pran", "cue": ""}
+{"text": "fresh babod 220 taka gelo", "intent": "expense", "category_proposed": "ambiguous", "category_current": "ambiguous", "slice": "ambiguous", "item": "Fresh", "cue": ""}
+{"text": "spent 230 on ফ্রেশ", "intent": "expense", "category_proposed": "ambiguous", "category_current": "ambiguous", "slice": "ambiguous", "item": "Fresh", "cue": ""}
+{"text": "aci 240 টাকা খরচ", "intent": "expense", "category_proposed": "ambiguous", "category_current": "ambiguous", "slice": "ambiguous", "item": "ACI", "cue": ""}
+{"text": "এসিআই 200 taka", "intent": "expense", "category_proposed": "ambiguous", "category_current": "ambiguous", "slice": "ambiguous", "item": "ACI", "cue": ""}
+{"text": "square babod 210 taka gelo", "intent": "expense", "category_proposed": "ambiguous", "category_current": "ambiguous", "slice": "ambiguous", "item": "Square", "cue": ""}
+{"text": "spent 220 on স্কয়ার", "intent": "expense", "category_proposed": "ambiguous", "category_current": "ambiguous", "slice": "ambiguous", "item": "Square", "cue": ""}
+{"text": "star 230 টাকা খরচ", "intent": "expense", "category_proposed": "ambiguous", "category_current": "ambiguous", "slice": "ambiguous", "item": "Star", "cue": ""}
+{"text": "স্টার 240 taka", "intent": "expense", "category_proposed": "ambiguous", "category_current": "ambiguous", "slice": "ambiguous", "item": "Star", "cue": ""}
+{"text": "meena babod 200 taka gelo", "intent": "expense", "category_proposed": "ambiguous", "category_current": "ambiguous", "slice": "ambiguous", "item": "Meena", "cue": ""}
+{"text": "spent 210 on মীনা", "intent": "expense", "category_proposed": "ambiguous", "category_current": "ambiguous", "slice": "ambiguous", "item": "Meena", "cue": ""}
+{"text": "danish 220 টাকা খরচ", "intent": "expense", "category_proposed": "ambiguous", "category_current": "ambiguous", "slice": "ambiguous", "item": "Danish", "cue": ""}
+{"text": "ড্যানিশ 230 taka", "intent": "expense", "category_proposed": "ambiguous", "category_current": "ambiguous", "slice": "ambiguous", "item": "Danish", "cue": ""}
+{"text": "cp babod 240 taka gelo", "intent": "expense", "category_proposed": "ambiguous", "category_current": "ambiguous", "slice": "ambiguous", "item": "CP", "cue": ""}
+{"text": "spent 200 on সিপি", "intent": "expense", "category_proposed": "ambiguous", "category_current": "ambiguous", "slice": "ambiguous", "item": "CP", "cue": ""}
