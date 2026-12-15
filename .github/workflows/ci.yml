@@ -53,7 +53,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Fetch release weights
-        run: ./fetch_weights.sh
+        run: bash ./fetch_weights.sh  # 100644 in git; bash avoids exec-bit dependency
       - name: Compile Kotlin and run contract test
         working-directory: kotlin
         run: bash ./gradlew --no-daemon compileKotlin compileTestKotlin contractTest
