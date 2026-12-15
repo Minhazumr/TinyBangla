@@ -1,0 +1,268 @@
+"""Agentic heads: reminder / task / commitment / order / query.
+
+Rule+trained hybrid per clause (clauses.py splits compounds first):
+
+- Rules (lexicon.py cues + structural patterns) are precise on known
+  constructions and carry the directionality/slot logic; they win
+  when their evidence is strong and clear of the runner-up.
+- The trained head (model.py) covers phrasings the cues miss; it
+  wins when rules are weak and its probability is decisive.
+- Agreement between the two is reported as source "hybrid".
+- Disagreement with neither side decisive -> "ambiguous" with ranked
+  candidates; both weak -> "abstain", label None. The app asks
+  instead of guessing -- a wrong reminder/order is worse than a
+  question, same contract as the transaction heads.
+
+Slots are deterministic extraction only (amount, quantity, temporal
+via shared_heads, recipient "X ke", residual action phrase); the
+model never invents a value. Directionality reports who acts and
+which way goods/money flow, with the evidence that decided it.
+"""
+import re
+
+from shared_heads import extract_temporal
+from shared_heads.intent import normalise
+
+from . import model
+from .lexicon import (BUY_VERBS, CONDITIONALS, CUES, GIVE_VERBS, LABELS,
+                      NEGATIONS, OBLIGATION, OTHER_IMPERATIVE,
+                      OTHER_SUBJECTS, RECEIVE_VERBS, SELF_FUTURE,
+                      EN_IMPERATIVE, SELF_RECIPIENTS, SELF_SUBJECTS, SELL_VERBS,
+                      STOPWORDS)
+
+_PATTERNS = {label: [(re.compile(r"(?<!\w)" + re.escape(p) + r"(?!\w)"), p, w)
+                     for p, w in cues] for label, cues in CUES.items()}
+_AMOUNT = re.compile(r"(\d+(?:[.,]\d+)?)\s*(taka|tk|টাকা|৳)\b")
+_QTY = re.compile(r"(\d+(?:[.,]\d+)?)\s*(kg|g|gram|litre|liter|l|ml|"
+                  r"ta|ti|piece|pcs|dozen|কেজি|গ্রাম|লিটার|টা|টি)\b")
+_RECIPIENT = re.compile(r"(?<!\w)([^\s,.;।!?]+)\s+(ke|কে)(?!\w)")
+_TOKEN = re.compile(r"[^\s,.;।!?]+")
+_QUERY_INITIAL = frozenset(
+    "koto kobe kothay keno kivabe konta ki how when where why what "
+    "which who কত কবে কোথায় কেন কীভাবে কোনটা কি কী".split())
+
+
+def _is_self_future(tok):
+    """Banglish/Bangla 1st-person future is regular: -bo / -ব ending
+    (dibo, janabo, khabo, দিব, জানাব). Known forms plus the pattern."""
+    if tok in SELF_FUTURE:
+        return True
+    if tok.endswith("bo") and len(tok) >= 5 and tok.isascii():
+        return True
+    return tok.endswith("ব") and len(tok) >= 3
+
+
+def _rule_scores(low):
+    scores, evidence = {}, {}
+    for label, pats in _PATTERNS.items():
+        for pat, phrase, weight in pats:
+            if phrase in low and pat.search(low):
+                scores[label] = scores.get(label, 0) + weight
+                evidence.setdefault(label, []).append(phrase)
+    toks = _TOKEN.findall(low)
+    # Structural patterns the phrase cues cannot express.
+    if "?" in low:
+        scores["query"] = scores.get("query", 0) + 3
+        evidence.setdefault("query", []).append("?")
+    if any(_is_self_future(t) for t in toks):
+        scores["commitment"] = scores.get("commitment", 0) + 2
+        evidence.setdefault("commitment", []).append("<self-future-verb>")
+    # Obligation construction "<verb>te hobe / <verb>তে হবে" for any
+    # verb, not only the listed ones (likhte/dekhte/porte hobe...).
+    if re.search(r"(?<!\w)\w+(te hobe|তে হবে)(?!\w)", low):
+        scores["task"] = scores.get("task", 0) + 4
+        evidence.setdefault("task", []).append("<obligation>")
+    # Sentence-initial interrogative defines a query even when the
+    # verb is a future form ("kivabe korbo" asks, not promises).
+    if toks and toks[0] in _QUERY_INITIAL:
+        scores["query"] = scores.get("query", 0) + 3
+        evidence.setdefault("query", []).append("<initial-question>")
+    # Bare "ki/কি" question particle mid-sentence ("taka ki peyechi",
+    # "tumi ki asbe"): a yes/no query even without an interrogative.
+    if any(t in ("ki", "কি") for t in toks) and \
+            not (toks and toks[0] in _QUERY_INITIAL):
+        scores["query"] = scores.get("query", 0) + 2
+        evidence.setdefault("query", []).append("<ki-particle>")
+    # English imperative-initial clause is a task unless goods/quantity
+    # make it an order ("call the doctor" vs "send 2kg chal").
+    if toks and toks[0] in EN_IMPERATIVE and not _QTY.search(low) \
+            and "order" not in low:
+        scores["task"] = scores.get("task", 0) + 3
+        evidence.setdefault("task", []).append("<en-imperative>")
+    # "koto taka/din lagbe" asks a price/duration; lagbe there is not
+    # an order for goods.
+    if scores.get("query", 0) >= 3 and "lagbe" in \
+            evidence.get("order", []) and any(
+                t in toks for t in ("taka", "din", "somoy", "ghonta",
+                                    "টাকা", "দিন")):
+        scores["order"] -= 2
+        evidence["order"].append("<lagbe-is-price/duration>")
+    if any(t in OTHER_IMPERATIVE for t in toks) and _QTY.search(low):
+        scores["order"] = scores.get("order", 0) + 3
+        evidence.setdefault("order", []).append("<imperative+quantity>")
+    if _QTY.search(low) and any(p in low for p in ("lagbe", "লাগবে")):
+        scores["order"] = scores.get("order", 0) + 2
+        evidence.setdefault("order", []).append("<quantity+lagbe>")
+    return scores, evidence
+
+
+def _decide(scores, proba):
+    """Return (label, status, source, confidence, candidates, reason)."""
+    ranked = sorted(scores.items(), key=lambda kv: -kv[1])
+    ranked = [(l, s) for l, s in ranked if s > 0]
+    rule_label, rule_top = ranked[0] if ranked else (None, 0)
+    rule_second = ranked[1][1] if len(ranked) > 1 else 0
+    model_ranked = sorted(proba.items(), key=lambda kv: -kv[1])
+    model_label, model_top = model_ranked[0]
+    model_second = model_ranked[1][1]
+    candidates = list(dict.fromkeys(
+        [l for l, _ in ranked] + [l for l, _ in model_ranked]))
+    rule_strong = rule_top >= 3 and rule_top - rule_second >= 2
+    model_strong = model_top >= 0.55 and model_top - model_second >= 0.20
+    if rule_label and rule_label == model_label and \
+            (rule_top >= 2 or model_strong):
+        conf = round(min(0.99, 0.5 + 0.5 * model_top), 3)
+        return rule_label, "resolved", "hybrid", conf, candidates, None
+    if rule_strong:
+        conf = round(rule_top / (rule_top + rule_second + 2), 3)
+        return rule_label, "resolved", "rule", conf, candidates, None
+    if model_strong and rule_top < 4:
+        return model_label, "resolved", "model", round(model_top, 3), \
+            candidates, None
+    if rule_top >= 2 or model_top >= 0.40:
+        cands = list(dict.fromkeys(
+            ([rule_label] if rule_label else []) + [model_label] +
+            [l for l, s in ranked if s >= rule_top - 1]))
+        return None, "ambiguous", "hybrid", 0.0, cands, \
+            "rule_model_disagree" if rule_label != model_label \
+            else "close_evidence"
+    return None, "abstain", "hybrid", 0.0, candidates, \
+        "insufficient_evidence"
+
+
+def _direction(low, label):
+    """Who acts, who receives, which way value flows, and why."""
+    toks = _TOKEN.findall(low)
+    evidence = []
+    self_actor = any(t in SELF_SUBJECTS for t in toks) or \
+        any(_is_self_future(t) for t in toks)
+    other_actor = any(t in OTHER_SUBJECTS for t in toks) or \
+        any(t in OTHER_IMPERATIVE for t in toks)
+    if any(_is_self_future(t) for t in toks):
+        evidence.append("self-future-verb")
+    if any(t in OTHER_IMPERATIVE for t in toks):
+        evidence.append("other-imperative-verb")
+    if any(p in low for p in OBLIGATION):
+        evidence.append("obligation")
+        if not other_actor:
+            self_actor = True  # "korte hobe" defaults to the speaker
+    recipient = None
+    m = _RECIPIENT.search(low)
+    if m and m.group(1) not in STOPWORDS:
+        recipient = m.group(1)
+        evidence.append("recipient-ke")
+    give = any(p in low for p in GIVE_VERBS)
+    receive = any(p in low for p in RECEIVE_VERBS)
+    buy = any(p in low for p in BUY_VERBS)
+    sell = any(p in low for p in SELL_VERBS)
+    if sell:
+        flow = "self_to_other"
+    elif give and self_actor and not other_actor:
+        flow = "self_to_other"
+    elif give and other_actor:
+        flow = "other_to_self"  # "pathao/dao": other sends to speaker
+    elif receive or buy or label == "order":
+        flow = "other_to_self"
+    elif other_actor and any(p in low for p in SELF_RECIPIENTS):
+        flow = "other_to_self"  # "dekhao amake": other acts toward me
+    elif label in ("commitment", "task"):
+        flow = "self"
+    elif label == "reminder":
+        flow = "other_to_self"
+    else:
+        flow = "unknown"
+    if give:
+        evidence.append("give-verb")
+    if receive:
+        evidence.append("receive-verb")
+    if buy:
+        evidence.append("buy-verb")
+    actor = "self" if self_actor and not other_actor else \
+        "other" if other_actor and not self_actor else \
+        "both" if self_actor and other_actor else "unknown"
+    if label == "order" and actor == "unknown":
+        actor = "other"  # an order is fulfilled by the seller/other
+    if label == "commitment" and actor == "unknown":
+        actor = "self"
+    return {"actor": actor, "recipient": recipient, "flow": flow,
+            "evidence": evidence}
+
+
+def _slots(text, low, reference_date):
+    amount = _AMOUNT.search(low)
+    qty = _QTY.search(low)
+    temporal = extract_temporal(text, reference_date)
+    # Residual action phrase: original words minus stopwords, cue
+    # phrases and extracted values. A candidate, not a parsed item.
+    residual = low
+    for cues in CUES.values():
+        for phrase, _ in cues:
+            if phrase in residual:
+                residual = residual.replace(phrase, " ")
+    residual = _AMOUNT.sub(" ", _QTY.sub(" ", residual))
+    words = [t for t in _TOKEN.findall(residual)
+             if t not in STOPWORDS and not t.isdigit()]
+    return {
+        "amount": float(amount.group(1)) if amount else None,
+        "quantity": ({"value": float(qty.group(1)), "unit": qty.group(2)}
+                     if qty else None),
+        "temporal": temporal,
+        "action_text": " ".join(words) or None,
+    }
+
+
+def classify_clause(text, reference_date=None):
+    """Classify one clause. See module docstring for the contract."""
+    low = normalise(text or "")
+    scores, evidence = _rule_scores(low)
+    if len(_TOKEN.findall(low)) < 2 and not scores:
+        # A bare noun ("chal") is not an order/task/... however the
+        # trained head leans; no evidence means abstain.
+        proba = model.predict_proba(text or "")
+        return {"text": text, "label": None, "status": "abstain",
+                "source": "hybrid", "confidence": 0.0,
+                "candidates": [], "reason": "insufficient_evidence",
+                "evidence": [], "model_proba": proba, "rule_scores": {},
+                "direction": _direction(low, None),
+                "slots": _slots(text or "", low, reference_date),
+                "polarity": "positive", "conditional": False,
+                "needs_confirmation": ["insufficient_evidence"]}
+    proba = model.predict_proba(text or "")
+    label, status, source, conf, candidates, reason = _decide(scores, proba)
+    tokset = set(_TOKEN.findall(low))
+    negated = bool(tokset & set(NEGATIONS)) or \
+        any(n in low for n in NEGATIONS if " " in n or "'" in n)
+    conditional = bool(tokset & set(CONDITIONALS))
+    direction = _direction(low, label)
+    slots = _slots(text or "", low, reference_date)
+    needs = []
+    if status != "resolved":
+        needs.append(reason)
+    if negated and label in ("commitment", "order", "task"):
+        needs.append("negated_action")
+    if conditional:
+        needs.append("conditional_action")
+    needs += [e["reason"] for e in slots["temporal"]
+              if e["status"] in ("ambiguous", "unresolved") and e["reason"]]
+    if label == "reminder" and not slots["temporal"]:
+        needs.append("reminder_time_missing")
+    return {
+        "text": text, "label": label, "status": status, "source": source,
+        "confidence": conf, "candidates": candidates, "reason": reason,
+        "evidence": evidence.get(label, []) if label else evidence,
+        "model_proba": proba, "rule_scores": scores,
+        "direction": direction, "slots": slots,
+        "polarity": "negative" if negated else "positive",
+        "conditional": conditional,
+        "needs_confirmation": list(dict.fromkeys(n for n in needs if n)),
+    }

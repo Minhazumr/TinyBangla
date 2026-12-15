@@ -290,7 +290,7 @@ def measure(paths=None, baselines=True):
             "decoded_sha256": hashlib.sha256(back).hexdigest(),
         })
     other = ["kotlin/assets/model/labels.json", "lexicon/lexicon.json",
-             "taxonomy/taxonomy.json"]
+             "taxonomy/taxonomy.json", "spelling/misspell_map.json"]
     other_bytes = sum(os.path.getsize(os.path.join(ROOT, p)) for p in other)
     v1_total = sum(r["v1_bytes"] for r in rows) + other_bytes
     v2_total = sum(r["v2_bytes"] for r in rows) + other_bytes
