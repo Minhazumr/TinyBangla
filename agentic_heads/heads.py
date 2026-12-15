@@ -38,8 +38,9 @@ _QTY = re.compile(r"(\d+(?:[.,]\d+)?)\s*(kg|g|gram|litre|liter|l|ml|"
 _RECIPIENT = re.compile(r"(?<!\w)([^\s,.;।!?]+)\s+(ke|কে)(?!\w)")
 _TOKEN = re.compile(r"[^\s,.;।!?]+")
 _QUERY_INITIAL = frozenset(
-    "koto kobe kothay keno kivabe konta ki how when where why what "
-    "which who কত কবে কোথায় কেন কীভাবে কোনটা কি কী".split())
+    "koto kobe kothay keno kivabe konta kokhon kemon ki naki "
+    "how when where why what which who "
+    "কত কবে কোথায় কেন কীভাবে কোনটা কখন কেমন কি কী নাকি".split())
 
 
 def _is_self_future(tok):
@@ -94,12 +95,26 @@ def _rule_scores(low):
     if toks and toks[0] in _QUERY_INITIAL:
         scores["query"] = scores.get("query", 0) + 3
         evidence.setdefault("query", []).append("<initial-question>")
-    # Bare "ki/কি" question particle mid-sentence ("taka ki peyechi",
-    # "tumi ki asbe"): a yes/no query even without an interrogative.
-    if any(t in ("ki", "কি") for t in toks) and \
+    # Interrogative + self-future ("ami kokhon jabo") asks, not
+    # promises; narrow to that conflict so "dam koto janiye dio"
+    # stays a reminder. Particles ki/naki are below.
+    elif any(_is_self_future(t) for t in toks) and \
+            any(t in _QUERY_INITIAL - {"ki", "কি", "কী", "naki", "নাকি"}
+                for t in toks):
+        scores["query"] = scores.get("query", 0) + 2
+        evidence.setdefault("query", []).append("<interrogative>")
+    # Bare question particle mid-sentence ("taka ki peyechi",
+    # "tumi ki asbe", "ami jabo naki"): a yes/no query even without
+    # an interrogative word.
+    if any(t in ("ki", "কি", "naki", "নাকি") for t in toks) and \
             not (toks and toks[0] in _QUERY_INITIAL):
         scores["query"] = scores.get("query", 0) + 2
-        evidence.setdefault("query", []).append("<ki-particle>")
+        evidence.setdefault("query", []).append("<question-particle>")
+    # Clause-final naki ("ami jabo naki") is a yes/no question even
+    # over a commitment cue phrase; mid-clause naki is alternative.
+    if toks and toks[-1] in ("naki", "নাকি"):
+        scores["query"] = scores.get("query", 0) + 2
+        evidence.setdefault("query", []).append("<final-naki>")
     # English imperative-initial clause is a task unless goods/quantity
     # make it an order ("call the doctor" vs "send 2kg chal").
     if toks and toks[0] in EN_IMPERATIVE and not _QTY.search(low) \

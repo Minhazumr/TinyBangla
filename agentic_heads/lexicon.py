@@ -75,13 +75,13 @@ CUES = {
     ),
     "query": (
         ("koto", 3), ("kobe", 3), ("kothay", 3), ("keno", 3),
-        ("kivabe", 3), ("konta", 3), ("jante chai", 4),
+        ("kivabe", 3), ("konta", 3), ("kokhon", 3), ("kemon", 3), ("jante chai", 4),
         ("jan te chai", 4), ("bolte parben", 3), ("bolte parbe", 3),
         ("কত", 3), ("কবে", 3), ("কোথায়", 3), ("কেন", 3),
-        ("কীভাবে", 3), ("কোনটা", 3), ("জানতে চাই", 4),
+        ("কীভাবে", 3), ("কোনটা", 3), ("কখন", 3), ("কেমন", 3), ("জানতে চাই", 4),
         ("how much", 4), ("how many", 4), ("when", 3), ("where", 3),
         ("why", 3), ("how", 3), ("what", 3), ("which", 3), ("who", 3),
-        ("ki", 2), ("কি", 2), ("ki hobe", 2), ("ki ache", 2), ("ache ki", 2), ("hobe ki", 2),
+        ("ki", 2), ("কি", 2), ("naki", 2), ("নাকি", 2), ("ki hobe", 2), ("ki ache", 2), ("ache ki", 2), ("hobe ki", 2),
         ("parbe ki", 2), ("parben ki", 2), ("আছে কি", 2),
     ),
 }

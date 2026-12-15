@@ -63,6 +63,26 @@ class SingleHeadTest(unittest.TestCase):
             self.assertEqual((got["label"], got["status"]),
                              ("query", "resolved"), text)
 
+    def test_kokhon_kemon_naki_are_queries_not_commitments(self):
+        # kokhon/kemon/naki (+ Bangla mirrors) ask, not promise:
+        # no self-subject boost, and never a resolved commitment.
+        from agentic_heads.heads import _rule_scores
+        for text in ("ami kokhon jabo", "ami kemon kore jabo",
+                     "ami jabo naki", "আমি কখন যাব", "আমি যাব নাকি",
+                     "আমি কেমন করে যাব"):
+            _scores, evidence = _rule_scores(text)
+            self.assertNotIn("<self-subject+future>",
+                             evidence.get("commitment", []), text)
+            got = classify_clause(text, REF)
+            self.assertNotEqual(
+                (got["label"], got["status"]),
+                ("commitment", "resolved"), text)
+        for text in ("ami kokhon jabo", "আমি কখন যাব",
+                     "kokhon asbe tumi"):
+            got = classify_clause(text, REF)
+            self.assertEqual((got["label"], got["status"]),
+                             ("query", "resolved"), text)
+
     def test_bring_send_source_bangla_script_mirror(self):
         # আনো/পাঠাও + থেকে mirrors ano/pathao + theke; without a
         # source the narrow +1 must not fire.
