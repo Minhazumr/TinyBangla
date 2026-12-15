@@ -1,0 +1,334 @@
+package tinymodel
+
+
+/**
+ * Parity port of agentic_heads/heads.py + __init__.analyze_agentic
+ * (2026-12-16). Rule+trained hybrid: strong rules win, decisive
+ * model wins when rules weak, disagreement ambiguous, both weak
+ * abstain -- the app asks instead of guessing. Slots are
+ * deterministic extraction only; the model never invents a value.
+ * Additive/opt-in; TinyModel.predict untouched.
+ */
+data class AgenticDirection(
+    var actor: String, val recipient: String?, val flow: String,
+    val evidence: MutableList<String>,
+)
+data class AgenticQuantity(val value: Double, val unit: String)
+data class AgenticSlots(
+    val amount: Double?, val quantity: AgenticQuantity?,
+    val temporal: List<TemporalEntry>, val actionText: String?,
+)
+data class AgenticResult(
+    val text: String?, var label: String?, var status: String,
+    var source: String, val confidence: Double,
+    val candidates: List<String>, var reason: String?,
+    val evidence: Any, val modelProba: Map<String, Double>,
+    val ruleScores: Map<String, Int>, val direction: AgenticDirection,
+    val slots: AgenticSlots, val polarity: String,
+    val conditional: Boolean,
+    var needsConfirmation: List<String>,
+    var span: IntRange? = null, var connector: String? = null,
+    var relation: String? = null,
+)
+data class AgenticAnalysis(
+    val text: String?, val status: String,
+    val clauses: List<AgenticResult>, val labels: List<String?>,
+    val needsConfirmation: List<String>,
+)
+
+/** Python round(): half-even on the exact binary double. */
+internal fun pyRound(x: Double, digits: Int): Double =
+    java.math.BigDecimal(x)
+        .setScale(digits, java.math.RoundingMode.HALF_EVEN).toDouble()
+
+object AgenticHeads {
+    private val PATTERNS: Map<String, List<Triple<java.util.regex.Pattern, String, Int>>> =
+        AgenticLexicon.CUES.mapValues { (_, cues) ->
+            cues.map { (p, w) -> Triple(AgenticRegex.wholePhrase(p), p, w) }
+        }
+    private val AMOUNT = AgenticRegex.compile(
+        """(\d+(?:[.,]\d+)?)\s*(taka|tk|টাকা|৳)\b""")
+    // (?!\w), not \b: Bangla units end in a vowel sign, so \b fires
+    // inside a time expression ("9টা" in "৯টায়") and counts it as qty.
+    private val QTY = AgenticRegex.compile(
+        """(\d+(?:[.,]\d+)?)\s*(kg|g|gram|litre|liter|l|ml|ta|ti|piece|pcs|dozen|কেজি|গ্রাম|লিটার|টা|টি)(?!\w)""")
+    private val RECIPIENT = AgenticRegex.compile(
+        """(?<!\w)([^\s,.;।!?]+)\s+(ke|কে)(?!\w)""")
+    private val QUERY_INITIAL = setOf(
+        "koto", "kobe", "kothay", "keno", "kivabe", "konta", "kokhon",
+        "kemon", "ki", "naki", "how", "when", "where", "why", "what",
+        "which", "who", "কত", "কবে", "কোথায়", "কেন", "কীভাবে", "কোনটা",
+        "কখন", "কেমন", "কি", "কী", "নাকি")
+
+    private fun isSelfFuture(tok: String): Boolean {
+        if (tok in AgenticLexicon.SELF_FUTURE) return true
+        if (tok.endsWith("bo") && tok.length >= 5 &&
+            tok.all { it.code < 128 }) return true
+        return tok.endsWith("ব") && tok.length >= 3
+    }
+
+    private fun ruleScores(low: String):
+            Pair<LinkedHashMap<String, Int>, LinkedHashMap<String, MutableList<String>>> {
+        val scores = LinkedHashMap<String, Int>()
+        val evidence = LinkedHashMap<String, MutableList<String>>()
+        fun add(label: String, w: Int, ev: String) {
+            scores[label] = (scores[label] ?: 0) + w
+            evidence.getOrPut(label) { ArrayList() }.add(ev)
+        }
+        for ((label, pats) in PATTERNS) {
+            for ((pat, phrase, weight) in pats) {
+                if (phrase in low && pat.matcher(low).find())
+                    add(label, weight, phrase)
+            }
+        }
+        val toks = AgenticRegex.tokens(low)
+        if ("?" in low) add("query", 3, "?")
+        if (toks.any { isSelfFuture(it) }) {
+            add("commitment", 2, "<self-future-verb>")
+            val interrogative = "?" in low ||
+                toks.any { it in QUERY_INITIAL }
+            if (!interrogative &&
+                toks.any { it in AgenticLexicon.SELF_SUBJECTS })
+                add("commitment", 1, "<self-subject+future>")
+        }
+        if (toks.any { it in listOf("ano", "আনো", "pathao", "পাঠাও") } &&
+            toks.any { it in listOf("theke", "থেকে") })
+            add("order", 1, "<bring+source>")
+        if (AgenticRegex.compile("""(?<!\w)\w+(te hobe|তে হবে)(?!\w)""")
+                .matcher(low).find())
+            add("task", 4, "<obligation>")
+        if (toks.isNotEmpty() && toks[0] in QUERY_INITIAL) {
+            add("query", 3, "<initial-question>")
+        } else if (toks.any { isSelfFuture(it) } &&
+            toks.any { it in QUERY_INITIAL -
+                setOf("ki", "কি", "কী", "naki", "নাকি") }) {
+            add("query", 2, "<interrogative>")
+        }
+        if (toks.any { it in listOf("ki", "কি", "naki", "নাকি") } &&
+            !(toks.isNotEmpty() && toks[0] in QUERY_INITIAL))
+            add("query", 2, "<question-particle>")
+        if (toks.isNotEmpty() && toks.last() in listOf("naki", "নাকি"))
+            add("query", 2, "<final-naki>")
+        if (toks.isNotEmpty() && toks[0] in AgenticLexicon.EN_IMPERATIVE &&
+            !QTY.matcher(low).find() && "order" !in low)
+            add("task", 3, "<en-imperative>")
+        if ((scores["query"] ?: 0) >= 3 &&
+            "lagbe" in (evidence["order"] ?: emptyList()) &&
+            toks.any { it in listOf("taka", "din", "somoy", "ghonta",
+                                    "টাকা", "দিন") }) {
+            scores["order"] = (scores["order"] ?: 0) - 2
+            evidence.getOrPut("order") { ArrayList() }
+                .add("<lagbe-is-price/duration>")
+        }
+        if (toks.any { it in AgenticLexicon.OTHER_IMPERATIVE } &&
+            QTY.matcher(low).find())
+            add("order", 3, "<imperative+quantity>")
+        if (QTY.matcher(low).find() &&
+            listOf("lagbe", "লাগবে").any { it in low })
+            add("order", 2, "<quantity+lagbe>")
+        return scores to evidence
+    }
+
+    internal data class Decision(
+        val label: String?, val status: String, val source: String,
+        val confidence: Double, val candidates: List<String>,
+        val reason: String?)
+
+    /** Python _decide, incl. explicit ood mass handling. */
+    internal fun decide(scoresIn: Map<String, Int>,
+                        probaIn: Map<String, Double>): Decision {
+        val proba = LinkedHashMap(probaIn)
+        val pOod = proba.remove("ood") ?: 0.0
+        // Python sorted() is stable: ties keep insertion order.
+        val ranked = scoresIn.entries.sortedByDescending { it.value }
+            .filter { it.value > 0 }.map { it.key to it.value }
+        val ruleLabel = ranked.firstOrNull()?.first
+        val ruleTop = ranked.firstOrNull()?.second ?: 0
+        val ruleSecond = if (ranked.size > 1) ranked[1].second else 0
+        val modelRanked = proba.entries.sortedByDescending { it.value }
+            .map { it.key to it.value }
+        val modelLabel = modelRanked[0].first
+        val modelTop = modelRanked[0].second
+        val modelSecond = modelRanked[1].second
+        val candidates = (ranked.map { it.first } +
+            modelRanked.map { it.first }).distinct()
+        val ruleStrong = ruleTop >= 3 && ruleTop - ruleSecond >= 2
+        val modelStrong = modelTop >= 0.55 &&
+            modelTop - modelSecond >= 0.20
+        fun r3(x: Double) = pyRound(x, 3)
+        if (pOod >= 0.55 && !ruleStrong)
+            return Decision(null, "abstain", "hybrid", 0.0,
+                            ranked.map { it.first }, "ood_mass")
+        if (ruleLabel != null && ruleLabel == modelLabel &&
+            (ruleTop >= 2 || modelStrong))
+            return Decision(ruleLabel, "resolved", "hybrid",
+                r3(minOf(0.99, 0.5 + 0.5 * modelTop)), candidates, null)
+        if (ruleStrong)
+            return Decision(ruleLabel, "resolved", "rule",
+                r3(ruleTop.toDouble() / (ruleTop + ruleSecond + 2)),
+                candidates, null)
+        if (modelStrong && ruleTop < 4)
+            return Decision(modelLabel, "resolved", "model",
+                            r3(modelTop), candidates, null)
+        if (ruleTop >= 2 || modelTop >= 0.40) {
+            val cands = ((if (ruleLabel != null) listOf(ruleLabel)
+                          else emptyList()) + listOf(modelLabel) +
+                ranked.filter { it.second >= ruleTop - 1 }
+                    .map { it.first }).distinct()
+            return Decision(null, "ambiguous", "hybrid", 0.0, cands,
+                if (ruleLabel != modelLabel) "rule_model_disagree"
+                else "close_evidence")
+        }
+        return Decision(null, "abstain", "hybrid", 0.0, candidates,
+                        "insufficient_evidence")
+    }
+
+    private fun direction(low: String, label: String?): AgenticDirection {
+        val toks = AgenticRegex.tokens(low)
+        val evidence = ArrayList<String>()
+        var selfActor = toks.any { it in AgenticLexicon.SELF_SUBJECTS } ||
+            toks.any { isSelfFuture(it) }
+        val otherActor =
+            toks.any { it in AgenticLexicon.OTHER_SUBJECTS } ||
+            toks.any { it in AgenticLexicon.OTHER_IMPERATIVE }
+        if (toks.any { isSelfFuture(it) }) evidence.add("self-future-verb")
+        if (toks.any { it in AgenticLexicon.OTHER_IMPERATIVE })
+            evidence.add("other-imperative-verb")
+        if (AgenticLexicon.OBLIGATION.any { it in low }) {
+            evidence.add("obligation")
+            if (!otherActor) selfActor = true
+        }
+        var recipient: String? = null
+        val m = RECIPIENT.matcher(low)
+        if (m.find() && m.group(1) !in AgenticLexicon.STOPWORDS) {
+            recipient = m.group(1); evidence.add("recipient-ke")
+        }
+        val give = AgenticLexicon.GIVE_VERBS.any { it in low }
+        val receive = AgenticLexicon.RECEIVE_VERBS.any { it in low }
+        val buy = AgenticLexicon.BUY_VERBS.any { it in low }
+        val sell = AgenticLexicon.SELL_VERBS.any { it in low }
+        val flow = when {
+            sell -> "self_to_other"
+            give && selfActor && !otherActor -> "self_to_other"
+            give && otherActor -> "other_to_self"
+            receive || buy || label == "order" -> "other_to_self"
+            otherActor && AgenticLexicon.SELF_RECIPIENTS.any { it in low } ->
+                "other_to_self"
+            label == "commitment" || label == "task" -> "self"
+            label == "reminder" -> "other_to_self"
+            else -> "unknown"
+        }
+        if (give) evidence.add("give-verb")
+        if (receive) evidence.add("receive-verb")
+        if (buy) evidence.add("buy-verb")
+        var actor = when {
+            selfActor && !otherActor -> "self"
+            otherActor && !selfActor -> "other"
+            selfActor && otherActor -> "both"
+            else -> "unknown"
+        }
+        if (label == "order" && actor == "unknown") actor = "other"
+        if (label == "commitment" && actor == "unknown") actor = "self"
+        return AgenticDirection(actor, recipient, flow, evidence)
+    }
+
+    private fun slots(text: String, low: String,
+                      referenceDate: String?): AgenticSlots {
+        val am = AMOUNT.matcher(low)
+        val amount = if (am.find()) am.group(1).toDouble() else null
+        val qm = QTY.matcher(low)
+        val qty = if (qm.find())
+            AgenticQuantity(qm.group(1).toDouble(), qm.group(2)) else null
+        val temporal = AgenticTemporal.extractTemporal(text, referenceDate)
+        var residual = low
+        for (cues in AgenticLexicon.CUES.values)
+            for ((phrase, _) in cues)
+                if (phrase in residual)
+                    residual = residual.replace(phrase, " ")
+        residual = AMOUNT.matcher(
+            QTY.matcher(residual).replaceAll(" ")).replaceAll(" ")
+        val words = AgenticRegex.tokens(residual).filter {
+            it !in AgenticLexicon.STOPWORDS &&
+                !it.all { c -> c.isDigit() }
+        }
+        return AgenticSlots(amount, qty, temporal,
+                            words.joinToString(" ").ifEmpty { null })
+    }
+
+    fun classifyClause(text: String?,
+                       referenceDate: String? = null): AgenticResult {
+        val low = agenticNormalise(text ?: "")
+        val (scores, evidence) = ruleScores(low)
+        if (AgenticRegex.tokens(low).size < 2 && scores.isEmpty()) {
+            val proba = AgenticModel.predictProba(text ?: "")
+            return AgenticResult(
+                text, null, "abstain", "hybrid", 0.0, emptyList(),
+                "insufficient_evidence", emptyList<String>(), proba,
+                emptyMap(), direction(low, null),
+                slots(text ?: "", low, referenceDate),
+                "positive", false, listOf("insufficient_evidence"))
+        }
+        val proba = AgenticModel.predictProba(text ?: "")
+        val d = decide(scores, proba)
+        val tokset = AgenticRegex.tokens(low).toSet()
+        val negated = tokset.intersect(
+            AgenticLexicon.NEGATIONS.toSet()).isNotEmpty() ||
+            AgenticLexicon.NEGATIONS.any {
+                (" " in it || "'" in it) && it in low }
+        val conditional = tokset.intersect(
+            AgenticLexicon.CONDITIONALS.toSet()).isNotEmpty()
+        val dir = direction(low, d.label)
+        val sl = slots(text ?: "", low, referenceDate)
+        val needs = ArrayList<String>()
+        if (d.status != "resolved" && d.reason != null) needs.add(d.reason)
+        if (negated && d.label in listOf("commitment", "order", "task"))
+            needs.add("negated_action")
+        if (conditional) needs.add("conditional_action")
+        for (e in sl.temporal)
+            if (e.status in listOf("ambiguous", "unresolved") &&
+                e.reason != null) needs.add(e.reason)
+        if (d.label == "reminder" && sl.temporal.isEmpty())
+            needs.add("reminder_time_missing")
+        return AgenticResult(
+            text, d.label, d.status, d.source, d.confidence,
+            d.candidates, d.reason,
+            if (d.label != null) (evidence[d.label] ?: emptyList<String>())
+            else evidence, proba, scores, dir, sl,
+            if (negated) "negative" else "positive", conditional,
+            needs.distinct())
+    }
+
+    fun analyzeAgentic(text: String?,
+                       referenceDate: String? = null): AgenticAnalysis {
+        val clauses = ArrayList<AgenticResult>()
+        for (part in AgenticClauses.splitClauses(text)) {
+            val result = classifyClause(part.text, referenceDate)
+            val prev = clauses.lastOrNull()
+            if (prev != null && prev.status == "resolved" &&
+                result.status == "ambiguous" &&
+                (result.ruleScores[prev.label] ?: 0) > 0 &&
+                part.relation in listOf("addition", "sequence")) {
+                result.label = prev.label; result.status = "resolved"
+                result.source = "hybrid+inherited"; result.reason = null
+                result.needsConfirmation = result.needsConfirmation.filter {
+                    it !in listOf("rule_model_disagree", "close_evidence") }
+                if (result.direction.actor == "unknown") {
+                    result.direction.actor = prev.direction.actor
+                    result.direction.evidence.add("inherited-actor")
+                }
+            }
+            result.span = part.span; result.connector = part.connector
+            result.relation = part.relation
+            clauses.add(result)
+        }
+        val needs = clauses.flatMap { it.needsConfirmation }.distinct()
+        val status = when {
+            clauses.isEmpty() ||
+                clauses.all { it.status == "abstain" } -> "abstain"
+            clauses.any { it.status != "resolved" } -> "ambiguous"
+            else -> "resolved"
+        }
+        return AgenticAnalysis(text, status, clauses,
+                               clauses.map { it.label }, needs)
+    }
+}

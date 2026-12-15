@@ -7,7 +7,8 @@ transaction model weights, labels, or lexicon assets — a test scans
 the runtime sources for those references — so the transaction
 accuracy gate cannot regress through this package. Whether to act on
 a clause (set the reminder, place the order) stays the app's
-decision. Python reference only; no Kotlin port yet.
+decision. Kotlin port landed 2026-12-16 (see below); Python remains the
+reference implementation.
 
 ## API
 
@@ -184,3 +185,38 @@ reused read-only).
 - Reminder/task boundary: `osudh khete hobe` is a task,
   `mone koriye dio` a reminder; utterances mixing both resolve to
   the stronger evidence or tie as ambiguous.
+
+## Kotlin parity port (2026-12-16)
+
+Additive/opt-in in the Kotlin core, `TinyModel.predict` untouched:
+`AgenticLexicon.kt` (generated verbatim from `lexicon.py` +
+`weights.py`, pinned by `tests/test_kotlin_agentic_parity.py`),
+`AgenticModel.kt` (features/CRC32/int8 proba, base85 decode),
+`AgenticClauses.kt`, `AgenticTemporal.kt` (shared_heads temporal,
+hand-rolled civil dates, ISO reference-date string),
+`AgenticHeads.kt` (rules/`_decide` incl. ood mass/direction/
+slots/analyze with inheritance).
+
+Verified by execution on this VM: `AgenticContractTest.kt`
+**169 PASS, FAILURES: 0** — 168 differential goldens generated
+from Python `analyze_agentic` (probe 100 single + 24 compound +
+20 direction + 24 edge cases incl. kokhon/kemon/naki, ৯টায়,
+9টা বাজে, negation, conditional, bare-noun abstain) compared
+exact per clause: label/status/source/confidence/candidates/
+reason/rule scores/model proba/direction/amount/quantity/
+action_text/temporal/polarity/conditional/needs/connector/
+relation, plus the `_decide` ood-mass branch. Wired into
+`kotlin/run_tests.sh` and Gradle `agenticContractTest`.
+
+Parity traps found and fixed: Java Unicode `\w` includes
+combining marks, Python's excludes them (cue আসব must match
+inside আসবে; clock টায় must not end on a word boundary) — the
+port translates `\w`/`\b`/`\d` to Python semantics. Python
+`round()` is half-even on the exact binary double; Kotlin
+`round()` diverged on confidence 0.8705.
+
+Honest limits: JVM only, no Android/on-device run; spans are
+UTF-16 indices (identical for BMP); shipped agentic weights
+only — candidate/huge weights are NOT embedded or shipped,
+held pending Minhaz go-ahead + held-out/blind eval. This port
+removes the Kotlin-parity blocker; it does not ship weights.

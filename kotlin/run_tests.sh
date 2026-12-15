@@ -69,6 +69,8 @@ SOURCES=(
   kotlin-extras/src/main/kotlin/dev/tinymodel/extras/*.kt
   kotlin/src/test/kotlin/tinymodel/ContractTest.kt
   kotlin/src/test/kotlin/tinymodel/TmdlV2ContractTest.kt
+  kotlin/src/test/kotlin/tinymodel/AgenticContractTest.kt
+  kotlin/src/test/kotlin/tinymodel/AgenticGoldens.kt
 )
 
 OUT_DIR="$(mktemp -d)"
@@ -93,6 +95,7 @@ if [ -n "$KOTLINC" ]; then
   echo "Kotlin: $KOTLINC (java: $JAVA)"
   "$KOTLINC" "${SOURCES[@]}" -include-runtime -d "$OUT_DIR/contract.jar" || exit 1
   "$JAVA" -jar "$OUT_DIR/contract.jar" kotlin/assets/model "$FIXTURE_DIR" || exit 1
+  "$JAVA" -cp "$OUT_DIR/contract.jar" tinymodel.AgenticContractTestKt || exit 1
 else
   echo "Kotlin: $COMPILER_JAR (java: $JAVA)"
   "$JAVA" -cp "$COMPILER_CP" org.jetbrains.kotlin.cli.jvm.K2JVMCompiler \
@@ -100,4 +103,6 @@ else
     -d "$OUT_DIR/classes" "${SOURCES[@]}" || exit 1
   "$JAVA" -cp "$OUT_DIR/classes:$STDLIB_JAR" \
     tinymodel.ContractTestKt kotlin/assets/model "$FIXTURE_DIR" || exit 1
+  "$JAVA" -cp "$OUT_DIR/classes:$STDLIB_JAR" \
+    tinymodel.AgenticContractTestKt || exit 1
 fi

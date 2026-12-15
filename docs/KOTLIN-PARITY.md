@@ -1,4 +1,4 @@
-# Kotlin ↔ Python parity — exact status (audit 2026-12-14; v2 port 2026-12-15)
+# Kotlin ↔ Python parity — exact status (audit 2026-12-14; v2 port 2026-12-15; agentic port 2026-12-16)
 
 No weights were changed, retrained, or re-exported in this audit.
 "Verified" below means executed on this VM on 2026-12-14, not read.
@@ -57,6 +57,14 @@ Remaining gaps (honest):
 
 The audit sections below describe the pre-port state; gaps 1-3 there
 are closed by the above except as listed.
+
+## Agentic heads port (2026-12-16)
+
+`agentic_heads` + `shared_heads` temporal ported additive/opt-in
+(AgenticLexicon/Model/Clauses/Temporal/Heads.kt), TinyModel.predict
+untouched. Differential goldens vs Python: **169 PASS, FAILURES: 0**
+(probe 100/24/20 + 24 edge + ood decide). Detail and honest limits
+in docs/AGENTIC-HEADS.md. Candidate weights not embedded/shipped.
 
 ## Toolchain found (no install)
 

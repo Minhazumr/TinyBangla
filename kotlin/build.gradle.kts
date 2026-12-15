@@ -66,3 +66,13 @@ tasks.register<JavaExec>("contractTest") {
     }
 }
 
+
+tasks.register<JavaExec>("agenticContractTest") {
+    group = "verification"
+    description = "Runs tinymodel.AgenticContractTestKt: Kotlin " +
+        "agentic-heads differential parity vs Python goldens " +
+        "(no weights assets needed, embedded int8 weights)."
+    dependsOn(tasks.named("testClasses"))
+    classpath = sourceSets["test"].runtimeClasspath
+    mainClass.set("tinymodel.AgenticContractTestKt")
+}
