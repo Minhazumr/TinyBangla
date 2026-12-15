@@ -35,7 +35,7 @@ without** — the 9 differing rows are only `needs_confirmation` gaining
 
 Remaining gaps (honest):
 - **Brand lexicon data not embedded.** `lexicon/lexicon.json`
-  (39,204 B, 177 entries) is host-injected via `BrandLexicon(entries)`
+  (353,802 B, 437 entries) is host-injected via `BrandLexicon(entries)`
   (matcher algorithm ported and verified with injected entries);
   without injection brand = Python no-lexicon fallback. Embedding the
   data is a size-budget/packaging decision.
@@ -192,7 +192,7 @@ known/ambiguous/unresolved/unseen/none statuses, and
 intent/category/confidence/margin only; amounts are masked in
 features and must be rule-extracted by the host — currently nothing
 on the Kotlin side does that. Brand extraction also depends on
-`lexicon/lexicon.json` (39,204 B) via `lexicon/matcher.py`, likewise
+`lexicon/lexicon.json` (353,802 B) via `lexicon/matcher.py`, likewise
 unported. See docs/EXTRACTION.md "Limits: Kotlin port pending".
 
 ### 3. Calibration / abstention states not ported
@@ -307,7 +307,7 @@ salad = 26 ms; 10,000-digit run = 6.4 ms (no crash). Cold import
 ≈14 ms extraction, ≈29–45 ms calibration/normalisation (fs-cache
 dependent; excludes interpreter start). Source sizes: extraction
 43,222 B, calibration 13,398 B, normalisation v2 40,262 B,
-lexicon.json 39,204 B. No on-device claim: Kotlin equivalents do not
+lexicon.json 353,802 B. No on-device claim: Kotlin equivalents do not
 exist yet for extraction/calibration/v2, and JVM numbers would not
 transfer to Android anyway.
 

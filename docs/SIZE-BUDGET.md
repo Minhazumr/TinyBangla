@@ -7,7 +7,8 @@ or compress existing assets. Reference-only Python (normalisation/
 extraction/calibration, 87,564 B source) and compiled Kotlin/DEX are
 not in the number yet. Historical pre-minify table below retained.
 
-Measured file sizes; reproduce via `eval_normalisation_calibration.py`
+Measured file sizes; reproduce via
+`python3 -m experiments.eval_normalisation_calibration`
 (size section in `results_normalisation_calibration.json`).
 
 ## Verdict
