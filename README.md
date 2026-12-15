@@ -202,7 +202,7 @@ python3 size_manifest.py                      # shipped-asset size check
 python3 -m experiments.train_v5               # retrain personal v5 (+ store v5)
 python3 -m experiments.train_v3               # retrain store v3 (shipped store head)
 python3 -m experiments.eval_v6b               # selective-lexicon hybrid evaluation
-cd kotlin && gradle compileKotlin compileTestKotlin  # Kotlin core + extras
+cd kotlin && ./gradlew compileKotlin compileTestKotlin  # Kotlin core + extras
 ```
 
 Binary weights are release assets, not git-tree files; without them,
