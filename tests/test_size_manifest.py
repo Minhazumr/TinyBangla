@@ -26,7 +26,7 @@ class TestSizeManifest(unittest.TestCase):
             self.assertLessEqual(raw.count("\n"), 1, rel + " not minified")
     def test_manifest_covers_all_assets(self):
         m = size_manifest.manifest()
-        self.assertEqual(len(m["assets"]), 5)
+        self.assertEqual(len(m["assets"]), 10)
         if MISSING:
             # No crash and no fake total when weights are absent.
             self.assertEqual(m["missing_assets"], MISSING)
