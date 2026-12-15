@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
-"""Build lexicon.json + test sets, evaluate v2 personal model + lexicon hybrid.
-Writes only inside lexicon/. Does not modify EVAL.md / train*.py / main test."""
+"""Build authored lexicon + test sets, evaluate v2 personal model + hybrid.
+Writes only inside lexicon/. Does not modify EVAL.md / train*.py / main test.
+WARNING (2026-12-15): shipped lexicon/lexicon.json is built by
+lexicon/build_shipped.py (authored + BASE teacher + misspellings); this
+script's authored-only output must not overwrite it."""
 import gzip, json, os, re, sys
 from collections import Counter, defaultdict
 import numpy as np
@@ -34,7 +37,8 @@ def build_lexicon():
            "owner_entries": {"bazar/bajar": "groceries (market context)",
                              "Coca-Cola/MaxCola/Akher rosh": "soft_drink"},
            "entries": entries}
-    with open(os.path.join(HERE, "lexicon.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(HERE, "lexicon_authored.json"), "w",
+              encoding="utf-8") as f:
         json.dump(doc, f, ensure_ascii=False, indent=1)
     return entries
 
