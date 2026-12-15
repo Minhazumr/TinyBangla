@@ -10,7 +10,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE); sys.path.insert(0, ROOT)
 from lexicon_data import ENTRIES, AMBIGUOUS_CANDIDATES
 from matcher import Lexicon, normalize, hybrid_category
-import train as P  # feature function + train LEX (read-only import)
+from experiments import train as P  # feature function + train LEX (read-only import)
 
 CURRENT = lambda c: "dining" if c == "soft_drink" else c
 

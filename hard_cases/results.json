@@ -1,0 +1,740 @@
+{
+ "dataset": {
+  "train": {
+   "n": 855,
+   "families": 33,
+   "by_lang": {
+    "en": 285,
+    "bl": 285,
+    "bn": 285
+   },
+   "by_slice": {
+    "transfer_vs_expense": 360,
+    "medicine_vs_grocery": 495
+   }
+  },
+  "dev": {
+   "n": 350,
+   "families": 24,
+   "by_lang": {
+    "bl": 116,
+    "bn": 116,
+    "en": 118
+   },
+   "by_slice": {
+    "medicine_vs_grocery": 200,
+    "transfer_vs_expense": 150
+   }
+  },
+  "test": {
+   "n": 644,
+   "families": 40,
+   "by_lang": {
+    "bn": 220,
+    "bl": 221,
+    "en": 203
+   },
+   "by_slice": {
+    "medicine_vs_grocery": 373,
+    "transfer_vs_expense": 271
+   }
+  }
+ },
+ "model": "personal_model_v2_int8.npz (joint decoding, compat mask)",
+ "slot_extractor": "slot_extractor.py rules/dictionary baseline",
+ "summary": {
+  "train": {
+   "overall": {
+    "n": 855,
+    "v2_intent_acc": 0.7368421052631579,
+    "v2_category_acc": 0.6701754385964912,
+    "v2_combined_acc": 0.6701754385964912,
+    "person_acc": 1.0,
+    "account_acc": 1.0,
+    "exact_pass_rate": 0.6701754385964912
+   },
+   "by_lang": {
+    "bl": {
+     "n": 285,
+     "v2_intent_acc": 0.6982456140350877,
+     "v2_category_acc": 0.6491228070175439,
+     "v2_combined_acc": 0.6491228070175439,
+     "person_acc": 1.0,
+     "account_acc": 1.0,
+     "exact_pass_rate": 0.6491228070175439
+    },
+    "bn": {
+     "n": 285,
+     "v2_intent_acc": 0.6736842105263158,
+     "v2_category_acc": 0.6175438596491228,
+     "v2_combined_acc": 0.6175438596491228,
+     "person_acc": 1.0,
+     "account_acc": 1.0,
+     "exact_pass_rate": 0.6175438596491228
+    },
+    "en": {
+     "n": 285,
+     "v2_intent_acc": 0.8385964912280702,
+     "v2_category_acc": 0.743859649122807,
+     "v2_combined_acc": 0.743859649122807,
+     "person_acc": 1.0,
+     "account_acc": 1.0,
+     "exact_pass_rate": 0.743859649122807
+    }
+   },
+   "by_slice": {
+    "medicine_vs_grocery": {
+     "n": 495,
+     "v2_intent_acc": 0.6828282828282828,
+     "v2_category_acc": 0.5676767676767677,
+     "v2_combined_acc": 0.5676767676767677,
+     "person_acc": 1.0,
+     "account_acc": 1.0,
+     "exact_pass_rate": 0.5676767676767677
+    },
+    "transfer_vs_expense": {
+     "n": 360,
+     "v2_intent_acc": 0.8111111111111111,
+     "v2_category_acc": 0.8111111111111111,
+     "v2_combined_acc": 0.8111111111111111,
+     "person_acc": 1.0,
+     "account_acc": 1.0,
+     "exact_pass_rate": 0.8111111111111111
+    }
+   },
+   "by_category": {
+    "groceries": {
+     "n": 250,
+     "v2_intent_acc": 0.652,
+     "v2_category_acc": 0.652,
+     "v2_combined_acc": 0.652,
+     "person_acc": 1.0,
+     "account_acc": 1.0,
+     "exact_pass_rate": 0.652
+    },
+    "health": {
+     "n": 245,
+     "v2_intent_acc": 0.7142857142857143,
+     "v2_category_acc": 0.4816326530612245,
+     "v2_combined_acc": 0.4816326530612245,
+     "person_acc": 1.0,
+     "account_acc": 1.0,
+     "exact_pass_rate": 0.4816326530612245
+    },
+    "transfer": {
+     "n": 300,
+     "v2_intent_acc": 0.9066666666666666,
+     "v2_category_acc": 0.9066666666666666,
+     "v2_combined_acc": 0.9066666666666666,
+     "person_acc": 1.0,
+     "account_acc": 1.0,
+     "exact_pass_rate": 0.9066666666666666
+    },
+    "transport": {
+     "n": 60,
+     "v2_intent_acc": 0.3333333333333333,
+     "v2_category_acc": 0.3333333333333333,
+     "v2_combined_acc": 0.3333333333333333,
+     "person_acc": 1.0,
+     "account_acc": 1.0,
+     "exact_pass_rate": 0.3333333333333333
+    }
+   },
+   "person_gold_nonnull": {
+    "n": 555,
+    "acc": 1.0
+   },
+   "person_gold_null": {
+    "n": 300,
+    "acc": 1.0
+   },
+   "account_gold_nonnull": {
+    "n": 500,
+    "acc": 1.0
+   },
+   "account_gold_null": {
+    "n": 355,
+    "acc": 1.0
+   },
+   "heldout_names": {
+    "n": 0,
+    "person_acc": null,
+    "exact_pass_rate": null
+   }
+  },
+  "dev": {
+   "overall": {
+    "n": 350,
+    "v2_intent_acc": 0.76,
+    "v2_category_acc": 0.6685714285714286,
+    "v2_combined_acc": 0.6685714285714286,
+    "person_acc": 1.0,
+    "account_acc": 1.0,
+    "exact_pass_rate": 0.6685714285714286
+   },
+   "by_lang": {
+    "bl": {
+     "n": 116,
+     "v2_intent_acc": 0.7327586206896551,
+     "v2_category_acc": 0.6896551724137931,
+     "v2_combined_acc": 0.6896551724137931,
+     "person_acc": 1.0,
+     "account_acc": 1.0,
+     "exact_pass_rate": 0.6896551724137931
+    },
+    "bn": {
+     "n": 116,
+     "v2_intent_acc": 0.7672413793103449,
+     "v2_category_acc": 0.6637931034482759,
+     "v2_combined_acc": 0.6637931034482759,
+     "person_acc": 1.0,
+     "account_acc": 1.0,
+     "exact_pass_rate": 0.6637931034482759
+    },
+    "en": {
+     "n": 118,
+     "v2_intent_acc": 0.7796610169491526,
+     "v2_category_acc": 0.652542372881356,
+     "v2_combined_acc": 0.652542372881356,
+     "person_acc": 1.0,
+     "account_acc": 1.0,
+     "exact_pass_rate": 0.652542372881356
+    }
+   },
+   "by_slice": {
+    "medicine_vs_grocery": {
+     "n": 200,
+     "v2_intent_acc": 0.73,
+     "v2_category_acc": 0.57,
+     "v2_combined_acc": 0.57,
+     "person_acc": 1.0,
+     "account_acc": 1.0,
+     "exact_pass_rate": 0.57
+    },
+    "transfer_vs_expense": {
+     "n": 150,
+     "v2_intent_acc": 0.8,
+     "v2_category_acc": 0.8,
+     "v2_combined_acc": 0.8,
+     "person_acc": 1.0,
+     "account_acc": 1.0,
+     "exact_pass_rate": 0.8
+    }
+   },
+   "by_category": {
+    "groceries": {
+     "n": 92,
+     "v2_intent_acc": 0.5,
+     "v2_category_acc": 0.5,
+     "v2_combined_acc": 0.5,
+     "person_acc": 1.0,
+     "account_acc": 1.0,
+     "exact_pass_rate": 0.5
+    },
+    "health": {
+     "n": 108,
+     "v2_intent_acc": 0.9259259259259259,
+     "v2_category_acc": 0.6296296296296297,
+     "v2_combined_acc": 0.6296296296296297,
+     "person_acc": 1.0,
+     "account_acc": 1.0,
+     "exact_pass_rate": 0.6296296296296297
+    },
+    "transfer": {
+     "n": 126,
+     "v2_intent_acc": 0.8571428571428571,
+     "v2_category_acc": 0.8571428571428571,
+     "v2_combined_acc": 0.8571428571428571,
+     "person_acc": 1.0,
+     "account_acc": 1.0,
+     "exact_pass_rate": 0.8571428571428571
+    },
+    "transport": {
+     "n": 24,
+     "v2_intent_acc": 0.5,
+     "v2_category_acc": 0.5,
+     "v2_combined_acc": 0.5,
+     "person_acc": 1.0,
+     "account_acc": 1.0,
+     "exact_pass_rate": 0.5
+    }
+   },
+   "person_gold_nonnull": {
+    "n": 236,
+    "acc": 1.0
+   },
+   "person_gold_null": {
+    "n": 114,
+    "acc": 1.0
+   },
+   "account_gold_nonnull": {
+    "n": 146,
+    "acc": 1.0
+   },
+   "account_gold_null": {
+    "n": 204,
+    "acc": 1.0
+   },
+   "heldout_names": {
+    "n": 0,
+    "person_acc": null,
+    "exact_pass_rate": null
+   }
+  },
+  "test": {
+   "overall": {
+    "n": 644,
+    "v2_intent_acc": 0.734472049689441,
+    "v2_category_acc": 0.6490683229813664,
+    "v2_combined_acc": 0.6490683229813664,
+    "person_acc": 0.9922360248447205,
+    "account_acc": 1.0,
+    "exact_pass_rate": 0.6413043478260869
+   },
+   "by_lang": {
+    "bl": {
+     "n": 221,
+     "v2_intent_acc": 0.7058823529411765,
+     "v2_category_acc": 0.669683257918552,
+     "v2_combined_acc": 0.669683257918552,
+     "person_acc": 1.0,
+     "account_acc": 1.0,
+     "exact_pass_rate": 0.669683257918552
+    },
+    "bn": {
+     "n": 220,
+     "v2_intent_acc": 0.6954545454545454,
+     "v2_category_acc": 0.6818181818181818,
+     "v2_combined_acc": 0.6818181818181818,
+     "person_acc": 0.9772727272727273,
+     "account_acc": 1.0,
+     "exact_pass_rate": 0.6590909090909091
+    },
+    "en": {
+     "n": 203,
+     "v2_intent_acc": 0.8078817733990148,
+     "v2_category_acc": 0.5911330049261084,
+     "v2_combined_acc": 0.5911330049261084,
+     "person_acc": 1.0,
+     "account_acc": 1.0,
+     "exact_pass_rate": 0.5911330049261084
+    }
+   },
+   "by_slice": {
+    "medicine_vs_grocery": {
+     "n": 373,
+     "v2_intent_acc": 0.7533512064343163,
+     "v2_category_acc": 0.6058981233243967,
+     "v2_combined_acc": 0.6058981233243967,
+     "person_acc": 1.0,
+     "account_acc": 1.0,
+     "exact_pass_rate": 0.6058981233243967
+    },
+    "transfer_vs_expense": {
+     "n": 271,
+     "v2_intent_acc": 0.7084870848708487,
+     "v2_category_acc": 0.7084870848708487,
+     "v2_combined_acc": 0.7084870848708487,
+     "person_acc": 0.981549815498155,
+     "account_acc": 1.0,
+     "exact_pass_rate": 0.6900369003690037
+    }
+   },
+   "by_category": {
+    "groceries": {
+     "n": 166,
+     "v2_intent_acc": 0.7108433734939759,
+     "v2_category_acc": 0.6024096385542169,
+     "v2_combined_acc": 0.6024096385542169,
+     "person_acc": 1.0,
+     "account_acc": 1.0,
+     "exact_pass_rate": 0.6024096385542169
+    },
+    "health": {
+     "n": 207,
+     "v2_intent_acc": 0.7874396135265701,
+     "v2_category_acc": 0.6086956521739131,
+     "v2_combined_acc": 0.6086956521739131,
+     "person_acc": 1.0,
+     "account_acc": 1.0,
+     "exact_pass_rate": 0.6086956521739131
+    },
+    "transfer": {
+     "n": 229,
+     "v2_intent_acc": 0.7554585152838428,
+     "v2_category_acc": 0.7554585152838428,
+     "v2_combined_acc": 0.7554585152838428,
+     "person_acc": 0.9781659388646288,
+     "account_acc": 1.0,
+     "exact_pass_rate": 0.7336244541484717
+    },
+    "transport": {
+     "n": 42,
+     "v2_intent_acc": 0.4523809523809524,
+     "v2_category_acc": 0.4523809523809524,
+     "v2_combined_acc": 0.4523809523809524,
+     "person_acc": 1.0,
+     "account_acc": 1.0,
+     "exact_pass_rate": 0.4523809523809524
+    }
+   },
+   "person_gold_nonnull": {
+    "n": 462,
+    "acc": 0.9891774891774892
+   },
+   "person_gold_null": {
+    "n": 182,
+    "acc": 1.0
+   },
+   "account_gold_nonnull": {
+    "n": 385,
+    "acc": 1.0
+   },
+   "account_gold_null": {
+    "n": 259,
+    "acc": 1.0
+   },
+   "heldout_names": {
+    "n": 19,
+    "person_acc": 0.7368421052631579,
+    "exact_pass_rate": 0.7368421052631579
+   }
+  }
+ },
+ "test_confusions_top": [
+  {
+   "gold": "expense/groceries",
+   "pred": "transfer/transfer",
+   "n": 48
+  },
+  {
+   "gold": "expense/health",
+   "pred": "transfer/transfer",
+   "n": 33
+  },
+  {
+   "gold": "expense/transport",
+   "pred": "transfer/transfer",
+   "n": 23
+  },
+  {
+   "gold": "expense/health",
+   "pred": "expense/bills",
+   "n": 21
+  },
+  {
+   "gold": "expense/groceries",
+   "pred": "expense/bills",
+   "n": 18
+  },
+  {
+   "gold": "transfer/transfer",
+   "pred": "expense/groceries",
+   "n": 17
+  },
+  {
+   "gold": "transfer/transfer",
+   "pred": "income/refund",
+   "n": 14
+  },
+  {
+   "gold": "transfer/transfer",
+   "pred": "expense/dining",
+   "n": 9
+  },
+  {
+   "gold": "expense/health",
+   "pred": "expense/groceries",
+   "n": 9
+  },
+  {
+   "gold": "expense/health",
+   "pred": "income/salary",
+   "n": 9
+  },
+  {
+   "gold": "transfer/transfer",
+   "pred": "income/salary",
+   "n": 7
+  },
+  {
+   "gold": "transfer/transfer",
+   "pred": "expense/health",
+   "n": 5
+  }
+ ],
+ "test_slot_errors": [
+  {
+   "slot": "person",
+   "gold": "Farid",
+   "pred": "ফরিদ",
+   "n": 2
+  },
+  {
+   "slot": "person",
+   "gold": "Sharmin",
+   "pred": "শারমিন",
+   "n": 2
+  },
+  {
+   "slot": "person",
+   "gold": "Imran",
+   "pred": "ইমরান",
+   "n": 1
+  }
+ ],
+ "owner_examples": [
+  {
+   "text": "Send 200 taka to Arif in bkash",
+   "intent": "transfer",
+   "category": "transfer",
+   "person": "Arif",
+   "account": "bKash",
+   "pred_intent": "transfer",
+   "pred_category": "transfer",
+   "pred_person": "Arif",
+   "pred_account": "bKash",
+   "exact_ok": true
+  },
+  {
+   "text": "Osudh for mom",
+   "intent": "expense",
+   "category": "health",
+   "person": "mom",
+   "account": null,
+   "pred_intent": "expense",
+   "pred_category": "health",
+   "pred_person": "mom",
+   "pred_account": null,
+   "exact_ok": true
+  }
+ ],
+ "failure_examples": [
+  {
+   "text": "vegetables for Karim 200 taka",
+   "lang": "en",
+   "slice": "medicine_vs_grocery",
+   "family": "te_gro_en_p",
+   "intent": "expense",
+   "category": "groceries",
+   "person": "Karim",
+   "account": null,
+   "pred_intent": "transfer",
+   "pred_category": "transfer",
+   "pred_person": "Karim",
+   "pred_account": null,
+   "conf": 0.2825
+  },
+  {
+   "text": "baba er osudh babod 5000 taka gelo",
+   "lang": "bl",
+   "slice": "medicine_vs_grocery",
+   "family": "te_med_bl_p",
+   "intent": "expense",
+   "category": "health",
+   "person": "baba",
+   "account": null,
+   "pred_intent": "transfer",
+   "pred_category": "transfer",
+   "pred_person": "baba",
+   "pred_account": null,
+   "conf": 0.3556
+  },
+  {
+   "text": "পাঠাও রাইড বাবদ ৮০ টাকা ক্যাশে দিলাম",
+   "lang": "bn",
+   "slice": "transfer_vs_expense",
+   "family": "te_ride_bn",
+   "intent": "expense",
+   "category": "transport",
+   "person": null,
+   "account": "cash",
+   "pred_intent": "transfer",
+   "pred_category": "transfer",
+   "pred_person": null,
+   "pred_account": "cash",
+   "conf": 0.1524
+  },
+  {
+   "text": "medicine bill 450 taka paid from bkash",
+   "lang": "en",
+   "slice": "medicine_vs_grocery",
+   "family": "te_med_en_a",
+   "intent": "expense",
+   "category": "health",
+   "person": null,
+   "account": "bKash",
+   "pred_intent": "expense",
+   "pred_category": "bills",
+   "pred_person": null,
+   "pred_account": "bKash",
+   "conf": 0.3092
+  },
+  {
+   "text": "bazar bill 50 taka paid from bKash",
+   "lang": "en",
+   "slice": "medicine_vs_grocery",
+   "family": "te_gro_en_a",
+   "intent": "expense",
+   "category": "groceries",
+   "person": null,
+   "account": "bKash",
+   "pred_intent": "expense",
+   "pred_category": "bills",
+   "pred_person": null,
+   "pred_account": "bKash",
+   "conf": 0.3189
+  },
+  {
+   "text": "800 taka wired to Nusrat via bKash",
+   "lang": "en",
+   "slice": "transfer_vs_expense",
+   "family": "te_tr_en_wired",
+   "intent": "transfer",
+   "category": "transfer",
+   "person": "Nusrat",
+   "account": "bKash",
+   "pred_intent": "expense",
+   "pred_category": "groceries",
+   "pred_person": "Nusrat",
+   "pred_account": "bKash",
+   "conf": 0.1051
+  },
+  {
+   "text": "send 750 taka to Nusrat in cash",
+   "lang": "en",
+   "slice": "transfer_vs_expense",
+   "family": "te_tr_en_pa",
+   "intent": "transfer",
+   "category": "transfer",
+   "person": "Nusrat",
+   "account": "cash",
+   "pred_intent": "income",
+   "pred_category": "refund",
+   "pred_person": "Nusrat",
+   "pred_account": "cash",
+   "conf": 0.1758
+  },
+  {
+   "text": "বাবাকে দিলাম ২০০০ টাকা ব্যাংক দিয়ে",
+   "lang": "bn",
+   "slice": "transfer_vs_expense",
+   "family": "te_tr_bn_dilam",
+   "intent": "transfer",
+   "category": "transfer",
+   "person": "baba",
+   "account": "bank",
+   "pred_intent": "expense",
+   "pred_category": "dining",
+   "pred_person": "baba",
+   "pred_account": "bank",
+   "conf": 0.1421
+  },
+  {
+   "text": "abbu er paracetamol nagad diye kinlam 1200 taka",
+   "lang": "bl",
+   "slice": "medicine_vs_grocery",
+   "family": "te_med_bl_pa",
+   "intent": "expense",
+   "category": "health",
+   "person": "baba",
+   "account": "Nagad",
+   "pred_intent": "expense",
+   "pred_category": "groceries",
+   "pred_person": "baba",
+   "pred_account": "Nagad",
+   "conf": 0.1463
+  },
+  {
+   "text": "mom er osudh babod 1500 taka gelo",
+   "lang": "bl",
+   "slice": "medicine_vs_grocery",
+   "family": "te_med_bl_p",
+   "intent": "expense",
+   "category": "health",
+   "person": "mom",
+   "account": null,
+   "pred_intent": "income",
+   "pred_category": "salary",
+   "pred_person": "mom",
+   "pred_account": null,
+   "conf": 0.1528
+  },
+  {
+   "text": "800 taka wired to abbu via nagad",
+   "lang": "en",
+   "slice": "transfer_vs_expense",
+   "family": "te_tr_en_wired",
+   "intent": "transfer",
+   "category": "transfer",
+   "person": "baba",
+   "account": "Nagad",
+   "pred_intent": "income",
+   "pred_category": "salary",
+   "pred_person": "baba",
+   "pred_account": "Nagad",
+   "conf": 0.1227
+  },
+  {
+   "text": "ফারহানাকে নগদ টাকা 3000 হাতে দিলাম",
+   "lang": "bn",
+   "slice": "transfer_vs_expense",
+   "family": "te_cash_bn",
+   "intent": "transfer",
+   "category": "transfer",
+   "person": "Farhana",
+   "account": "cash",
+   "pred_intent": "expense",
+   "pred_category": "health",
+   "pred_person": "Farhana",
+   "pred_account": "cash",
+   "conf": 0.1224
+  },
+  {
+   "text": "ইমরানকে ৭৫০ টাকা পাঠাও নগদ দিয়ে",
+   "lang": "bn",
+   "slice": "transfer_vs_expense",
+   "family": "te_tr_bn_held",
+   "intent": "transfer",
+   "category": "transfer",
+   "person": "Imran",
+   "account": "Nagad",
+   "pred_intent": "transfer",
+   "pred_category": "transfer",
+   "pred_person": "ইমরান",
+   "pred_account": "Nagad",
+   "conf": 0.3795
+  },
+  {
+   "text": "৮০ টাকা গেল সাকিব এর কাছে",
+   "lang": "bn",
+   "slice": "transfer_vs_expense",
+   "family": "te_tr_bn_p",
+   "intent": "transfer",
+   "category": "transfer",
+   "person": "Sakib",
+   "account": null,
+   "pred_intent": "expense",
+   "pred_category": "entertainment",
+   "pred_person": "Sakib",
+   "pred_account": null,
+   "conf": 0.106
+  },
+  {
+   "text": "প্যারাসিটামল এর দাম 800 টাকা, ব্যাংকে পেমেন্ট দিলাম",
+   "lang": "bn",
+   "slice": "medicine_vs_grocery",
+   "family": "te_med_bn_a",
+   "intent": "expense",
+   "category": "health",
+   "person": null,
+   "account": "bank",
+   "pred_intent": "expense",
+   "pred_category": "shopping",
+   "pred_person": null,
+   "pred_account": "bank",
+   "conf": 0.1744
+  }
+ ],
+ "test_failure_count": 231
+}

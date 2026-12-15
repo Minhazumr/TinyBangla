@@ -23,7 +23,7 @@ synonym tokens (udhar, khata saf, on tick, ghureye, pocha, ...) are absent.
 """
 import random, sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-import train_store as S  # noqa: E402
+from experiments import train_store as S  # noqa: E402
 from store_direction.cases import _row  # noqa: E402
 
 # (axis, intent, lang, template); 4 per intent per lang, 6 intents = 72.

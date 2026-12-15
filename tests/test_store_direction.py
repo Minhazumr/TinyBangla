@@ -29,7 +29,7 @@ class DisjointnessTest(unittest.TestCase):
         self.assertFalse(held & unseen)
 
     def test_aug_templates_not_in_dev_or_final_test_templates(self):
-        import train_store as S
+        from experiments import train_store as S
         from exp_devset.devset import STORE_T
         aug = {t for *_, t in cases.AUG_TEMPLATES}
         dev = {t for v in STORE_T.values() for t, _ in v}

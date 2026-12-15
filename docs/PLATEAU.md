@@ -1,7 +1,7 @@
-# TinyB plateau report (2026-12-14, max-out run)
+# TinyBangla plateau report (2026-12-14, max-out run)
 
 Synthetic data only; no real-world accuracy claim. No push.
-BASE gate held: shipped transaction weights unchanged; candidates
+Transaction gate held: shipped transaction weights unchanged; candidates
 not wired into Kotlin/README without owner decision.
 
 ## Size — fixed

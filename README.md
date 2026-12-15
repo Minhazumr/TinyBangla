@@ -7,7 +7,7 @@
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Size](https://img.shields.io/badge/shipped%20assets-4.998%20MB-green.svg)](#measured-results--and-their-limits)
-[![Offline](https://img.shields.io/badge/offline-100%25-brightgreen.svg)](#why-tinyb)
+[![Offline](https://img.shields.io/badge/offline-100%25-brightgreen.svg))](#why-tinybangla)
 [![Languages](https://img.shields.io/badge/languages-বাংলা%20·%20Banglish%20·%20EN-orange.svg)](#demo)
 [![Status](https://img.shields.io/badge/status-prototype-yellow.svg)](#status-by-capability)
 
@@ -181,11 +181,14 @@ community-anonymiser stub live in
 [`kotlin-extras/`](kotlin-extras/README.md); Android wiring notes in
 [`kotlin/ANDROID_ADAPTER.md`](kotlin/ANDROID_ADAPTER.md).
 
-Verified by execution: Kotlin core + extras compile, contract tests
-**36 PASS**, Python↔Kotlin parity checks pass
-([docs/KOTLIN-PARITY.md](docs/KOTLIN-PARITY.md)). Not yet ported to
-Kotlin: normalisation v2, deterministic extraction, and the calibration
-state machine. No physical-device claim is made.
+Normalisation v2, deterministic extraction, and the calibration/
+abstention state machine are also ported to the Kotlin core as additive,
+opt-in APIs — `TinyModel.predict` itself is unchanged, and the brand
+lexicon data is host-injected rather than embedded. Verified by
+execution: Kotlin core + extras compile, contract tests **216 PASS**,
+Python↔Kotlin parity checks pass
+([docs/KOTLIN-PARITY.md](docs/KOTLIN-PARITY.md)). No physical-device
+claim is made.
 
 ## Quickstart
 
@@ -251,7 +254,7 @@ it. That intention is disclosed plainly, before any of it ships:
 - [x] Intent/temporal/context shared-heads prototype
 - [ ] Ship decision: Store v7 candidate vs shipped v3
 - [ ] Compressed weights (TMDL v2) to fund prototype heads within 5 MB
-- [ ] Kotlin ports: normalisation v2, extraction, calibration states
+- [x] Kotlin ports: normalisation v2, extraction, calibration states (opt-in APIs, not wired into `predict`)
 - [ ] Heads emit canonical taxonomy IDs directly
 - [ ] Fresh blind set + consented, anonymised real-world evaluation
 - [ ] Community-improvement pipeline in official builds (counsel review first)

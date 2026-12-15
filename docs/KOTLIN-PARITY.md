@@ -1,7 +1,62 @@
-# Kotlin ↔ Python parity — exact status (2026-12-14, Task C audit)
+# Kotlin ↔ Python parity — exact status (audit 2026-12-14; v2 port 2026-12-15)
 
 No weights were changed, retrained, or re-exported in this audit.
 "Verified" below means executed on this VM on 2026-12-14, not read.
+
+## Port landed (2026-12-15, TinyBangla chunk C)
+
+Normalisation v2, deterministic extraction and calibration/abstention
+are now ported to the Kotlin core as **additive, opt-in APIs**.
+`TinyModel.predict` is unchanged (joint decode, Spelling-only personal
+preprocessing, store prefix) — transaction behaviour cannot regress
+from this port; the host wires personal=FULL / store=SAFE when it
+chooses. No weights changed.
+
+New core files (all ≤400 lines): `NormalisationTables.kt` (generated
+verbatim from `normalisation_tables.py`; `tests/test_kotlin_parity_v2.py`
+parses it and asserts equality with Python), `Normalisation.kt`
+(FULL/SAFE/EXPLICIT tiers, diagnostics/flags; EXPLICIT delegates to
+`Spelling.normalize`), `AmountParser.kt`, `Calibration.kt` (ECE/
+reliability/Brier/NLL/precision-coverage/temperature + 5-state machine
+`unknown > ambiguous > partial > clarify > understood`, invalid inputs
+throw), `Extraction.kt` + `ExtractionCandidates/Numbers/Dates/Entities.kt`
+(amounts/quantities/dates/person/account/brand, statuses,
+`needs_confirmation`; hand-rolled civil dates, no `java.time`).
+
+Verified by execution on this VM (JDK 17 + embeddable kotlinc 2.2.21):
+`ContractTest.kt` **216 PASS, FAILURES: 0** (36 pre-existing + 180 new
+goldens from the Python suites). Differential harness (445 generated
+cases: amount forms × templates, spelling variants, dates, persons,
+accounts, quantities; comparing norm FULL/SAFE text, flags, amounts,
+extraction amount/date/person/account/quantity/needs): **445/445 exact
+rows vs Python when the brand lexicon entries are injected, 436/445
+without** — the 9 differing rows are only `needs_confirmation` gaining
+`unseen_brand_or_item`, i.e. the lexicon-data gap below, not logic.
+
+Remaining gaps (honest):
+- **Brand lexicon data not embedded.** `lexicon/lexicon.json`
+  (39,204 B, 177 entries) is host-injected via `BrandLexicon(entries)`
+  (matcher algorithm ported and verified with injected entries);
+  without injection brand = Python no-lexicon fallback. Embedding the
+  data is a size-budget/packaging decision.
+- **Not wired into `TinyModel.predict`** (deliberate, transaction gate above);
+  no on-device/Android run — JVM only. `java.text.Normalizer`
+  (NFKC/NFC) is used, as in kotlin-extras ConfidenceGate.
+- Cross-language edges: spans are Kotlin inclusive UTF-16 ranges
+  (Python `[start, end)` code points; identical for BMP text);
+  regex `\d/\w/\s` are ASCII in places Python is Unicode (extraction
+  uses `(?U)`); tier/mode are enums/validated strings, so Python's
+  unknown-tier-as-SAFE typo path is unrepresentable; extraction values
+  are `Double` (Python int/float), dates are `SimpleDate` not
+  `datetime.date`. Known Python quirks are ported faithfully, e.g.
+  normalisation `paune tinsho` -> 300 (extraction: 275), `kalke` no
+  date, `tk500` no amount.
+- Extras gate/taxonomy/anonymiser still have no Kotlin behavioural
+  test; `ConfidenceGate` (3-way) is not replaced by the calibration
+  state machine — host chooses.
+
+The audit sections below describe the pre-port state; gaps 1-3 there
+are closed by the above except as listed.
 
 ## Toolchain found (no install)
 

@@ -7,9 +7,9 @@ import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT); sys.path.insert(0, os.path.join(ROOT, "spelling"))
-import train as P          # noqa: E402
-import train_store as S    # noqa: E402
-import train_v3            # noqa: E402,F401  (sets P.features = features_v3)
+from experiments import train as P          # noqa: E402
+from experiments import train_store as S    # noqa: E402
+from experiments import train_v3            # noqa: E402,F401  (sets P.features = features_v3)
 from normalize import normalize as spell_normalize  # noqa: E402
 
 
@@ -161,5 +161,5 @@ def load_dev_main():
 
 def load_store_test():
     """Final synthetic eval. Evaluate only; never train/select on it."""
-    import train_v2 as V
+    from experiments import train_v2 as V
     return V.relabel_store(S.gen_store(450, S.TEST_T, 999))

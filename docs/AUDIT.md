@@ -1,4 +1,4 @@
-# Repo audit — TinyB specialist A
+# Repo audit — TinyBangla specialist A
 
 Date: 2026-12-14 (Asia/Dhaka). Snapshot at audit start: ~16 MB, 130+ files,
 **not a git repository** (no `.git`; history/versioning is filename-based:

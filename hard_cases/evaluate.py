@@ -17,7 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PARENT = os.path.dirname(HERE)
 sys.path.insert(0, PARENT)
 sys.path.insert(0, HERE)
-import train as P  # noqa: E402  (features / category groups, read-only)
+from experiments import train as P  # noqa: E402  (features / category groups, read-only)
 from slot_extractor import extract_slots  # noqa: E402
 
 

@@ -1,4 +1,4 @@
-# Tiny model — Kotlin inference core
+# 🪶 TinyBangla — Kotlin inference core
 
 Pure Kotlin (no Android, no JSON, no `java.security` dependency in `src/main`).
 Loads exported int8 weights, joint intent+category decode with
@@ -18,6 +18,10 @@ src/main/kotlin/tinymodel/
   ModelFormat.kt          TMDL v1 parser + CRC32, dequantized head scoring
   TinyModel.kt            joint decode, confidence/margin
   PersonalLearning.kt     explicit-correction online update + lexicon + state
+  Normalisation.kt        normalisation v2 tiers (opt-in; + NormalisationTables.kt)
+  AmountParser.kt         amount-word parsing (opt-in)
+  Extraction*.kt          deterministic extraction (opt-in; brand lexicon host-injected)
+  Calibration.kt          calibration metrics + abstention state machine (opt-in)
 src/test/kotlin/tinymodel/ContractTest.kt   main()-based contract tests, no JUnit
 ANDROID_ADAPTER.md        how an Android app wires this up (notes only)
 run_tests.sh              parity test + Kotlin contract test if kotlinc exists
@@ -66,8 +70,9 @@ v3 additions to match base `train.py` would silently change every score.
 Cross-language edges: Python `str.lower()/isalpha()/\s` and code-point
 slicing vs Kotlin `lowercase()/Char.isLetter()/isWhitespace()` and the
 code-point handling in `Features.kt` agree for English/Bangla/Banglish;
-exotic code points may differ. Amount/date extraction is out of scope —
-amounts are masked here and must be rule-extracted by the host.
+exotic code points may differ. Amounts are masked in features;
+amount/date/entity values come from the opt-in `Extraction*.kt` APIs,
+not from `TinyModel.predict`.
 
 ## Spelling normalization (simplified, documented subset)
 
@@ -75,7 +80,8 @@ amounts are masked here and must be rule-extracted by the host.
 exactly `spelling/normalize.py`'s `EXPLICIT` dict; parity test re-derives
 and compares the table). The full Python normalizer's phonetic-fold,
 consonant-skeleton, edit-distance-1 and mixed-script correction are **not**
-ported: unknown misspellings pass through uncorrected. On the 12 personal
+ported *into `predict`* (the opt-in `Normalisation.kt` v2 port is not
+wired into it): unknown misspellings pass through uncorrected there. On the 12 personal
 parity samples, simplified vs full normalization gave identical predictions
 (12/12, informational only — not an accuracy measurement).
 
@@ -114,11 +120,12 @@ user text is unmeasured.
   bin-vs-npz predictions + confidences match on 12 personal + 9 store
   samples under the documented preprocessing. Feature ids match imported
   `train_v3.features_v3`; `Spelling.kt` table matches the derived map.
-- Kotlin compile/run: **not executed — no `java`/`kotlinc` on this VM**
-  (checked PATH and common locations). `ContractTest.kt` is written to run
-  under `kotlinc` via `run_tests.sh` where a JDK exists; its expected
-  predictions are parity goldens. Treat Kotlin correctness as
-  reviewed-but-uncompiled until that runs.
+- Kotlin compile/run: **executed** via `run_tests.sh` (JDK 17 +
+  embeddable kotlinc 2.2.21 from the workspace toolchain): core + extras
+  + `ContractTest.kt` compile, contract tests **216 PASS, FAILURES: 0**,
+  parity **30 PASS**. See `../docs/KOTLIN-PARITY.md` for the exact
+  status and remaining gaps (brand lexicon host-injected, opt-in APIs
+  not wired into `predict`, JVM only — no physical-device claim).
 - No accuracy claim is made here; see `../EVAL.md` for model evaluation.
   Store category predictions on invented short samples were weak in parity
   output (e.g. `bikri chal 5000 taka -> sell/general_goods`, conf 0.33) —

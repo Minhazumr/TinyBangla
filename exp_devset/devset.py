@@ -25,8 +25,8 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, ROOT)
-import train as P          # noqa: E402  lexicons + features()
-import train_store as S    # noqa: E402  store lexicons
+from experiments import train as P          # noqa: E402  lexicons + features()
+from experiments import train_store as S    # noqa: E402  store lexicons
 
 SEED = 20261214
 LANGS = ["en", "bn", "bl"]
@@ -351,7 +351,8 @@ NOVEL_STORE = {
 # ---------------------------------------------------------------- disjointness
 def existing_strings():
     out = set()
-    for fn in ("train.py", "train_store.py", "train_v2.py", "train_v3.py"):
+    for fn in ("experiments/train.py", "experiments/train_store.py",
+               "experiments/train_v2.py", "experiments/train_v3.py"):
         tree = ast.parse(open(os.path.join(ROOT, fn), encoding="utf-8").read())
         for node in ast.walk(tree):
             if isinstance(node, ast.Constant) and isinstance(node.value, str):

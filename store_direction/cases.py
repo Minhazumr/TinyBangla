@@ -18,7 +18,7 @@ payment_received->payment_account, others->product/expense category.
 import random
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-import train_store as S  # noqa: E402
+from experiments import train_store as S  # noqa: E402
 
 # (axis, intent, lang, template)  slots: {item} {amt} {cust} {supp} {qty}
 AUG_TEMPLATES = [

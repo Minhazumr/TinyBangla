@@ -20,7 +20,7 @@ def _v7_templates():
 
 class V7DisjointnessTest(unittest.TestCase):
     def test_v7_templates_disjoint_from_heldout_unseen_dev_test(self):
-        import train_store as S
+        from experiments import train_store as S
         from exp_devset.devset import STORE_T
         v7 = _v7_templates()
         self.assertFalse(v7 & {t for *_, t in cases.HELDOUT_TEMPLATES})

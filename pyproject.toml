@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tinybangla"
+version = "0.1.0"
+description = "Tiny offline Bangla/Banglish/English structured-understanding engine (<=5 MB shipped assets)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+# Actual third-party imports in this repo: numpy (training/eval/parity)
+# and scipy (sparse features / optimiser in training scripts).
+# Everything else is the Python standard library.
+dependencies = [
+    "numpy>=1.26,<3",
+    "scipy>=1.11,<2",
+]
+
+# This repo is primarily run in place (python3 -m unittest ..., scripts
+# under experiments/); the package list below only makes
+# `pip install .` / `pip install -e .` resolve dependencies and expose
+# the importable modules. Binary weights are release assets fetched by
+# ./fetch_weights.sh, never package data.
+[tool.setuptools]
+py-modules = [
+    "amount_parser",
+    "calibration",
+    "normalisation",
+    "normalisation_probe",
+    "normalisation_tables",
+    "size_manifest",
+]
+packages = [
+    "experiments",
+    "extraction",
+    "shared_heads",
+    "store_direction",
+]

@@ -1,4 +1,4 @@
-"""Deterministic extraction layer for TinyB (stdlib only, offline).
+"""Deterministic extraction layer for TinyBangla (stdlib only, offline).
 
 The classifier predicts intent/category; it never invents money. This
 package extracts amounts, quantities, dates and entities with explicit

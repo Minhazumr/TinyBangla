@@ -1,4 +1,4 @@
-"""Shared-heads prototype for TinyB: intent / temporal / context.
+"""Shared-heads prototype for TinyBangla: intent / temporal / context.
 
 Separate lightweight rule/feature module (stdlib only, offline,
 Bangla/Banglish/English). It does not import, read, or modify the

@@ -22,9 +22,9 @@ from functools import lru_cache
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import train as P          # noqa: E402  (read-only import)
-import train_store as S    # noqa: E402
-import train_v2 as V2      # noqa: E402
+from experiments import train as P          # noqa: E402  (read-only import)
+from experiments import train_store as S    # noqa: E402
+from experiments import train_v2 as V2      # noqa: E402
 from noise import BANGLISH_VARIANTS, BN_TO_BL, BL_TO_BN  # noqa: E402
 
 # explicit variant -> canonical (canonical = training form)

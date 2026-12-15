@@ -14,7 +14,7 @@ used here (asserted in tests/test_store_direction.py).
 """
 import random, sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-import train_store as S  # noqa: E402
+from experiments import train_store as S  # noqa: E402
 from store_direction.cases import AUG_TEMPLATES, _row  # noqa: E402
 
 # Minimal-pair frames: (lang, [(intent, template), ...]) sharing slots.
@@ -111,7 +111,7 @@ def direction_rows(n=24000, seed=4242):
 
 def replay_rows(n=24000, seed=99):
     """Original-generator replay (train templates only, relabelled due/payment)."""
-    import train_v2 as V, train_v3 as V3
+    from experiments import train_v2 as V, train_v3 as V3
     per = max(1, n // (3 * len(S.STORE_INTENTS)))
     rows = V.relabel_store(S.gen_store(
         per, V3.merge_extra(S.TRAIN_T, V.EXTRA_S, V3.EXTRA3_S), seed))

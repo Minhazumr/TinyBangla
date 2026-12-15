@@ -1,4 +1,4 @@
-# Baseline reproduction — TinyB specialist A audit
+# Baseline reproduction — TinyBangla specialist A audit
 
 Date: 2026-12-14 (Asia/Dhaka). Scope: **inference-only reproduction of the
 shipped weights**. No training was run, nothing was tuned on the final test

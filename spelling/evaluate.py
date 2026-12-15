@@ -17,8 +17,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, ROOT)
 sys.path.insert(0, HERE)
-import train as P          # noqa: E402
-import train_store as S    # noqa: E402
+from experiments import train as P          # noqa: E402
+from experiments import train_store as S    # noqa: E402
 from noise import apply_noise, LEVELS  # noqa: E402
 from normalize import normalize  # noqa: E402
 

@@ -1,7 +1,7 @@
 # Android adapter notes (not implemented here)
 
 The core in `src/main/kotlin/tinymodel/` has no Android dependency. An
-Android app (e.g. BASE) wires it up roughly as below. This file is guidance
+Android app wires it up roughly as below. This file is guidance
 only — no Android code exists in this repo yet, and none of it has been
 compiled or run on a device.
 
