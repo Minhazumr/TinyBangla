@@ -1,0 +1,433 @@
+{
+ "candidate": "experiments/outputs/store_mlp_candidate_int8.npz",
+ "candidate_bytes": 548230,
+ "candidate_sha256": "007cfad3b03cceb25d376be4d32b1b359a1933545dba1bb2799419b22f9faee6",
+ "size_budget": {
+  "complete_assets_bytes": 1157769,
+  "headroom_bytes": 3842231,
+  "note": "candidate npz is not the shipped TMDL2 format; compare raw int8 payload in results_mlp.json. Replacing store_v3.tmdl2 (216,310 B) with the candidate file would leave headroom 3510311 B before any Kotlin/format overhead."
+ },
+ "models": {
+  "mlp_candidate": {
+   "alpha": 1.5,
+   "dev_fitted_temperature": 2.2,
+   "sets": {
+    "dev": {
+     "n": 5292,
+     "combined_acc": 0.7277021919879063,
+     "legacy_T0.35": {
+      "temperature": 0.35,
+      "ece10": 0.25085520510049997,
+      "ece10_equal_mass": 0.25085520510049997,
+      "brier": 0.2551096656436334,
+      "nll": 4.417168083667751,
+      "mean_conf": 0.9785573482513428,
+      "mean_conf_correct": 0.9869759678840637,
+      "mean_conf_wrong": 0.9560592770576477,
+      "mean_margin": 0.9589463472366333,
+      "precision_coverage": [
+       {
+        "threshold": 0.9,
+        "coverage": 0.9338624338624338,
+        "precision": 0.7478753541076487
+       },
+       {
+        "threshold": 0.95,
+        "coverage": 0.9162887377173091,
+        "precision": 0.7529387502577851
+       },
+       {
+        "threshold": 0.99,
+        "coverage": 0.8847316704459561,
+        "precision": 0.7635625800939769
+       }
+      ],
+      "coverage_at_precision_0.95": 0.5555555555555556,
+      "coverage_at_precision_0.99": 0.533068783068783
+     },
+     "dev_fitted_T": {
+      "temperature": 2.2,
+      "ece10": 0.14234737951086046,
+      "ece10_equal_mass": 0.13414556855224608,
+      "brier": 0.20206664652010117,
+      "nll": 0.8525792753318425,
+      "mean_conf": 0.8618477582931519,
+      "mean_conf_correct": 0.8941254019737244,
+      "mean_conf_wrong": 0.7755874991416931,
+      "mean_margin": 0.7791891098022461,
+      "precision_coverage": [
+       {
+        "threshold": 0.9,
+        "coverage": 0.6426681783824642,
+        "precision": 0.8135842399294325
+       },
+       {
+        "threshold": 0.95,
+        "coverage": 0.5077475434618292,
+        "precision": 0.8369929289170078
+       },
+       {
+        "threshold": 0.99,
+        "coverage": 0.17743764172335602,
+        "precision": 0.7454739084132055
+       }
+      ],
+      "coverage_at_precision_0.95": 0.02040816326530612,
+      "coverage_at_precision_0.99": 0.019652305366591082
+     }
+    },
+    "heldout": {
+     "n": 684,
+     "combined_acc": 0.7807017543859649,
+     "legacy_T0.35": {
+      "temperature": 0.35,
+      "ece10": 0.20282873668168722,
+      "ece10_equal_mass": 0.20282873668168722,
+      "brier": 0.19913929477965384,
+      "nll": 2.375166534795018,
+      "mean_conf": 0.9835305213928223,
+      "mean_conf_correct": 0.9947701692581177,
+      "mean_conf_wrong": 0.9435170292854309,
+      "mean_margin": 0.9679572582244873,
+      "precision_coverage": [
+       {
+        "threshold": 0.9,
+        "coverage": 0.9488304093567251,
+        "precision": 0.8058551617873652
+       },
+       {
+        "threshold": 0.95,
+        "coverage": 0.9342105263157895,
+        "precision": 0.812206572769953
+       },
+       {
+        "threshold": 0.99,
+        "coverage": 0.8757309941520468,
+        "precision": 0.8380634390651085
+       }
+      ],
+      "coverage_at_precision_0.95": 0.6535087719298246,
+      "coverage_at_precision_0.99": 0.6271929824561403
+     },
+     "dev_fitted_T": {
+      "temperature": 2.2,
+      "ece10": 0.08728913864807084,
+      "ece10_equal_mass": 0.09289256450638435,
+      "brier": 0.13486081082196325,
+      "nll": 0.41866097227286564,
+      "mean_conf": 0.8679909706115723,
+      "mean_conf_correct": 0.9138475060462952,
+      "mean_conf_wrong": 0.7047412991523743,
+      "mean_margin": 0.7836002111434937,
+      "precision_coverage": [
+       {
+        "threshold": 0.9,
+        "coverage": 0.6345029239766082,
+        "precision": 0.9354838709677419
+       },
+       {
+        "threshold": 0.95,
+        "coverage": 0.45614035087719296,
+        "precision": 0.9647435897435898
+       },
+       {
+        "threshold": 0.99,
+        "coverage": 0.1476608187134503,
+        "precision": 1.0
+       }
+      ],
+      "coverage_at_precision_0.95": 0.5877192982456141,
+      "coverage_at_precision_0.99": 0.21198830409356725
+     }
+    },
+    "unseen": {
+     "n": 144,
+     "combined_acc": 0.6875,
+     "legacy_T0.35": {
+      "temperature": 0.35,
+      "ece10": 0.2725503564708763,
+      "ece10_equal_mass": 0.2725503564708763,
+      "brier": 0.2570535176381266,
+      "nll": 4.341562770045582,
+      "mean_conf": 0.9600503444671631,
+      "mean_conf_correct": 0.9917762279510498,
+      "mean_conf_wrong": 0.8902533054351807,
+      "mean_margin": 0.9261398315429688,
+      "precision_coverage": [
+       {
+        "threshold": 0.9,
+        "coverage": 0.8680555555555556,
+        "precision": 0.768
+       },
+       {
+        "threshold": 0.95,
+        "coverage": 0.8680555555555556,
+        "precision": 0.768
+       },
+       {
+        "threshold": 0.99,
+        "coverage": 0.8472222222222222,
+        "precision": 0.7868852459016393
+       }
+      ],
+      "coverage_at_precision_0.95": 0.4652777777777778,
+      "coverage_at_precision_0.99": 0.4444444444444444
+     },
+     "dev_fitted_T": {
+      "temperature": 2.2,
+      "ece10": 0.1842938492902451,
+      "ece10_equal_mass": 0.1810362691887551,
+      "brier": 0.1856147772457837,
+      "nll": 0.6300562828108799,
+      "mean_conf": 0.8150383830070496,
+      "mean_conf_correct": 0.8869920969009399,
+      "mean_conf_wrong": 0.6567399501800537,
+      "mean_margin": 0.7249707579612732,
+      "precision_coverage": [
+       {
+        "threshold": 0.9,
+        "coverage": 0.5555555555555556,
+        "precision": 0.7875
+       },
+       {
+        "threshold": 0.95,
+        "coverage": 0.4444444444444444,
+        "precision": 0.875
+       },
+       {
+        "threshold": 0.99,
+        "coverage": 0.09027777777777778,
+        "precision": 1.0
+       }
+      ],
+      "coverage_at_precision_0.95": 0.16666666666666666,
+      "coverage_at_precision_0.99": 0.1388888888888889
+     }
+    }
+   },
+   "ambiguous_forced_choice": {
+    "n": 72,
+    "forced_intents": {
+     "due": 16,
+     "payment_received": 8,
+     "sell": 30,
+     "return": 18
+    },
+    "mean_conf_T0.35": 0.9761526584625244,
+    "mean_margin": 0.9561721086502075,
+    "frac_conf_ge_0.9": 0.875
+   }
+  },
+  "v7_linear": {
+   "alpha": 1.5,
+   "dev_fitted_temperature": 0.8,
+   "sets": {
+    "dev": {
+     "n": 5292,
+     "combined_acc": 0.8337112622826909,
+     "legacy_T0.35": {
+      "temperature": 0.35,
+      "ece10": 0.11948765233125276,
+      "ece10_equal_mass": 0.11885516095458787,
+      "brier": 0.14159723477146385,
+      "nll": 0.9135547523021468,
+      "mean_conf": 0.952566385269165,
+      "mean_conf_correct": 0.9664567708969116,
+      "mean_conf_wrong": 0.8829252123832703,
+      "mean_margin": 0.9121246933937073,
+      "precision_coverage": [
+       {
+        "threshold": 0.9,
+        "coverage": 0.8516628873771731,
+        "precision": 0.8684268915021078
+       },
+       {
+        "threshold": 0.95,
+        "coverage": 0.8032879818594104,
+        "precision": 0.8746177370030581
+       },
+       {
+        "threshold": 0.99,
+        "coverage": 0.6933106575963719,
+        "precision": 0.8920686835650041
+       }
+      ],
+      "coverage_at_precision_0.95": 0.050642479213907785,
+      "coverage_at_precision_0.99": 0.04856386999244142
+     },
+     "dev_fitted_T": {
+      "temperature": 0.8,
+      "ece10": 0.0735113460342495,
+      "ece10_equal_mass": 0.07614427888012708,
+      "brier": 0.1363850398561317,
+      "nll": 0.4747478877243427,
+      "mean_conf": 0.8414669036865234,
+      "mean_conf_correct": 0.8601181507110596,
+      "mean_conf_wrong": 0.7479562759399414,
+      "mean_margin": 0.7528080940246582,
+      "precision_coverage": [
+       {
+        "threshold": 0.9,
+        "coverage": 0.5243764172335601,
+        "precision": 0.9005405405405406
+       },
+       {
+        "threshold": 0.95,
+        "coverage": 0.3569538926681784,
+        "precision": 0.9184753838009528
+       },
+       {
+        "threshold": 0.99,
+        "coverage": 0.12566137566137567,
+        "precision": 0.8721804511278195
+       }
+      ],
+      "coverage_at_precision_0.95": 0.05120937263794407,
+      "coverage_at_precision_0.99": 0.04705215419501134
+     }
+    },
+    "heldout": {
+     "n": 684,
+     "combined_acc": 0.8698830409356725,
+     "legacy_T0.35": {
+      "temperature": 0.35,
+      "ece10": 0.07913620552124336,
+      "ece10_equal_mass": 0.0748491583511843,
+      "brier": 0.09448211535522012,
+      "nll": 0.4613151010814696,
+      "mean_conf": 0.9447294473648071,
+      "mean_conf_correct": 0.9669284820556641,
+      "mean_conf_wrong": 0.7963205575942993,
+      "mean_margin": 0.898144006729126,
+      "precision_coverage": [
+       {
+        "threshold": 0.9,
+        "coverage": 0.8304093567251462,
+        "precision": 0.926056338028169
+       },
+       {
+        "threshold": 0.95,
+        "coverage": 0.8011695906432749,
+        "precision": 0.9343065693430657
+       },
+       {
+        "threshold": 0.99,
+        "coverage": 0.6564327485380117,
+        "precision": 0.9376391982182628
+       }
+      ],
+      "coverage_at_precision_0.95": 0.4298245614035088,
+      "coverage_at_precision_0.99": 0.15350877192982457
+     },
+     "dev_fitted_T": {
+      "temperature": 0.8,
+      "ece10": 0.08015772460671196,
+      "ece10_equal_mass": 0.07712667400551121,
+      "brier": 0.10523543688224968,
+      "nll": 0.3512227212553574,
+      "mean_conf": 0.8043331503868103,
+      "mean_conf_correct": 0.8285952210426331,
+      "mean_conf_wrong": 0.642132043838501,
+      "mean_margin": 0.7076390981674194,
+      "precision_coverage": [
+       {
+        "threshold": 0.9,
+        "coverage": 0.3961988304093567,
+        "precision": 0.9446494464944649
+       },
+       {
+        "threshold": 0.95,
+        "coverage": 0.1915204678362573,
+        "precision": 0.9618320610687023
+       },
+       {
+        "threshold": 0.99,
+        "coverage": 0.038011695906432746,
+        "precision": 1.0
+       }
+      ],
+      "coverage_at_precision_0.95": 0.2997076023391813,
+      "coverage_at_precision_0.99": 0.13157894736842105
+     }
+    },
+    "unseen": {
+     "n": 144,
+     "combined_acc": 0.6944444444444444,
+     "legacy_T0.35": {
+      "temperature": 0.35,
+      "ece10": 0.2695565167814493,
+      "ece10_equal_mass": 0.26234188075694775,
+      "brier": 0.2509877009955438,
+      "nll": 1.0709601426204014,
+      "mean_conf": 0.9567834138870239,
+      "mean_conf_correct": 0.9845063090324402,
+      "mean_conf_wrong": 0.8937766551971436,
+      "mean_margin": 0.9215437769889832,
+      "precision_coverage": [
+       {
+        "threshold": 0.9,
+        "coverage": 0.8472222222222222,
+        "precision": 0.7786885245901639
+       },
+       {
+        "threshold": 0.95,
+        "coverage": 0.7916666666666666,
+        "precision": 0.8245614035087719
+       },
+       {
+        "threshold": 0.99,
+        "coverage": 0.6875,
+        "precision": 0.9090909090909091
+       }
+      ],
+      "coverage_at_precision_0.95": 0.3333333333333333,
+      "coverage_at_precision_0.99": 0.1597222222222222
+     },
+     "dev_fitted_T": {
+      "temperature": 0.8,
+      "ece10": 0.1342994785971112,
+      "ece10_equal_mass": 0.13006106350156993,
+      "brier": 0.15178705382930638,
+      "nll": 0.4676951336758607,
+      "mean_conf": 0.8194224238395691,
+      "mean_conf_correct": 0.8981137871742249,
+      "mean_conf_wrong": 0.6405784487724304,
+      "mean_margin": 0.7370479106903076,
+      "precision_coverage": [
+       {
+        "threshold": 0.9,
+        "coverage": 0.5138888888888888,
+        "precision": 0.9054054054054054
+       },
+       {
+        "threshold": 0.95,
+        "coverage": 0.2777777777777778,
+        "precision": 0.95
+       },
+       {
+        "threshold": 0.99,
+        "coverage": 0.013888888888888888,
+        "precision": 1.0
+       }
+      ],
+      "coverage_at_precision_0.95": 0.2777777777777778,
+      "coverage_at_precision_0.99": 0.1736111111111111
+     }
+    }
+   },
+   "ambiguous_forced_choice": {
+    "n": 72,
+    "forced_intents": {
+     "due": 16,
+     "payment_received": 8,
+     "sell": 35,
+     "return": 12,
+     "stock_out": 1
+    },
+    "mean_conf_T0.35": 0.7176926136016846,
+    "mean_margin": 0.5900619029998779,
+    "frac_conf_ge_0.9": 0.4861111111111111
+   }
+  }
+ }
+}
