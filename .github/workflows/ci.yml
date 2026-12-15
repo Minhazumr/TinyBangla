@@ -41,7 +41,7 @@ jobs:
         run: python size_manifest.py
 
   kotlin:
-    name: Kotlin compile (core + extras)
+    name: Kotlin compile + contract test
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -49,13 +49,11 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
-      # No wrapper checked in yet (see kotlin/build.gradle.kts), so CI
-      # installs the same Gradle version used locally.
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: actions/setup-python@v5
         with:
-          gradle-version: "9.3.1"
-      # Compile only: the contract test main() needs the release-asset
-      # weights (./fetch_weights.sh), which CI does not download.
-      - name: Compile Kotlin core + extras + contract test
+          python-version: "3.12"
+      - name: Fetch release weights
+        run: ./fetch_weights.sh
+      - name: Compile Kotlin and run contract test
         working-directory: kotlin
-        run: gradle --no-daemon compileKotlin compileTestKotlin
+        run: ./gradlew --no-daemon compileKotlin compileTestKotlin contractTest
