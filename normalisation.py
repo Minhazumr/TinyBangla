@@ -37,7 +37,7 @@ v2 rules, in order:
 Tiers: "safe" = steps 1-4 only (unicode/digits/currency/amount words;
 suitable for the store head, which was trained with NO normalisation).
 "full" = all steps (personal head was trained with v1 full).
-"explicit" = legacy Kotlin behaviour (168-entry map only), for ablation.
+"explicit" = legacy Kotlin behaviour (448-entry map only), for ablation.
 
 analyse() also returns diagnostics for the abstention layer: amount
 candidates, unknown-token ratio, script mix, and flags (negation, future,
@@ -55,7 +55,7 @@ from amount_parser import Amount, amount_phrases, parse_amounts  # noqa: F401
 from normalisation_tables import (  # noqa: F401
     ABBREV, BN_TO_BL, BL_TO_BN, BN_VOCAB, CURRENCY_WORDS, EXPLICIT,
     FRACTION_PREFIX, FUTURE, HALF_PREFIX, LATIN_VOCAB, MULTIPLIERS,
-    NEGATION, PROTECTED, QUARTER_LESS, UNITS)
+    NEGATION, PROTECTED, QUARTER_LESS, TYPO_MAP, UNITS)
 
 
 # compound amount token: pachsho / duihajar / পাঁচশো / 5sho / 2hajar
@@ -225,6 +225,10 @@ def _correct_word(core: str) -> str:
     split = _split_suffix(core) or _split_compound(core)
     if split:
         return split
+    if low in TYPO_MAP:
+        return TYPO_MAP[low]
+    if core in TYPO_MAP:
+        return TYPO_MAP[core]
     if _BN_RE.search(core):
         if core in BN_VOCAB:
             return core
@@ -253,7 +257,9 @@ def _explicit_only(text: str) -> str:
     for tok in body.split(" "):
         m = re.match(r"^([.,!?]*)(.*?)([.,!?]*)$", tok)
         lead, core, trail = m.groups()
-        out.append(lead + EXPLICIT.get(core.lower(), core) + trail
+        out.append(lead + EXPLICIT.get(core.lower(),
+                                       TYPO_MAP.get(core.lower(),
+                                                    TYPO_MAP.get(core, core))) + trail
                    if core else tok)
     return prefix + " ".join(out)
 

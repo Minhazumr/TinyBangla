@@ -1,7 +1,7 @@
 # Normalisation + calibration/abstention (specialist D, 2026-12-14)
 
 Measured, synthetic/self-authored data only. No real-world claim.
-Reproduce: `python3 eval_normalisation_calibration.py`
+Reproduce: `python3 -m experiments.eval_normalisation_calibration`
 (writes `results_normalisation_calibration.json`, ~8 min on this VM).
 Code: `normalisation.py` + `normalisation_tables.py` + `amount_parser.py`
 (v2), `calibration.py` (ECE/thresholds/states), tests

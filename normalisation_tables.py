@@ -82,3 +82,21 @@ FRACTION_PREFIX = {"arai": 2.5, "dedh": 1.5, "আড়াই": 2.5, "দেড�
 HALF_PREFIX = {"sare", "সাড়ে"}          # sare tin hajar = 3500
 QUARTER_LESS = {"paune", "পৌনে"}        # paune tinsho = 275
 CURRENCY_WORDS = {"taka", "tk", "tks", "bdt", "টাকা", "টাকার", "টাকায়"}
+
+# Shipped typo table (spelling/misspell_map.json, counted in size manifest).
+# Generated common-word misspellings, known-word/morphology-filtered by
+# lexicon/build_shipped.py. Applied by normalisation.py (explicit + full
+# tiers); NOT applied to model-input spelling normalisation (measured
+# noisy-dev regression, real-word collisions e.g. pocket->packet).
+# Kotlin: host injects the same map (Spelling.normalize typoMap param),
+# same host-injected pattern as the brand lexicon.
+def _load_typo_map():
+    import json, os
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                        "spelling", "misspell_map.json")
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)["map"]
+    except Exception:
+        return {}
+TYPO_MAP = _load_typo_map()

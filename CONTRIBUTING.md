@@ -47,7 +47,8 @@ proposed fix without one.
 
 ### Lexicon entries (brands / items)
 Edit `lexicon/lexicon_data.py` (the authored source), then regenerate
-with `python3 lexicon/build_and_eval.py` and include the updated
+with `python3 lexicon/build_shipped.py --write` (shipped lexicon +
+typo table; `build_and_eval.py` is authored-only eval) and include the updated
 results. Cover Bangla script, common Banglish spellings, and English.
 Conglomerate/ambiguous names (no category without a product word) must
 be marked ambiguous so the matcher abstains and asks the user.

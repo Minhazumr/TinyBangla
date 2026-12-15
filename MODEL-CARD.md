@@ -85,11 +85,11 @@ different maturity levels and must not be conflated:
   invents money.
 - **Mode is explicit context.** The host app passes Personal or Store;
   the model never guesses the mode, and records never mix between modes.
-- **Size:** complete candidate assets **730,781 B** (TMDL v2 weights + shared heads + minified
-  labels/lexicon/taxonomy), under 5 MB decimal by 2,205 B
-  (`size_manifest.py`). Prototype heads and unported Python layers are
-  not in that number and do not fit the remaining headroom without
-  compressed weights. No GPU/NPU or ML runtime is required.
+- **Size:** complete candidate assets **1,156,923 B** (TMDL v2 weights +
+  shared/agentic heads + minified labels/lexicon/taxonomy + typo table),
+  under 5 MB decimal by 3,843,077 B (`size_manifest.py`). Unported Python
+  layers are reported separately in the manifest. No GPU/NPU or ML
+  runtime is required.
 - **Confidence gate required.** Low-confidence or ambiguous output must
   be confirmed by the user. **Store mode must not auto-record** at the
   legacy 0.90 threshold — no threshold reaches 95% precision on

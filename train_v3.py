@@ -1,17 +1,20 @@
 #!/usr/bin/env python3
-"""Compatibility shim: the implementation moved to experiments/train_v3.py.
+"""Compatibility shim -- the real script is experiments/train_v3.py.
 
-Kept because kotlin/tools/parity_test.py does a bare `import train_v3`
-with the repo root on sys.path. Delete this file once that script
-imports experiments.train_v3 instead. Do not add code here.
+Kept only because kotlin/tools/parity_test.py still does a bare
+``import train_v3`` (that file is owned by the Kotlin-parity work).
+This shim aliases itself to experiments.train_v3 in sys.modules, so
+bare and package imports are the *same* module object (important:
+train_v3 monkey-patches experiments.train.features at import).
+Delete this file once parity_test.py imports experiments.train_v3.
+
+Run the trainer with:  python3 -m experiments.train_v3
 """
-import sys as _sys
-
-from experiments import train_v3 as _impl
-
-_sys.modules[__name__] = _impl
+import sys
 
 if __name__ == "__main__":
-    import runpy as _runpy
-
-    _runpy.run_module("experiments.train_v3", run_name="__main__")
+    import runpy
+    runpy.run_module("experiments.train_v3", run_name="__main__")
+else:
+    from experiments import train_v3 as _impl
+    sys.modules[__name__] = _impl

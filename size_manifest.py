@@ -17,9 +17,13 @@ ASSETS = ["kotlin/assets/model/personal_v5.tmdl2",
           "kotlin/assets/model/store_v3.tmdl2",
           "kotlin/assets/model/labels.json",
           "lexicon/lexicon.json", "taxonomy/taxonomy.json",
+          "spelling/misspell_map.json",
           "shared_heads/__init__.py", "shared_heads/intent.py",
           "shared_heads/temporal.py", "shared_heads/context.py",
-          "shared_heads/lexicon.py"]
+          "shared_heads/lexicon.py",
+          "agentic_heads/__init__.py", "agentic_heads/clauses.py",
+          "agentic_heads/heads.py", "agentic_heads/lexicon.py",
+          "agentic_heads/model.py", "agentic_heads/weights.py"]
 # Python-reference-only today; must enter budget when ported to Kotlin.
 REFERENCE_ONLY = ["normalisation.py", "normalisation_tables.py",
                   "amount_parser.py", "calibration.py",

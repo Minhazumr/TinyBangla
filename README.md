@@ -6,7 +6,7 @@
 **Bangla · Banglish · English — structured understanding in ≤5 MB, no cloud, no giant LLM.**
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
-[![Size](https://img.shields.io/badge/shipped%20assets-4.998%20MB-green.svg)](#measured-results--and-their-limits)
+[![Size](https://img.shields.io/badge/shipped%20assets-1.158%20MB-green.svg)](#measured-results--and-their-limits)
 [![Offline](https://img.shields.io/badge/offline-100%25-brightgreen.svg)](#why-tinybangla)
 [![Languages](https://img.shields.io/badge/languages-বাংলা%20·%20Banglish%20·%20EN-orange.svg)](#demo)
 [![Status](https://img.shields.io/badge/status-prototype-yellow.svg)](#status-by-capability)
@@ -78,6 +78,7 @@ regression probe, not shipped in the ≤5 MB artifact yet
 | Bangla/Banglish normalisation v2 + calibration/abstention states | Implemented + tested in Python and Kotlin (parity-verified, opt-in APIs; brand lexicon host-injected) |
 | Canonical category taxonomy (`cat.*`, 26 categories, 733 aliases) | Implemented; heads do not emit canonical IDs yet |
 | Intent / temporal / context shared heads | Ship candidate (Python reference + size-counted; Kotlin port pending) |
+| Agentic heads: reminder / task / commitment / order / query, compound clauses + directionality | Ship candidate (rule+trained hybrid, Python reference + size-counted; Kotlin port pending) ([docs/AGENTIC-HEADS.md](docs/AGENTIC-HEADS.md)) |
 | Store v7 head (dev 83.6%, held-out 87.1%) | Candidate only — not shipped, owner decision pending |
 | On-device personal learning from explicit corrections | Kotlin core implemented + contract-tested |
 | Community correction-improvement pipeline | Proposed only — not launched, no server, no telemetry in this repo |
@@ -86,7 +87,8 @@ regression probe, not shipped in the ≤5 MB artifact yet
 
 - 📱 **Runs on any phone** — hashed character n-grams + linear classifiers,
   int8 weights, no GPU/NPU, no native ML runtime. Complete shipped assets
-  are **730,781 B** (TMDL v2 lossless weights + shared heads + lexicon), under 1 MB.
+  are **1,156,923 B** (TMDL v2 lossless weights + shared/agentic heads +
+  lexicon + typo table), well under 5 MB.
 - 🔒 **Private by design** — inference is fully on-device; user text never
   leaves the phone. This repo contains no server, upload code, or telemetry.
 - 🌐 **Built for how Bangladesh types** — Bangla script, Banglish spelling
@@ -120,7 +122,8 @@ flowchart LR
 Character n-grams plus word unigrams/bigrams are hashed into a fixed
 space; per-mode logistic-regression heads predict intent and category,
 decoded jointly with an intent↔category compatibility mask. Weights are
-int8-quantized. A curated brand/item lexicon (~50 KB) may override the
+int8-quantized. A curated brand/item lexicon (437 entries, 17,795 variants incl.
+misspellings, ~354 KB) may override the
 personal category **only when model category probability is below 0.85**;
 ambiguous names abstain. Categories resolve to stable canonical IDs
 (`cat.*`) — *soft drink / drink / beverage / কোমল পানীয়* are one category,
@@ -142,9 +145,10 @@ methods: [EVAL.md](EVAL.md), [docs/BASELINE.md](docs/BASELINE.md).
 ¹ Personal per-language figures are the v5 model alone; the combined
 figure is the hybrid (model + selective lexicon override).
 
-- **Size: complete candidate assets 730,781 B** — under 1 MB
+- **Size: complete candidate assets 1,156,923 B** — under 5 MB
   (`python3 size_manifest.py`), via lossless TMDL v2 weights
-  (636,723 B) + shared heads + lexicon/taxonomy. Store v7 remains
+  (636,723 B) + shared/agentic heads + lexicon (353,802 B) + typo table
+  (72,035 B) + taxonomy/labels. Store v7 remains
   candidate-only behind the blind-eval gate (docs/BLIND-EVAL-DESIGN.md).
 - **Independent dev phrasing families: Personal 91.7%, Store 73.0%**
   combined. Note the store dev figure is from the v5 head; the shipped
@@ -161,6 +165,10 @@ figure is the hybrid (model + selective lexicon override).
 - **Shared-heads probe:** intent 80/80, temporal 40/40, context 30/30 on
   a self-authored regression set — construction checks, not held-out or
   real-world evidence.
+- **Agentic-heads probe:** single 100/100, compound 24/24, direction
+  20/20 on a self-authored regression set; the trained head alone
+  scores 71.6% on held-out template families — the hybrid rules carry
+  known constructions, disagreement asks ([docs/AGENTIC-HEADS.md](docs/AGENTIC-HEADS.md)).
 - **Synthetic ceiling:** all training/evaluation data is generated
   templates × lexicon; no user data. Training expansion from iteration 3
   was informed by earlier test *error classes* (not copied rows), and
