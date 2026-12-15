@@ -10,7 +10,7 @@ import java.text.Normalizer
  *
  * Tiers: SAFE = unicode/digits/currency/amount-words only (store head was
  * trained with no normalisation). FULL = all steps. EXPLICIT = legacy
- * Kotlin behaviour (168-entry map only, delegates to Spelling.normalize).
+ * Kotlin behaviour (560-entry map only, delegates to Spelling.normalize).
  * Python accepts any tier string and treats unknown tiers as SAFE-like;
  * the enum makes that typo unrepresentable instead.
  *
