@@ -83,6 +83,19 @@ class SingleHeadTest(unittest.TestCase):
             self.assertEqual((got["label"], got["status"]),
                              ("query", "resolved"), text)
 
+    def test_reminder_nudge_cues(self):
+        # Defining reminder phrasings the lexicon missed, in all
+        # three scripts; "kheyal rekho" = bear in mind.
+        for text in ("nudge me tomorrow at 7 pm to call the doctor",
+                     "buzz me on sunday at noon",
+                     "make sure i remember to submit the form tonight",
+                     "ektu kheyal rekho agamikal sokale phone kora",
+                     "একটু খেয়াল রেখো আগামীকাল সকালে ফোন করা",
+                     "শুক্রবার সকাল ৯টায় একটু নাড়া দিও"):
+            got = classify_clause(text, REF)
+            self.assertEqual((got["label"], got["status"]),
+                             ("reminder", "resolved"), text)
+
     def test_bring_send_source_bangla_script_mirror(self):
         # আনো/পাঠাও + থেকে mirrors ano/pathao + theke; without a
         # source the narrow +1 must not fire.

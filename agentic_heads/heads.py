@@ -33,8 +33,10 @@ from .lexicon import (BUY_VERBS, CONDITIONALS, CUES, GIVE_VERBS, LABELS,
 _PATTERNS = {label: [(re.compile(r"(?<!\w)" + re.escape(p) + r"(?!\w)"), p, w)
                      for p, w in cues] for label, cues in CUES.items()}
 _AMOUNT = re.compile(r"(\d+(?:[.,]\d+)?)\s*(taka|tk|টাকা|৳)\b")
+# (?!\w), not \b: Bangla units end in a vowel sign, so \b fires
+# inside a time expression ("9টা" in "৯টায়") and counts it as qty.
 _QTY = re.compile(r"(\d+(?:[.,]\d+)?)\s*(kg|g|gram|litre|liter|l|ml|"
-                  r"ta|ti|piece|pcs|dozen|কেজি|গ্রাম|লিটার|টা|টি)\b")
+                  r"ta|ti|piece|pcs|dozen|কেজি|গ্রাম|লিটার|টা|টি)(?!\w)")
 _RECIPIENT = re.compile(r"(?<!\w)([^\s,.;।!?]+)\s+(ke|কে)(?!\w)")
 _TOKEN = re.compile(r"[^\s,.;।!?]+")
 _QUERY_INITIAL = frozenset(

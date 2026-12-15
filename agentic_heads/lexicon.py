@@ -34,6 +34,8 @@ CUES = {
         ("জানিয়ে দিও", 3), ("অ্যালার্ম", 4),
         ("don't forget", 4), ("do not forget", 4), ("remind", 4),
         ("reminder", 4), ("wake me", 4), ("ghum theke jagiye", 4),
+        ("nudge me", 5), ("buzz me", 5), ("make sure i remember", 5),
+        ("kheyal rekho", 4), ("খেয়াল রেখো", 4), ("নাড়া দিও", 4),
     ),
     "task": (
         ("korte hobe", 4), ("pathate hobe", 4), ("jete hobe", 4),
