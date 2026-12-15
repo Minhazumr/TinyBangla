@@ -46,3 +46,9 @@ Thumbs.db
 .vscode/
 *.swp
 *~
+
+# Root experiment outputs (canonical copies live in subdirs/docs)
+/results*.json
+/confusions.json
+/*_confusions*.json
+/store_results.json

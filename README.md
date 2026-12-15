@@ -7,7 +7,7 @@
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Size](https://img.shields.io/badge/shipped%20assets-4.998%20MB-green.svg)](#measured-results--and-their-limits)
-[![Offline](https://img.shields.io/badge/offline-100%25-brightgreen.svg))](#why-tinybangla)
+[![Offline](https://img.shields.io/badge/offline-100%25-brightgreen.svg)](#why-tinybangla)
 [![Languages](https://img.shields.io/badge/languages-বাংলা%20·%20Banglish%20·%20EN-orange.svg)](#demo)
 [![Status](https://img.shields.io/badge/status-prototype-yellow.svg)](#status-by-capability)
 
@@ -244,20 +244,6 @@ it. That intention is disclosed plainly, before any of it ships:
 - **Nothing is collected today**: no server, no upload code, no telemetry
   in this repository.
 
-## Roadmap
-
-- [x] Flagship transaction heads (Personal/Store), int8 export, honest evaluation
-- [x] Deterministic extraction with unknown/ambiguous states
-- [x] Normalisation v2 + calibration/abstention state machine (Python)
-- [x] Canonical taxonomy, selective lexicon, spelling robustness
-- [x] Kotlin inference + parity, on-device correction learning
-- [x] Intent/temporal/context shared-heads prototype
-- [ ] Ship decision: Store v7 candidate vs shipped v3
-- [ ] Compressed weights (TMDL v2) to fund prototype heads within 5 MB
-- [x] Kotlin ports: normalisation v2, extraction, calibration states (opt-in APIs, not wired into `predict`)
-- [ ] Heads emit canonical taxonomy IDs directly
-- [ ] Fresh blind set + consented, anonymised real-world evaluation
-- [ ] Community-improvement pipeline in official builds (counsel review first)
 
 ## Contributing
 

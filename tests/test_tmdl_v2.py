@@ -22,6 +22,8 @@ from tmdl_v2 import TmdlError, decode_v2, encode_v1, inspect_v2  # noqa: E402
 HEADER = struct.Struct("<4sHBBIHHffI")
 SHIPPED = ["kotlin/assets/model/personal_v5.bin",
            "kotlin/assets/model/store_v3.bin"]
+WEIGHTS_PRESENT = all(os.path.exists(os.path.join(ROOT, r)) for r in SHIPPED)
+SKIP_REASON = "release weights absent; run ./fetch_weights.sh"
 
 
 def make_v1(dim=13, ni=2, nc=3, weights=None, reserved=0, mode=0,
@@ -42,6 +44,7 @@ def fix_crc(blob):
     return blob[:-4] + struct.pack("<I", zlib.crc32(blob[:-4]) & 0xFFFFFFFF)
 
 
+@unittest.skipUnless(WEIGHTS_PRESENT, SKIP_REASON)
 class TestShippedRoundTrip(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -139,6 +142,7 @@ class TestSyntheticRoundTrip(unittest.TestCase):
                       for _ in range(9 * 257))
             self.roundtrip(make_v1(dim=257, ni=4, nc=5, weights=w))
 
+    @unittest.skipUnless(WEIGHTS_PRESENT, SKIP_REASON)
     def test_measure_projection(self):
         r = tmdl_v2.measure()  # includes whole-file zlib9 baselines
         self.assertTrue(all(m["roundtrip_byte_identical"]
