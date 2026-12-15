@@ -5,7 +5,7 @@ import java.text.Normalizer
 /**
  * Port of extraction/entities.py + lexicon/matcher.py.
  *
- * Brand lexicon data (lexicon/lexicon.json, 39,204 B) is NOT embedded:
+ * Brand lexicon data (lexicon/lexicon.json, 353,802 B) is NOT embedded:
  * the host injects entries via BrandLexicon (same pattern as labels.json
  * for ModelFormat). With no lexicon, brand extraction is exactly the
  * Python no-lexicon fallback (unseen surface, no category guess). With

@@ -81,12 +81,17 @@ object Normalisation {
             "আম্মু", "আব্বু", "মা", "বাবা", "ভাই", "বোন", "স্ত্রী",
         )
 
-    fun normalize(text: String, tier: NormTier = NormTier.FULL): String =
-        analyse(text, tier).text
+    fun normalize(
+        text: String, tier: NormTier = NormTier.FULL,
+        typoMap: Map<String, String> = emptyMap(),
+    ): String = analyse(text, tier, typoMap).text
 
-    fun analyse(text: String, tier: NormTier = NormTier.FULL): NormResult {
+    fun analyse(
+        text: String, tier: NormTier = NormTier.FULL,
+        typoMap: Map<String, String> = emptyMap(),
+    ): NormResult {
         if (tier == NormTier.EXPLICIT) {
-            val out = Spelling.normalize(text)
+            val out = Spelling.normalize(text, typoMap)
             return diagnostics(
                 NormResult(out, text, tier,
                     amounts = AmountParser.parseAmounts(out, text))
@@ -122,7 +127,7 @@ object Normalisation {
                     core = tables.BL_TO_BN.getValue(core.lowercase())
                     transforms.add("$tok->script_fold")
                 }
-                val fixed = correctWord(core)
+                val fixed = correctWord(core, typoMap)
                 if (fixed != core) transforms.add("$core->$fixed")
                 lead + fixed + trail
             }
@@ -245,7 +250,7 @@ object Normalisation {
         return if (hits.size == 1) "${hits[0].first} ${hits[0].second}" else null
     }
 
-    private fun correctWord(core: String): String {
+    private fun correctWord(core: String, typoMap: Map<String, String>): String {
         val low = core.lowercase()
         if (low in tables.PROTECTED || core in tables.PROTECTED) return core
         tables.ABBREV[low]?.let { return it }
@@ -253,6 +258,8 @@ object Normalisation {
         if (core.any { it.isDigit() } || core.length < 3) return core
         splitSuffix(core)?.let { return it }
         splitCompound(core)?.let { return it }
+        typoMap[low]?.let { return it }
+        typoMap[core]?.let { return it }
         if (hasBn(core)) {
             if (core in tables.BN_VOCAB) return core
             return unique(bnFoldIdx, bnFold(core))

@@ -213,7 +213,7 @@ fun main(args: Array<String>) {
     norm("bajar pachsho tk", NormTier.SAFE, "bajar 500 tk"); norm("[MODE=STORE] shirt bikri 5k", NormTier.SAFE, "[MODE=STORE] shirt bikri 5000")
     norm("bkashe 500 pathalam", NormTier.SAFE, "bkashe 500 pathalam")
     // EXPLICIT tier = legacy Spelling behaviour
-    norm("bajare pachsho taka", NormTier.EXPLICIT, "bajare pachsho taka"); norm("bal kto ase bksh e", NormTier.EXPLICIT, "balance koto ache bksh e")
+    norm("bajare pachsho taka", NormTier.EXPLICIT, "bajare pachsho taka"); norm("bal kto ase bksh e", NormTier.EXPLICIT, "balance koto ache bkash e")
     // Diagnostics / flags / amounts
     check("negation" in Normalisation.analyse("taka paini").flags, "norm flag negation")
     check("future" in Normalisation.analyse("kalke bazar kinbo 500").flags, "norm flag future")
