@@ -67,6 +67,23 @@ def _rule_scores(low):
     if any(_is_self_future(t) for t in toks):
         scores["commitment"] = scores.get("commitment", 0) + 2
         evidence.setdefault("commitment", []).append("<self-future-verb>")
+        # Explicit self subject + self-future verb is a commitment
+        # even when a goods verb leans order ("ami bajar theke mach
+        # kine anbo"): the speaker, not a seller, acts. Never boost
+        # an interrogative ("ami ki jabo?", "hisab ta kobe pabo
+        # ami"): ami + -bo inside a question asks, not promises.
+        interrogative = "?" in low or \
+            any(t in _QUERY_INITIAL for t in toks)
+        if not interrogative and \
+                any(t in SELF_SUBJECTS for t in toks):
+            scores["commitment"] += 1
+            evidence["commitment"].append("<self-subject+future>")
+    # Bring/send imperative + source ("bazar theke mach ano") is an
+    # order to fetch goods, not a bare weak cue.
+    if any(t in ("ano", "আনো", "pathao", "পাঠাও") for t in toks) and \
+            any(t in ("theke", "থেকে") for t in toks):
+        scores["order"] = scores.get("order", 0) + 1
+        evidence.setdefault("order", []).append("<bring+source>")
     # Obligation construction "<verb>te hobe / <verb>তে হবে" for any
     # verb, not only the listed ones (likhte/dekhte/porte hobe...).
     if re.search(r"(?<!\w)\w+(te hobe|তে হবে)(?!\w)", low):
@@ -107,7 +124,15 @@ def _rule_scores(low):
 
 
 def _decide(scores, proba):
-    """Return (label, status, source, confidence, candidates, reason)."""
+    """Return (label, status, source, confidence, candidates, reason).
+
+    A trained head may carry an explicit "ood" probability beside the
+    five labels (unrenormalized). It is handled outside model_ranked:
+    decisive OOD mass abstains unless rules are strong, and the five
+    label probabilities keep their raw (OOD-discounted) values.
+    """
+    proba = dict(proba)
+    p_ood = proba.pop("ood", 0.0)
     ranked = sorted(scores.items(), key=lambda kv: -kv[1])
     ranked = [(l, s) for l, s in ranked if s > 0]
     rule_label, rule_top = ranked[0] if ranked else (None, 0)
@@ -119,6 +144,9 @@ def _decide(scores, proba):
         [l for l, _ in ranked] + [l for l, _ in model_ranked]))
     rule_strong = rule_top >= 3 and rule_top - rule_second >= 2
     model_strong = model_top >= 0.55 and model_top - model_second >= 0.20
+    if p_ood >= 0.55 and not rule_strong:
+        return None, "abstain", "hybrid", 0.0, \
+            [l for l, _ in ranked], "ood_mass"
     if rule_label and rule_label == model_label and \
             (rule_top >= 2 or model_strong):
         conf = round(min(0.99, 0.5 + 0.5 * model_top), 3)

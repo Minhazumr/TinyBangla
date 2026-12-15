@@ -39,6 +39,61 @@ class SingleHeadTest(unittest.TestCase):
         self.assertEqual(
             classify_clause("কবে আসবে তুমি", REF)["label"], "query")
 
+    def test_self_subject_future_and_bring_source(self):
+        # Speaker acts (commitment), not a seller order, despite the
+        # goods verb; bring-imperative + source is an order clause.
+        got = classify_clause("ami bajar theke mach kine anbo", REF)
+        self.assertEqual((got["label"], got["status"]),
+                         ("commitment", "resolved"))
+        got = analyze_agentic(
+            "bazar theke mach ano ebong ranna korte hobe", REF)
+        self.assertEqual(got["labels"], ["order", "task"])
+
+    def test_interrogative_gets_no_self_subject_boost(self):
+        # ami + -bo inside a question asks, not promises: the +1
+        # self-subject boost must not fire (Banglish and Bangla).
+        from agentic_heads.heads import _rule_scores
+        for text in ("hisab ta kobe pabo ami", "ami ki jabo?",
+                     "আমি কি যাব?", "আমি কবে টাকা পাব"):
+            _scores, evidence = _rule_scores(text)
+            self.assertNotIn("<self-subject+future>",
+                             evidence.get("commitment", []), text)
+        for text in ("hisab ta kobe pabo ami", "ami ki jabo?"):
+            got = classify_clause(text, REF)
+            self.assertEqual((got["label"], got["status"]),
+                             ("query", "resolved"), text)
+
+    def test_bring_send_source_bangla_script_mirror(self):
+        # আনো/পাঠাও + থেকে mirrors ano/pathao + theke; without a
+        # source the narrow +1 must not fire.
+        for text in ("বাজার থেকে মাছ আনো", "বাজার থেকে মাছ পাঠাও",
+                     "bazar theke mach ano", "bazar theke mach pathao"):
+            got = classify_clause(text, REF)
+            self.assertEqual((got["label"], got["status"]),
+                             ("order", "resolved"), text)
+            self.assertIn("<bring+source>", got["evidence"], text)
+        got = classify_clause("mach ano", REF)
+        self.assertNotIn("<bring+source>", got["evidence"])
+
+    def test_explicit_ood_mass_abstains(self):
+        from agentic_heads.heads import _decide
+        proba = {"reminder": 0.05, "task": 0.05, "commitment": 0.05,
+                 "order": 0.20, "query": 0.05, "ood": 0.60}
+        label, status, _src, _conf, cands, reason = \
+            _decide({"order": 2}, proba)
+        self.assertEqual((label, status, reason),
+                         (None, "abstain", "ood_mass"))
+        # p_ood sits outside the five labels: never a candidate.
+        self.assertNotIn("ood", cands)
+        # Boundary: 0.55 abstains, just below does not (unrenorm).
+        self.assertEqual(_decide({"order": 2},
+                                 dict(proba, ood=0.55))[1], "abstain")
+        self.assertNotEqual(_decide({"order": 2},
+                                    dict(proba, ood=0.54))[5], "ood_mass")
+        # Strong rules still win over OOD mass.
+        label, status = _decide({"order": 5}, proba)[:2]
+        self.assertEqual((label, status), ("order", "resolved"))
+
     def test_abstain_on_no_evidence(self):
         for text in ("chal", "", "hmm"):
             got = classify_clause(text, REF)
