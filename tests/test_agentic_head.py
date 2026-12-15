@@ -7,13 +7,15 @@ from agentic_head.data import LABELS, TEMPLATES, generate
 from agentic_head.model import WEIGHTS_PATH, AgenticHead
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+WEIGHTS_PRESENT = os.path.exists(WEIGHTS_PATH)
+SKIP_REASON = "agentic_head/weights_int8.npz not present (not a git-tree file)"
 
 
 class TestAgenticHead(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.data = generate()
-        cls.head = AgenticHead()
+        cls.head = AgenticHead() if WEIGHTS_PRESENT else None
 
     def test_template_families_disjoint(self):
         seen = {}
@@ -33,9 +35,11 @@ class TestAgenticHead(unittest.TestCase):
                          for lab in LABELS}
             self.assertEqual(len(set(per_label.values())), 1, per_label)
 
+    @unittest.skipUnless(WEIGHTS_PRESENT, SKIP_REASON)
     def test_size_gate(self):
         self.assertLess(os.path.getsize(WEIGHTS_PATH), 500_000)
 
+    @unittest.skipUnless(WEIGHTS_PRESENT, SKIP_REASON)
     def test_predicts_each_label_and_abstains_ood(self):
         cases = {
             "agamikal bikal 5tay amake report joma deya mone koriye dio": "reminder",
