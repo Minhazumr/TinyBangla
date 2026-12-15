@@ -1,6 +1,7 @@
 package tinymodel
 
 import java.math.BigDecimal
+import java.text.Normalizer
 
 /**
  * Port of extraction/numbers.py: number-word tables and numeric helpers.
@@ -8,6 +9,18 @@ import java.math.BigDecimal
  * integral values exact within Double range (Python int/float equivalent).
  */
 internal object ExtractionNumbers {
+    /**
+     * NFC-canonicalise input (TB-08). The tables below are in NFC form:
+     * Bangla ড়/ঢ়/য় are stored decomposed (ড + ়) because
+     * U+09DC/U+09DD/U+09DF are composition exclusions, so NFC maps a
+     * precomposed দেড় (U+09DC) onto the table spelling, and a
+     * decomposed শ + ে + া onto শো. Canonicalising at the extraction
+     * boundary keeps spans/surfaces consistent with the normalised
+     * text Extraction.extract returns.
+     */
+    fun nfc(text: String): String =
+        Normalizer.normalize(text, Normalizer.Form.NFC)
+
     val BN_DIGITS: Map<Char, Char> =
         "০১২৩৪৫৬৭৮৯".mapIndexed { i, c -> c to ('0' + i) }.toMap()
 
@@ -33,12 +46,23 @@ internal object ExtractionNumbers {
         )
         val mults = listOf(
             "sho" to 100, "hajar" to 1000, "lakh" to 100000,
-            "শো" to 100, "হাজার" to 1000, "লাখ" to 100000,
+            "শো" to 100, "শ" to 100, "হাজার" to 1000, "লাখ" to 100000,
         )
         for ((stem, unit) in stems) for ((mw, mult) in mults) {
             // only same-script compounds are real spellings
             if (stem.all { it.code < 128 } == mw.all { it.code < 128 }) {
                 put(stem + mw, unit * mult)
+            }
+        }
+        // Attached fractional compounds (TB-08): আড়াইশো/আড়াইশ=250,
+        // দেড়শো=150, আড়াইহাজার=2500, araisho=250, dersho=150.
+        // Halves keep values integral.
+        val fractionStems = listOf(
+            "der" to 3, "arai" to 5, "দেড়" to 3, "আড়াই" to 5,
+        )
+        for ((stem, halves) in fractionStems) for ((mw, mult) in mults) {
+            if (stem.all { it.code < 128 } == mw.all { it.code < 128 }) {
+                put(stem + mw, halves * mult / 2)
             }
         }
     }
@@ -56,7 +80,8 @@ internal object ExtractionNumbers {
 
     val MULT: Map<String, Int> = mapOf(
         "hundred" to 100, "sho" to 100, "shoto" to 100, "শত" to 100,
-        "শো" to 100, "thousand" to 1000, "hajar" to 1000, "hazar" to 1000,
+        "শো" to 100, "শ" to 100, // colloquial hundred: আড়াই শ (TB-08)
+        "thousand" to 1000, "hajar" to 1000, "hazar" to 1000,
         "হাজার" to 1000, "lakh" to 100000, "lac" to 100000, "লাখ" to 100000,
         "লক্ষ" to 100000, "crore" to 10000000, "koti" to 10000000,
         "কোটি" to 10000000, "million" to 1000000,
@@ -67,8 +92,13 @@ internal object ExtractionNumbers {
         "ordhek" to BigDecimal("0.5"), "অর্ধেক" to BigDecimal("0.5"),
         "half" to BigDecimal("0.5"),
     )
+    // sare/সাড়ে = +1/2 of the following unit, paune/পৌনে = -1/4 of it.
+    val FRACTIONAL_PREFIX: Map<String, BigDecimal> = mapOf(
+        "sare" to BigDecimal("0.5"), "সাড়ে" to BigDecimal("0.5"),
+        "paune" to BigDecimal("-0.25"), "পৌনে" to BigDecimal("-0.25"),
+    )
     val NUM_WORDS: Set<String> = ONES.keys + TENS.keys + MULT.keys +
-        FRACTIONS.keys + setOf("sare", "সাড়ে", "paune", "পৌনে")
+        FRACTIONS.keys + FRACTIONAL_PREFIX.keys
     val CURRENCY: Set<String> = setOf(
         "taka", "tk", "takay", "takar", "bdt", "টাকা", "টাকায়", "টাকার",
         "৳", "poisha", "পয়সা", // poisha anchors word numbers; value /100
@@ -106,6 +136,31 @@ internal object ExtractionNumbers {
     fun tokens(text: String): List<Tok> =
         TOKEN_RE.findAll(text).map { Tok(it.value, it.range.first, it.range.last + 1) }
             .toList()
+
+    /**
+     * Delta for sare/paune before a digit number, or null if ambiguous.
+     * The half/quarter is of the following unit, exactly as in the word
+     * forms (সাড়ে পাঁচশো=550, sare tin hajar=3500). A digit number only
+     * names its unit unambiguously when it is 1-9 of a grouping unit
+     * (1/শো/হাজার/লাখ/কোটি): সাড়ে ৫০০=550, sare 5 (hajar)=5.5 (hajar),
+     * paune 500=475. Tens and multi-significant-digit numbers do not
+     * (সাড়ে ৫০ could be 50.5 or 55; সাড়ে ১০০০০ is সাড়ে দশ হাজার=10500,
+     * not half of 10000), so they return null and the caller flags the
+     * candidate ambiguous instead of silently keeping the digit value.
+     */
+    fun fractionalPrefixDelta(word: String, value: BigDecimal): BigDecimal? {
+        if (value.signum() <= 0 ||
+            value.stripTrailingZeros().scale() > 0
+        ) return null
+        val n = value.toLong()
+        for (unit in listOf(10000000L, 100000L, 1000L, 100L, 1L)) {
+            if (n % unit == 0L && n / unit in 1..9) {
+                return FRACTIONAL_PREFIX.getValue(word) *
+                    BigDecimal(unit)
+            }
+        }
+        return null
+    }
 
     /** '1,00,000' / '100,000' / '450.50' -> BigDecimal; null if malformed. */
     fun numValue(raw: String): BigDecimal? {

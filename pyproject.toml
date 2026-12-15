@@ -9,11 +9,22 @@ description = "Tiny offline Bangla/Banglish/English structured-understanding eng
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "Apache-2.0" }
-# Actual third-party imports in this repo: numpy (training/eval/parity)
-# and scipy (sparse features / optimiser in training scripts).
-# Everything else is the Python standard library.
+# Actual third-party imports in this repo: numpy (training/eval/parity,
+# imported at module level by experiments/ and store_direction/) and
+# scipy (sparse features / optimiser, only inside training/eval code
+# paths: experiments/train*.py, experiments/eval_*.py,
+# store_direction/model.py:build_X). The shipped runtime modules
+# (amount_parser, calibration, normalisation*, extraction/,
+# shared_heads/, taxonomy/) are standard library only, so scipy is an
+# optional "train" extra, not a base dependency:
+#   pip install .          # numpy only
+#   pip install ".[train]" # + scipy, to retrain / run eval scripts
 dependencies = [
     "numpy>=1.26,<3",
+]
+
+[project.optional-dependencies]
+train = [
     "scipy>=1.11,<2",
 ]
 
@@ -21,7 +32,9 @@ dependencies = [
 # under experiments/); the package list below only makes
 # `pip install .` / `pip install -e .` resolve dependencies and expose
 # the importable modules. Binary weights are release assets fetched by
-# ./fetch_weights.sh, never package data.
+# ./fetch_weights.sh, never package data. taxonomy/taxonomy.json IS
+# package data: taxonomy.taxonomy loads it relative to __file__, so an
+# installed wheel without it would fail Taxonomy.load().
 [tool.setuptools]
 py-modules = [
     "amount_parser",
@@ -36,4 +49,8 @@ packages = [
     "extraction",
     "shared_heads",
     "store_direction",
+    "taxonomy",
 ]
+
+[tool.setuptools.package-data]
+taxonomy = ["taxonomy.json"]

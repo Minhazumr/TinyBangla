@@ -12,8 +12,9 @@ from decimal import Decimal
 
 from .dates import _extract_dates
 from .entities import _extract_account, _extract_brand, _extract_person
-from .numbers import (BN_DIGITS, CURRENCY, FRACTIONS, MULT, NUM_RE,
-                      NUM_WORDS, ONES, TENS, UNITS, UNIT_FACTOR,
+from .numbers import (BN_DIGITS, CURRENCY, FRACTIONAL_PREFIX, FRACTIONS,
+                      MULT, NUM_RE, NUM_WORDS, ONES, TENS, UNITS,
+                      UNIT_FACTOR, _fractional_prefix_delta, _nfc,
                       _num_value, _out, _tokens)
 
 __all__ = ["extract"]
@@ -157,8 +158,24 @@ def _candidates(text, low, masked):
             continue  # clock time, not money or quantity
         sign = "negative" if m.group("sign") else None
         basis = "currency_marker" if m.group("cur") else "digit"
-        out.append(classify(value, surface, m.span(), tok_i, basis, sign,
-                            suffix))
+        prev_word = words[tok_i - 1] if tok_i else ""
+        if prev_word in FRACTIONAL_PREFIX:
+            # সাড়ে ৫০০ / sare 500: half of the digit's unit (TB-08).
+            # Delta is in raw digit units; classify() then applies any
+            # multiplier/k/poisha/unit scaling to the whole value.
+            delta = _fractional_prefix_delta(prev_word, value)
+            cand = classify(value + delta if delta is not None else value,
+                            surface, m.span(), tok_i, basis, sign, suffix)
+            if delta is None and cand["status"] == "resolved":
+                cand["status"] = "ambiguous"
+                cand["reason"] = "fractional_prefix_digit"
+            span = (toks[tok_i - 1][1], m.end())
+            cand["span"] = list(span)
+            cand["surface"] = text[span[0]:span[1]]
+            out.append(cand)
+        else:
+            out.append(classify(value, surface, m.span(), tok_i, basis,
+                                sign, suffix))
     # word-number sequences: only with a multiplier/currency/unit anchor,
     # so a bare "ek" (one/a) is never read as money.
     i = 0
@@ -196,7 +213,9 @@ def _candidates(text, low, masked):
         if _in_spans(m.start(), masked):
             continue
         for c in out:
-            if m.start() <= c["span"][0] and c["span"][1] <= m.end() \
+            # overlap, not containment: a সাড়ে ৫০০ candidate's span
+            # starts at সাড়ে, before the range's first digit (TB-08)
+            if c["span"][0] < m.end() and m.start() < c["span"][1] \
                     and c["kind"] in ("amount", "quantity"):
                 c["status"], c["reason"] = "ambiguous", "amount_range"
     # poisha: "450 taka 50 poisha" is one amount, not two. The poisha
@@ -232,9 +251,12 @@ def extract(text, reference_date=None, mode=None):
     relative dates (without it they stay unresolved, offset still given).
     mode: 'personal'/'store' is accepted for caller symmetry; extraction
     rules are currently mode-independent.
+    Input is NFC-normalised first (TB-08); the returned "text", spans
+    and surfaces all refer to that normalised form.
     """
     if not isinstance(text, str):
         raise TypeError(f"text must be str, got {type(text).__name__}")
+    text = _nfc(text)
     if mode not in (None, "personal", "store"):
         raise ValueError(f"mode must be None/'personal'/'store', got {mode!r}")
     ref = reference_date

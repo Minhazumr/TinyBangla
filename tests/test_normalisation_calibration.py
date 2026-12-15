@@ -158,6 +158,63 @@ class StateMachineTest(unittest.TestCase):
                 unknown_ratio=a.unknown_ratio, intent="query"))
             self.assertEqual(st.state, "unknown", text)
 
+    def test_tb10_ood_guard_exact_cases(self):
+        # Measured personal confidences; none may reach understood.
+        for text, conf in (("hello kemon acho", 0.946),
+                           ("what is the capital of France", 0.9995),
+                           ("https://example.com/offer 500", 0.983)):
+            a = N2.analyse(text)
+            st = CAL.classify_state(CAL.StateInput(
+                confidence=conf, margin=0.9, gate_decision="auto_record",
+                flags=a.flags, amount_present=a.amount_present,
+                unknown_ratio=a.unknown_ratio, intent="query"))
+            self.assertEqual(st.state, "unknown", text)
+
+    def test_tb10_url_and_unknown_high_never_understood(self):
+        # url blocks even with amount + cue; unknown_high with
+        # amount+cue (novel-word transaction) demotes to clarify.
+        self.assertEqual(self.state(flags={"url", "has_cue"}), "unknown")
+        self.assertEqual(
+            self.state(flags={"unknown_high", "has_cue"}), "clarify")
+        self.assertEqual(
+            self.state(flags={"unknown_high"}, amount_present=False),
+            "unknown")
+        a = N2.analyse("xyzzy plugh qwxyz kinlam 500")
+        self.assertIn("unknown_high", a.flags)
+        self.assertEqual(CAL.classify_state(CAL.StateInput(
+            confidence=0.99, margin=0.9, gate_decision="auto_record",
+            flags=a.flags, amount_present=a.amount_present,
+            unknown_ratio=a.unknown_ratio, intent="expense")).state,
+            "clarify")
+
+    def test_tb10_no_domain_cue_never_understood(self):
+        # Bare defaults (no flags/amount/cue) fail closed.
+        self.assertEqual(self.state(amount_present=False), "unknown")
+        # Amount but half the vocabulary unknown and no cue: confirm.
+        self.assertEqual(self.state(unknown_ratio=0.5), "clarify")
+        # No-amount query with mostly-unknown words: unknown.
+        self.assertEqual(self.state(amount_present=False, intent="query",
+                                    unknown_ratio=0.33), "unknown")
+
+    def test_tb10_real_transactions_still_understood(self):
+        # BASE guardrail: item+amount / transfer forms have no cue
+        # flag and must not lose auto-record.
+        for text, intent in (("bazar 500 taka", "expense"),
+                             ("rickshaw vara 80 taka", "expense"),
+                             ("fuchka 150", "expense"),
+                             ("15000 taka gone for uber", "expense"),
+                             ("beton pelam 20000 taka", "income"),
+                             ("bkash e 500 pathalam", "transfer"),
+                             ("ma 5000", "transfer"),
+                             ("monthly spending total", "query"),
+                             ("amar bkash balance koto", "query")):
+            a = N2.analyse(text)
+            st = CAL.classify_state(CAL.StateInput(
+                confidence=0.99, margin=0.9, gate_decision="auto_record",
+                flags=a.flags, amount_present=a.amount_present,
+                unknown_ratio=a.unknown_ratio, intent=intent))
+            self.assertEqual(st.state, "understood", text)
+
     def test_unknown_and_clarify(self):
         self.assertEqual(self.state(confidence=0.1,
                                     gate_decision="ask"), "unknown")

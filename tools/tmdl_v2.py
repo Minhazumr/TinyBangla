@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""TMDL v2 prototype: lossless sparse/compressed transcoding of TMDL v1.
+"""TMDL v2: lossless sparse/compressed transcoding of TMDL v1.
 
-PROTOTYPE ONLY -- not shipped. The Kotlin loader (ModelFormat.kt) accepts
-v1 only and rejects v2 (version != 1). Nothing here changes the shipped
-assets, CHECKSUMS.sha256, or size_manifest.py. See docs/TMDL-V2.md.
+The Kotlin loader (ModelFormat.kt) reads v1 and v2 (all encodings;
+sparse-deflate via java.util.zip.Inflater) and decodes v2 to the
+identical dense weights. See docs/TMDL-V2.md for ship status.
 
 Why: shipped int8 heads are 74-89% zeros, and non-zero patterns correlate
 strongly across classes for the same feature (column). V2 therefore stores

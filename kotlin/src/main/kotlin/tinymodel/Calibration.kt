@@ -276,6 +276,8 @@ object Calibration {
         if ("unknown_high" in f && !(inp.amountPresent && "has_cue" in f)) {
             // OOD overrides confidence: forced-choice classifier is
             // confident on greetings/questions too (measured 0.95-1.0).
+            // With amount+cue it may be a real transaction with novel
+            // words: not unknown, but TB-10 guard below bars "understood".
             return StateResult("unknown", listOf("unknown_high"), "manual_entry")
         }
         if (!inp.amountPresent && "has_cue" !in f && "account_cue" !in f &&
@@ -328,7 +330,35 @@ object Calibration {
         if (inp.gateDecision == "ask") {
             return StateResult("clarify", listOf("gate_ask"), inp.gateQuestion)
         }
-        // 5. understood
+        // 5. TB-10 OOD guard: "understood" (auto-record) needs positive
+        // transaction/domain evidence, not merely high confidence and
+        // no bad flags. url already returned unknown above;
+        // unknown_high with amount+cue (novel-word transaction) is
+        // demoted to a confirm card instead of auto-recording. Domain
+        // evidence is deliberately wider than has_cue/account_cue:
+        // those cue lists miss ~42% of real test rows (item+amount
+        // forms like "bazar 500 taka", "fuchka 150", transfers like
+        // "ma 5000"), so amount + majority-known vocabulary counts, as
+        // does a low-unknown domain query ("monthly spending total").
+        // "what is the capital of France" (no amount/cue,
+        // unknownRatio 0.33) fails every branch. Callers must pass
+        // flags/unknownRatio from Normalisation.analyse; bare defaults
+        // with no amount/cue now fail closed instead of auto-recording.
+        if ("unknown_high" in f) {
+            return StateResult("clarify", listOf("unknown_high"))
+        }
+        val domainCue = "has_cue" in f || "account_cue" in f ||
+            (inp.amountPresent && inp.unknownRatio < 0.50) ||
+            (inp.intent in setOf("query", "balance_query",
+                "spending_query") && inp.unknownRatio < 0.30)
+        if (!domainCue) {
+            if (inp.amountPresent) {
+                return StateResult("clarify", listOf("no_domain_cue"))
+            }
+            return StateResult("unknown", listOf("no_domain_cue"),
+                "manual_entry")
+        }
+        // 6. understood
         return StateResult("understood", listOf("confident_and_unambiguous"))
     }
 }

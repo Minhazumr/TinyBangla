@@ -1,5 +1,10 @@
-# TinyBangla Python dependencies. Everything else is the standard library
-# (tests use unittest; no pytest required).
-# Tested with numpy 1.26.4 / scipy 1.11.4 on Python 3.12.
+# TinyBangla Python dependencies for the full repo workflow (tests,
+# training, eval). Everything else is the standard library (tests use
+# unittest; no pytest required). Tested with numpy 1.26.4 / scipy
+# 1.11.4 on Python 3.12.
+# Note: scipy is only needed by training/eval code paths. A base
+# `pip install .` (see pyproject.toml) requires numpy only; scipy is
+# the optional "train" extra there. This file intentionally keeps both
+# so CI and retraining get the complete set.
 numpy>=1.26,<3
 scipy>=1.11,<2

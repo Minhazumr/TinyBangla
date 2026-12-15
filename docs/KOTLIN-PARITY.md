@@ -121,7 +121,8 @@ constants/disclosure text (Python mirror tests).
   char 2–6 grams over space-padded text, word uni/bi-grams,
   `suf3=/suf4=/pre3=` for words ≥4, `shape=bn/lat`, `first=/last=`,
   MD5-first-8-hex % dim, counts, L2 norm.
-- `Md5.kt`, `ModelFormat.kt` (TMDL v1 + CRC32), `TinyModel.kt`
+- `Md5.kt`, `ModelFormat.kt` (TMDL v1+v2 + CRC32; v2 Inflater reader,
+  parity in `TmdlV2ContractTest.kt`), `TinyModel.kt`
   (joint decode `alpha·logP(intent)+logP(category)`, compat pairs,
   `confidence = softmax(joint/T)[best]`, margin, runner-up),
   `PersonalLearning.kt` (explicit-correction-only delta + lexicon,

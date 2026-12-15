@@ -1,10 +1,12 @@
-"""TMDL v2 prototype: lossless round-trip of shipped + synthetic v1 files.
+"""TMDL v2: lossless round-trip of shipped + synthetic v1 files.
 
 The transaction gate is "no accuracy change": v2 must decode to the exact v1
 bytes (sha256 vs CHECKSUMS.sha256), which makes every downstream score
 identical by construction. Score parity on deterministic sparse vectors
-is asserted explicitly as well. V2 is a prototype, not shipped: the
-Kotlin loader still accepts v1 only.
+is asserted explicitly as well. Kotlin-side decode parity (weights,
+scores, predictions, corruption rejection) is in
+kotlin/src/test/kotlin/tinymodel/TmdlV2ContractTest.kt, fed by fixtures
+this encoder generates in kotlin/run_tests.sh.
 """
 import hashlib
 import os

@@ -13,10 +13,13 @@ Run: python3 size_manifest.py [--json] [--strict]
 """
 import hashlib, json, os, sys
 ROOT = os.path.dirname(os.path.abspath(__file__))
-ASSETS = ["kotlin/assets/model/personal_v5.bin",
-          "kotlin/assets/model/store_v3.bin",
+ASSETS = ["kotlin/assets/model/personal_v5.tmdl2",
+          "kotlin/assets/model/store_v3.tmdl2",
           "kotlin/assets/model/labels.json",
-          "lexicon/lexicon.json", "taxonomy/taxonomy.json"]
+          "lexicon/lexicon.json", "taxonomy/taxonomy.json",
+          "shared_heads/__init__.py", "shared_heads/intent.py",
+          "shared_heads/temporal.py", "shared_heads/context.py",
+          "shared_heads/lexicon.py"]
 # Python-reference-only today; must enter budget when ported to Kotlin.
 REFERENCE_ONLY = ["normalisation.py", "normalisation_tables.py",
                   "amount_parser.py", "calibration.py",
@@ -58,8 +61,8 @@ def manifest():
             "under_budget": under,
             "reference_only_not_in_budget": ref,
             "reference_only_bytes": sum(a["bytes"] for a in ref),
-            "note": "Compiled Kotlin/DEX unknown (no JDK); shared-heads "
-                    "module, if shipped, must fit headroom or displace assets."}
+            "note": "Compiled Kotlin/DEX not counted; TMDL v2 weights + "
+                    "shared_heads source + lexicon counted."}
 
 if __name__ == "__main__":
     m = manifest()

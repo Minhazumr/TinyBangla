@@ -15,7 +15,7 @@ src/main/kotlin/tinymodel/
   Md5.kt                  pure-Kotlin MD5 for feature hashing
   Features.kt             feature hashing (see Feature spec)
   Spelling.kt             simplified explicit-map spelling normalization
-  ModelFormat.kt          TMDL v1 parser + CRC32, dequantized head scoring
+  ModelFormat.kt          TMDL v1+v2 parser + CRC32, dequantized head scoring
   TinyModel.kt            joint decode, confidence/margin
   PersonalLearning.kt     explicit-correction online update + lexicon + state
   Normalisation.kt        normalisation v2 tiers (opt-in; + NormalisationTables.kt)
@@ -42,7 +42,7 @@ trained with a `[MODE=STORE] ` prefix; the core prepends it when absent
 `spelling/normalize.py`; store v3 with no spelling normalization — the
 per-model flags encode that difference rather than changing store inference.
 
-## Binary format (TMDL v1)
+## Binary format (TMDL v1 + v2)
 
 Little-endian: header `<4sHBBIHHffI` (magic `TMDL`, version, mode,
 reserved, dim, nIntents, nCategories, alpha, temperature, flags), compat
@@ -53,6 +53,19 @@ weights row-major, CRC32 trailer over all preceding bytes. Dequantization:
 to `ModelFormat.parse(bytes, intents, categories)` by the host, so the core
 needs no JSON parser. Parse validates magic/version/counts/CRC and throws on
 corruption instead of scoring garbage.
+
+V2 (version=2, `docs/TMDL-V2.md`, encoder `tools/tmdl_v2.py`) is a lossless
+transcoding of v1: same header/compat/scales/biases, then a 24 B section
+header and the weights as raw, sparse-raw (feature-major bitmap + non-zero
+values), or sparse-deflate (each stream zlib-wrapped, inflated with
+`java.util.zip.Inflater` -- platform API on JVM/Android, no new dependency).
+`ModelFormat.parse` accepts both versions and decodes v2 to the identical
+dense weights; `ModelWeights.crc32` is the original v1 CRC either way, so
+personal-learning state survives an encoding switch. Validation mirrors the
+Python decoder (structure/caps/both CRCs before inflating, exact bounded
+inflate, padding bits, popcount == nnz, rebuilt-v1 CRC). Parity is tested in
+`src/test/kotlin/tinymodel/TmdlV2ContractTest.kt` against Python-generated
+fixtures (`run_tests.sh` encodes the shipped v1 weights into a temp dir).
 
 ## Feature spec — read this before "fixing" it
 

@@ -77,7 +77,7 @@ regression probe, not shipped in the ≤5 MB artifact yet
 | Deterministic extraction: amount, quantity, date, person, account, brand, unknown/ambiguous states | Implemented + tested in Python and Kotlin (parity-verified, opt-in APIs; brand lexicon host-injected) |
 | Bangla/Banglish normalisation v2 + calibration/abstention states | Implemented + tested in Python and Kotlin (parity-verified, opt-in APIs; brand lexicon host-injected) |
 | Canonical category taxonomy (`cat.*`, 26 categories, 733 aliases) | Implemented; heads do not emit canonical IDs yet |
-| Intent / temporal / context shared heads | Prototype (Python reference, regression probe only) |
+| Intent / temporal / context shared heads | Ship candidate (Python reference + size-counted; Kotlin port pending) |
 | Store v7 head (dev 83.6%, held-out 87.1%) | Candidate only — not shipped, owner decision pending |
 | On-device personal learning from explicit corrections | Kotlin core implemented + contract-tested |
 | Community correction-improvement pipeline | Proposed only — not launched, no server, no telemetry in this repo |
@@ -86,7 +86,7 @@ regression probe, not shipped in the ≤5 MB artifact yet
 
 - 📱 **Runs on any phone** — hashed character n-grams + linear classifiers,
   int8 weights, no GPU/NPU, no native ML runtime. Complete shipped assets
-  are **4,997,795 B**, under 5 MB decimal.
+  are **730,781 B** (TMDL v2 lossless weights + shared heads + lexicon), under 1 MB.
 - 🔒 **Private by design** — inference is fully on-device; user text never
   leaves the phone. This repo contains no server, upload code, or telemetry.
 - 🌐 **Built for how Bangladesh types** — Bangla script, Banglish spelling
@@ -142,10 +142,10 @@ methods: [EVAL.md](EVAL.md), [docs/BASELINE.md](docs/BASELINE.md).
 ¹ Personal per-language figures are the v5 model alone; the combined
 figure is the hybrid (model + selective lexicon override).
 
-- **Size: complete shipped assets 4,997,795 B** — under 5 MB decimal by
-  2,205 B (`python3 size_manifest.py`). That headroom is the binding
-  constraint: prototype heads and Python-reference ports do not fit
-  without compressed (sparse/entropy) weights.
+- **Size: complete candidate assets 730,781 B** — under 1 MB
+  (`python3 size_manifest.py`), via lossless TMDL v2 weights
+  (636,723 B) + shared heads + lexicon/taxonomy. Store v7 remains
+  candidate-only behind the blind-eval gate (docs/BLIND-EVAL-DESIGN.md).
 - **Independent dev phrasing families: Personal 91.7%, Store 73.0%**
   combined. Note the store dev figure is from the v5 head; the shipped
   store test head is v3 (dev 71.0%). Same-head reporting is mandatory for

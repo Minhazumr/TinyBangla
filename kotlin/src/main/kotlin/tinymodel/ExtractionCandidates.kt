@@ -185,7 +185,29 @@ internal object ExtractionCandidates {
             val basis = if (m.groupValues[2].isNotEmpty()) {
                 "currency_marker"
             } else "digit"
-            out.add(classify(value, surface, m.range, tokI, basis, sign, suffix))
+            val prevWord = if (tokI > 0) words[tokI - 1] else ""
+            if (prevWord in ExtractionNumbers.FRACTIONAL_PREFIX) {
+                // সাড়ে ৫০০ / sare 500: half of the digit's unit (TB-08).
+                // Delta is in raw digit units; classify() then applies
+                // any multiplier/k/poisha/unit scaling to the whole.
+                val delta = ExtractionNumbers.fractionalPrefixDelta(
+                    prevWord, value)
+                var cand = classify(
+                    if (delta != null) value + delta else value,
+                    surface, m.range, tokI, basis, sign, suffix)
+                if (delta == null && cand.status == "resolved") {
+                    cand.status = "ambiguous"
+                    cand.reason = "fractional_prefix_digit"
+                }
+                val span = toks[tokI - 1].start..m.range.last
+                cand = cand.copy(
+                    surface = text.substring(span.first, span.last + 1),
+                    span = span)
+                out.add(cand)
+            } else {
+                out.add(classify(value, surface, m.range, tokI, basis,
+                    sign, suffix))
+            }
         }
         // word-number sequences: only with multiplier/currency/unit anchor
         var i = 0
@@ -232,8 +254,10 @@ internal object ExtractionCandidates {
         for (m in rangeRe.findAll(low)) {
             if (inSpans(m.range.first, masked)) continue
             for (c in out) {
-                if (m.range.first <= c.span.first &&
-                    c.span.last <= m.range.last &&
+                // overlap, not containment: a সাড়ে ৫০০ candidate's span
+                // starts at সাড়ে, before the range's first digit (TB-08)
+                if (c.span.first <= m.range.last &&
+                    m.range.first <= c.span.last &&
                     c.kind in setOf("amount", "quantity")
                 ) {
                     c.status = "ambiguous"; c.reason = "amount_range"

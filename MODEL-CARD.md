@@ -85,7 +85,7 @@ different maturity levels and must not be conflated:
   invents money.
 - **Mode is explicit context.** The host app passes Personal or Store;
   the model never guesses the mode, and records never mix between modes.
-- **Size:** complete shipped assets **4,997,795 B** (weights + minified
+- **Size:** complete candidate assets **730,781 B** (TMDL v2 weights + shared heads + minified
   labels/lexicon/taxonomy), under 5 MB decimal by 2,205 B
   (`size_manifest.py`). Prototype heads and unported Python layers are
   not in that number and do not fit the remaining headroom without

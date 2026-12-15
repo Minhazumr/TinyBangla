@@ -1,6 +1,20 @@
 """Number-word tables and numeric helpers (see docs/EXTRACTION.md)."""
 import re
+import unicodedata
 from decimal import Decimal
+
+
+def _nfc(text):
+    """NFC-canonicalise input (TB-08).
+
+    The tables below are in NFC form: Bangla ড়/ঢ়/য় are stored
+    decomposed (ড + ়) because U+09DC/U+09DD/U+09DF are composition
+    exclusions, so NFC maps a precomposed দেড় (U+09DC) onto the table
+    spelling, and a decomposed শ + ে + া onto শো. Canonicalising at
+    the extraction boundary keeps every span/surface consistent with
+    the normalised text extract() returns.
+    """
+    return unicodedata.normalize("NFC", text)
 
 BN_DIGITS = str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789")
 
@@ -37,12 +51,13 @@ for _stem, _unit in [("ek", 1), ("dui", 2), ("tin", 3), ("char", 4),
                      ("পাঁচ", 5), ("ছয়", 6), ("সাত", 7), ("আট", 8),
                      ("নয়", 9), ("দশ", 10)]:
     for _mult_word, _mult in (("sho", 100), ("hajar", 1000),
-                              ("lakh", 100000), ("শো", 100),
+                              ("lakh", 100000), ("শো", 100), ("শ", 100),
                               ("হাজার", 1000), ("লাখ", 100000)):
         # only same-script compounds are real spellings
         if _stem.isascii() == _mult_word.isascii():
             ONES[_stem + _mult_word] = _unit * _mult
 MULT = {"hundred": 100, "sho": 100, "shoto": 100, "শত": 100, "শো": 100,
+        "শ": 100,  # colloquial hundred: আড়াই শ / তিন শ (TB-08)
         "thousand": 1000, "hajar": 1000, "hazar": 1000, "হাজার": 1000,
         "lakh": 100000, "lac": 100000, "লাখ": 100000, "লক্ষ": 100000,
         "crore": 10000000, "koti": 10000000, "কোটি": 10000000,
@@ -51,8 +66,19 @@ FRACTIONS = {"der": Decimal("1.5"), "দেড়": Decimal("1.5"),
              "arai": Decimal("2.5"), "আড়াই": Decimal("2.5"),
              "ordhek": Decimal("0.5"), "অর্ধেক": Decimal("0.5"),
              "half": Decimal("0.5")}
+# Attached fractional compounds (TB-08): আড়াইশো/আড়াইশ=250, দেড়শো=150,
+# আড়াইহাজার=2500, araisho=250, dersho=150. Halves keep values integral.
+for _stem, _halves in (("der", 3), ("arai", 5), ("দেড়", 3), ("আড়াই", 5)):
+    for _mult_word, _mult in (("sho", 100), ("hajar", 1000),
+                              ("lakh", 100000), ("শো", 100), ("শ", 100),
+                              ("হাজার", 1000), ("লাখ", 100000)):
+        if _stem.isascii() == _mult_word.isascii():
+            ONES[_stem + _mult_word] = _halves * _mult // 2
+# sare/সাড়ে = +1/2 of the following unit, paune/পৌনে = -1/4 of it.
+FRACTIONAL_PREFIX = {"sare": Decimal("0.5"), "সাড়ে": Decimal("0.5"),
+                     "paune": Decimal("-0.25"), "পৌনে": Decimal("-0.25")}
 NUM_WORDS = set(ONES) | set(TENS) | set(MULT) | set(FRACTIONS) | \
-    {"sare", "সাড়ে", "paune", "পৌনে"}
+    set(FRACTIONAL_PREFIX)
 CURRENCY = {"taka", "tk", "takay", "takar", "bdt", "টাকা", "টাকায়", "টাকার", "৳",
             "poisha", "পয়সা"}  # poisha anchors word numbers; value /100
 UNITS = {"ta": "piece", "ti": "piece", "টা": "piece", "টি": "piece",
@@ -96,6 +122,28 @@ def _num_value(raw):
 def _out(d):
     """Decimal -> int when integral else float (JSON-friendly)."""
     return int(d) if d == d.to_integral_value() else float(d)
+
+
+def _fractional_prefix_delta(word, value):
+    """Delta for sare/paune before a digit number, or None if ambiguous.
+
+    The half/quarter is of the following unit, exactly as in the word
+    forms (সাড়ে পাঁচশো=550, sare tin hajar=3500). A digit number only
+    names its unit unambiguously when it is 1-9 of a grouping unit
+    (1/শো/হাজার/লাখ/কোটি): সাড়ে ৫০০=550, sare 5 (hajar)=5.5 (hajar),
+    paune 500=475. Tens and multi-significant-digit numbers do not
+    (সাড়ে ৫০ could be 50.5 or 55; সাড়ে ১০০০০ is সাড়ে দশ হাজার=10500,
+    not half of 10000), so they return None and the caller flags the
+    candidate ambiguous instead of silently keeping the digit value.
+    """
+    if value <= 0 or value != value.to_integral_value():
+        return None
+    n = int(value)
+    for unit in (10000000, 100000, 1000, 100, 1):
+        quotient, remainder = divmod(n, unit)
+        if remainder == 0 and 1 <= quotient <= 9:
+            return FRACTIONAL_PREFIX[word] * unit
+    return None
 
 
 def _tokens(text):

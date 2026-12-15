@@ -68,20 +68,36 @@ SOURCES=(
   kotlin/src/main/kotlin/tinymodel/*.kt
   kotlin-extras/src/main/kotlin/dev/tinymodel/extras/*.kt
   kotlin/src/test/kotlin/tinymodel/ContractTest.kt
+  kotlin/src/test/kotlin/tinymodel/TmdlV2ContractTest.kt
 )
 
 OUT_DIR="$(mktemp -d)"
-trap 'rm -rf "$OUT_DIR"' EXIT
+FIXTURE_DIR="$(mktemp -d)"
+trap 'rm -rf "$OUT_DIR" "$FIXTURE_DIR"' EXIT
+
+# TMDL v2 parity fixtures: Python-encode the shipped v1 weights (all
+# three encodings across the two models) into a temp dir -- never into
+# assets/, shipped weights/defaults stay v1. ContractTest arg 2.
+python3 tools/tmdl_v2.py encode kotlin/assets/model/personal_v5.bin \
+  "$FIXTURE_DIR/personal_v5.tmdl2" >/dev/null || exit 1
+python3 tools/tmdl_v2.py encode --encoding sparse-raw \
+  kotlin/assets/model/personal_v5.bin \
+  "$FIXTURE_DIR/personal_v5.sparse-raw.tmdl2" >/dev/null || exit 1
+python3 tools/tmdl_v2.py encode kotlin/assets/model/store_v3.bin \
+  "$FIXTURE_DIR/store_v3.tmdl2" >/dev/null || exit 1
+python3 tools/tmdl_v2.py encode --encoding raw \
+  kotlin/assets/model/store_v3.bin \
+  "$FIXTURE_DIR/store_v3.raw.tmdl2" >/dev/null || exit 1
 
 if [ -n "$KOTLINC" ]; then
   echo "Kotlin: $KOTLINC (java: $JAVA)"
   "$KOTLINC" "${SOURCES[@]}" -include-runtime -d "$OUT_DIR/contract.jar" || exit 1
-  "$JAVA" -jar "$OUT_DIR/contract.jar" kotlin/assets/model || exit 1
+  "$JAVA" -jar "$OUT_DIR/contract.jar" kotlin/assets/model "$FIXTURE_DIR" || exit 1
 else
   echo "Kotlin: $COMPILER_JAR (java: $JAVA)"
   "$JAVA" -cp "$COMPILER_CP" org.jetbrains.kotlin.cli.jvm.K2JVMCompiler \
     -cp "$STDLIB_JAR" -no-stdlib -no-reflect \
     -d "$OUT_DIR/classes" "${SOURCES[@]}" || exit 1
   "$JAVA" -cp "$OUT_DIR/classes:$STDLIB_JAR" \
-    tinymodel.ContractTestKt kotlin/assets/model || exit 1
+    tinymodel.ContractTestKt kotlin/assets/model "$FIXTURE_DIR" || exit 1
 fi

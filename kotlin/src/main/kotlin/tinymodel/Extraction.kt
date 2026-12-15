@@ -74,6 +74,8 @@ object Extraction {
      * they stay unresolved, offset still given). [mode] is accepted for
      * caller symmetry; rules are currently mode-independent.
      * [lexicon] injects brand entries; null = Python no-lexicon fallback.
+     * Input is NFC-normalised first (TB-08); the returned text, spans
+     * and surfaces all refer to that normalised form.
      */
     fun extract(
         text: String,
@@ -84,18 +86,19 @@ object Extraction {
         require(mode in setOf(null, "personal", "store")) {
             "mode must be null/'personal'/'store', got $mode"
         }
-        val translated = text.map {
+        val srcText = ExtractionNumbers.nfc(text)
+        val translated = srcText.map {
             ExtractionNumbers.BN_DIGITS[it] ?: it
         }.joinToString("")
         // Length-preserving lower: String.lowercase() can change length
         // (İ -> i̇), which shifted every span/surface after it in Python.
         val low = translated.map { it.lowercaseChar() }.joinToString("")
         val (dates, dateSpans) =
-            ExtractionDates.extractDates(text, low, referenceDate)
+            ExtractionDates.extractDates(srcText, low, referenceDate)
         val masked = dateSpans.toMutableList()
         masked += PHONE_RE.findAll(low).map { it.range }
         masked += TIME_RE.findAll(low).map { it.range }
-        val numbers = ExtractionCandidates.candidates(text, low, masked)
+        val numbers = ExtractionCandidates.candidates(srcText, low, masked)
         val words = ExtractionNumbers.tokens(low).map { it.word }.toSet()
 
         val amounts = numbers.filter { it.kind == "amount" }
@@ -172,9 +175,9 @@ object Extraction {
             }
         }
 
-        val person = ExtractionEntities.extractPerson(text, low)
-        val account = ExtractionEntities.extractAccount(text, low)
-        val brand = ExtractionEntities.extractBrand(text, low, person, lexicon)
+        val person = ExtractionEntities.extractPerson(srcText, low)
+        val account = ExtractionEntities.extractAccount(srcText, low)
+        val brand = ExtractionEntities.extractBrand(srcText, low, person, lexicon)
         val dateOut = when {
             dates.size == 1 -> dates[0]
             dates.isNotEmpty() -> DateEntry(null, "ambiguous", "multiple",
@@ -200,7 +203,7 @@ object Extraction {
             }
         }
         return ExtractionResult(
-            text, mode, amount, amounts, quantity, quantities, numbers,
+            srcText, mode, amount, amounts, quantity, quantities, numbers,
             dateOut, dates, person, account, brand, needs.distinct(),
         )
     }

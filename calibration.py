@@ -19,6 +19,9 @@ States (mutually exclusive, priority order):
   clarify    interpretation + slots present but confidence/margin below the
              auto threshold: show confirmation card.
   understood confident, unambiguous, slots present: may auto-record.
+             TB-10 OOD guard: never reached with url/unknown_high flags
+             or without transaction/domain evidence (see classify_state),
+             however high the forced-choice confidence is.
 
 Thresholds are parameters, not constants of nature. Defaults below are the
 legacy gate values; eval_normalisation_calibration.py fits temperature and
@@ -263,6 +266,8 @@ def classify_state(inp: StateInput,
                                     and "has_cue" in f):
         # OOD detector overrides confidence: a forced-choice classifier
         # is confident on greetings/questions too (measured conf 0.95-1.0)
+        # With amount+cue it may be a real transaction with novel words:
+        # not unknown, but the TB-10 guard below still bars "understood".
         return StateResult("unknown", ["unknown_high"], "manual_entry")
     if not inp.amount_present and "has_cue" not in f \
             and "account_cue" not in f and inp.unknown_ratio >= 0.30:
@@ -304,5 +309,28 @@ def classify_state(inp: StateInput,
         return StateResult("clarify", ["below_auto_threshold"])
     if inp.gate_decision == "ask":
         return StateResult("clarify", ["gate_ask"], inp.gate_question)
-    # 5. understood
+    # 5. TB-10 OOD guard: "understood" (auto-record) needs positive
+    # transaction/domain evidence, not merely high confidence and no
+    # bad flags. url already returned unknown above; unknown_high with
+    # amount+cue (novel-word transaction) is demoted to a confirm card
+    # instead of auto-recording. Domain evidence is deliberately wider
+    # than has_cue/account_cue: those cue lists miss ~42% of real test
+    # rows (item+amount forms like "bazar 500 taka", "fuchka 150",
+    # transfers like "ma 5000"), so amount + majority-known vocabulary
+    # counts, as does a low-unknown domain query ("monthly spending
+    # total"). "what is the capital of France" (no amount/cue,
+    # unknown_ratio 0.33) fails every branch. Callers must pass
+    # flags/unknown_ratio from normalisation.analyse; bare defaults
+    # with no amount/cue now fail closed instead of auto-recording.
+    if "unknown_high" in f:
+        return StateResult("clarify", ["unknown_high"])
+    domain_cue = "has_cue" in f or "account_cue" in f or \
+        (inp.amount_present and inp.unknown_ratio < 0.50) or \
+        (inp.intent in ("query", "balance_query", "spending_query")
+         and inp.unknown_ratio < 0.30)
+    if not domain_cue:
+        if inp.amount_present:
+            return StateResult("clarify", ["no_domain_cue"])
+        return StateResult("unknown", ["no_domain_cue"], "manual_entry")
+    # 6. understood
     return StateResult("understood", ["confident_and_unambiguous"])

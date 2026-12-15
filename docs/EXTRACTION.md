@@ -66,6 +66,16 @@ Output: `amount` (+ `amounts` candidates), `quantity` (+ `quantities`),
   (2.5), `sare tin hajar`/`সাড়ে তিন হাজার` (3500), attached hundreds
   (`charsho`). Word numbers need an anchor (multiplier, currency or
   unit) so a bare `ek` is never money.
+- Input is NFC-normalised before extraction (TB-08), so precomposed
+  ড় (U+09DC, e.g. দেড় হাজার) matches the decomposed table spelling;
+  returned `text`/spans/surfaces refer to the normalised form.
+  Fractional compounds `আড়াইশো`/`আড়াইশ`/`আড়াই শ` (250), `দেড়শো`
+  (150), `তিনশ` (300) and `সাড়ে তিনশ` (350) resolve. `সাড়ে`/`পৌনে`
+  before a digit number add/subtract half/quarter of its unit when
+  the digit form names it unambiguously (1–9 of শো/হাজার/লাখ/কোটি:
+  `সাড়ে ৫০০` → 550, `paune 500` → 475); otherwise (`sare 50`,
+  `sare 550`, `sare 10000`) the candidate is `ambiguous` with reason
+  `fractional_prefix_digit`, never silently the bare digit value.
 - Phone numbers, clock times (`5 tay`, `5:30`), percents and date
   numbers are excluded from amounts. A bare 4-digit year-range number
   is `year_or_amount` ambiguous.
