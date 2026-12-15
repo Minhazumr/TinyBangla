@@ -207,7 +207,7 @@ class KotlinParityReferenceTest(unittest.TestCase):
         pairs = dict(re.findall(r'"([^"]+)" to "([^"]+)"',
                                 kt.read_text(encoding="utf-8")))
         self.assertEqual(pairs, EXPLICIT)
-        self.assertEqual(len(pairs), 168)
+        self.assertEqual(len(pairs), 560)
 
     def test_explicit_tier_gaps_vs_v2(self):
         # (input, explicit/Kotlin today, v2) -- v2 behaviour is the port
@@ -218,7 +218,9 @@ class KotlinParityReferenceTest(unittest.TestCase):
             ("500taka bazar", "500taka bazar", "500 taka bazar"),
             ("bkashe 500 pathalam", "bkashe 500 pathalam",
              "bkash e 500 pathalam"),
-            ("bal kto ase bksh e", "balance koto ache bksh e",
+            # bksh joined EXPLICIT in the 2026-12-15 misspelling
+            # expansion, so explicit now matches v2 here.
+            ("bal kto ase bksh e", "balance koto ache bkash e",
              "balance koto ache bkash e"),
         ]
         for text, explicit, v2 in cases:

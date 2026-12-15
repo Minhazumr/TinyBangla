@@ -3,12 +3,11 @@
 normalization-without-retraining is what evaluate.py measures).
 
 Recipe (per training row, labels/digits/mode token untouched):
-  - keep 1 clean copy always (anchor; prevents drift to noisy-only forms)
-  - with p=0.40 add 1 noisy copy, level sampled light 0.25 / medium 0.45 /
-    heavy 0.30  -> expected +0.40 rows/row
-  - with p=0.10 add a 2nd copy forced heavy (mixed-script heavy included)
-    -> expected +0.10 rows/row
-  Total expected expansion x1.50. Apply the SAME noise.py transforms used for
+  - keep 1.0 clean copy always (anchor)
+  - with p=0.60 add light/medium/heavy noisy copy
+  - with p=0.35 add heavy mixed-script/merged-token copy
+  - with p=0.30 add store noisy-paraphrase copy (personal: heavy copy)
+  Total expected expansion x2.25. Train/eval seeds isolated by caller mode. Apply the SAME noise.py transforms used for
   the eval slices but with TRAIN-side seeds/rows only; eval slices come from
   held-out test rows, so no leakage. Bangla rows get matra/conjunct/variant
   errors, Banglish rows phonetic variants + vowel drops + doubling + swaps,
@@ -23,9 +22,10 @@ import os, random, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from noise import apply_noise  # noqa: E402
 
-RECIPE = {"clean_copies": 1, "noisy_copy_p": 0.40,
+RECIPE = {"clean_copies": 1, "noisy_copy_p": 0.60,
           "level_weights": {"light": 0.25, "medium": 0.45, "heavy": 0.30},
-          "second_heavy_copy_p": 0.10, "expected_expansion": 1.50}
+          "second_heavy_copy_p": 0.35, "third_copy_p": 0.30,
+          "expected_expansion": 2.25}
 
 
 def augment_rows(rows, mode="personal", seed=20261214):
@@ -43,6 +43,11 @@ def augment_rows(rows, mode="personal", seed=20261214):
         if rng.random() < RECIPE["second_heavy_copy_p"]:
             out.append({**r, "text": apply_noise(r["text"], r["lang"], "heavy",
                                                  mode=mode + "-train2", index=i)})
+        if rng.random() < RECIPE["third_copy_p"]:
+            out.append({**r, "text": apply_noise(
+                r["text"], r["lang"], "heavy",
+                mode=mode + ("-store-paraphrase" if mode == "store" else "-train3"),
+                index=i)})
     rng.shuffle(out)
     return out
 

@@ -1,0 +1,7 @@
+# Gemini spelling expansion — 2026-12-15
+
+Implemented: BANGLISH_VARIANTS 158 canonical/448 variants -> 208/560 (+112 variants) across wallets, transport, dining/groceries, bills/rent/education, health/shopping/store and verb forms; QWERTY-neighbor, merged-token (500tk/250taka/rikshavara/netbill/500bkash/৫০০টাকা patterns), Bangla IME hasanta/ঁ/ং/ঃ drops, ব্যাংক->বেংক, ট্যাক্সি->টেক্সি, NFC/NFD ড়/ঢ়/য় ops. Mirrors synced: normalisation_tables.EXPLICIT and Kotlin Spelling.kt (560). Augmentation 1.50x -> 2.25x (1 clean + 0.60 noisy + 0.35 heavy mixed/merged + 0.30 store-paraphrase/heavy), train/eval seeds isolated by mode.
+
+Retrain gates (honest): Personal v5 retrain with 2.25x (350,200 rows) dev 91.31% vs shipped 91.72% = regression, rejected; shipped personal weights restored byte-identical. Store retrain in same run OOM-killed (exit 137) before completion; shipped store weights untouched. Store apply_spelling_normalize=true evaluated: clean dev normalized 66.93% (gate Store dev >73% fails), so flag remains false in labels.json/bin. Shipped-weight spelling check: Personal clean dev unchanged 91.72%, heavy normalized 86.28%; Store heavy normalized 61.04% vs clean normalized 66.93% (not shipped serving). Size remains 730,781 B complete assets (<5 MB). OOD guard unchanged from TB-10.
+
+Next: memory-bounded Store retrain (chunked/sparse features) and Personal retrain with lower augmentation or weight averaging before any weight/flag ship.

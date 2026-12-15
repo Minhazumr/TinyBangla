@@ -5,7 +5,7 @@ package tinymodel
  * normalisation_tables.py (train-side vocabulary only). Do not hand-edit:
  * tests/test_kotlin_parity_v2.py parses this file and asserts every table
  * equals the Python original, so drift fails the Python suite.
- * EXPLICIT is not duplicated here; it is Spelling.EXPLICIT (168 entries).
+ * EXPLICIT is not duplicated here; it is Spelling.EXPLICIT (560 entries).
  */
 object NormalisationTables {
     val LATIN_VOCAB: Set<String> = (

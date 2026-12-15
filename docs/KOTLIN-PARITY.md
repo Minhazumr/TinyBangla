@@ -127,7 +127,7 @@ constants/disclosure text (Python mirror tests).
   `confidence = softmax(joint/T)[best]`, margin, runner-up),
   `PersonalLearning.kt` (explicit-correction-only delta + lexicon,
   TPS1 state export/import).
-- `Spelling.kt` (93 lines) = 168-entry explicit variant map only.
+- `Spelling.kt` (93 lines) = 560-entry explicit variant map only.
 - Assets: `personal_v5.bin` (2,236,628 B) + `store_v3.bin`
   (2,703,582 B) + `labels.json`. **These are not the newest Python
   weights** (personal v5 is current; store has v4/v5/v6 npz in the
@@ -141,7 +141,7 @@ constants/disclosure text (Python mirror tests).
 Python: `normalisation.py` (358 lines, 15,258 B) +
 `normalisation_tables.py` (84 lines, 18,368 B) + `amount_parser.py`
 (167 lines, 6,636 B) = **40,262 B source**. Kotlin personal mode runs
-only the 168-entry explicit map; store mode runs nothing. Missing:
+only the 560-entry explicit map; store mode runs nothing. Missing:
 
 - Unicode NFKC/NFC, bidi/ZWJ/ZWNJ/tatweel strip, emoji→space flag.
 - Digit-script folding (Devanagari, Arabic-Indic ×2, fullwidth,
@@ -176,7 +176,7 @@ only the 168-entry explicit map; store mode runs nothing. Missing:
 
 Pinned in Python so the gap cannot drift silently:
 `tests/test_extraction_v2.py::KotlinParityReferenceTest` (Spelling.kt
-table == `normalisation_tables.EXPLICIT`, 168 entries; explicit-tier
+table == `normalisation_tables.EXPLICIT`, 560 entries; explicit-tier
 vs v2 examples). The `explicit` tier of `normalisation.analyse` is
 the executable reference for current Kotlin preprocessing.
 

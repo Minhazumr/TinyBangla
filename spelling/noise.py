@@ -6,7 +6,7 @@ Levels: light / medium / heavy. Digits (Latin + Bangla) and the explicit
 and mode is explicit context, so corrupting them would measure the wrong thing.
 Determinism: RNG seeded from (mode, level, row index, clean text).
 """
-import random, re
+import random, re, unicodedata
 
 LEVELS = {
     # word_p: prob. a word (>=3 chars, non-numeric) gets >=1 noise op
@@ -49,6 +49,134 @@ BANGLISH_VARIANTS = {
     "ay": ["aay", "ai"], "hisebe": ["hisabe", "hishabe"], "masik": ["mashik", "masikk"],
     "soptahe": ["shoptahe", "soptaahe"], "dekhao": ["dekhaoo", "dhekhao"],
 }
+
+# 2026-12-15 expansion: common Banglish misspellings (owner: "Banglish gets
+# lots of misspellings"). Patterns: vowel-length (aa/ee/oo), h drop/insert,
+# sh/s, ch/c, bh/b, ph/f, chat vowel-drop, doubled letters, -lam/-lum and
+# -chi/-si verb endings, English loanwords as typed in BD. Guards: no
+# variant may be another canonical/vocab word, a protected negation/future/
+# temporal/amount word, or ambiguous across canonicals (tests enforce).
+BANGLISH_VARIANTS.update({
+    # accounts / money movement
+    "bkash": ["bikash", "bksh", "bkas"], "nagad": ["nogod", "nogad"],
+    "rocket": ["roket", "raket"], "bank": ["benk", "byank"],
+    "cash": ["kesh", "cashh"], "salary": ["salari", "selary", "sallary"],
+    "bill": ["bil", "billl"], "transfer": ["transfar", "trensfer"],
+    "deposit": ["diposit", "depposit", "dipozit"],
+    "refund": ["rifand", "refand"], "due": ["diu", "duee"],
+    "credit": ["kradit", "credet"], "dhar": ["dhaar"],
+    "income": ["incom", "inkam"], "profit": ["prophit", "profitt"],
+    "loss": ["los", "losss"], "price": ["praice", "prce", "prais"],
+    "purchase": ["parchase", "purchse"], "sell": ["sel", "selll"],
+    "sold": ["soled", "soldd"], "buy": ["bai", "buyy"],
+    "bought": ["bougt", "baught"], "paid": ["peid", "paied", "payd"],
+    # verbs / function words
+    "korlam": ["korlm", "korlum", "korlaam"], "nilam": ["nilm", "nilum", "nilaam"],
+    "dilo": ["diloo", "dylo"], "kinlo": ["kinloo", "kynlo"],
+    "geche": ["gese", "gechhe", "gechee"],
+    "hoyeche": ["hoise", "hoyese", "hoyechhe"], "kena": ["kenaa", "keena"],
+    "khabar": ["khabr", "khabaar", "khaabar"], "dam": ["daam", "damm"],
+    "dokane": ["dukane", "dokanee"], "bakir": ["baakir", "bakyr"],
+    "khorocher": ["khorocer", "khorochr"], "mase": ["mashe", "maase"],
+    "basa": ["baasa", "bashaa"], "vai": ["bhai", "bhaai", "vay"],
+    "baba": ["babaa", "baaba"], "bondhu": ["bondu", "bondhoo"],
+    "aj": ["aaj", "ajj"], "pore": ["poree"], "age": ["aage", "agee"],
+    # items / services
+    "alu": ["aalu", "allu"], "dim": ["deem", "dimm"], "tel": ["teel", "teyl"],
+    "ata": ["aata", "atta"], "cha": ["chaa", "chaah"],
+    "coffee": ["kofi", "cofi", "cofee"], "biryani": ["biriyani", "biriani", "briyani"],
+    "fuchka": ["fuska", "phuchka", "fuchkaa"],
+    "rickshaw": ["rikshaw", "ricksha", "riksha"],
+    "mobile": ["mobail", "mobaile", "mobil"],
+    "recharge": ["ricarge", "rechage", "rechrge"],
+    "internet": ["intarnet", "internat"], "wifi": ["waifai", "wify"],
+    "phone": ["phon", "fone"], "charger": ["charjer", "chargar", "chargr"],
+    "earphone": ["iyarphone", "earphon", "earfon"],
+    "shirt": ["shart", "shirtt"], "pant": ["pent", "paant"],
+    "saree": ["shari", "sharee"], "bag": ["begg", "baag"],
+    "notebook": ["notbook", "notebok"], "medicine": ["medisin", "medicne"],
+    "doctor": ["doktor", "doctar", "daktar"],
+    "hospital": ["haspatal", "hospitl", "haspital"],
+    "pharmacy": ["farmacy", "pharmasy", "farmesi"],
+    "paracetamol": ["paracitamol", "peracetamol"],
+    "bandage": ["bendej", "bandaj"], "bundle": ["bandil", "bundel"],
+    "cement": ["siment", "cementt"], "saban": ["sabaan"],
+    # store
+    "bikroy": ["bikroi", "bikroyy"], "paikari": ["paykari", "paikarii"],
+    "business": ["bijnes", "biznes", "bussiness"],
+    "inventory": ["inventori", "inventry"], "order": ["ordar", "orderr"],
+})
+# Extra variants for canonicals already in the table above.
+for _canon, _extra in {
+    "taka": ["takka", "takah"], "khoroch": ["khorosh"],
+    "bazar": ["bazarr", "bazer"], "dokan": ["dokann"],
+    "bikri": ["bikrii", "becri"], "pathalam": ["pathalaam", "patalaam"],
+    "kinlam": ["kinlaam", "kinlamm"], "dilam": ["dilaam", "dilamm"],
+    "pelam": ["pelaam", "pelamm"], "baki": ["bakii", "bakki"],
+    "ferot": ["pherot"], "hisab": ["hisaab", "hesaab"],
+    "stock": ["ishtok", "estok"], "mal": ["maall"],
+    "beton": ["betan"], "oshudh": ["osud", "oushudh"],
+    "sobji": ["sobjee", "shobjee"], "mangsho": ["mangshoo"],
+    "peyaj": ["piyaj", "peyajj"], "chini": ["chinee"],
+    "dudh": ["dhoodh"], "juta": ["jutta"], "ghori": ["ghoree", "ghorree"],
+    "poshak": ["poshaak"], "khata": ["khatta"], "kolom": ["qalam"],
+    "bosta": ["bostah"], "packet": ["peket"], "dozen": ["dajan"],
+    "nosto": ["nasto"], "sesh": ["ses", "shes"], "meyad": ["meyat"],
+    "khoti": ["khotee"], "dhare": ["dharee"], "bakite": ["bakitee"],
+    "kreta": ["kretta"], "paikar": ["paikaar"], "notun": ["notoon"],
+    "joma": ["jomah"], "hisebe": ["hishebe"], "masik": ["masheek"],
+    "soptahe": ["soptahee"], "dekhao": ["dekhaow"],
+    "ache": ["aache", "achhe"], "theke": ["thekee"],
+    "jonno": ["jonnoo", "jonne"], "babod": ["babodd"],
+    "holo": ["holoo", "hoilo"], "amar": ["aamar"],
+    "ajke": ["ajkee", "aajkee"], "kache": ["kaache", "kachhe"],
+    "laglo": ["laaglo"], "mach": ["machh"], "chal": ["chall", "caal"],
+    "maser": ["maaser"], "kinechi": ["kinesi", "kinisi"],
+    "kinte": ["kintee"], "porishodh": ["porishoddh", "porisodh"],
+    "shodh": ["shoddh", "shoodh"], "aday": ["aadai"],
+    "paona": ["pauna", "pawnaa"], "biddut": ["biddhut", "bidyut"],
+    "carton": ["kaarton"], "kroy": ["kroyee"],
+    "expense": ["expens", "expenxe"], "payment": ["pement", "payement"],
+    "received": ["recive", "receved"], "balance": ["balnce", "belence", "balanse"],
+    "customer": ["kastomar", "costomer"],
+    "supplier": ["saplaiar", "suppliar", "saplier"],
+}.items():
+    BANGLISH_VARIANTS[_canon].extend(
+        v for v in _extra if v not in BANGLISH_VARIANTS[_canon])
+
+
+# 2026-12-15 Gemini expansion: wallets/transport/dining/bills/health/store.
+for _canon, _extra in {
+ "nagad":["ngd"], "upay":["upai","upaye"], "cashout":["keshout","cashoutt"],
+ "recharge":["flexi","flexiload"], "rickshaw":["rksa","রিকসা"],
+ "cng":["sng","siengi"], "uber":["ubar","uberr"], "pathao":["patao","pathaow"],
+ "auto":["oto","autoo"], "metro":["metrro","mettro"], "ticket":["tiket","tickett"],
+ "petrol":["petroll","octen"], "biryani":["birani","brani"],
+ "kacchi":["kachi","kacchii"], "khichuri":["khicuri","khichurii"],
+ "polao":["polaw","polaow"], "paratha":["porota","parathaa"],
+ "singara":["shingara","singra"], "burger":["bargar","burgar"],
+ "restaurant":["resturent","restaurent"], "murgi":["murgii","morog"],
+ "goru":["goro","goruumangsho"], "dal":["daal","dall"],
+ "roshun":["roshoon","rosun"], "moshla":["mosla","moshllaa"],
+ "biscuit":["biskut","biscut"], "wifi":["waifi"], "netbill":["netbil","netbilll"],
+ "gas":["gash","gass"], "pani":["paani","panii"], "basha":["basaa"],
+ "mess":["mes","messs"], "tuition":["tution","tuision"],
+ "coaching":["coching","coachin"], "semester":["semister","semestar"],
+ "fees":["fess","feess"], "medicine":["medicin"], "oshudh":["ওসুধ"],
+ "phone":["phn"], "charger":["charjar"], "cable":["kabol","cabel"],
+ "headphone":["hedphone","headphon"], "panjabi":["panjabii","panjab"],
+ "saree":["sari"], "cosmetics":["kosmetics","cosmetiks"],
+ "cream":["krim","creem"], "shampoo":["shampu","shampuu"],
+ "hardware":["hardwere","hardwair"], "paint":["peint","paintt"],
+ "wholesale":["paikari-dam","wholsale"], "discount":["chhar","discounnt"],
+ "delivery":["delivary","delivari"], "damage":["damaj","vanga"],
+ "piece":["pis","pcs"], "litre":["ltr","litar"],
+ "kheyechi":["kheychi","khaisi"], "diyeche":["dise","disi"],
+ "niyeche":["nise","nisi"], "peyechi":["paisen","paisi"],
+ "korchi":["korsi","korchhi"],
+}.items():
+    BANGLISH_VARIANTS.setdefault(_canon, [])
+    BANGLISH_VARIANTS[_canon].extend(v for v in _extra if v not in BANGLISH_VARIANTS[_canon])
 
 # Mixed-script pairs: Bangla <-> Banglish for common transaction words.
 BN_TO_BL = {
@@ -94,7 +222,7 @@ def _latin_ops(w, rng):
     if re.search(r"[aeiou]", w[1:-1] if len(w) > 2 else ""):
         ops.append("vowel_drop")
     if len(w) >= 4:
-        ops += ["double", "swap"]
+        ops += ["double", "swap", "qwerty"]
     if re.search(r"z|ph|sh|ch|kh|bh|th|ee|oo", w.lower()):
         ops.append("phonetic_sub")
     if "h" in w[1:]:
@@ -112,6 +240,14 @@ def _latin_ops(w, rng):
     if op == "double":
         i = rng.randrange(1, len(w))
         return w[:i] + w[i] + w[i:]
+    if op == "qwerty":
+        rows = ["qwertyuiop", "asdfghjkl", "zxcvbnm"]
+        cand = [(i, ch) for i, ch in enumerate(lw) if any(ch in r for r in rows)]
+        if not cand: return w
+        i, ch = rng.choice(cand)
+        row = next(r for r in rows if ch in r); j = row.index(ch)
+        neigh = [row[k] for k in (j-1, j+1) if 0 <= k < len(row)]
+        return lw[:i] + rng.choice(neigh) + lw[i+1:]
     if op == "swap":
         i = rng.randrange(len(w) - 1)
         return w[:i] + w[i + 1] + w[i] + w[i + 2:]
@@ -151,6 +287,12 @@ def _bn_ops(w, rng):
     if len(w) >= 4:  # adjacent swap of codepoints (matra displacement style)
         i = rng.randrange(1, len(w) - 1)
         cands.append(w[:i] + w[i + 1] + w[i] + w[i + 2:])
+    for a in ("ং", "ঃ"):
+        if a in w: cands.append(w.replace(a, "", 1))
+    if w == "ব্যাংক": cands.append("বেংক")
+    if w == "ট্যাক্সি": cands.append("টেক্সি")
+    nfd = unicodedata.normalize("NFD", w)
+    if nfd != w: cands.append(nfd)
     cands = [c for c in cands if c != w]
     return rng.choice(cands) if cands else w
 
@@ -198,4 +340,13 @@ def apply_noise(text, lang, level, mode="personal", index=0):
         if rng.random() < cfg["second_op_p"]:
             w = _noise_word(w, rng)
         out.append(lead + w + trail)
+    # merged-token IME/chat errors, heavier levels only
+    merge_p = {"light": 0.0, "medium": 0.08, "heavy": 0.20}[level]
+    if len(out) > 1 and rng.random() < merge_p:
+        pairs = [(i, out[i] + out[i+1]) for i in range(len(out)-1)
+                 if re.search(r"[0-9০-৯]$", out[i]) or out[i+1].lower() in
+                 {"tk", "taka", "টাকা", "vara", "bill", "bkash"}]
+        if pairs:
+            i, merged = rng.choice(pairs)
+            out = out[:i] + [merged] + out[i+2:]
     return prefix + " ".join(out)
