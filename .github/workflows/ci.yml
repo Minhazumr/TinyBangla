@@ -56,4 +56,4 @@ jobs:
         run: ./fetch_weights.sh
       - name: Compile Kotlin and run contract test
         working-directory: kotlin
-        run: ./gradlew --no-daemon compileKotlin compileTestKotlin contractTest
+        run: bash ./gradlew --no-daemon compileKotlin compileTestKotlin contractTest
