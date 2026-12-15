@@ -582,7 +582,10 @@ object Spelling {
         "রিকসা" to "rickshaw"
     )
 
-    fun normalize(text: String): String {
+    // typoMap: host-injected shipped typo table (spelling/misspell_map.json,
+    // counted in size manifest; same host-injected pattern as brand lexicon).
+    // Not applied by TinyModel model-input path (measured noisy regression).
+    fun normalize(text: String, typoMap: Map<String, String> = emptyMap()): String {
         var prefix = ""
         var body = text
         if (body.startsWith("[MODE=STORE] ")) {
@@ -602,7 +605,7 @@ object Spelling {
                 out.append(tok)
             } else {
                 out.append(tok.substring(0, start))
-                out.append(EXPLICIT[core.lowercase()] ?: core)
+                out.append(EXPLICIT[core.lowercase()] ?: typoMap[core.lowercase()] ?: typoMap[core] ?: core)
                 out.append(tok.substring(end))
             }
         }
