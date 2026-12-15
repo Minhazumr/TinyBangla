@@ -314,7 +314,8 @@ class EntityTest(unittest.TestCase):
         self.assertTrue(r["brand"]["candidates"])
 
     def test_unseen_brand_surface_only_no_category_guess(self):
-        for text in ("Frooto 60 taka", "frooto 60 taka"):
+        # Frooto became a known brand in the 2026-12-15 lexicon expansion
+        for text in ("Zqxcola 60 taka", "zqxcola 60 taka"):
             r = run(text)
             self.assertEqual(r["brand"]["status"], "unseen", text)
             self.assertIsNone(r["brand"]["category"], text)

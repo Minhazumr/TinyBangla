@@ -89,7 +89,7 @@ not from `TinyModel.predict`.
 
 ## Spelling normalization (simplified, documented subset)
 
-`Spelling.kt` is only the explicit variant→canonical map (168 entries,
+`Spelling.kt` is only the explicit variant→canonical map (560 entries,
 exactly `spelling/normalize.py`'s `EXPLICIT` dict; parity test re-derives
 and compares the table). The full Python normalizer's phonetic-fold,
 consonant-skeleton, edit-distance-1 and mixed-script correction are **not**

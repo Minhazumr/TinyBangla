@@ -16,7 +16,8 @@ class TestSizeManifest(unittest.TestCase):
     def test_json_assets_minified_and_valid(self):
         root = size_manifest.ROOT
         for rel in ("kotlin/assets/model/labels.json",
-                    "lexicon/lexicon.json", "taxonomy/taxonomy.json"):
+                    "lexicon/lexicon.json", "taxonomy/taxonomy.json",
+                    "spelling/misspell_map.json"):
             path = os.path.join(root, rel)
             if not os.path.isfile(path):
                 continue  # covered by the missing-assets skip above
@@ -26,7 +27,7 @@ class TestSizeManifest(unittest.TestCase):
             self.assertLessEqual(raw.count("\n"), 1, rel + " not minified")
     def test_manifest_covers_all_assets(self):
         m = size_manifest.manifest()
-        self.assertEqual(len(m["assets"]), 10)
+        self.assertEqual(len(m["assets"]), len(size_manifest.ASSETS))
         if MISSING:
             # No crash and no fake total when weights are absent.
             self.assertEqual(m["missing_assets"], MISSING)
