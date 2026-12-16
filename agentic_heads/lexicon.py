@@ -64,6 +64,12 @@ CUES = {
         ("dibo", 3), ("pathabo", 3), ("korbo", 2), ("asbo", 2),
         ("দিব", 3), ("পাঠাব", 3), ("করব", 2), ("আসব", 2),
         ("nischoi dibo", 4), ("obossoi dibo", 4), ("অবশ্যই দিব", 4),
+        ("i am on it", 5), ("i'm on it", 5), ("rest assured", 5),
+        ("consider it done", 5), ("bhorosa rakho", 5),
+        ("bhorosa rakhen", 5), ("ভরসা রাখো", 5), ("ভরসা রাখেন", 5),
+        ("ami lege gechi", 4), ("আমি লেগে গেছি", 4),
+        ("peye jaba", 4), ("peye jaben", 4), ("পেয়ে যাবেন", 4),
+        ("peye jabe", 3), ("dhore nao", 3), ("ধরে নাও", 3),
     ),
     "order": (
         ("order dao", 5), ("order koro", 5), ("order korte", 4),

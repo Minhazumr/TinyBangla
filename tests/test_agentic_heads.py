@@ -96,6 +96,19 @@ class SingleHeadTest(unittest.TestCase):
             self.assertEqual((got["label"], got["status"]),
                              ("reminder", "resolved"), text)
 
+    def test_commitment_assurance_cues(self):
+        # Assurance idioms in all three scripts: speaker takes it on.
+        for text in ("i am on it, report by friday",
+                     "rest assured, renew the client by friday",
+                     "consider it done by monday",
+                     "bhorosa rakho, shukrobar er moddhe peye jaba",
+                     "ভরসা রাখেন, আগামীকাল পেয়ে যাবেন",
+                     "ami lege gechi, report agamikal sesh",
+                     "আমি লেগে গেছি, রিপোর্ট আগামীকাল শেষ"):
+            got = classify_clause(text, REF)
+            self.assertEqual((got["label"], got["status"]),
+                             ("commitment", "resolved"), text)
+
     def test_bring_send_source_bangla_script_mirror(self):
         # আনো/পাঠাও + থেকে mirrors ano/pathao + theke; without a
         # source the narrow +1 must not fire.
