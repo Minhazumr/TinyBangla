@@ -51,7 +51,7 @@ object AgenticHeads {
     // (?!\w), not \b: Bangla units end in a vowel sign, so \b fires
     // inside a time expression ("9টা" in "৯টায়") and counts it as qty.
     private val QTY = AgenticRegex.compile(
-        """(\d+(?:[.,]\d+)?)\s*(kg|g|gram|litre|liter|l|ml|ta|ti|piece|pcs|dozen|কেজি|গ্রাম|লিটার|টা|টি)(?!\w)""")
+        """(\d+(?:[.,]\d+)?)\s*(kg|g|gram|litre|liter|l|ml|ta|ti|piece|pcs|dozen|কেজি|গ্রাম|লিটার|টা|টি|ডজন)(?!\w)""")
     private val RECIPIENT = AgenticRegex.compile(
         """(?<!\w)([^\s,.;।!?]+)\s+(ke|কে)(?!\w)""")
     private val QUERY_INITIAL = setOf(
@@ -132,6 +132,21 @@ object AgenticHeads {
                 "pathano jabe", "dewa jabe", "পাঠানো যাবে", "দেওয়া যাবে")
                 .any { it in low })
             add("order", 9, "<qty+passive-delivery>")
+        // Explicit reminder frame: following obligation is its
+        // content, not a competing task (Python <reminder-frame>).
+        if (listOf("korte hobe", "করতে হবে").none { it in low } &&
+            listOf("mathay rekho", "মাথায় রেখো", "mone rekho",
+                "মনে রেখো", "mone koriye", "মনে করিয়ে",
+                "kheyal rekho", "খেয়াল রেখো").any { it in low })
+            add("reminder", 2, "<reminder-frame>")
+        // "consider <action> done" assurance (Python
+        // <consider-action-done>); bare "consider" is not.
+        if ("consider it done" !in (evidence["commitment"]
+                ?: emptyList()) &&
+            AgenticRegex.compile(
+                """(?<!\w)consider\b[^.!?]*\bdone(?!\w)""")
+                .matcher(low).find())
+            add("commitment", 5, "<consider-action-done>")
         // "dhore nao x = 5" hypothetical cancels the assurance cue.
         if (AgenticRegex.compile("""(?<!\w)[a-z]\s*=|=\s*\d""")
                 .matcher(low).find()) {

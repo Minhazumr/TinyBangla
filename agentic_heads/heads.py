@@ -36,7 +36,7 @@ _AMOUNT = re.compile(r"(\d+(?:[.,]\d+)?)\s*(taka|tk|টাকা|৳)\b")
 # (?!\w), not \b: Bangla units end in a vowel sign, so \b fires
 # inside a time expression ("9টা" in "৯টায়") and counts it as qty.
 _QTY = re.compile(r"(\d+(?:[.,]\d+)?)\s*(kg|g|gram|litre|liter|l|ml|"
-                  r"ta|ti|piece|pcs|dozen|কেজি|গ্রাম|লিটার|টা|টি)(?!\w)")
+                  r"ta|ti|piece|pcs|dozen|কেজি|গ্রাম|লিটার|টা|টি|ডজন)(?!\w)")
 _RECIPIENT = re.compile(r"(?<!\w)([^\s,.;।!?]+)\s+(ke|কে)(?!\w)")
 _TOKEN = re.compile(r"[^\s,.;।!?]+")
 _QUERY_INITIAL = frozenset(
@@ -147,6 +147,25 @@ def _rule_scores(low):
             "pathano jabe", "dewa jabe", "পাঠানো যাবে", "দেওয়া যাবে")):
         scores["order"] = scores.get("order", 0) + 9
         evidence.setdefault("order", []).append("<qty+passive-delivery>")
+    # Explicit reminder frame ("mathay rekho ... janate hobe"):
+    # the obligation that follows is the reminder's content, not a
+    # competing task, so the frame gets defining-construction weight.
+    # A do-obligation ("... mathay rekho, kalke korte hobe") is a
+    # task being noted, so the frame boost does not fire there.
+    if not any(p in low for p in ("korte hobe", "করতে হবে")) and \
+            any(p in low for p in ("mathay rekho", "মাথায় রেখো",
+                              "mone rekho", "মনে রেখো",
+                              "mone koriye", "মনে করিয়ে",
+                              "kheyal rekho", "খেয়াল রেখো")):
+        scores["reminder"] = scores.get("reminder", 0) + 2
+        evidence.setdefault("reminder", []).append("<reminder-frame>")
+    # "consider <action> done" is the consider-it-done assurance
+    # with the action spelled out; bare "consider" alone is not.
+    if "consider it done" not in evidence.get("commitment", []) and \
+            re.search(r"(?<!\w)consider\b[^.!?]*\bdone(?!\w)", low):
+        scores["commitment"] = scores.get("commitment", 0) + 5
+        evidence.setdefault("commitment", []).append(
+            "<consider-action-done>")
     # "dhore nao x = 5" is a hypothetical, not an assurance; the
     # equation shape cancels the dhore nao / ধরে নাও cue.
     if re.search(r"(?<!\w)[a-z]\s*=|=\s*\d", low):

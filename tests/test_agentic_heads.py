@@ -160,6 +160,31 @@ class SingleHeadTest(unittest.TestCase):
         self.assertEqual((got["label"], got["status"]),
                          ("commitment", "resolved"))
 
+    def test_frame_and_idiom_cues(self):
+        # Reminder frame + inform-obligation is a reminder; the
+        # same frame + do-obligation is a task being noted.
+        for text, label in (
+                ("mathay rekho agamikal janate hobe", "reminder"),
+                ("মাথায় রেখো আগামীকাল জানাতে হবে", "reminder"),
+                ("give me a heads up tonight about the list",
+                 "reminder"),
+                ("file ta mathay rekho agamikal korte hobe", "task"),
+                ("baki kajer moddhe file check kora", "task"),
+                ("one more thing on the plate: call the bank",
+                 "task"),
+                ("consider the report done by friday",
+                 "commitment"),
+                ("by friday you will have it", "commitment"),
+                ("tell me if the office is open tomorrow", "query"),
+                ("office khola thakbe kina janao", "query"),
+                ("১ ডজন ডিম বাসায় পাঠানো যাবে কি?", "order")):
+            got = classify_clause(text, REF)
+            self.assertEqual((got["label"], got["status"]),
+                             (label, "resolved"), text)
+        # Bare "consider" without "done" is not an assurance.
+        got = classify_clause("consider the report carefully", REF)
+        self.assertNotEqual(got["label"], "commitment")
+
     def test_bring_send_source_bangla_script_mirror(self):
         # আনো/পাঠাও + থেকে mirrors ano/pathao + theke; without a
         # source the narrow +1 must not fire.

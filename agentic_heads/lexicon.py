@@ -36,6 +36,8 @@ CUES = {
         ("reminder", 4), ("wake me", 4), ("ghum theke jagiye", 4),
         ("nudge me", 5), ("buzz me", 5), ("make sure i remember", 5),
         ("kheyal rekho", 4), ("খেয়াল রেখো", 4), ("নাড়া দিও", 4),
+        ("mathay rekho", 5), ("মাথায় রেখো", 5), ("nara dio", 4),
+        ("give me a heads up", 5), ("heads up", 3),
     ),
     "task": (
         ("korte hobe", 4), ("pathate hobe", 4), ("jete hobe", 4),
@@ -52,6 +54,8 @@ CUES = {
         ("kaj baki roilo", 5), ("কাজ বাকি রইল", 5),
         ("baki kaj", 5), ("বাকি কাজ", 5), ("pending work", 5),
         ("jot down", 5), ("likhe nao", 5), ("লিখে নাও", 5),
+        ("on the plate", 4), ("baki kajer", 5), ("বাকি কাজের", 5),
+        ("keep track", 4),
     ),
     "commitment": (
         ("kotha dilam", 5), ("promise", 5), ("promis", 4),
@@ -74,6 +78,8 @@ CUES = {
         ("ami lege gechi", 4), ("আমি লেগে গেছি", 4),
         ("peye jaba", 4), ("peye jaben", 4), ("পেয়ে যাবেন", 4),
         ("peye jabe", 3), ("dhore nao", 3), ("ধরে নাও", 3),
+        ("you will have it", 5), ("you'll have it", 5),
+        ("পেয়ে যাবে", 3),
     ),
     "order": (
         ("order dao", 5), ("order koro", 5), ("order korte", 4),
@@ -98,6 +104,9 @@ CUES = {
         ("why", 3), ("how", 3), ("what", 3), ("which", 3), ("who", 3),
         ("ki", 2), ("কি", 2), ("naki", 2), ("নাকি", 2), ("ki hobe", 2), ("ki ache", 2), ("ache ki", 2), ("hobe ki", 2),
         ("parbe ki", 2), ("parben ki", 2), ("আছে কি", 2),
+        ("tell me if", 5), ("tell me whether", 5),
+        ("kina janao", 5), ("কিনা জানাও", 5),
+        ("kina", 2), ("কিনা", 2),
     ),
 }
 
