@@ -52,7 +52,7 @@ TinyBangla is a **lightweight offline structured-understanding engine for
 Bangla, Banglish (Roman-script Bangla), and English**: it converts short
 informal text into structured fields — intent, category, entities,
 amounts, dates, missing information, and an explicit
-understood/ambiguous/unknown decision — within a **≤5 MB shipped
+understood/ambiguous/unknown decision — within a **≤2 MB shipped
 artifact**, with no cloud dependency and no large language model.
 
 **Transaction understanding is the flagship capability** and the only
@@ -66,7 +66,7 @@ different maturity levels and must not be conflated:
 | Normalisation v2; calibration/abstention state machine | Python + Kotlin implemented, parity-tested (opt-in; brand lexicon host-injected) |
 | Canonical taxonomy (`cat.*`, 26 categories, 733 aliases) | Implemented; heads do not emit canonical IDs yet |
 | Intent / temporal / context shared heads | Python prototype; self-authored regression probe; temporal component ported to Kotlin (`AgenticTemporal.kt`), intent/context Kotlin port pending |
-| Agentic heads: reminder / task / commitment / order / query, compound clauses + directionality | **Python + Kotlin parity ported** (172 goldens PASS, CI executes `agenticContractTest`); candidate trained weights not shipped/embedded, held pending owner go-ahead + blind eval |
+| Agentic heads: reminder / task / commitment / order / query, compound clauses + directionality | **Python + Kotlin parity ported** (178 goldens PASS, CI executes `agenticContractTest`); candidate trained weights not shipped/embedded, held pending owner go-ahead + blind eval |
 | Store v7 head | Candidate only (dev 83.6%, held-out 87.1%); not shipped |
 | On-device personal learning (explicit corrections only) | Kotlin core implemented + contract-tested |
 | Community correction-improvement pipeline | Proposed only; not launched; no server/telemetry in repo |
@@ -86,9 +86,9 @@ different maturity levels and must not be conflated:
   invents money.
 - **Mode is explicit context.** The host app passes Personal or Store;
   the model never guesses the mode, and records never mix between modes.
-- **Size:** complete candidate assets **1,161,717 B** (TMDL v2 weights +
+- **Size:** complete candidate assets **1,163,517 B** (TMDL v2 weights +
   shared/agentic heads + minified labels/lexicon/taxonomy + typo table),
-  under the 5 MB hard cap by 3,838,283 B; no quality compromise, especially for BASE use cases (`size_manifest.py`). Unported Python
+  under the 2 MB hard cap by 836,483 B; no quality compromise, especially for BASE use cases (`size_manifest.py`). Unported Python
   layers are reported separately in the manifest. No GPU/NPU or ML
   runtime is required.
 - **Confidence gate required.** Low-confidence or ambiguous output must
@@ -98,7 +98,7 @@ different maturity levels and must not be conflated:
 - **Kotlin module:** pure Kotlin, zero ML runtime; core + extras compile,
   Python parity verified (`docs/KOTLIN-PARITY.md`). Normalisation v2,
   extraction, calibration states, and the agentic heads are ported as
-  additive opt-in APIs; agentic differential parity is **172 PASS** and
+  additive opt-in APIs; agentic differential parity is **178 PASS** and
   CI executes `agenticContractTest`. Shared intent/context heads are not
   yet ported to Kotlin. No physical-device claim.
 - **Licence:** Apache-2.0 (see `LICENSE`), including release weights.
@@ -161,9 +161,15 @@ combined intent+category accuracy:
 - Shared-heads probe: intent 80/80, temporal 40/40, context 30/30 —
   self-authored regression set, not held-out evidence.
 - Agentic heads (2026-12-16): probe 100/24/20; synthetic **selection**
-  dev split (not blind) shipped hybrid **7,391/9,000**, candidate hybrid
-  **8,074/9,000**; Python suite 252 OK; Kotlin parity 172 PASS.
-  Independently re-tested by Gemini on `cc3b175`: CI 49741423773 GREEN.
+  dev split (not blind) shipped hybrid **8,913/9,000 (99.0%)**, all five
+  labels (reminder/task/commitment/order/query) **1,500/1,500 (100%)**,
+  OOD abstention 1,413/1,500 (94.2%); candidate hybrid
+  **8,987/9,000 (99.9%)**, OOD 1,487/1,500 (99.1%); Python suite 253 OK;
+  Kotlin parity 178 PASS. Template/selection split — near-ceiling is
+  construction coverage, not real-world accuracy. Independently verified
+  by Gemini on `ccce96db`: CI 49762022748 GREEN; her precision watch
+  flags (bare “heads up” FYI notices; passive “consider … be/been done”)
+  are open follow-ups.
   Candidate trained weights are not shipped/embedded; transaction
   shipped weights unchanged.
 - Full history, confusions, calibration, and methods: `EVAL.md`,
@@ -190,8 +196,8 @@ combined intent+category accuracy:
   designed failure mode.
 - **Category granularity:** canonical taxonomy exists, but heads still
   emit legacy labels until retrained on canonical IDs.
-- **Size:** complete assets 1,161,717 B, headroom 3,838,283 B under the
-  5 MB hard cap.
+- **Size:** complete assets 1,163,517 B, headroom 836,483 B under the
+  2 MB hard cap.
 
 ## Privacy and community-model disclosure
 

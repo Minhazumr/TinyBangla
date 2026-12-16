@@ -3,10 +3,10 @@
 # 🪶 TinyBangla
 
 ### A tiny offline engine that understands how Bangladesh actually types.
-**Bangla · Banglish · English — structured understanding in ≤5 MB, no cloud, no giant LLM.**
+**Bangla · Banglish · English — structured understanding in ≤2 MB, no cloud, no giant LLM.**
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
-[![Size](https://img.shields.io/badge/shipped%20assets-1.162%20MB-green.svg)](#measured-results--and-their-limits)
+[![Size](https://img.shields.io/badge/shipped%20assets-1.164%20MB-green.svg)](#measured-results--and-their-limits)
 [![Offline](https://img.shields.io/badge/offline-100%25-brightgreen.svg)](#why-tinybangla)
 [![Languages](https://img.shields.io/badge/languages-বাংলা%20·%20Banglish%20·%20EN-orange.svg)](#demo)
 [![Status](https://img.shields.io/badge/status-prototype-yellow.svg)](#status-by-capability)
@@ -36,22 +36,49 @@ and commitments — offline, on inexpensive phones.
 > See [Measured results](#measured-results--and-their-limits) and
 > [EVAL.md](EVAL.md).
 
-## What's new — agentic heads (2026-12-16)
+## New capability: agentic understanding — reminders, tasks, commitments, orders & queries
 
-Agentic understanding is now visible in the shipped code, not just planned:
+TinyBangla now understands more than transactions. The agentic heads read
+short Bangla / Banglish / English messages and classify them as a
+**reminder, task, commitment, order, or query** — including compound
+clauses and directionality (who owes / who acts) — in both Python and
+Kotlin, parity-verified, with the complete engine still **under 2 MB**
+(1,163,517 B). Low-confidence or out-of-domain text abstains and asks
+instead of guessing.
+
+Latest measured results (synthetic selection/template split, **not blind,
+not real-world accuracy**):
+
+| Head | Shipped accuracy |
+|---|---:|
+| Reminder | **100%** (1,500/1,500) |
+| Task | **100%** (1,500/1,500) |
+| Commitment | **100%** (1,500/1,500) |
+| Order | **100%** (1,500/1,500) |
+| Query | **100%** (1,500/1,500) |
+| Overall shipped hybrid | **99.0%** (8,913/9,000) |
+| Candidate hybrid (weights held, not shipped) | **99.9%** (8,987/9,000) |
+| Out-of-domain abstention | **94.2%** shipped / **99.1%** candidate |
+
+Near-ceiling figures on a template/selection split show construction
+coverage, not real-world accuracy; blind evaluation on real phrasing is
+still pending, and candidate trained weights remain held pending owner
+go-ahead + blind eval.
 
 | Capability | Status |
 |---|---|
-| Reminder / task / commitment / order / query heads | **Python + Kotlin**, parity-verified (172 differential goldens PASS); CI executes `agenticContractTest` |
+| Reminder / task / commitment / order / query heads | **Python + Kotlin**, parity-verified (178 differential goldens PASS); CI executes `agenticContractTest` |
 | Compound clauses + directionality (who owes / who acts) | Implemented in both languages; probe compound 24/24, direction 20/20 |
 | Polite delivery orders (`5 kg chal pathano jabe ki?`) | Quantity-gated structural rule in Python + Kotlin; money/non-quantity forms stay query |
-| Latest measured (synthetic selection split, **not blind**) | Shipped hybrid dev **7,391/9,000**; candidate hybrid **8,074/9,000**; probe 100/24/20; Python suite 252 OK |
+| Latest measured (synthetic selection split, **not blind**) | Shipped hybrid dev **8,913/9,000 (99.0%)** — reminder/task/commitment/order/query each **1,500/1,500 (100%)**, OOD abstention 1,413/1,500 (94.2%); candidate hybrid **8,987/9,000 (99.9%)**, OOD 1,487/1,500 (99.1%); probe 100/24/20; Python suite 253 OK. Template/selection split — near-ceiling here is construction coverage, not real-world accuracy |
 | Candidate trained weights | **Not shipped / not embedded** — held pending owner go-ahead + blind eval; transaction shipped weights unchanged |
-| Complete assets | **1,161,717 B (~1.162 MB)**, under the 5 MB hard cap; no quality compromise, especially for BASE use cases |
+| Complete assets | **1,163,517 B (~1.164 MB)**, under 2 MB (≤2 MB hard cap); no quality compromise, especially for BASE use cases |
 
-Independently verified: Gemini re-tested `cc3b175` on a fresh clone —
-CI run 49741423773 GREEN including Kotlin `agenticContractTest`,
-252 Python tests OK, taxonomy 14/14, probe 100/24/20.
+Independently verified: Gemini verified `ccce96db` —
+CI run 49762022748 GREEN including Kotlin `agenticContractTest`,
+253 Python tests OK, taxonomy 14/14, probe 100/24/20. Her precision
+watch flags (bare “heads up” FYI notices; passive “consider … be/been
+done”) are open follow-ups, not yet fixed.
 
 ## Demo
 
@@ -99,7 +126,7 @@ Kotlin** with parity tests executed in CI
 | Bangla/Banglish normalisation v2 + calibration/abstention states | Implemented + tested in Python and Kotlin (parity-verified, opt-in APIs; brand lexicon host-injected) |
 | Canonical category taxonomy (`cat.*`, 26 categories, 733 aliases) | Implemented; heads do not emit canonical IDs yet |
 | Intent / temporal / context shared heads | Python reference + size-counted; temporal component ported to Kotlin (`AgenticTemporal.kt`), intent/context Kotlin port pending |
-| Agentic heads: reminder / task / commitment / order / query, compound clauses + directionality | **Python + Kotlin parity ported** (172 goldens PASS, CI `agenticContractTest`); candidate trained weights not shipped/embedded, held pending owner go-ahead + blind eval ([docs/AGENTIC-HEADS.md](docs/AGENTIC-HEADS.md)) |
+| Agentic heads: reminder / task / commitment / order / query, compound clauses + directionality | **Python + Kotlin parity ported** (178 goldens PASS, CI `agenticContractTest`); candidate trained weights not shipped/embedded, held pending owner go-ahead + blind eval ([docs/AGENTIC-HEADS.md](docs/AGENTIC-HEADS.md)) |
 | Store v7 head (dev 83.6%, held-out 87.1%) | Candidate only — not shipped, owner decision pending |
 | On-device personal learning from explicit corrections | Kotlin core implemented + contract-tested |
 | Community correction-improvement pipeline | Proposed only — not launched, no server, no telemetry in this repo |
@@ -108,8 +135,8 @@ Kotlin** with parity tests executed in CI
 
 - 📱 **Runs on any phone** — hashed character n-grams + linear classifiers,
   int8 weights, no GPU/NPU, no native ML runtime. Complete shipped assets
-  are **1,161,717 B** (TMDL v2 lossless weights + shared/agentic heads +
-  lexicon + typo table), well under 5 MB.
+  are **1,163,517 B** (TMDL v2 lossless weights + shared/agentic heads +
+  lexicon + typo table), well under 2 MB.
 - 🔒 **Private by design** — inference is fully on-device; user text never
   leaves the phone. This repo contains no server, upload code, or telemetry.
 - 🌐 **Built for how Bangladesh types** — Bangla script, Banglish spelling
@@ -166,7 +193,7 @@ methods: [EVAL.md](EVAL.md), [docs/BASELINE.md](docs/BASELINE.md).
 ¹ Personal per-language figures are the v5 model alone; the combined
 figure is the hybrid (model + selective lexicon override).
 
-- **Size: complete candidate assets 1,161,717 B** — under 5 MB
+- **Size: complete candidate assets 1,163,517 B** — under 2 MB
   (`python3 size_manifest.py`), via lossless TMDL v2 weights
   (636,723 B) + shared/agentic heads + lexicon (353,802 B) + typo table
   (72,035 B) + taxonomy/labels. Store v7 remains
@@ -188,9 +215,11 @@ figure is the hybrid (model + selective lexicon override).
   real-world evidence.
 - **Agentic heads (2026-12-16):** probe single 100/100, compound 24/24,
   direction 20/20 (self-authored regression set). On the synthetic
-  **selection** dev split (not blind): shipped hybrid **7,391/9,000**,
-  candidate hybrid **8,074/9,000**, OOD abstention 1,413/1,500 shipped /
-  1,487/1,500 candidate. Python suite 252 OK; Kotlin parity 172 PASS,
+  **selection** dev split (not blind): shipped hybrid **8,913/9,000 (99.0%)** with all five labels
+  (reminder/task/commitment/order/query) at **1,500/1,500 (100%)**,
+  candidate hybrid **8,987/9,000 (99.9%)**, OOD abstention 1,413/1,500
+  (94.2%) shipped / 1,487/1,500 (99.1%) candidate. Python suite 253 OK;
+  Kotlin parity 178 PASS,
   executed in CI as `agenticContractTest`. Candidate trained weights are
   **not shipped or embedded** — held pending owner go-ahead + blind eval;
   transaction shipped weights are unchanged
@@ -221,7 +250,7 @@ state machine, and the **agentic heads** (`AgenticHeads.kt`,
 `AgenticTemporal.kt`) are ported to the Kotlin core as additive, opt-in
 APIs — `TinyModel.predict` itself is unchanged, and the brand lexicon
 data is host-injected rather than embedded. Verified by execution:
-Kotlin core + extras compile, agentic differential parity **172 PASS**
+Kotlin core + extras compile, agentic differential parity **178 PASS**
 (probe 100/24/20 + edge cases), and CI executes `agenticContractTest`
 ([docs/KOTLIN-PARITY.md](docs/KOTLIN-PARITY.md),
 [docs/AGENTIC-HEADS.md](docs/AGENTIC-HEADS.md)). Shared intent/context
@@ -257,7 +286,7 @@ protected transaction metrics against the recorded baseline before merge
 or release: personal synthetic **99.0%** / dev **91.7%**, store synthetic
 **99.6%** / dev **73.0%** (same-head), direction-adversarial and
 hard-case slices, spelling slices, calibration, abstention behaviour,
-and shipped size **≤5 MB complete artifact**. A regression in any
+and shipped size **≤2 MB complete artifact**. A regression in any
 protected metric blocks the change unless the owner explicitly approves
 a documented trade-off. New capabilities use separate lightweight heads
 where practical and never silently alter the transaction heads.
