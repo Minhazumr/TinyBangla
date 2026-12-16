@@ -78,7 +78,7 @@ object AgenticHeads {
         "said", "told")
     private val THIRD_FUTURE = setOf(
         "dibe", "asbe", "jabe", "korbe", "pathabe", "kinbe", "anbe",
-        "nibe", "দিবে", "আসবে", "যাবে", "করবে", "পাঠাবে", "কিনবে",
+        "nibe", "debe", "nebe", "দিবে", "আসবে", "যাবে", "করবে", "পাঠাবে", "কিনবে", "দেবে", "নেবে",
         "আনবে", "নিবে")
     private val COND_SUFFIX = setOf(
         "thakle", "ashle", "hole", "parle", "paile", "থাকলে", "আসলে",

@@ -69,8 +69,8 @@ _UNCERTAIN = ("hoyto", "হয়তো", "maybe", "probably", "perhaps",
 _REPORTED = frozenset(
     "bollo bolse bolese boleche বলল বলসে বলেছে said told".split())
 _THIRD_FUTURE = frozenset(
-    "dibe asbe jabe korbe pathabe kinbe anbe nibe "
-    "দিবে আসবে যাবে করবে পাঠাবে কিনবে আনবে নিবে".split())
+    "dibe asbe jabe korbe pathabe kinbe anbe nibe debe nebe "
+    "দিবে আসবে যাবে করবে পাঠাবে কিনবে আনবে নিবে দেবে নেবে".split())
 _COND_SUFFIX = frozenset(
     "thakle ashle hole parle paile থাকলে আসলে হলে পারলে পাইলে".split())
 _CANCEL = ("cancel", "batil", "বাতিল", "bad dao", "bad diye dao",

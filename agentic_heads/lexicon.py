@@ -106,6 +106,17 @@ CUES = {
         ("দেখামুই", 5), ("দেখামু", 4), ("dimu", 4), ("jamu", 4),
         ("kormu", 4), ("anmu", 4), ("thakmu", 4), ("koirum", 4),
         ("কইরুম", 4), ("ঠিকই যাবো", 5), ("দেখে নিও", 3),
+        # Standard literary future (দেব/দেবো, নেব/নেবো; debo/nebo)
+        # beside dialect দিব/dibo -- করে দেবো had no cue and abstained.
+        ("debo", 3), ("nebo", 3), ("দেব", 3), ("নেব", 3),
+        ("kore debo", 4), ("diye debo", 4), ("pathiye debo", 4),
+        ("ferot debo", 4), ("কথা দিচ্ছি", 5), ("kotha dicchi", 5),
+        ("kotha dichhi", 5),
+        # Don't-worry assurance beside a promise.
+        ("chinta koiro na", 4), ("chinta koro na", 4),
+        ("চিন্তা করো না", 4), ("চিন্তা করবেন না", 4),
+        ("tension nio na", 4), ("tension niben na", 4),
+        ("টেনশন নিও না", 4),
     ),
     "order": (
         ("order dao", 5), ("order koro", 5), ("order korte", 4),
@@ -150,7 +161,9 @@ CUES = {
 # First-person future verb endings (Banglish/Bangla): speaker commits.
 SELF_FUTURE = ("dibo", "pathabo", "korbo", "asbo", "jabo", "kinbo",
                "anbo", "dekhbo", "likhbo", "porbo", "khelbo", "thakbo",
-               "দিব", "পাঠাব", "করব", "আসব", "যাব", "কিনব", "আনব")
+               "debo", "nebo",
+               "দিব", "পাঠাব", "করব", "আসব", "যাব", "কিনব", "আনব",
+               "দেব", "নেব")
 # Second-person imperative endings: other acts.
 OTHER_IMPERATIVE = ("dao", "koro", "pathao", "ano", "dekhao", "kholo", "dio", "dis", "den", "দিও",
                     "bondho", "rakho", "banao", "likho", "poro",
@@ -163,7 +176,8 @@ OBLIGATION = ("korte hobe", "pathate hobe", "jete hobe", "dite hobe",
 
 # Direction-of-flow verb stems: who gives/receives.
 GIVE_VERBS = ("dibo", "pathabo", "diye dibo", "pathiye dibo", "ferot dibo",
-              "dao", "pathao", "din", "দিব", "পাঠাব", "দাও", "পাঠাও",
+              "debo", "diye debo", "pathiye debo", "ferot debo",
+              "dao", "pathao", "din", "দিব", "পাঠাব", "দাও", "পাঠাও", "দেব",
               "give", "send", "pay", "deliver")
 RECEIVE_VERBS = ("pabo", "paben", "asbe", "ashbe", "peyechi", "peye",
                  "পাব", "আসবে", "পেয়েছি", "receive", "get", "arrive")

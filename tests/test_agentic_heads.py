@@ -505,6 +505,23 @@ class PseudoBlindGeneralisationTest(unittest.TestCase):
             got = analyze_agentic(text, REF)
             self.assertEqual(got["labels"], ["order"], text)
 
+    def test_standard_future_commitment(self):
+        # Standard literary দেব/দেবো/debo (+নেব/nebo) beside dialect
+        # দিব/dibo; কথা দিচ্ছি promise; don't-worry assurance.
+        # Third-person দেবে/debe and questions must not commit.
+        for text in ("কাজটা করে দেবো", "kore debo", "diye debo",
+                     "পাঠিয়ে দেবো আজকেই", "বইটা নিয়ে নেবো",
+                     "আমি কথা দিচ্ছি", "kotha dicchi",
+                     "ami kalke taka debo, tension nio na"):
+            got = analyze_agentic(text, REF)
+            self.assertEqual(got["status"], "resolved", text)
+            self.assertIn("commitment", got["labels"], text)
+        for text in ("সে কালকে টাকা দেবে", "se kalke taka debe"):
+            got = analyze_agentic(text, REF)
+            self.assertNotEqual(got["status"], "resolved", text)
+        self.assertEqual(analyze_agentic("ami ki debo?", REF)["labels"],
+                         ["query"])
+
 
 class ModelTest(unittest.TestCase):
     def test_proba_distribution(self):
