@@ -269,6 +269,63 @@ def _rule_scores(low):
             domain = "task"
         scores[domain] = scores.get(domain, 0) + 5
         evidence.setdefault(domain, []).append("<cancel-domain>")
+    # Conditional/negated main clause: a bare self-future verb (+2)
+    # under a conditional marker or negation is still the speaker
+    # committing, flagged conditional/negated for confirmation --
+    # it should not abstain just for lacking an explicit subject.
+    # Interrogatives excluded; uncertain/reported guards still ask.
+    tokset = set(toks)
+    conditional = bool(tokset & set(CONDITIONALS)) or \
+        bool(tokset & _COND_SUFFIX) or \
+        bool(tokset & {"tahole", "তাহলে", "paile", "পাইলে"})
+    interrogative = "?" in low or bool(tokset & _QUERY_INITIAL)
+    # Standard -bo/-ব forms only: dialect -mu/-মু and impersonal
+    # jaibo/যাইবো ("ranna bosano jaibo na") are necessity/task
+    # shapes, not speaker commitments (blind1 regression check).
+    std_future = [i for i, t in enumerate(toks)
+                  if _is_self_future(t) and t not in ("jaibo", "যাইবো")
+                  and not t.endswith(("মু", "মুই"))
+                  and not (t.isascii() and t.endswith(
+                      ("jamu", "dimu", "kormu", "anmu", "thakmu",
+                       "dekhamu", "koirum", "guchamu")))]
+    neg_after_future = any(
+        i + 1 < len(toks) and toks[i + 1] in ("na", "না")
+        for i in std_future)
+    if not interrogative and scores.get("commitment", 0) == 2 and \
+            std_future and (conditional or neg_after_future):
+        scores["commitment"] += 1
+        evidence["commitment"].append("<flagged-self-future>")
+    # English self-future ("i will / i'll / i won't <verb>") is a
+    # commitment like the Bangla -bo form; questions excluded.
+    if not interrogative and not scores.get("commitment") and \
+            re.search(r"(?<!\w)i\s+(?:will|'ll|won't|wont)\s+\w", low):
+        scores["commitment"] = 3
+        evidence.setdefault("commitment", []).append("<en-self-future>")
+    # Conditional imperative request ("jodi paro ... dio", "if you
+    # can send/call ..."): the other person acts, flagged
+    # conditional. Reminder frames keep their label; creation
+    # imperatives are tasks, give/send imperatives orders.
+    if conditional and not interrogative and \
+            not scores.get("reminder"):
+        if any(t in OTHER_IMPERATIVE for t in toks):
+            if any(p in low for p in ("likhe dao", "likhe dio",
+                                      "banaiya", "banao", "লিখে দাও",
+                                      "বানাইয়া", "summary")):
+                scores["task"] = scores.get("task", 0) + 3
+                evidence.setdefault("task", []).append(
+                    "<conditional-imperative>")
+            else:
+                scores["order"] = scores.get("order", 0) + 3
+                evidence.setdefault("order", []).append(
+                    "<conditional-imperative>")
+        else:
+            m = re.search(r"(?<!\w)you\s+(?:can|could)\s+(\w+)", low)
+            if m and m.group(1) in EN_IMPERATIVE:
+                label = "order" if m.group(1) in (
+                    "send", "bring", "buy", "submit") else "task"
+                scores[label] = scores.get(label, 0) + 3
+                evidence.setdefault(label, []).append(
+                    "<conditional-request>")
     return scores, evidence
 
 
@@ -429,6 +486,7 @@ def classify_clause(text, reference_date=None):
     label, status, source, conf, candidates, reason = _decide(scores, proba)
     tokset = set(_TOKEN.findall(low))
     negated = bool(tokset & set(NEGATIONS)) or \
+        bool(tokset & {"won't", "wont"}) or \
         any(n in low for n in NEGATIONS if " " in n or "'" in n)
     conditional = bool(tokset & set(CONDITIONALS)) or \
         bool(tokset & _COND_SUFFIX)

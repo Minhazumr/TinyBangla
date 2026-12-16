@@ -246,6 +246,62 @@ object AgenticHeads {
             }
             add(domain, 5, "<cancel-domain>")
         }
+        // Conditional/negated main clause (Python
+        // <flagged-self-future>): bare standard self-future under
+        // a conditional/adjacent negation commits, flagged for
+        // confirmation. Dialect -mu and impersonal jaibo excluded.
+        val tokset = toks.toSet()
+        val conditional = tokset.intersect(
+            AgenticLexicon.CONDITIONALS.toSet()).isNotEmpty() ||
+            tokset.intersect(COND_SUFFIX).isNotEmpty() ||
+            tokset.intersect(setOf("tahole", "তাহলে", "paile", "পাইলে"))
+                .isNotEmpty()
+        val interrogative = "?" in low ||
+            tokset.intersect(QUERY_INITIAL).isNotEmpty()
+        val stdFuture = toks.indices.filter { i ->
+            val t = toks[i]
+            isSelfFuture(t) && t !in listOf("jaibo", "যাইবো") &&
+                !t.endsWith("মু") && !t.endsWith("মুই") &&
+                !(t.all { it.code < 128 } && listOf(
+                    "jamu", "dimu", "kormu", "anmu", "thakmu",
+                    "dekhamu", "koirum", "guchamu")
+                    .any { t.endsWith(it) })
+        }
+        val negAfterFuture = stdFuture.any { i ->
+            i + 1 < toks.size && toks[i + 1] in listOf("na", "না") }
+        if (!interrogative && (scores["commitment"] ?: 0) == 2 &&
+            stdFuture.isNotEmpty() && (conditional || negAfterFuture))
+            add("commitment", 1, "<flagged-self-future>")
+        // English self-future (Python <en-self-future>).
+        if (!interrogative && (scores["commitment"] ?: 0) == 0 &&
+            AgenticRegex.compile(
+                """(?<!\w)i\s+(?:will|'ll|won't|wont)\s+\w""")
+                .matcher(low).find())
+            add("commitment", 3, "<en-self-future>")
+        // Conditional imperative request (Python
+        // <conditional-imperative>/<conditional-request>); reminder
+        // frames keep their label, creation imperatives are tasks.
+        if (conditional && !interrogative &&
+            (scores["reminder"] ?: 0) == 0) {
+            if (toks.any { it in AgenticLexicon.OTHER_IMPERATIVE }) {
+                if (listOf("likhe dao", "likhe dio", "banaiya", "banao",
+                        "লিখে দাও", "বানাইয়া", "summary").any { it in low })
+                    add("task", 3, "<conditional-imperative>")
+                else
+                    add("order", 3, "<conditional-imperative>")
+            } else {
+                val m = AgenticRegex.compile(
+                    """(?<!\w)you\s+(?:can|could)\s+(\w+)""")
+                    .matcher(low)
+                if (m.find() && m.group(1) in
+                        AgenticLexicon.EN_IMPERATIVE) {
+                    val label = if (m.group(1) in listOf(
+                            "send", "bring", "buy", "submit"))
+                        "order" else "task"
+                    add(label, 3, "<conditional-request>")
+                }
+            }
+        }
         return scores to evidence
     }
 
@@ -396,6 +452,7 @@ object AgenticHeads {
         val tokset = AgenticRegex.tokens(low).toSet()
         val negated = tokset.intersect(
             AgenticLexicon.NEGATIONS.toSet()).isNotEmpty() ||
+            tokset.intersect(setOf("won't", "wont")).isNotEmpty() ||
             AgenticLexicon.NEGATIONS.any {
                 (" " in it || "'" in it) && it in low }
         val conditional = tokset.intersect(

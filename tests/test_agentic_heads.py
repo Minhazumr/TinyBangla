@@ -299,6 +299,33 @@ class SingleHeadTest(unittest.TestCase):
         self.assertEqual(classify_clause(
             "eta ki pathano jabe?", REF)["label"], "query")
 
+    def test_conditional_negated_main_clause_resolves_flagged(self):
+        # Bare self-future under conditional/negation and
+        # conditional imperative requests resolve with confirmation
+        # flags (OOD-hard 112->120/120, 2026-12-16 19:00); dialect
+        # -mu / impersonal jaibo and questions do not.
+        for text, label, flag in (
+                ("টাকা থাকলে কিনব", "commitment", "conditional_action"),
+                ("meeting e jabo na", "commitment", "negated_action"),
+                ("i won't send it", "commitment", "negated_action"),
+                ("jodi paro tahole pathiye dio", "order",
+                 "conditional_action"),
+                ("if you can send the file", "order",
+                 "conditional_action"),
+                ("if you can call the doctor", "task",
+                 "conditional_action")):
+            got = classify_clause(text, REF)
+            self.assertEqual((got["label"], got["status"]),
+                             (label, "resolved"), text)
+            self.assertIn(flag, got["needs_confirmation"], text)
+        self.assertEqual(classify_clause(
+            "jodi brishti hoy ki korbo?", REF)["label"], "query")
+        self.assertEqual(classify_clause(
+            "somoy hole mone koriye dio", REF)["label"], "reminder")
+        self.assertNotEqual(classify_clause(
+            "গ্যাসের চুলাটা পরিষ্কার না করলে রান্না বসানো যাইবো না",
+            REF)["label"], "commitment")
+
     def test_reminder_without_time_asks(self):
         got = classify_clause("osudh khete mone koriye dio", REF)
         self.assertIn("reminder_time_missing", got["needs_confirmation"])
