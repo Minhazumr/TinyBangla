@@ -430,6 +430,32 @@ class PseudoBlindGeneralisationTest(unittest.TestCase):
             self.assertEqual(analyze_agentic(text, REF)["status"],
                              "resolved", text)
 
+    def test_completed_and_not_yet_actions_ask(self):
+        # Already-done / explicitly-not-done statements must not
+        # resolve as future commitment/order (2026-12-16 20:00).
+        for text, reason in (
+                ("ami taka diye diyechi", "completed_action"),
+                ("ami taka diye dilam", "completed_action"),
+                ("order ta diye diyechi", "completed_action"),
+                ("done, sent it", "completed_action"),
+                ("pathano hoyni", "not_yet_done"),
+                ("পাঠানো হয়নি", "not_yet_done")):
+            got = analyze_agentic(text, REF)
+            self.assertEqual(got["status"], "ambiguous", text)
+            self.assertEqual(got["clauses"][0]["reason"], reason, text)
+        for text, label in (
+                ("tumi ki pathiye diyecho?", "query"),
+                ("ami kal taka diye dibo", "commitment"),
+                ("consider it done", "commitment"),
+                ("not done yet, i will send tomorrow", "commitment"),
+                ("pathiye dao", "order")):
+            got = analyze_agentic(text, REF)
+            self.assertEqual(got["status"], "resolved", text)
+            self.assertIn(label, got["labels"], text)
+        # Thousands-grouped / decimal-comma amounts must not crash.
+        got = analyze_agentic("ami 12,500 taka dibo", REF)
+        self.assertEqual(got["clauses"][0]["slots"]["amount"], 12500.0)
+
     def test_cancelled_reminder_asks(self):
         got = analyze_agentic("remind korio na, plan cancel", REF)
         self.assertNotEqual(got["status"], "resolved")

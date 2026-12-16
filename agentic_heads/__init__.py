@@ -40,6 +40,8 @@ def analyze_agentic(text, reference_date=None):
         # for that label -- never invented from nothing.
         if prev and prev["status"] == "resolved" and \
                 result["status"] == "ambiguous" and \
+                result["reason"] in ("rule_model_disagree",
+                                     "close_evidence") and \
                 result["rule_scores"].get(prev["label"], 0) > 0 and \
                 part["relation"] in ("addition", "sequence"):
             result.update({"label": prev["label"], "status": "resolved",

@@ -86,6 +86,52 @@ object AgenticHeads {
     private val CANCEL = listOf(
         "cancel", "batil", "বাতিল", "bad dao", "bad diye dao",
         "off kore dao")
+    // Completed / not-yet actions (heads.py): already-done or
+    // explicitly-not-done statements ask, not resolve as future
+    // commitment/order. Query/future/imperative/consider-done exempt.
+    private val COMPLETED_SUFFIX = listOf(
+        "echi", "echo", "eche", "য়েছি", "য়েছো", "য়েছে", "রেছি", "রেছো",
+        "রেছে", "লেছি", "লেছো", "লেছে", "নেছি", "নেছো", "নেছে")
+    private val COMPLETED_TOKENS = setOf(
+        "dilam", "dile", "dilo", "korlam", "korle", "korlo", "pathalam",
+        "pathale", "pathalo", "fellam", "gelam", "gelo",
+        "দিলাম", "দিলে", "দিল", "করলাম", "করলে", "করল", "পাঠালাম",
+        "পাঠালে", "পাঠাল", "ফেললাম", "গেলাম", "গেল")
+    private val COMPLETED_PHRASES = listOf(
+        "hoye geche", "hoye gelo", "হয়ে গেছে", "হয়ে গেল",
+        "already sent", "already paid", "already done",
+        "already given", "already submitted",
+        "sent it", "i sent", "i paid", "we sent")
+    private val NOT_YET = listOf(
+        "hoyni", "হয়নি", "ekhono", "এখনো", "not done yet",
+        "haven't", "hasn't", "have not", "has not")
+
+    private fun completedGuard(low: String, toks: List<String>,
+                               tokset: Set<String>,
+                               label: String?): String? {
+        if (label == "query") return null
+        if (toks.any { isSelfFuture(it) } ||
+            tokset.intersect(setOf("will", "'ll", "ll")).isNotEmpty())
+            return null
+        if (tokset.intersect(setOf("dao", "dio", "den", "koro", "koren",
+                "দাও", "দিও", "দেন", "করো", "করেন")).isNotEmpty())
+            return null
+        if ("consider" in tokset && "done" in tokset) return null
+        if (listOf("lege gechi", "লেগে গেছি", "kotha dilam", "কথা দিলাম").any { it in low })
+            return null  // "ami lege gechi" = I'm on it (assurance)
+        if (NOT_YET.any { it in low } &&
+            ("ni" in tokset || "নি" in tokset ||
+             listOf("hoyni", "হয়নি", "not done yet", "haven't",
+                    "hasn't", "have not", "has not").any { it in low }))
+            return "not_yet_done"
+        if (tokset.intersect(COMPLETED_TOKENS).isNotEmpty() ||
+            toks.any { t -> t.length >= 5 &&
+                COMPLETED_SUFFIX.any { t.endsWith(it) } } ||
+            COMPLETED_PHRASES.any { it in low } ||
+            toks.firstOrNull() == "done")
+            return "completed_action"
+        return null
+    }
     private val QUERY_INITIAL = setOf(
         "koto", "kobe", "kothay", "keno", "kivabe", "konta", "kokhon",
         "kemon", "ki", "naki", "how", "when", "where", "why", "what",
@@ -411,13 +457,19 @@ object AgenticHeads {
         return AgenticDirection(actor, recipient, flow, evidence)
     }
 
+    // "12,500" thousands-grouped, "12,5" decimal comma (heads.py _num).
+    private fun num(raw: String): Double =
+        if (Regex("""\d{1,3}(,\d{3})+""").matches(raw))
+            raw.replace(",", "").toDouble()
+        else raw.replace(",", ".").toDouble()
+
     private fun slots(text: String, low: String,
                       referenceDate: String?): AgenticSlots {
         val am = AMOUNT.matcher(low)
-        val amount = if (am.find()) am.group(1).toDouble() else null
+        val amount = if (am.find()) num(am.group(1)) else null
         val qm = QTY.matcher(low)
         val qty = if (qm.find())
-            AgenticQuantity(QTY_WORDS[qm.group(1)] ?: qm.group(1).toDouble(), qm.group(2)) else null
+            AgenticQuantity(QTY_WORDS[qm.group(1)] ?: num(qm.group(1)), qm.group(2)) else null
         val temporal = AgenticTemporal.extractTemporal(text, referenceDate)
         var residual = low
         for (cues in AgenticLexicon.CUES.values)
@@ -494,6 +546,8 @@ object AgenticHeads {
                     it.endsWith("chilam") || it.endsWith("ছিলাম") } &&
                     label !in listOf("query", "reminder") ->
                     "past_action"
+                completedGuard(low, toks, tokset, label) != null ->
+                    completedGuard(low, toks, tokset, label)
                 ("kemon acho" in low || "কেমন আছো" in low) &&
                     tokset.intersect(setOf("hello", "hi", "হ্যালো"))
                         .isNotEmpty() -> "smalltalk"
@@ -533,6 +587,8 @@ object AgenticHeads {
             val prev = clauses.lastOrNull()
             if (prev != null && prev.status == "resolved" &&
                 result.status == "ambiguous" &&
+                result.reason in listOf("rule_model_disagree",
+                                        "close_evidence") &&
                 (result.ruleScores[prev.label] ?: 0) > 0 &&
                 part.relation in listOf("addition", "sequence")) {
                 result.label = prev.label; result.status = "resolved"

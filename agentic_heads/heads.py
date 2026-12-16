@@ -71,6 +71,55 @@ _COND_SUFFIX = frozenset(
     "thakle ashle hole parle paile থাকলে আসলে হলে পারলে পাইলে".split())
 _CANCEL = ("cancel", "batil", "বাতিল", "bad dao", "bad diye dao",
            "off kore dao")
+# Completed / not-yet actions (2026-12-16): a statement that the act
+# is already done ("ami taka diye diyechi", "done, sent it") or
+# explicitly not done ("pathano hoyni") must ask, not resolve as a
+# future commitment/order -- the app would card an action that is
+# already finished. Queries about completion stay query; a future
+# verb or imperative in the same clause dominates ("not done yet,
+# i will send tomorrow", "pathiye dao"); the consider-it-done
+# assurance is exempt (it promises, it does not report).
+_COMPLETED_SUFFIX = ("echi", "echo", "eche",
+                     "য়েছি", "য়েছো", "য়েছে", "রেছি", "রেছো", "রেছে",
+                     "লেছি", "লেছো", "লেছে", "নেছি", "নেছো", "নেছে")
+_COMPLETED_TOKENS = frozenset(
+    "dilam dile dilo korlam korle korlo pathalam pathale pathalo "
+    "fellam fellam gelam gelo "
+    "দিলাম দিলে দিল করলাম করলে করল পাঠালাম পাঠালে পাঠাল ফেললাম গেলাম গেল".split())
+_COMPLETED_PHRASES = ("hoye geche", "hoye gelo", "হয়ে গেছে", "হয়ে গেল",
+                      "already sent", "already paid", "already done",
+                      "already given", "already submitted",
+                      "sent it", "i sent", "i paid", "we sent")
+_NOT_YET = ("hoyni", "হয়নি", "ekhono", "এখনো", "not done yet",
+            "haven't", "hasn't", "have not", "has not")
+
+
+def _completed_guard(low, toks, tokset, label):
+    if label == "query":
+        return None
+    if any(_is_self_future(t) for t in toks) or \
+            tokset & {"will", "'ll", "ll"}:
+        return None
+    if tokset & {"dao", "dio", "den", "koro", "koren", "দাও", "দিও",
+                 "দেন", "করো", "করেন"}:
+        return None
+    if "consider" in tokset and "done" in tokset:
+        return None
+    if any(p in low for p in ("lege gechi", "লেগে গেছি", "kotha dilam", "কথা দিলাম")):
+        return None  # "ami lege gechi" = I'm on it (assurance)
+    if any(p in low for p in _NOT_YET) and \
+            ("ni" in tokset or "নি" in tokset or
+             any(p in low for p in ("hoyni", "হয়নি", "not done yet",
+                                    "haven't", "hasn't",
+                                    "have not", "has not"))):
+        return "not_yet_done"
+    if tokset & _COMPLETED_TOKENS or \
+            any(t.endswith(_COMPLETED_SUFFIX) and len(t) >= 5
+                for t in toks) or \
+            any(p in low for p in _COMPLETED_PHRASES) or \
+            (toks and toks[0] == "done"):
+        return "completed_action"
+    return None
 
 _QUERY_INITIAL = frozenset(
     "koto kobe kothay keno kivabe konta kokhon kemon ki naki "
@@ -439,8 +488,16 @@ _QTY_WORDS = {"এক": 1.0, "দুই": 2.0, "তিন": 3.0, "চার": 4.
               "পাঁচ": 5.0, "আধা": 0.5, "ek": 1.0, "dui": 2.0, "tin": 3.0}
 
 
+def _num(raw):
+    # "12,500" is thousands-grouped, "12,5" a decimal comma; a bare
+    # float() crashes on both.
+    if re.fullmatch(r"\d{1,3}(,\d{3})+", raw):
+        return float(raw.replace(",", ""))
+    return float(raw.replace(",", "."))
+
+
 def _qty_value(raw):
-    return _QTY_WORDS.get(raw, None) or float(raw)
+    return _QTY_WORDS.get(raw, None) or _num(raw)
 
 
 def _slots(text, low, reference_date):
@@ -458,7 +515,7 @@ def _slots(text, low, reference_date):
     words = [t for t in _TOKEN.findall(residual)
              if t not in STOPWORDS and not t.isdigit()]
     return {
-        "amount": float(amount.group(1)) if amount else None,
+        "amount": _num(amount.group(1)) if amount else None,
         "quantity": ({"value": _qty_value(qty.group(1)),
                       "unit": qty.group(2)} if qty else None),
         "temporal": temporal,
@@ -520,6 +577,8 @@ def classify_clause(text, reference_date=None):
         elif any(t.endswith(("silam", "chilam", "ছিলাম"))
                  for t in toks) and label not in ("query", "reminder"):
             guard = "past_action"
+        elif _completed_guard(low, toks, tokset, label):
+            guard = _completed_guard(low, toks, tokset, label)
         elif ("kemon acho" in low or "কেমন আছো" in low) and \
                 any(t in tokset for t in ("hello", "hi", "হ্যালো")):
             guard = "smalltalk"
