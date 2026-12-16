@@ -11,7 +11,7 @@ class TestSizeManifest(unittest.TestCase):
     @unittest.skipIf(MISSING, SKIP_REASON)
     def test_complete_assets_under_5mb_decimal(self):
         m = size_manifest.manifest()
-        self.assertLessEqual(m["complete_assets_bytes"], 5_000_000)
+        self.assertLessEqual(m["complete_assets_bytes"], 2_000_000)
         self.assertGreater(m["headroom_bytes"], 0)
     def test_json_assets_minified_and_valid(self):
         root = size_manifest.ROOT

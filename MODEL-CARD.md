@@ -86,7 +86,7 @@ different maturity levels and must not be conflated:
   invents money.
 - **Mode is explicit context.** The host app passes Personal or Store;
   the model never guesses the mode, and records never mix between modes.
-- **Size:** complete candidate assets **1,164,521 B** (TMDL v2 weights +
+- **Size:** complete assets **1,164,521 B** (TMDL v2 weights +
   shared/agentic heads + minified labels/lexicon/taxonomy + typo table),
   under the 2 MB hard cap by 835,479 B; no quality compromise, especially for BASE use cases (`size_manifest.py`). Unported Python
   layers are reported separately in the manifest. No GPU/NPU or ML

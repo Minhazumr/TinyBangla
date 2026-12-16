@@ -29,7 +29,7 @@ REFERENCE_ONLY = ["normalisation.py", "normalisation_tables.py",
                   "amount_parser.py", "calibration.py",
                   "extraction/__init__.py", "extraction/numbers.py",
                   "extraction/dates.py", "extraction/entities.py"]
-BUDGET = 5_000_000
+BUDGET = 2_000_000
 FETCH_HINT = ("weights are release assets, not git-tree files; "
               "run ./fetch_weights.sh to download and verify them")
 
