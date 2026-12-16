@@ -139,6 +139,38 @@ def _completed_guard(low, toks, tokset, label):
         return "completed_action"
     return None
 
+# Vague/opinion questions (2026-12-17): "kalke ki valo khelbe mone
+# hoy?", "oi jinish ta ki hoise, bujlam na", "tumi ki bolte
+# chaisila?", "na hole ar ki, dekha jak", "eta ki ekhon korbo naki
+# pore" name no answerable fact -- resolving them as query cards a
+# question the app cannot answer. A concrete interrogative (koto/
+# koytay/kobe/kothay...) in the same clause keeps it a real query
+# ("chal er dam koto mone hoy?").
+_CONCRETE_Q = frozenset(
+    "koto koytay kobe kothay konta keno kivabe kokhon how when where "
+    "কত কয়টায় কবে কোথায় কোনটা কেন কীভাবে কখন".split())
+_VAGUE_Q_PHRASES = (
+    "mone hoy", "মনে হয়", "bujlam na", "bujhlam na", "বুঝলাম না",
+    "bolte chaisila", "bolte chaichile", "bolte chaisile",
+    "বলতে চাইছিলা", "বলতে চাইছিলে", "dekha jak", "দেখা যাক")
+
+
+def _vague_query(low, tokset):
+    if ("bollo na" in low or "বলল না" in low) and \
+            tokset & {"kobe", "kokhon", "কবে", "কখন"}:
+        return True
+    if tokset & _CONCRETE_Q:
+        return False
+    if any(p in low for p in _VAGUE_Q_PHRASES):
+        # "dekha jak" alone can precede a concrete ask in the same
+        # clause; the concrete check above already exempted those.
+        return True
+    # "eta ki ekhon korbo naki pore": vague referent + self-action
+    # timing choice names no act to confirm.
+    return bool(tokset & {"eta", "eita", "এটা", "এইটা"}) and \
+        "korbo" in tokset and "naki" in tokset
+
+
 _QUERY_INITIAL = frozenset(
     "koto kobe kothay keno kivabe konta kokhon kemon ki naki "
     "how when where why what which who "
@@ -642,6 +674,8 @@ def classify_clause(text, reference_date=None):
         guard = None
         if _REMINDER_CANCEL.search(low):
             guard = "cancelled_action"
+        elif _vague_query(low, tokset):
+            guard = "vague_query"
         elif any(u in low for u in _UNCERTAIN) and label != "query":
             guard = "uncertain_action"
         elif tokset & _REPORTED and label != "query":

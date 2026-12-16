@@ -522,6 +522,21 @@ class PseudoBlindGeneralisationTest(unittest.TestCase):
         self.assertEqual(analyze_agentic("ami ki debo?", REF)["labels"],
                          ["query"])
 
+    def test_vague_opinion_query_asks(self):
+        # Opinion/vague questions name no answerable fact; a
+        # concrete interrogative in the clause stays query.
+        for text in ("kalke brishti hobe mone hoy?",
+                     "oi jinish ta ki hoise, ami to bujlam na kichu",
+                     "tumi ki bolte chaisila?",
+                     "eta ki ekhon korbo naki pore",
+                     "সে বলছিল ওইটা হয়ে যাবে, কিন্তু কবে সেটা বলল না"):
+            got = analyze_agentic(text, REF)
+            self.assertNotEqual(got["status"], "resolved", text)
+        for text in ("chal er dam koto mone hoy?",
+                     "kalke koytay meeting hobe?"):
+            got = analyze_agentic(text, REF)
+            self.assertEqual(got["labels"], ["query"], text)
+
 
 class ModelTest(unittest.TestCase):
     def test_proba_distribution(self):

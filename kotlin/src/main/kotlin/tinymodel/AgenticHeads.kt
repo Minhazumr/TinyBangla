@@ -139,6 +139,26 @@ object AgenticHeads {
             return "completed_action"
         return null
     }
+    // Vague/opinion questions (heads.py _vague_query): no
+    // answerable fact named; concrete interrogative exempts.
+    private val CONCRETE_Q = setOf(
+        "koto", "koytay", "kobe", "kothay", "konta", "keno", "kivabe",
+        "kokhon", "how", "when", "where",
+        "কত", "কয়টায়", "কবে", "কোথায়", "কোনটা", "কেন", "কীভাবে", "কখন")
+    private val VAGUE_Q_PHRASES = listOf(
+        "mone hoy", "মনে হয়", "bujlam na", "bujhlam na", "বুঝলাম না",
+        "bolte chaisila", "bolte chaichile", "bolte chaisile",
+        "বলতে চাইছিলা", "বলতে চাইছিলে", "dekha jak", "দেখা যাক")
+
+    private fun vagueQuery(low: String, tokset: Set<String>): Boolean {
+        if (("bollo na" in low || "বলল না" in low) &&
+            tokset.intersect(setOf("kobe", "kokhon", "কবে", "কখন"))
+                .isNotEmpty()) return true
+        if (tokset.intersect(CONCRETE_Q).isNotEmpty()) return false
+        if (VAGUE_Q_PHRASES.any { it in low }) return true
+        return tokset.intersect(setOf("eta", "eita", "এটা", "এইটা"))
+            .isNotEmpty() && "korbo" in tokset && "naki" in tokset
+    }
     private val QUERY_INITIAL = setOf(
         "koto", "kobe", "kothay", "keno", "kivabe", "konta", "kokhon",
         "kemon", "ki", "naki", "how", "when", "where", "why", "what",
@@ -583,6 +603,7 @@ object AgenticHeads {
             val guard: String? = when {
                 REMINDER_CANCEL.matcher(low).find() ->
                     "cancelled_action"
+                vagueQuery(low, tokset) -> "vague_query"
                 UNCERTAIN.any { it in low } && label != "query" ->
                     "uncertain_action"
                 tokset.intersect(REPORTED).isNotEmpty() &&
