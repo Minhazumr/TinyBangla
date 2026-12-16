@@ -49,6 +49,9 @@ CUES = {
         ("check korte", 2), ("dekhte hobe", 3), ("likhte hobe", 3),
         ("porte hobe", 3), ("kinte hobe", 3), ("ante hobe", 3),
         ("dite hobe", 3), ("hobe", 1),
+        ("kaj baki roilo", 5), ("কাজ বাকি রইল", 5),
+        ("baki kaj", 5), ("বাকি কাজ", 5), ("pending work", 5),
+        ("jot down", 5), ("likhe nao", 5), ("লিখে নাও", 5),
     ),
     "commitment": (
         ("kotha dilam", 5), ("promise", 5), ("promis", 4),
@@ -80,6 +83,9 @@ CUES = {
         ("dao", 1), ("দাও", 1), ("din", 1), ("ano", 2), ("আনো", 2),
         ("dokane order", 5), ("book koro", 3), ("booking dao", 3),
         ("reserve koro", 3), ("table book", 3),
+        ("ship", 3), ("reserve", 3), ("রিজার্ভ রাখো", 4),
+        ("রিজার্ভ", 3), ("হোম ডেলিভারি", 4),
+        ("can i get", 4), ("sent over", 3),
     ),
     "query": (
         ("koto", 3), ("kobe", 3), ("kothay", 3), ("keno", 3),

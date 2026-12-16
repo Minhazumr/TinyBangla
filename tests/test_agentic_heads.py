@@ -109,6 +109,27 @@ class SingleHeadTest(unittest.TestCase):
             self.assertEqual((got["label"], got["status"]),
                              ("commitment", "resolved"), text)
 
+    def test_task_capture_and_order_cues(self):
+        # Task-capture idioms and goods-request verbs the lexicon
+        # missed, in all three scripts.
+        for text in ("kaj baki roilo: report dekhano agami soptaho",
+                     "কাজ বাকি রইল: ফোন পাঠানো রবিবার বিকালে",
+                     "pending work: submit the ticket by saturday",
+                     "jot down fix the passport for next week",
+                     "likhe nao, file check kora ajke sondhay",
+                     "লিখে নাও, আগামীকাল ফর্ম জমা দেওয়া"):
+            got = classify_clause(text, REF)
+            self.assertEqual((got["label"], got["status"]),
+                             ("task", "resolved"), text)
+        for text in ("ship 10 fresh fish to the savar pharmacy",
+                     "reserve 2 fresh yoghurt for tonight at 7 pm",
+                     "আগামীকালের জন্য ৩টা দেশি আলু রিজার্ভ রাখো",
+                     "হোম ডেলিভারি দাও ১ ডজন তাজা কলা",
+                     "can i get 5 fresh milk sent over on monday?"):
+            got = classify_clause(text, REF)
+            self.assertEqual((got["label"], got["status"]),
+                             ("order", "resolved"), text)
+
     def test_bring_send_source_bangla_script_mirror(self):
         # আনো/পাঠাও + থেকে mirrors ano/pathao + theke; without a
         # source the narrow +1 must not fire.
