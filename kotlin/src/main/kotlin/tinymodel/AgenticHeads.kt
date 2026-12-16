@@ -111,7 +111,7 @@ object AgenticHeads {
     // reminder. Strict adjacency keeps negated content, "don't
     // let me forget" and date corrections positive.
     private val REMINDER_CANCEL = AgenticRegex.compile(
-        """(?<!\w)(?:never|don't|dont|do not|stop)\s+(?:remind|reminding)(?!\w)|(?<!\w)(?:remind|mone kor\w*|মনে কর[^\s]*)(?:\s+(?:korio|koro|koren|dio|dao|দিও|দাও))?\s+(?:na|না)(?!\w)""")
+        """(?<!\w)(?:never|don't|dont|do not|stop)\s+(?:remind|reminding)(?!\w)|(?<!\w)(?:remind|mone kor\w*|মনে কর[^\s]*)(?:\s+(?:korio|koro|koren|dio|dao|diyen|diben|den|দিও|দাও|দিয়েন|দিবেন|দেন))?\s+(?:na|না)(?!\w)""")
 
     private fun completedGuard(low: String, toks: List<String>,
                                tokset: Set<String>,

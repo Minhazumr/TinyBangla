@@ -467,12 +467,14 @@ class PseudoBlindGeneralisationTest(unittest.TestCase):
         for text in ("never remind me about this", "don't remind me",
                      "do not remind me", "stop reminding me",
                      "amake mone korio na", "mone koriye dio na",
-                     "মনে করিয়ে দিও না", "কখনো মনে করিও না"):
+                     "মনে করিয়ে দিও না", "কখনো মনে করিও না",
+                     "মনে করিয়ে দিয়েন না", "mone koriye diyen na",
+                     "mone koriye diben na please"):
             got = analyze_agentic(text, REF)
             self.assertNotEqual(got["status"], "resolved", text)
         for text in ("remind me not to call him",
                      "don't let me forget the meeting",
-                     "kalke mone koriye dio",
+                     "kalke mone koriye dio", "mone koriye diyen kalke",
                      "Remind me tomorrow na, porshu dupure report ta "
                      "pathate mone koriye dio"):
             got = analyze_agentic(text, REF)

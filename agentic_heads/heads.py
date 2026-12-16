@@ -109,7 +109,7 @@ _REMINDER_CANCEL = re.compile(
     r"(?<!\w)(?:never|don't|dont|do not|stop)\s+"
     r"(?:remind|reminding)(?!\w)"
     r"|(?<!\w)(?:remind|mone kor\w*|মনে কর[^\s]*)"
-    r"(?:\s+(?:korio|koro|koren|dio|dao|দিও|দাও))?\s+(?:na|না)(?!\w)")
+    r"(?:\s+(?:korio|koro|koren|dio|dao|diyen|diben|den|দিও|দাও|দিয়েন|দিবেন|দেন))?\s+(?:na|না)(?!\w)")
 
 
 def _completed_guard(low, toks, tokset, label):
