@@ -460,6 +460,25 @@ class PseudoBlindGeneralisationTest(unittest.TestCase):
         got = analyze_agentic("remind korio na, plan cancel", REF)
         self.assertNotEqual(got["status"], "resolved")
 
+    def test_negated_reminder_forms_ask(self):
+        # A negated reminder request cancels a reminder; resolving
+        # it would create the cancelled one. Negated content,
+        # "don't let me forget" and date corrections stay positive.
+        for text in ("never remind me about this", "don't remind me",
+                     "do not remind me", "stop reminding me",
+                     "amake mone korio na", "mone koriye dio na",
+                     "মনে করিয়ে দিও না", "কখনো মনে করিও না"):
+            got = analyze_agentic(text, REF)
+            self.assertNotEqual(got["status"], "resolved", text)
+        for text in ("remind me not to call him",
+                     "don't let me forget the meeting",
+                     "kalke mone koriye dio",
+                     "Remind me tomorrow na, porshu dupure report ta "
+                     "pathate mone koriye dio"):
+            got = analyze_agentic(text, REF)
+            self.assertEqual(got["status"], "resolved", text)
+            self.assertIn("reminder", got["labels"], text)
+
 
 class ModelTest(unittest.TestCase):
     def test_proba_distribution(self):

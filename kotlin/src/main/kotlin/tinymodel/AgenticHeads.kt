@@ -105,6 +105,13 @@ object AgenticHeads {
     private val NOT_YET = listOf(
         "hoyni", "হয়নি", "ekhono", "এখনো", "not done yet",
         "haven't", "hasn't", "have not", "has not")
+    // Negated reminder request (heads.py _REMINDER_CANCEL):
+    // "never remind me" / "mone korio na" / "মনে করিয়ে দিও না"
+    // ask (cancelled_action), never create the cancelled
+    // reminder. Strict adjacency keeps negated content, "don't
+    // let me forget" and date corrections positive.
+    private val REMINDER_CANCEL = AgenticRegex.compile(
+        """(?<!\w)(?:never|don't|dont|do not|stop)\s+(?:remind|reminding)(?!\w)|(?<!\w)(?:remind|mone kor\w*|মনে কর[^\s]*)(?:\s+(?:korio|koro|koren|dio|dao|দিও|দাও))?\s+(?:na|না)(?!\w)""")
 
     private fun completedGuard(low: String, toks: List<String>,
                                tokset: Set<String>,
@@ -225,9 +232,7 @@ object AgenticHeads {
         if (!QTY.matcher(low).find() &&
             listOf("লাগবো", "হইবো", "lagbo", "hoibo").any { it in low })
             add("task", 3, "<dialect-obligation>")
-        if (AgenticRegex.compile(
-                """(remind|মনে করাই\w*|mone korai\w*)\s+(korio\s+)?(na|না)(?!\w)""")
-                .matcher(low).find() && (scores["reminder"] ?: 0) != 0) {
+        if (REMINDER_CANCEL.matcher(low).find()) {
             scores["reminder"] = -5
             evidence.getOrPut("reminder") { ArrayList() }
                 .add("<reminder-cancelled>")
@@ -528,6 +533,8 @@ object AgenticHeads {
         if (status == "resolved") {
             val toks = AgenticRegex.tokens(low)
             val guard: String? = when {
+                REMINDER_CANCEL.matcher(low).find() ->
+                    "cancelled_action"
                 UNCERTAIN.any { it in low } && label != "query" ->
                     "uncertain_action"
                 tokset.intersect(REPORTED).isNotEmpty() &&

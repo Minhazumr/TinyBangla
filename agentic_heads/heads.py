@@ -92,6 +92,20 @@ _COMPLETED_PHRASES = ("hoye geche", "hoye gelo", "হয়ে গেছে", "�
                       "sent it", "i sent", "i paid", "we sent")
 _NOT_YET = ("hoyni", "হয়নি", "ekhono", "এখনো", "not done yet",
             "haven't", "hasn't", "have not", "has not")
+# Negated reminder request (2026-12-16): "never remind me",
+# "amake mone korio na", "মনে করিয়ে দিও না" cancel a reminder;
+# resolving them as reminder would create the cancelled one, so
+# they ask (cancelled_action, the existing "remind korio na"
+# contract). Adjacency is strict: negated content ("remind me
+# not to call"), "don't let me forget" and date corrections
+# ("remind me tomorrow na, porshu ... mone koriye dio") are
+# positive reminders and must not match. Bangla stem uses [^\s]*
+# because Python \w excludes vowel signs ("করিয়ে").
+_REMINDER_CANCEL = re.compile(
+    r"(?<!\w)(?:never|don't|dont|do not|stop)\s+"
+    r"(?:remind|reminding)(?!\w)"
+    r"|(?<!\w)(?:remind|mone kor\w*|মনে কর[^\s]*)"
+    r"(?:\s+(?:korio|koro|koren|dio|dao|দিও|দাও))?\s+(?:na|না)(?!\w)")
 
 
 def _completed_guard(low, toks, tokset, label):
@@ -252,11 +266,10 @@ def _rule_scores(low):
         evidence.setdefault("task", []).append("<dialect-obligation>")
     # Negated reminder ("remind korio na, meeting cancel"): the
     # reminder is cancelled, not requested -- cancel its cues.
-    if re.search(r"(remind|মনে করাই\w*|mone korai\w*)\s+(korio\s+)?(na|না)(?!\w)", low):
-        if scores.get("reminder"):
-            scores["reminder"] = -5
-            evidence.setdefault("reminder", []).append(
-                "<reminder-cancelled>")
+    if _REMINDER_CANCEL.search(low):
+        scores["reminder"] = -5
+        evidence.setdefault("reminder", []).append(
+            "<reminder-cancelled>")
     # Explicit reminder frame ("mathay rekho ... janate hobe"):
     # the obligation that follows is the reminder's content, not a
     # competing task, so the frame gets defining-construction weight.
@@ -560,7 +573,9 @@ def classify_clause(text, reference_date=None):
     if status == "resolved":
         toks = _TOKEN.findall(low)
         guard = None
-        if any(u in low for u in _UNCERTAIN) and label != "query":
+        if _REMINDER_CANCEL.search(low):
+            guard = "cancelled_action"
+        elif any(u in low for u in _UNCERTAIN) and label != "query":
             guard = "uncertain_action"
         elif tokset & _REPORTED and label != "query":
             guard = "reported_action"
