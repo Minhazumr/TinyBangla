@@ -537,6 +537,26 @@ class PseudoBlindGeneralisationTest(unittest.TestCase):
             got = analyze_agentic(text, REF)
             self.assertEqual(got["labels"], ["query"], text)
 
+    def test_correction_fragment_does_not_block(self):
+        # "na na, lal ta na, nil jama tai order koro": the na-final
+        # fragments state what not to pick, no action of their own.
+        for text, label in (
+                ("na na, lal ta na, nil jama tai order koro medium size",
+                 "order"),
+                ("na, kalke na, porshu sokale report ta pathiye dibo",
+                 "commitment"),
+                ("na, ajke na, kalke sokale mone koriye dio",
+                 "reminder")):
+            got = analyze_agentic(text, REF)
+            self.assertEqual(got["status"], "resolved", text)
+            self.assertIn(label, got["labels"], text)
+        # No resolved main clause, or a negated main clause
+        # (cancellation), still asks.
+        for text in ("lal ta na, nil tao na", "na na, thak, lagbe na",
+                     "shudhu na bollei hobe na, kaj ta korte hobe"):
+            got = analyze_agentic(text, REF)
+            self.assertNotEqual(got["status"], "resolved", text)
+
 
 class ModelTest(unittest.TestCase):
     def test_proba_distribution(self):

@@ -680,12 +680,35 @@ object AgenticHeads {
             result.relation = part.relation
             clauses.add(result)
         }
-        val needs = clauses.flatMap { it.needsConfirmation }.distinct()
+        // Correction fragments ("na na, lal ta na, nil jama tai
+        // order koro"): short na/না-final fragments with no rule
+        // evidence state what NOT to pick and carry no action, so
+        // they do not block resolution when every real clause
+        // resolved positive. A negated main clause ("lagbe na")
+        // is a cancellation and still asks.
+        fun isCorrection(c: AgenticResult): Boolean {
+            if (c.reason !in listOf("insufficient_evidence",
+                                    "rule_model_disagree")) return false
+            if (c.ruleScores.values.any { it > 0 }) return false
+            val toks = AgenticRegex.tokens(
+                agenticNormalise(c.text ?: ""))
+            return toks.isNotEmpty() && toks.size <= 4 &&
+                toks.last() in listOf("na", "না")
+        }
+        val real = clauses.filter { !isCorrection(it) }
+        val corrected = real.size < clauses.size &&
+            real.isNotEmpty() && real.all {
+                it.status == "resolved" && it.polarity == "positive" &&
+                it.label != "query" &&
+                "cancel_action" !in it.needsConfirmation }
+        val needs = (if (corrected) real else clauses)
+            .flatMap { it.needsConfirmation }.distinct()
         val status = when {
             clauses.isEmpty() ||
                 clauses.all { it.status == "abstain" } -> "abstain"
-            clauses.any { it.status != "resolved" } -> "ambiguous"
-            else -> "resolved"
+            corrected ||
+                clauses.all { it.status == "resolved" } -> "resolved"
+            else -> "ambiguous"
         }
         return AgenticAnalysis(text, status, clauses,
                                clauses.map { it.label }, needs)

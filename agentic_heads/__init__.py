@@ -9,9 +9,28 @@ transaction model weights or labels, so the transaction accuracy
 gate cannot regress through this package; whether to act on a
 clause stays the app's decision. Contract: docs/AGENTIC-HEADS.md.
 """
+import re
+
+from shared_heads.intent import normalise
+
 from .clauses import split_clauses
 from .heads import classify_clause
 from .lexicon import LABELS
+
+_TOKEN = re.compile(r"[^\s,.;।!?]+")
+
+
+def _is_correction_fragment(clause):
+    """A short abstain fragment ending in na/না ("na na",
+    "lal ta na", "kalke na") states what NOT to pick; it carries
+    no action of its own. Longer or ambiguous fragments ("shudhu
+    na bollei hobe na") are real clauses and do not qualify."""
+    if clause["reason"] not in ("insufficient_evidence",
+                                 "rule_model_disagree") or \
+            any(s > 0 for s in clause["rule_scores"].values()):
+        return False
+    toks = _TOKEN.findall(normalise(clause["text"] or ""))
+    return 0 < len(toks) <= 4 and toks[-1] in ("na", "না")
 
 __all__ = ["analyze_agentic", "split_clauses", "classify_clause", "LABELS"]
 __version__ = "0.1.0-prototype"
@@ -56,14 +75,29 @@ def analyze_agentic(text, reference_date=None):
                        "connector": part["connector"],
                        "relation": part["relation"]})
         clauses.append(result)
+    # Correction fragments ("na na, lal ta na, nil jama tai order
+    # koro") do not block resolution: every real clause resolved
+    # positive means the corrected act is clear. A negated main
+    # clause ("na na, thak, lagbe na") is a cancellation, not a
+    # correction, so it still asks.
+    real = [c for c in clauses if not _is_correction_fragment(c)]
+    # A corrected question ("na, ekhon na, pore, bujhla?") and a
+    # correction-plus-cancel item swap ("nil shirt pack koro,
+    # oita cancel") still ask: neither names a clear act.
+    corrected = len(real) < len(clauses) and bool(real) and \
+        all(c["status"] == "resolved" and c["polarity"] == "positive"
+            and c["label"] != "query"
+            and "cancel_action" not in c["needs_confirmation"]
+            for c in real)
     needs = list(dict.fromkeys(
-        n for c in clauses for n in c["needs_confirmation"]))
+        n for c in (real if corrected else clauses)
+        for n in c["needs_confirmation"]))
     if not clauses or all(c["status"] == "abstain" for c in clauses):
         status = "abstain"
-    elif any(c["status"] != "resolved" for c in clauses):
-        status = "ambiguous"
-    else:
+    elif corrected or all(c["status"] == "resolved" for c in clauses):
         status = "resolved"
+    else:
+        status = "ambiguous"
     return {"text": text, "status": status, "clauses": clauses,
             "labels": [c["label"] for c in clauses],
             "needs_confirmation": needs}
