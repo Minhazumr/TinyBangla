@@ -11,6 +11,12 @@
 [![Languages](https://img.shields.io/badge/languages-বাংলা%20·%20Banglish%20·%20EN-orange.svg)](#demo)
 [![Status](https://img.shields.io/badge/status-prototype-yellow.svg)](#status-by-capability)
 
+[![Agentic heads](https://img.shields.io/badge/agentic%20heads-reminder%20%C2%B7%20task%20%C2%B7%20commitment%20%C2%B7%20order%20%C2%B7%20query-blue.svg)](#new-capability-agentic-understanding--reminders-tasks-commitments-orders--queries)
+[![Kotlin parity](https://img.shields.io/badge/Kotlin%20parity-178%20PASS-brightgreen.svg)](#new-capability-agentic-understanding--reminders-tasks-commitments-orders--queries)
+[![Size cap](https://img.shields.io/badge/size-%E2%89%A42%20MB-green.svg)](#measured-results--and-their-limits)
+[![Probe](https://img.shields.io/badge/probe-100%2F24%2F20-brightgreen.svg)](#measured-results--and-their-limits)
+[![Tests](https://img.shields.io/badge/tests-253%20OK-brightgreen.svg)](#measured-results--and-their-limits)
+
 </div>
 
 TinyBangla turns short, informal Bangla, Banglish, and English text into
