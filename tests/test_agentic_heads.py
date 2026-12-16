@@ -362,6 +362,19 @@ class PseudoBlindGeneralisationTest(unittest.TestCase):
         self.assertEqual(got["labels"], ["query"])
         self.assertIsNone(got["clauses"][0]["slots"]["quantity"])
 
+    def test_vague_referent_asks(self):
+        # Gemini OOD critique 2026-12-16: no concrete object -> ask.
+        for text in ("ওই জিনিসটা লাগবে", "oi jinishta lagbe",
+                     "eta lagbe", "ওটা পাঠাও", "send it please"):
+            got = analyze_agentic(text, REF)
+            self.assertEqual(got["status"], "ambiguous", text)
+            self.assertEqual(got["clauses"][0]["reason"],
+                             "vague_referent", text)
+        for text in ("chal lagbe", "report ta pathao",
+                     "oi jinishta 2 ta lagbe", "eta ki pathano jabe?"):
+            self.assertEqual(analyze_agentic(text, REF)["status"],
+                             "resolved", text)
+
     def test_cancelled_reminder_asks(self):
         got = analyze_agentic("remind korio na, plan cancel", REF)
         self.assertNotEqual(got["status"], "resolved")

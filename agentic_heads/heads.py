@@ -40,6 +40,19 @@ _QTY = re.compile(r"(?<!\w)(\d+(?:[.,]\d+)?|এক|দুই|তিন|চার
                   r"ta|ti|piece|pcs|dozen|কেজি|গ্রাম|লিটার|টা|টি|ডজন)(?!\w)")
 _RECIPIENT = re.compile(r"(?<!\w)([^\s,.;।!?]+)\s+(ke|কে)(?!\w)")
 _TOKEN = re.compile(r"[^\s,.;।!?]+")
+# Vague referents: a resolved action whose only object is one of
+# these ("oi jinishta lagbe", "send it") names nothing the app can
+# act on -- ask instead of false-accepting (Gemini OOD critique
+# 2026-12-16). Concrete residual words, a quantity or an amount
+# exempt it; queries are exempt (asking is safe).
+_VAGUE = frozenset(
+    "eta eita ota oita sheta jinishta jinista jinish jinis it that "
+    "this এটা এইটা ওটা ওইটা সেটা জিনিসটা জিনিস".split())
+_VAGUE_OK = _VAGUE | frozenset(
+    "oi ei ta ti to please plz niye esho ano pathao pathiye dio dao "
+    "kore lagbe send do ওই এই টা টি তো নিয়ে এসো আনো পাঠাও করে "
+    "দিও দাও লাগবে".split())
+
 _QUERY_INITIAL = frozenset(
     "koto kobe kothay keno kivabe konta kokhon kemon ki naki "
     "how when where why what which who "
@@ -385,6 +398,14 @@ def classify_clause(text, reference_date=None):
     conditional = bool(tokset & set(CONDITIONALS))
     direction = _direction(low, label)
     slots = _slots(text or "", low, reference_date)
+    if status == "resolved" and label != "query" and \
+            not slots["quantity"] and not slots["amount"]:
+        action_toks = _TOKEN.findall(slots["action_text"] or "")
+        if any(t in _VAGUE for t in action_toks) and \
+                all(t in _VAGUE_OK for t in action_toks):
+            candidates = list(dict.fromkeys([label] + candidates))
+            label, status, conf, reason = \
+                None, "ambiguous", 0.0, "vague_referent"
     needs = []
     if status != "resolved":
         needs.append(reason)

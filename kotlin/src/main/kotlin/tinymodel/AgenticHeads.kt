@@ -57,6 +57,17 @@ object AgenticHeads {
         "dui" to 2.0, "tin" to 3.0)
     private val RECIPIENT = AgenticRegex.compile(
         """(?<!\w)([^\s,.;।!?]+)\s+(ke|কে)(?!\w)""")
+    // Vague referents (heads.py _VAGUE): resolved action whose only
+    // object is one of these asks instead of false-accepting.
+    private val VAGUE = setOf(
+        "eta", "eita", "ota", "oita", "sheta", "jinishta", "jinista",
+        "jinish", "jinis", "it", "that", "this",
+        "এটা", "এইটা", "ওটা", "ওইটা", "সেটা", "জিনিসটা", "জিনিস")
+    private val VAGUE_OK = VAGUE + setOf(
+        "oi", "ei", "ta", "ti", "to", "please", "plz", "niye", "esho",
+        "ano", "pathao", "pathiye", "dio", "dao", "kore", "lagbe",
+        "send", "do", "ওই", "এই", "টা", "টি", "তো", "নিয়ে", "এসো",
+        "আনো", "পাঠাও", "করে", "দিও", "দাও", "লাগবে")
     private val QUERY_INITIAL = setOf(
         "koto", "kobe", "kothay", "keno", "kivabe", "konta", "kokhon",
         "kemon", "ki", "naki", "how", "when", "where", "why", "what",
@@ -359,20 +370,33 @@ object AgenticHeads {
             AgenticLexicon.CONDITIONALS.toSet()).isNotEmpty()
         val dir = direction(low, d.label)
         val sl = slots(text ?: "", low, referenceDate)
+        var label = d.label; var status = d.status
+        var conf = d.confidence; var reason = d.reason
+        var candidates = d.candidates
+        if (status == "resolved" && label != "query" &&
+            sl.quantity == null && sl.amount == null) {
+            val actionToks = AgenticRegex.tokens(sl.actionText ?: "")
+            if (actionToks.any { it in VAGUE } &&
+                actionToks.all { it in VAGUE_OK }) {
+                candidates = (listOf(label!!) + candidates).distinct()
+                label = null; status = "ambiguous"; conf = 0.0
+                reason = "vague_referent"
+            }
+        }
         val needs = ArrayList<String>()
-        if (d.status != "resolved" && d.reason != null) needs.add(d.reason)
-        if (negated && d.label in listOf("commitment", "order", "task"))
+        if (status != "resolved" && reason != null) needs.add(reason)
+        if (negated && label in listOf("commitment", "order", "task"))
             needs.add("negated_action")
         if (conditional) needs.add("conditional_action")
         for (e in sl.temporal)
             if (e.status in listOf("ambiguous", "unresolved") &&
                 e.reason != null) needs.add(e.reason)
-        if (d.label == "reminder" && sl.temporal.isEmpty())
+        if (label == "reminder" && sl.temporal.isEmpty())
             needs.add("reminder_time_missing")
         return AgenticResult(
-            text, d.label, d.status, d.source, d.confidence,
-            d.candidates, d.reason,
-            if (d.label != null) (evidence[d.label] ?: emptyList<String>())
+            text, label, status, d.source, conf,
+            candidates, reason,
+            if (label != null) (evidence[label] ?: emptyList<String>())
             else evidence, proba, scores, dir, sl,
             if (negated) "negative" else "positive", conditional,
             needs.distinct())
