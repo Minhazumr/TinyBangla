@@ -65,7 +65,8 @@ different maturity levels and must not be conflated:
 | Deterministic extraction (amount/quantity/date/person/account/brand, unknown states) | Python + Kotlin implemented, parity-tested (opt-in; brand lexicon host-injected) |
 | Normalisation v2; calibration/abstention state machine | Python + Kotlin implemented, parity-tested (opt-in; brand lexicon host-injected) |
 | Canonical taxonomy (`cat.*`, 26 categories, 733 aliases) | Implemented; heads do not emit canonical IDs yet |
-| Intent / temporal / context shared heads | Python prototype; self-authored regression probe only; not in the 5 MB artifact |
+| Intent / temporal / context shared heads | Python prototype; self-authored regression probe; temporal component ported to Kotlin (`AgenticTemporal.kt`), intent/context Kotlin port pending |
+| Agentic heads: reminder / task / commitment / order / query, compound clauses + directionality | **Python + Kotlin parity ported** (172 goldens PASS, CI executes `agenticContractTest`); candidate trained weights not shipped/embedded, held pending owner go-ahead + blind eval |
 | Store v7 head | Candidate only (dev 83.6%, held-out 87.1%); not shipped |
 | On-device personal learning (explicit corrections only) | Kotlin core implemented + contract-tested |
 | Community correction-improvement pipeline | Proposed only; not launched; no server/telemetry in repo |
@@ -85,9 +86,9 @@ different maturity levels and must not be conflated:
   invents money.
 - **Mode is explicit context.** The host app passes Personal or Store;
   the model never guesses the mode, and records never mix between modes.
-- **Size:** complete candidate assets **1,156,923 B** (TMDL v2 weights +
+- **Size:** complete candidate assets **1,161,717 B** (TMDL v2 weights +
   shared/agentic heads + minified labels/lexicon/taxonomy + typo table),
-  under 5 MB decimal by 3,843,077 B (`size_manifest.py`). Unported Python
+  under the 5 MB hard cap by 3,838,283 B; no quality compromise, especially for BASE use cases (`size_manifest.py`). Unported Python
   layers are reported separately in the manifest. No GPU/NPU or ML
   runtime is required.
 - **Confidence gate required.** Low-confidence or ambiguous output must
@@ -95,9 +96,11 @@ different maturity levels and must not be conflated:
   legacy 0.90 threshold — no threshold reaches 95% precision on
   independently phrased store dev data.
 - **Kotlin module:** pure Kotlin, zero ML runtime; core + extras compile,
-  contract tests 36 PASS, Python parity verified
-  (`docs/KOTLIN-PARITY.md`). Normalisation v2, extraction, and
-  calibration states are not ported yet. No physical-device claim.
+  Python parity verified (`docs/KOTLIN-PARITY.md`). Normalisation v2,
+  extraction, calibration states, and the agentic heads are ported as
+  additive opt-in APIs; agentic differential parity is **172 PASS** and
+  CI executes `agenticContractTest`. Shared intent/context heads are not
+  yet ported to Kotlin. No physical-device claim.
 - **Licence:** Apache-2.0 (see `LICENSE`), including release weights.
 
 ## Intended use
@@ -157,6 +160,12 @@ combined intent+category accuracy:
   v6/v7/v8. See `docs/PLATEAU.md`.
 - Shared-heads probe: intent 80/80, temporal 40/40, context 30/30 —
   self-authored regression set, not held-out evidence.
+- Agentic heads (2026-12-16): probe 100/24/20; synthetic **selection**
+  dev split (not blind) shipped hybrid **7,391/9,000**, candidate hybrid
+  **8,074/9,000**; Python suite 252 OK; Kotlin parity 172 PASS.
+  Independently re-tested by Gemini on `cc3b175`: CI 49741423773 GREEN.
+  Candidate trained weights are not shipped/embedded; transaction
+  shipped weights unchanged.
 - Full history, confusions, calibration, and methods: `EVAL.md`,
   `docs/BASELINE.md`. Extraction accuracy is measured separately in
   `docs/EXTRACTION.md` and is not included in the figures above.
@@ -174,13 +183,15 @@ combined intent+category accuracy:
   exists. Bag-of-ngrams + synthetic templates has plateaued; further
   gains need real phrasing, feature/model changes for
   negation/future/roles, or taxonomy splits.
-- **Prototype heads are not shipped** and have no held-out evidence;
-  their cue-lexicon coverage is the ceiling and abstention is the
+- **Candidate weights are not shipped.** Agentic-head code is in Python
+  and Kotlin, but the candidate trained weights are held pending owner
+  go-ahead + blind eval, and shared intent/context heads remain Python
+  prototype. Cue-lexicon coverage is a ceiling and abstention is the
   designed failure mode.
 - **Category granularity:** canonical taxonomy exists, but heads still
   emit legacy labels until retrained on canonical IDs.
-- **Size headroom is 2,205 B.** Nothing else ships inside 5 MB until
-  weights are compressed.
+- **Size:** complete assets 1,161,717 B, headroom 3,838,283 B under the
+  5 MB hard cap.
 
 ## Privacy and community-model disclosure
 

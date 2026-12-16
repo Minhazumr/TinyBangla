@@ -6,7 +6,7 @@
 **Bangla · Banglish · English — structured understanding in ≤5 MB, no cloud, no giant LLM.**
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
-[![Size](https://img.shields.io/badge/shipped%20assets-1.158%20MB-green.svg)](#measured-results--and-their-limits)
+[![Size](https://img.shields.io/badge/shipped%20assets-1.162%20MB-green.svg)](#measured-results--and-their-limits)
 [![Offline](https://img.shields.io/badge/offline-100%25-brightgreen.svg)](#why-tinybangla)
 [![Languages](https://img.shields.io/badge/languages-বাংলা%20·%20Banglish%20·%20EN-orange.svg)](#demo)
 [![Status](https://img.shields.io/badge/status-prototype-yellow.svg)](#status-by-capability)
@@ -35,6 +35,23 @@ and commitments — offline, on inexpensive phones.
 > Real-world accuracy is **not** claimed anywhere here.
 > See [Measured results](#measured-results--and-their-limits) and
 > [EVAL.md](EVAL.md).
+
+## What's new — agentic heads (2026-12-16)
+
+Agentic understanding is now visible in the shipped code, not just planned:
+
+| Capability | Status |
+|---|---|
+| Reminder / task / commitment / order / query heads | **Python + Kotlin**, parity-verified (172 differential goldens PASS); CI executes `agenticContractTest` |
+| Compound clauses + directionality (who owes / who acts) | Implemented in both languages; probe compound 24/24, direction 20/20 |
+| Polite delivery orders (`5 kg chal pathano jabe ki?`) | Quantity-gated structural rule in Python + Kotlin; money/non-quantity forms stay query |
+| Latest measured (synthetic selection split, **not blind**) | Shipped hybrid dev **7,391/9,000**; candidate hybrid **8,074/9,000**; probe 100/24/20; Python suite 252 OK |
+| Candidate trained weights | **Not shipped / not embedded** — held pending owner go-ahead + blind eval; transaction shipped weights unchanged |
+| Complete assets | **1,161,717 B (~1.162 MB)**, under the 5 MB hard cap; no quality compromise, especially for BASE use cases |
+
+Independently verified: Gemini re-tested `cc3b175` on a fresh clone —
+CI run 49741423773 GREEN including Kotlin `agenticContractTest`,
+252 Python tests OK, taxonomy 14/14, probe 100/24/20.
 
 ## Demo
 
@@ -65,9 +82,13 @@ independently phrased store dev data
 | `na, 450 hobe` | Context | `{op: replace, slot: amount, old: 500, new: 450}` against app-supplied state |
 | `ei mashe bajar e koto gelo?` | Intent + temporal | `{intent: question, period: this_month (approximate — ask, don't fabricate a date)}` |
 
-These heads are a Python reference prototype with a self-authored
-regression probe, not shipped in the ≤5 MB artifact yet
-([docs/SHARED-HEADS.md](docs/SHARED-HEADS.md)).
+Shared intent/context heads remain a Python reference prototype with a
+self-authored regression probe ([docs/SHARED-HEADS.md](docs/SHARED-HEADS.md));
+the shared temporal component is ported to Kotlin as part of the agentic
+heads below. Agentic heads (reminder / task / commitment / order / query,
+compound clauses, directionality) are implemented in **both Python and
+Kotlin** with parity tests executed in CI
+([docs/AGENTIC-HEADS.md](docs/AGENTIC-HEADS.md)).
 
 ## Status by capability
 
@@ -77,8 +98,8 @@ regression probe, not shipped in the ≤5 MB artifact yet
 | Deterministic extraction: amount, quantity, date, person, account, brand, unknown/ambiguous states | Implemented + tested in Python and Kotlin (parity-verified, opt-in APIs; brand lexicon host-injected) |
 | Bangla/Banglish normalisation v2 + calibration/abstention states | Implemented + tested in Python and Kotlin (parity-verified, opt-in APIs; brand lexicon host-injected) |
 | Canonical category taxonomy (`cat.*`, 26 categories, 733 aliases) | Implemented; heads do not emit canonical IDs yet |
-| Intent / temporal / context shared heads | Ship candidate (Python reference + size-counted; Kotlin port pending) |
-| Agentic heads: reminder / task / commitment / order / query, compound clauses + directionality | Ship candidate (rule+trained hybrid, Python reference + size-counted; Kotlin port pending) ([docs/AGENTIC-HEADS.md](docs/AGENTIC-HEADS.md)) |
+| Intent / temporal / context shared heads | Python reference + size-counted; temporal component ported to Kotlin (`AgenticTemporal.kt`), intent/context Kotlin port pending |
+| Agentic heads: reminder / task / commitment / order / query, compound clauses + directionality | **Python + Kotlin parity ported** (172 goldens PASS, CI `agenticContractTest`); candidate trained weights not shipped/embedded, held pending owner go-ahead + blind eval ([docs/AGENTIC-HEADS.md](docs/AGENTIC-HEADS.md)) |
 | Store v7 head (dev 83.6%, held-out 87.1%) | Candidate only — not shipped, owner decision pending |
 | On-device personal learning from explicit corrections | Kotlin core implemented + contract-tested |
 | Community correction-improvement pipeline | Proposed only — not launched, no server, no telemetry in this repo |
@@ -87,7 +108,7 @@ regression probe, not shipped in the ≤5 MB artifact yet
 
 - 📱 **Runs on any phone** — hashed character n-grams + linear classifiers,
   int8 weights, no GPU/NPU, no native ML runtime. Complete shipped assets
-  are **1,156,923 B** (TMDL v2 lossless weights + shared/agentic heads +
+  are **1,161,717 B** (TMDL v2 lossless weights + shared/agentic heads +
   lexicon + typo table), well under 5 MB.
 - 🔒 **Private by design** — inference is fully on-device; user text never
   leaves the phone. This repo contains no server, upload code, or telemetry.
@@ -145,7 +166,7 @@ methods: [EVAL.md](EVAL.md), [docs/BASELINE.md](docs/BASELINE.md).
 ¹ Personal per-language figures are the v5 model alone; the combined
 figure is the hybrid (model + selective lexicon override).
 
-- **Size: complete candidate assets 1,156,923 B** — under 5 MB
+- **Size: complete candidate assets 1,161,717 B** — under 5 MB
   (`python3 size_manifest.py`), via lossless TMDL v2 weights
   (636,723 B) + shared/agentic heads + lexicon (353,802 B) + typo table
   (72,035 B) + taxonomy/labels. Store v7 remains
@@ -165,10 +186,15 @@ figure is the hybrid (model + selective lexicon override).
 - **Shared-heads probe:** intent 80/80, temporal 40/40, context 30/30 on
   a self-authored regression set — construction checks, not held-out or
   real-world evidence.
-- **Agentic-heads probe:** single 100/100, compound 24/24, direction
-  20/20 on a self-authored regression set; the trained head alone
-  scores 71.6% on held-out template families — the hybrid rules carry
-  known constructions, disagreement asks ([docs/AGENTIC-HEADS.md](docs/AGENTIC-HEADS.md)).
+- **Agentic heads (2026-12-16):** probe single 100/100, compound 24/24,
+  direction 20/20 (self-authored regression set). On the synthetic
+  **selection** dev split (not blind): shipped hybrid **7,391/9,000**,
+  candidate hybrid **8,074/9,000**, OOD abstention 1,413/1,500 shipped /
+  1,487/1,500 candidate. Python suite 252 OK; Kotlin parity 172 PASS,
+  executed in CI as `agenticContractTest`. Candidate trained weights are
+  **not shipped or embedded** — held pending owner go-ahead + blind eval;
+  transaction shipped weights are unchanged
+  ([docs/AGENTIC-HEADS.md](docs/AGENTIC-HEADS.md)).
 - **Synthetic ceiling:** all training/evaluation data is generated
   templates × lexicon; no user data. Training expansion from iteration 3
   was informed by earlier test *error classes* (not copied rows), and
@@ -189,14 +215,17 @@ community-anonymiser stub live in
 [`kotlin-extras/`](kotlin-extras/README.md); Android wiring notes in
 [`kotlin/ANDROID_ADAPTER.md`](kotlin/ANDROID_ADAPTER.md).
 
-Normalisation v2, deterministic extraction, and the calibration/
-abstention state machine are also ported to the Kotlin core as additive,
-opt-in APIs — `TinyModel.predict` itself is unchanged, and the brand
-lexicon data is host-injected rather than embedded. Verified by
-execution: Kotlin core + extras compile, contract tests **216 PASS**,
-Python↔Kotlin parity checks pass
-([docs/KOTLIN-PARITY.md](docs/KOTLIN-PARITY.md)). No physical-device
-claim is made.
+Normalisation v2, deterministic extraction, the calibration/abstention
+state machine, and the **agentic heads** (`AgenticHeads.kt`,
+`AgenticLexicon.kt`, `AgenticModel.kt`, `AgenticClauses.kt`,
+`AgenticTemporal.kt`) are ported to the Kotlin core as additive, opt-in
+APIs — `TinyModel.predict` itself is unchanged, and the brand lexicon
+data is host-injected rather than embedded. Verified by execution:
+Kotlin core + extras compile, agentic differential parity **172 PASS**
+(probe 100/24/20 + edge cases), and CI executes `agenticContractTest`
+([docs/KOTLIN-PARITY.md](docs/KOTLIN-PARITY.md),
+[docs/AGENTIC-HEADS.md](docs/AGENTIC-HEADS.md)). Shared intent/context
+heads are not yet ported to Kotlin. No physical-device claim is made.
 
 ## Quickstart
 
