@@ -4,7 +4,7 @@
 
 Built for informal Bangla, Banglish, and English typing — structured understanding in ≤2 MB of model assets, fully offline inference.
 
-[![License Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE) [![Assets 1.165 MB](https://img.shields.io/badge/assets-1.165%20MB-green.svg)](#results) [![Agentic heads](https://img.shields.io/badge/agentic%20heads-Python%20%2B%20Kotlin-blue.svg)](#new-capability-agentic-understanding) [![Kotlin parity 182 PASS](https://img.shields.io/badge/Kotlin%20parity-182%20PASS-brightgreen.svg)](#how-it-works) [![Tests 254 OK](https://img.shields.io/badge/tests-254%20OK-brightgreen.svg)](#results)
+[![License Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE) [![CI passing](https://github.com/Minhazumr/TinyBangla/actions/workflows/ci.yml/badge.svg)](https://github.com/Minhazumr/TinyBangla/actions/workflows/ci.yml) [![GitHub stars](https://img.shields.io/github/stars/Minhazumr/TinyBangla)](https://github.com/Minhazumr/TinyBangla/stargazers) [![Assets 1.165 MB, under 2 MB](https://img.shields.io/badge/assets-1.165%20MB%20%C2%B7%20%E2%89%A42%20MB-green.svg)](#results) [![Python Kotlin parity 182 PASS](https://img.shields.io/badge/Python%20%2B%20Kotlin%20parity-182%20PASS-brightgreen.svg)](#how-it-works)
 
 </div>
 
