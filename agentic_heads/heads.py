@@ -53,6 +53,25 @@ _VAGUE_OK = _VAGUE | frozenset(
     "kore lagbe send do ওই এই টা টি তো নিয়ে এসো আনো পাঠাও করে "
     "দিও দাও লাগবে".split())
 
+# OOD-hard guards (2026-12-16): uncertain / reported / third-person /
+# past / greeting actions nobody committed to must ask, not resolve.
+# Conditional and negated actions keep their label with a
+# needs_confirmation flag (blind taxonomy); cancel likewise keeps
+# the domain label plus a cancel_action flag so the app cancels
+# instead of creating.
+_UNCERTAIN = ("hoyto", "হয়তো", "maybe", "probably", "perhaps",
+              "mone hoy", "মনে হয়", "sure na", "jani na", "জানি না",
+              "thik nai", "ঠিক নাই")
+_REPORTED = frozenset(
+    "bollo bolse bolese boleche বলল বলসে বলেছে said told".split())
+_THIRD_FUTURE = frozenset(
+    "dibe asbe jabe korbe pathabe kinbe anbe nibe "
+    "দিবে আসবে যাবে করবে পাঠাবে কিনবে আনবে নিবে".split())
+_COND_SUFFIX = frozenset(
+    "thakle ashle hole parle paile থাকলে আসলে হলে পারলে পাইলে".split())
+_CANCEL = ("cancel", "batil", "বাতিল", "bad dao", "bad diye dao",
+           "off kore dao")
+
 _QUERY_INITIAL = frozenset(
     "koto kobe kothay keno kivabe konta kokhon kemon ki naki "
     "how when where why what which who "
@@ -234,6 +253,22 @@ def _rule_scores(low):
                 "কি" not in low.split():
             scores["query"] -= 2
             evidence["query"].append("<ki-inside-kina>")
+    # Cancel imperative keeps the domain label ("reminder cancel
+    # kore dao" is a reminder-domain action, blind taxonomy) and
+    # must resolve even when the domain noun has no cue (Bangla
+    # রিমাইন্ডারটা/অর্ডারটা, booking, alarm).
+    if any(c in low for c in _CANCEL) and (any(
+            t in toks for t in ("koro", "dao", "করো", "করেন", "দাও"))
+            or (toks and toks[0] == "cancel")):
+        if any(t in low for t in ("reminder", "রিমাইন্ডার", "alarm",
+                                  "অ্যালার্ম")):
+            domain = "reminder"
+        elif any(t in low for t in ("order", "অর্ডার", "delivery")):
+            domain = "order"
+        else:
+            domain = "task"
+        scores[domain] = scores.get(domain, 0) + 5
+        evidence.setdefault(domain, []).append("<cancel-domain>")
     return scores, evidence
 
 
@@ -395,7 +430,8 @@ def classify_clause(text, reference_date=None):
     tokset = set(_TOKEN.findall(low))
     negated = bool(tokset & set(NEGATIONS)) or \
         any(n in low for n in NEGATIONS if " " in n or "'" in n)
-    conditional = bool(tokset & set(CONDITIONALS))
+    conditional = bool(tokset & set(CONDITIONALS)) or \
+        bool(tokset & _COND_SUFFIX)
     direction = _direction(low, label)
     slots = _slots(text or "", low, reference_date)
     if status == "resolved" and label != "query" and \
@@ -406,6 +442,32 @@ def classify_clause(text, reference_date=None):
             candidates = list(dict.fromkeys([label] + candidates))
             label, status, conf, reason = \
                 None, "ambiguous", 0.0, "vague_referent"
+    if status == "resolved":
+        toks = _TOKEN.findall(low)
+        guard = None
+        if any(u in low for u in _UNCERTAIN) and label != "query":
+            guard = "uncertain_action"
+        elif tokset & _REPORTED and label != "query":
+            guard = "reported_action"
+        elif tokset & _THIRD_FUTURE and not tokset & \
+                {"ami", "আমি", "i", "tumi", "apni", "তুমি", "আপনি",
+                 "you"} and not any(_is_self_future(t) for t in toks) \
+                and "hobe" not in tokset and "হবে" not in tokset \
+                and not any(x in low for x in
+                            ("pathano jabe", "dewa jabe", "পাঠানো যাবে",
+                             "দেওয়া যাবে")) \
+                and (label != "query" or ("naki" in tokset and
+                     toks[-1] not in ("naki", "নাকি"))):
+            guard = "third_person_action"
+        elif any(t.endswith(("silam", "chilam", "ছিলাম"))
+                 for t in toks) and label not in ("query", "reminder"):
+            guard = "past_action"
+        elif ("kemon acho" in low or "কেমন আছো" in low) and \
+                any(t in tokset for t in ("hello", "hi", "হ্যালো")):
+            guard = "smalltalk"
+        if guard:
+            candidates = list(dict.fromkeys([label] + candidates))
+            label, status, conf, reason = None, "ambiguous", 0.0, guard
     needs = []
     if status != "resolved":
         needs.append(reason)
@@ -413,6 +475,8 @@ def classify_clause(text, reference_date=None):
         needs.append("negated_action")
     if conditional:
         needs.append("conditional_action")
+    if any(c in low for c in _CANCEL):
+        needs.append("cancel_action")
     needs += [e["reason"] for e in slots["temporal"]
               if e["status"] in ("ambiguous", "unresolved") and e["reason"]]
     if label == "reminder" and not slots["temporal"]:

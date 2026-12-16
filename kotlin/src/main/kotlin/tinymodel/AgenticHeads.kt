@@ -68,6 +68,24 @@ object AgenticHeads {
         "ano", "pathao", "pathiye", "dio", "dao", "kore", "lagbe",
         "send", "do", "ওই", "এই", "টা", "টি", "তো", "নিয়ে", "এসো",
         "আনো", "পাঠাও", "করে", "দিও", "দাও", "লাগবে")
+    // OOD-hard guards (heads.py): uncertain/reported/third-person/
+    // past/greeting ask; conditional/negated/cancel keep label+flag.
+    private val UNCERTAIN = listOf(
+        "hoyto", "হয়তো", "maybe", "probably", "perhaps", "mone hoy",
+        "মনে হয়", "sure na", "jani na", "জানি না", "thik nai", "ঠিক নাই")
+    private val REPORTED = setOf(
+        "bollo", "bolse", "bolese", "boleche", "বলল", "বলসে", "বলেছে",
+        "said", "told")
+    private val THIRD_FUTURE = setOf(
+        "dibe", "asbe", "jabe", "korbe", "pathabe", "kinbe", "anbe",
+        "nibe", "দিবে", "আসবে", "যাবে", "করবে", "পাঠাবে", "কিনবে",
+        "আনবে", "নিবে")
+    private val COND_SUFFIX = setOf(
+        "thakle", "ashle", "hole", "parle", "paile", "থাকলে", "আসলে",
+        "হলে", "পারলে", "পাইলে")
+    private val CANCEL = listOf(
+        "cancel", "batil", "বাতিল", "bad dao", "bad diye dao",
+        "off kore dao")
     private val QUERY_INITIAL = setOf(
         "koto", "kobe", "kothay", "keno", "kivabe", "konta", "kokhon",
         "kemon", "ki", "naki", "how", "when", "where", "why", "what",
@@ -213,6 +231,20 @@ object AgenticHeads {
                 evidence.getOrPut("query") { ArrayList() }
                     .add("<ki-inside-kina>")
             }
+        }
+        // Cancel imperative keeps domain label (Python
+        // <cancel-domain>), resolves cue-less domain nouns too.
+        if (CANCEL.any { it in low } && (toks.any {
+                it in listOf("koro", "dao", "করো", "করেন", "দাও") } ||
+                (toks.isNotEmpty() && toks[0] == "cancel"))) {
+            val domain = when {
+                listOf("reminder", "রিমাইন্ডার", "alarm", "অ্যালার্ম")
+                    .any { it in low } -> "reminder"
+                listOf("order", "অর্ডার", "delivery")
+                    .any { it in low } -> "order"
+                else -> "task"
+            }
+            add(domain, 5, "<cancel-domain>")
         }
         return scores to evidence
     }
@@ -367,7 +399,8 @@ object AgenticHeads {
             AgenticLexicon.NEGATIONS.any {
                 (" " in it || "'" in it) && it in low }
         val conditional = tokset.intersect(
-            AgenticLexicon.CONDITIONALS.toSet()).isNotEmpty()
+            AgenticLexicon.CONDITIONALS.toSet()).isNotEmpty() ||
+            tokset.intersect(COND_SUFFIX).isNotEmpty()
         val dir = direction(low, d.label)
         val sl = slots(text ?: "", low, referenceDate)
         var label = d.label; var status = d.status
@@ -383,11 +416,44 @@ object AgenticHeads {
                 reason = "vague_referent"
             }
         }
+        if (status == "resolved") {
+            val toks = AgenticRegex.tokens(low)
+            val guard: String? = when {
+                UNCERTAIN.any { it in low } && label != "query" ->
+                    "uncertain_action"
+                tokset.intersect(REPORTED).isNotEmpty() &&
+                    label != "query" -> "reported_action"
+                tokset.intersect(THIRD_FUTURE).isNotEmpty() &&
+                    tokset.intersect(setOf("ami", "আমি", "i", "tumi",
+                        "apni", "তুমি", "আপনি", "you")).isEmpty() &&
+                    toks.none { isSelfFuture(it) } &&
+                    "hobe" !in tokset && "হবে" !in tokset &&
+                    listOf("pathano jabe", "dewa jabe", "পাঠানো যাবে",
+                           "দেওয়া যাবে").none { it in low } &&
+                    (label != "query" || ("naki" in tokset &&
+                        toks.last() !in listOf("naki", "নাকি"))) ->
+                    "third_person_action"
+                toks.any { it.endsWith("silam") ||
+                    it.endsWith("chilam") || it.endsWith("ছিলাম") } &&
+                    label !in listOf("query", "reminder") ->
+                    "past_action"
+                ("kemon acho" in low || "কেমন আছো" in low) &&
+                    tokset.intersect(setOf("hello", "hi", "হ্যালো"))
+                        .isNotEmpty() -> "smalltalk"
+                else -> null
+            }
+            if (guard != null) {
+                candidates = (listOf(label!!) + candidates).distinct()
+                label = null; status = "ambiguous"; conf = 0.0
+                reason = guard
+            }
+        }
         val needs = ArrayList<String>()
         if (status != "resolved" && reason != null) needs.add(reason)
         if (negated && label in listOf("commitment", "order", "task"))
             needs.add("negated_action")
         if (conditional) needs.add("conditional_action")
+        if (CANCEL.any { it in low }) needs.add("cancel_action")
         for (e in sl.temporal)
             if (e.status in listOf("ambiguous", "unresolved") &&
                 e.reason != null) needs.add(e.reason)

@@ -271,6 +271,34 @@ class SingleHeadTest(unittest.TestCase):
         self.assertIsNone(entry["iso"])
         self.assertEqual(entry["status"], "unresolved")
 
+    def test_ood_hard_guards_ask_not_resolve(self):
+        # Uncertain/reported/third-person/past/greeting: nobody
+        # committed, so ask (OOD-hard eval 2026-12-16 18:00).
+        for text, reason in (
+                ("hoyto ami kal jabo", "uncertain_action"),
+                ("maybe i will send it tomorrow", "uncertain_action"),
+                ("se amake mone koriye dite bollo", "reported_action"),
+                ("rahim kalke taka dibe", "third_person_action"),
+                ("kalke ami bajar gesilam", "past_action"),
+                ("hello kemon acho", "smalltalk")):
+            got = classify_clause(text, REF)
+            self.assertEqual(got["status"], "ambiguous", text)
+            self.assertEqual(got["reason"], reason, text)
+        # Conditional suffix + cancel keep label with flags.
+        got = classify_clause("taka thakle ami kinbo", REF)
+        self.assertTrue(got["conditional"])
+        self.assertIn("conditional_action", got["needs_confirmation"])
+        got = classify_clause("reminder ta cancel kore dao", REF)
+        self.assertEqual((got["label"], got["status"]),
+                         ("reminder", "resolved"))
+        self.assertIn("cancel_action", got["needs_confirmation"])
+        got = classify_clause("অর্ডারটা বাতিল করো", REF)
+        self.assertEqual(got["label"], "order")
+        self.assertIn("cancel_action", got["needs_confirmation"])
+        # Passive-delivery query/order are not third-person actions.
+        self.assertEqual(classify_clause(
+            "eta ki pathano jabe?", REF)["label"], "query")
+
     def test_reminder_without_time_asks(self):
         got = classify_clause("osudh khete mone koriye dio", REF)
         self.assertIn("reminder_time_missing", got["needs_confirmation"])
