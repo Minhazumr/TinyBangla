@@ -356,6 +356,12 @@ class PseudoBlindGeneralisationTest(unittest.TestCase):
         self.assertEqual(got["clauses"][0]["slots"]["quantity"],
                          {"value": 2.0, "unit": "kg"})
 
+    def test_qty_word_numeral_not_inside_word(self):
+        # TB-13: "tin"+"g" inside "meeting" must not parse as qty 3g.
+        got = analyze_agentic("what time is the meeting tomorrow", REF)
+        self.assertEqual(got["labels"], ["query"])
+        self.assertIsNone(got["clauses"][0]["slots"]["quantity"])
+
     def test_cancelled_reminder_asks(self):
         got = analyze_agentic("remind korio na, plan cancel", REF)
         self.assertNotEqual(got["status"], "resolved")

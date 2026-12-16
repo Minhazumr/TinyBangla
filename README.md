@@ -8,14 +8,14 @@ Structured understanding for informal Bangla, Banglish, and English — on-devic
 
 [Capabilities](#capabilities) · [Use it](#use-it) · [Results](#results) · [How it works](#how-it-works) · [Status & limits](#status--limits)
 
-[![License Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE) [![CI passing](https://github.com/Minhazumr/TinyBangla/actions/workflows/ci.yml/badge.svg)](https://github.com/Minhazumr/TinyBangla/actions/workflows/ci.yml) [![GitHub stars](https://img.shields.io/github/stars/Minhazumr/TinyBangla)](https://github.com/Minhazumr/TinyBangla/stargazers) [![Assets 1.170 MB, under 2 MB](https://img.shields.io/badge/assets-1.165%20MB%20%C2%B7%20%E2%89%A42%20MB-green.svg)](#results) [![Languages Bangla Banglish English](https://img.shields.io/badge/languages-%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%20%C2%B7%20Banglish%20%C2%B7%20EN-orange.svg)](#capabilities) [![Offline on-device](https://img.shields.io/badge/offline-on--device-brightgreen.svg)](#how-it-works) [![Agentic heads](https://img.shields.io/badge/agentic-5%20heads-blue.svg)](#capabilities) [![Transactions Personal and Store](https://img.shields.io/badge/transactions-Personal%20%2B%20Store-blue.svg)](#capabilities) [![Python Kotlin parity 192 PASS](https://img.shields.io/badge/Python%20%2B%20Kotlin%2FAndroid%20parity-192%20PASS-brightgreen.svg)](#how-it-works) [![Structured output, abstains when unsure](https://img.shields.io/badge/output-structured%20%C2%B7%20abstains-purple.svg)](#how-it-works)
+[![License Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE) [![CI passing](https://github.com/Minhazumr/TinyBangla/actions/workflows/ci.yml/badge.svg)](https://github.com/Minhazumr/TinyBangla/actions/workflows/ci.yml) [![GitHub stars](https://img.shields.io/github/stars/Minhazumr/TinyBangla)](https://github.com/Minhazumr/TinyBangla/stargazers) [![Assets 1.170 MB, under 2 MB](https://img.shields.io/badge/assets-1.170%20MB%20%C2%B7%20%E2%89%A42%20MB-green.svg)](#results) [![Languages Bangla Banglish English](https://img.shields.io/badge/languages-%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%20%C2%B7%20Banglish%20%C2%B7%20EN-orange.svg)](#capabilities) [![Offline on-device](https://img.shields.io/badge/offline-on--device-brightgreen.svg)](#how-it-works) [![Agentic heads](https://img.shields.io/badge/agentic-5%20heads-blue.svg)](#capabilities) [![Transactions Personal and Store](https://img.shields.io/badge/transactions-Personal%20%2B%20Store-blue.svg)](#capabilities) [![Python Kotlin parity 192 PASS](https://img.shields.io/badge/Python%20%2B%20Kotlin%2FAndroid%20parity-192%20PASS-brightgreen.svg)](#how-it-works) [![Structured output, abstains when unsure](https://img.shields.io/badge/output-structured%20%C2%B7%20abstains-purple.svg)](#how-it-works)
 
 </div>
 
 TinyBangla turns short, informal text into **structured data an app can
 act on**: the label, the values present, who acts / who is owed, what is
 missing, and whether the app should ask instead of guessing. Complete
-assets are 1,170,005 B (~1.16 MB); inference runs on-device with no
+assets are 1,170,012 B (~1.16 MB); inference runs on-device with no
 server, upload code, or telemetry in this repo. Fetching release weights
 uses the network once; inference does not.
 
@@ -24,27 +24,34 @@ uses the network once; inference does not.
 ### Agentic understanding — reminder · task · commitment · order · query
 
 Each message (or each clause of a compound message) is classified in
-Python and Kotlin with the same output. Results are synthetic
-selection/template split only — not blind, not real-world; there is no
-independently phrased agentic dev result yet.
+Python and Kotlin with the same output. Two result kinds are shown and
+must not be conflated: **synthetic selection** (template split, near
+ceiling) and **pseudo-blind held-out** (agent-authored unseen phrasing,
+frozen before eval — not real-user blind).
 
-| Capability | Example input | Output (paraphrased; exact schema in docs) | Shipped result* |
-|---|---|---|---:|
-| **Reminder** — nudge me later | `kal sokale mone koriye dio` · `কাল সকালে মনে করিয়ে দিও` · `remind me tomorrow morning` | `labels: [reminder], status: resolved` | 100% (1,500/1,500) |
-| **Task** — something to do / owed | `Arif ke 500 taka dite hobe` | `labels: [task], amount: 500, direction: self → Arif` | 100% (1,500/1,500) |
-| **Commitment** — I will do it | `ami kal report ta pathiye dibo` | `labels: [commitment], direction: self → other` | 100% (1,500/1,500) |
-| **Order** — quantified supply request | `5 kg chal pathano jabe ki?` | `labels: [order], quantity: 5 kg` | 100% (1,500/1,500) |
-| **Query** — unquantified question | `dam koto hobe?` · `eta ki pathano jabe?` | `labels: [query], status: resolved` | 100% (1,500/1,500) |
-| **Compound clauses** | `ami taka pathiye dibo, tumi mone koriye dio` | `labels: [commitment, reminder]` | probe 24/24 |
-| **Directionality** — who owes / who acts | `Arif ke 500 taka dite hobe` | `actor: self, recipient: Arif` | probe 20/20 |
-| **Abstention** — ask, don't guess | `customer baki 1200 taka` | `labels: [None], status: ambiguous, needs_confirmation: [rule_model_disagree]` | OOD abstain 94.2% |
+| Capability | Example input | Output (paraphrased; exact schema in docs) | Synthetic* | Pseudo-blind R2† |
+|---|---|---|---:|---:|
+| **Reminder** — nudge me later | `kal sokale mone koriye dio` · `কাল সকালে মনে করিয়ে দিও` · `remind me tomorrow morning` | `labels: [reminder], status: resolved` | 100% (1,500/1,500) | 75.0% |
+| **Task** — something to do / owed | `Arif ke 500 taka dite hobe` | `labels: [task], amount: 500, direction: self → Arif` | 100% (1,500/1,500) | 45.8% |
+| **Commitment** — I will do it | `ami kal report ta pathiye dibo` | `labels: [commitment], direction: self → other` | 100% (1,500/1,500) | 62.5% |
+| **Order** — quantified supply request | `5 kg chal pathano jabe ki?` | `labels: [order], quantity: 5 kg` | 100% (1,500/1,500) | 45.8% |
+| **Query** — unquantified question | `dam koto hobe?` · `eta ki pathano jabe?` | `labels: [query], status: resolved` | 100% (1,500/1,500) | 87.5% |
+| **Compound clauses** | `ami taka pathiye dibo, tumi mone koriye dio` | `labels: [commitment, reminder]` | probe 24/24 | — |
+| **Directionality** — who owes / who acts | `Arif ke 500 taka dite hobe` | `actor: self, recipient: Arif` | probe 20/20 | — |
+| **Abstention** — ask, don't guess | `customer baki 1200 taka` | `labels: [None], status: ambiguous, needs_confirmation: [rule_model_disagree]` | OOD abstain 94.2% | asked 9/24† |
 
-\* Synthetic selection/template split (2026-12-16, commit `3ef39b7`).
-Overall shipped 99.0% (8,913/9,000 incl. 1,500 OOD cases); the held
-candidate scores 99.9% (8,987/9,000), OOD abstention 99.1%. Near-ceiling
-template figures show construction coverage, not real-world accuracy.
-Probe (self-authored): single 100/100, compound 24/24, direction 20/20.
-Details: [docs/AGENTIC-HEADS.md](docs/AGENTIC-HEADS.md).
+\* Synthetic selection/template split: overall shipped 99.0%
+(8,913/9,000 incl. 1,500 OOD); held candidate 99.9% (8,987/9,000).
+Near-ceiling template figures show construction coverage, not
+real-world accuracy. Probe (self-authored): 100/100, 24/24, 20/20.
+
+† Pseudo-blind held-out (agent-authored, frozen + hashed before eval,
+n=180/round; **not real-user blind**): round 1 agentic 40.8% → 86.7%
+after morphology fixes, false-accepts 5/120 → 0/120; fresh round 2
+55.8% untouched → 63.3% after a small general batch (final figure no
+longer untouched). Per-label column is round-2 final. Details:
+[docs/PSEUDO-BLIND-EVAL.md](docs/PSEUDO-BLIND-EVAL.md) ·
+[docs/AGENTIC-HEADS.md](docs/AGENTIC-HEADS.md).
 
 Shipped agentic behaviour = cue lexicon + structural rules + a small
 embedded trained component (int8 weights in-repo, Python + Kotlin
@@ -92,7 +99,7 @@ val result = AgenticHeads.analyzeAgentic("ami taka pathiye dibo, tumi mone koriy
 result.labels      // [commitment, reminder] — same input/output as Python
 ```
 
-Verify (expect Python suite 259 OK, Kotlin parity 192 PASS; without
+Verify (expect Python suite 260 OK, Kotlin parity 192 PASS; without
 fetched weights, weight-dependent tests skip):
 
 ```bash
@@ -112,12 +119,14 @@ Training/eval: [`experiments/`](experiments/README.md) · [EVAL.md](EVAL.md)
 | Personal transactions | 99.0% (n=7,200) | 91.7% |
 | Store transactions (shipped head) | 99.6% (n=9,450) | 71.0% |
 | Agentic, 5 heads (each) | 100% synthetic selection | 45.8–87.5% pseudo-blind round 2 |
-| Agentic overall / OOD abstention | 99.0% / 94.2% shipped | 63.3% pseudo-blind (agent-authored, not real-user) |
+| Agentic overall | 99.0% synthetic selection | R1 40.8% → 86.7%; fresh R2 55.8% → 63.3% pseudo-blind |
+| Agentic false-accepts | — | R1 5/120 → 0/120; R2 4 (untouched) |
+| OOD abstention | 94.2% shipped synthetic | asked 21/24 (R1), 9/24 (R2) pseudo-blind |
 
-- **Size:** 1,170,005 B complete assets, under the ≤2 MB cap
+- **Size:** 1,170,012 B complete assets, under the ≤2 MB cap
   (`python3 size_manifest.py` for the breakdown; runtime/host-app size
   excluded).
-- **Tests:** Python suite 259 OK, taxonomy 14/14, Kotlin differential
+- **Tests:** Python suite 260 OK, taxonomy 14/14, Kotlin differential
   parity 192 PASS in CI.
 - **Weak spots:** unseen brands/items and unseen synonyms; Store
   confidence does not transfer to new phrasings — Store must not

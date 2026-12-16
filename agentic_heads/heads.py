@@ -35,7 +35,7 @@ _PATTERNS = {label: [(re.compile(r"(?<!\w)" + re.escape(p) + r"(?!\w)"), p, w)
 _AMOUNT = re.compile(r"(\d+(?:[.,]\d+)?)\s*(taka|tk|টাকা|৳)\b")
 # (?!\w), not \b: Bangla units end in a vowel sign, so \b fires
 # inside a time expression ("9টা" in "৯টায়") and counts it as qty.
-_QTY = re.compile(r"(\d+(?:[.,]\d+)?|এক|দুই|তিন|চার|পাঁচ|আধা|ek|dui|tin)"
+_QTY = re.compile(r"(?<!\w)(\d+(?:[.,]\d+)?|এক|দুই|তিন|চার|পাঁচ|আধা|ek|dui|tin)"
                   r"\s*(kg|g|gram|litre|liter|l|ml|"
                   r"ta|ti|piece|pcs|dozen|কেজি|গ্রাম|লিটার|টা|টি|ডজন)(?!\w)")
 _RECIPIENT = re.compile(r"(?<!\w)([^\s,.;।!?]+)\s+(ke|কে)(?!\w)")

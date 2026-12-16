@@ -51,7 +51,7 @@ object AgenticHeads {
     // (?!\w), not \b: Bangla units end in a vowel sign, so \b fires
     // inside a time expression ("9টা" in "৯টায়") and counts it as qty.
     private val QTY = AgenticRegex.compile(
-        """(\d+(?:[.,]\d+)?|এক|দুই|তিন|চার|পাঁচ|আধা|ek|dui|tin)\s*(kg|g|gram|litre|liter|l|ml|ta|ti|piece|pcs|dozen|কেজি|গ্রাম|লিটার|টা|টি|ডজন)(?!\w)""")
+        """(?<!\w)(\d+(?:[.,]\d+)?|এক|দুই|তিন|চার|পাঁচ|আধা|ek|dui|tin)\s*(kg|g|gram|litre|liter|l|ml|ta|ti|piece|pcs|dozen|কেজি|গ্রাম|লিটার|টা|টি|ডজন)(?!\w)""")
     private val QTY_WORDS = mapOf("এক" to 1.0, "দুই" to 2.0, "তিন" to 3.0,
         "চার" to 4.0, "পাঁচ" to 5.0, "আধা" to 0.5, "ek" to 1.0,
         "dui" to 2.0, "tin" to 3.0)

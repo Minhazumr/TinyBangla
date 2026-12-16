@@ -44,7 +44,9 @@ model-index:
 > measured on generated data. They are not a real-world accuracy claim.
 > On independently phrased dev sets the shipped transaction combination
 > scores 91.7% (personal) / 71.0% (store, shipped v3 head; v5 head 73.0%) combined, and unseen brands
-> are weak. Read [Limitations](#limitations) before use.
+> are weak. Agentic heads score 63.3% on agent-authored pseudo-blind
+> held-out phrasing (round 2 final; not real-user blind). Read
+> [Limitations](#limitations) before use.
 
 ## What TinyBangla is
 
@@ -86,9 +88,9 @@ different maturity levels and must not be conflated:
   invents money.
 - **Mode is explicit context.** The host app passes Personal or Store;
   the model never guesses the mode, and records never mix between modes.
-- **Size:** complete assets **1,170,005 B** (TMDL v2 weights +
+- **Size:** complete assets **1,170,012 B** (TMDL v2 weights +
   shared/agentic heads + minified labels/lexicon/taxonomy + typo table),
-  under the 2 MB hard cap by 835,479 B; no quality compromise, especially for BASE use cases (`size_manifest.py`). Unported Python
+  under the 2 MB hard cap by 829,988 B; no quality compromise, especially for BASE use cases (`size_manifest.py`). Unported Python
   layers are reported separately in the manifest. No GPU/NPU or ML
   runtime is required.
 - **Confidence gate required.** Low-confidence or ambiguous output must
@@ -164,12 +166,19 @@ combined intent+category accuracy:
   dev split (not blind) shipped hybrid **8,913/9,000 (99.0%)**, all five
   labels (reminder/task/commitment/order/query) **1,500/1,500 (100%)**,
   OOD abstention 1,413/1,500 (94.2%); candidate hybrid
-  **8,987/9,000 (99.9%)**, OOD 1,487/1,500 (99.1%); Python suite 259 OK;
+  **8,987/9,000 (99.9%)**, OOD 1,487/1,500 (99.1%); Python suite 260 OK;
   Kotlin parity 192 PASS. Template/selection split — near-ceiling is
-  construction coverage, not real-world accuracy. Independently verified
-  by Gemini on `3ef39b71`: precision watch flags fixed in that commit.
-  Candidate trained weights are not shipped/embedded; transaction
-  shipped weights unchanged.
+  construction coverage, not real-world accuracy.
+- Agentic pseudo-blind held-out (2026-12-16, agent-authored unseen
+  phrasing, frozen + hashed before eval, n=180/round; **not real-user
+  blind**): round 1 agentic 40.8% → 86.7% after morphology fixes,
+  false-accepts 5/120 → 0/120, OOD/ambiguous correctly asked 21/24;
+  fresh round 2 55.8% untouched (4 false-accepts) → 63.3% after a
+  small general batch (final no longer untouched), per-label reminder
+  75.0% / task 45.8% / commitment 62.5% / order 45.8% / query 87.5%,
+  OOD asked 9/24. See `docs/PSEUDO-BLIND-EVAL.md`. Candidate trained
+  weights are not shipped/embedded; transaction shipped weights
+  unchanged.
 - Full history, confusions, calibration, and methods: `EVAL.md`,
   `docs/BASELINE.md`. Extraction accuracy is measured separately in
   `docs/EXTRACTION.md` and is not included in the figures above.
@@ -182,9 +191,10 @@ combined intent+category accuracy:
 - **Unseen brands/items are weak** (12.5% bare unseen brand on an
   earlier v2 slice). Unknown entities must trigger confirmation.
 - **Synthetic ceiling:** templates understate real diversity (dialects,
-  abbreviations, code-switching, voice-to-text errors). Real-world
-  accuracy is unknown until a consented, anonymised real-world set
-  exists. Bag-of-ngrams + synthetic templates has plateaued; further
+  abbreviations, code-switching, voice-to-text errors). Pseudo-blind
+  agent-authored held-out agentic accuracy is 63.3% (round 2 final);
+  real-world accuracy is unknown until a consented, anonymised
+  real-world set exists. Bag-of-ngrams + synthetic templates has plateaued; further
   gains need real phrasing, feature/model changes for
   negation/future/roles, or taxonomy splits.
 - **Candidate weights are not shipped.** Agentic-head code is in Python
@@ -194,7 +204,7 @@ combined intent+category accuracy:
   designed failure mode.
 - **Category granularity:** canonical taxonomy exists, but heads still
   emit legacy labels until retrained on canonical IDs.
-- **Size:** complete assets 1,170,005 B, headroom 829,995 B under the
+- **Size:** complete assets 1,170,012 B, headroom 829,988 B under the
   2 MB hard cap.
 
 ## Privacy and community-model disclosure
