@@ -35,7 +35,8 @@ _PATTERNS = {label: [(re.compile(r"(?<!\w)" + re.escape(p) + r"(?!\w)"), p, w)
 _AMOUNT = re.compile(r"(\d+(?:[.,]\d+)?)\s*(taka|tk|টাকা|৳)\b")
 # (?!\w), not \b: Bangla units end in a vowel sign, so \b fires
 # inside a time expression ("9টা" in "৯টায়") and counts it as qty.
-_QTY = re.compile(r"(\d+(?:[.,]\d+)?)\s*(kg|g|gram|litre|liter|l|ml|"
+_QTY = re.compile(r"(\d+(?:[.,]\d+)?|এক|দুই|তিন|চার|পাঁচ|আধা|ek|dui|tin)"
+                  r"\s*(kg|g|gram|litre|liter|l|ml|"
                   r"ta|ti|piece|pcs|dozen|কেজি|গ্রাম|লিটার|টা|টি|ডজন)(?!\w)")
 _RECIPIENT = re.compile(r"(?<!\w)([^\s,.;।!?]+)\s+(ke|কে)(?!\w)")
 _TOKEN = re.compile(r"[^\s,.;।!?]+")
@@ -50,9 +51,18 @@ def _is_self_future(tok):
     (dibo, janabo, khabo, দিব, জানাব). Known forms plus the pattern."""
     if tok in SELF_FUTURE:
         return True
-    if tok.endswith("bo") and len(tok) >= 5 and tok.isascii():
+    if tok.endswith("bo") and len(tok) >= 4 and tok.isascii():
         return True
-    return tok.endswith("ব") and len(tok) >= 3
+    # Dialect 1st-person future: -mu (jamu/dimu/kormu/anmu, koirum)
+    if tok.isascii() and len(tok) >= 4 and tok.endswith(
+            ("jamu", "dimu", "kormu", "anmu", "thakmu", "dekhamu",
+             "koirum", "guchamu")):
+        return True
+    # Standard Bangla future -বো (যাবো/করবো/হবো) and dialect -মু/-মুই
+    # (যামু/দিমু/করমু/দেখামুই): speaker commits.
+    return (tok.endswith("ব") and len(tok) >= 3) or \
+        (tok.endswith("বো") and len(tok) >= 3) or \
+        (tok.endswith(("মু", "মুই")) and len(tok) >= 3)
 
 
 def _rule_scores(low):
@@ -131,7 +141,10 @@ def _rule_scores(low):
                                     "টাকা", "দিন")):
         scores["order"] -= 2
         evidence["order"].append("<lagbe-is-price/duration>")
-    if any(t in OTHER_IMPERATIVE for t in toks) and _QTY.search(low):
+    if any(t in OTHER_IMPERATIVE for t in toks) and _QTY.search(low) \
+            and not any(p in low for p in
+                        ("বানাইয়া", "বানাও", "লিখে দাও", "banaiya",
+                         "banao", "likhe dao", "summary")):
         scores["order"] = scores.get("order", 0) + 3
         evidence.setdefault("order", []).append("<imperative+quantity>")
     if _QTY.search(low) and any(p in low for p in ("lagbe", "লাগবে")):
@@ -147,6 +160,22 @@ def _rule_scores(low):
             "pathano jabe", "dewa jabe", "পাঠানো যাবে", "দেওয়া যাবে")):
         scores["order"] = scores.get("order", 0) + 9
         evidence.setdefault("order", []).append("<qty+passive-delivery>")
+    if _QTY.search(low) and any(p in low for p in ("lagbo", "লাগবো")):
+        scores["order"] = scores.get("order", 0) + 2
+        evidence.setdefault("order", []).append("<quantity+lagbo>")
+    # Dialect obligation "bodlan lagbo / milate hoibo": a task,
+    # unless a goods quantity makes lagbo an order (above).
+    if not _QTY.search(low) and any(p in low for p in
+                                    ("লাগবো", "হইবো", "lagbo", "hoibo")):
+        scores["task"] = scores.get("task", 0) + 3
+        evidence.setdefault("task", []).append("<dialect-obligation>")
+    # Negated reminder ("remind korio na, meeting cancel"): the
+    # reminder is cancelled, not requested -- cancel its cues.
+    if re.search(r"(remind|মনে করাই\w*|mone korai\w*)\s+(korio\s+)?(na|না)(?!\w)", low):
+        if scores.get("reminder"):
+            scores["reminder"] = -5
+            evidence.setdefault("reminder", []).append(
+                "<reminder-cancelled>")
     # Explicit reminder frame ("mathay rekho ... janate hobe"):
     # the obligation that follows is the reminder's content, not a
     # competing task, so the frame gets defining-construction weight.
@@ -156,6 +185,7 @@ def _rule_scores(low):
             any(p in low for p in ("mathay rekho", "মাথায় রেখো",
                               "mone rekho", "মনে রেখো",
                               "mone koriye", "মনে করিয়ে",
+                              "mone koray", "মনে করাই",
                               "kheyal rekho", "খেয়াল রেখো")):
         scores["reminder"] = scores.get("reminder", 0) + 2
         evidence.setdefault("reminder", []).append("<reminder-frame>")
@@ -213,6 +243,9 @@ def _decide(scores, proba):
     model_second = model_ranked[1][1]
     candidates = list(dict.fromkeys(
         [l for l, _ in ranked] + [l for l, _ in model_ranked]))
+    if scores.get(model_label, 0) <= -5:
+        return None, "ambiguous", "hybrid", 0.0, candidates, \
+            "cancelled_action"
     rule_strong = rule_top >= 3 and rule_top - rule_second >= 2
     model_strong = model_top >= 0.55 and model_top - model_second >= 0.20
     if p_ood >= 0.55 and not rule_strong:
@@ -297,6 +330,14 @@ def _direction(low, label):
             "evidence": evidence}
 
 
+_QTY_WORDS = {"এক": 1.0, "দুই": 2.0, "তিন": 3.0, "চার": 4.0,
+              "পাঁচ": 5.0, "আধা": 0.5, "ek": 1.0, "dui": 2.0, "tin": 3.0}
+
+
+def _qty_value(raw):
+    return _QTY_WORDS.get(raw, None) or float(raw)
+
+
 def _slots(text, low, reference_date):
     amount = _AMOUNT.search(low)
     qty = _QTY.search(low)
@@ -313,8 +354,8 @@ def _slots(text, low, reference_date):
              if t not in STOPWORDS and not t.isdigit()]
     return {
         "amount": float(amount.group(1)) if amount else None,
-        "quantity": ({"value": float(qty.group(1)), "unit": qty.group(2)}
-                     if qty else None),
+        "quantity": ({"value": _qty_value(qty.group(1)),
+                      "unit": qty.group(2)} if qty else None),
         "temporal": temporal,
         "action_text": " ".join(words) or None,
     }

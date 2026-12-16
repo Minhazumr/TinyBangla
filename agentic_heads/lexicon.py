@@ -38,6 +38,17 @@ CUES = {
         ("kheyal rekho", 4), ("খেয়াল রেখো", 4), ("নাড়া দিও", 4),
         ("mathay rekho", 5), ("মাথায় রেখো", 5), ("nara dio", 4),
         ("give me a heads up", 5), ("heads up", 2),
+        ("মনে করাইয়া", 5), ("মনে করাইও", 5), ("মনে করাই দিও", 5),
+        ("মনে করাস", 5), ("মনে করাইয়া দিও", 5), ("জানাইও", 4),
+        ("খেয়াল করাই", 4), ("নক দিও", 4), ("ভুলিস না", 4),
+        ("মনে রাখিস", 4), ("mone koraiya", 5), ("mone koraio", 5),
+        ("mone koray", 5), ("janaiyo", 4), ("alarm dio", 4),
+        ("ping me", 5), ("don't let me forget", 5),
+        ("do not let me forget", 5), ("bhule gele mone", 4),
+        ("mone rakhis", 4), ("bolis", 2), ("বলিস", 2),
+        ("মনে করাও", 5), ("কইও আমারে", 4), ("mone korio", 5),
+        ("koio amake", 4), ("mone koraiya dio", 5),
+        ("mone korai", 5), ("mone koraba", 5), ("মনে করাবা", 5),
     ),
     "task": (
         ("korte hobe", 4), ("pathate hobe", 4), ("jete hobe", 4),
@@ -56,6 +67,15 @@ CUES = {
         ("jot down", 5), ("likhe nao", 5), ("লিখে নাও", 5),
         ("thing on the plate", 4), ("on my plate", 4), ("on your plate", 4), ("baki kajer", 5), ("বাকি কাজের", 5),
         ("keep track", 4),
+        ("বানাইয়া দাও", 4), ("বানাও", 3), ("সাজাইয়া দাও", 4),
+        ("গুছাইয়া", 3), ("তুলনা করে দাও", 4), ("লিখে দাও", 3),
+        ("করা বাকি", 4), ("হয় নাই", 2), ("summarize", 4),
+        ("translate", 4), ("banao", 3), ("banaiya dao", 4),
+        ("sajaiya dao", 4), ("guchaiya", 3), ("likhe dao", 3),
+        ("kora baki", 4), ("hoy nai", 2),
+        ("summary dao", 4), ("kore dao", 2), ("pore dekho", 3),
+        ("point kore bolo", 3),
+        ("baniye felo", 4), ("upload dao", 3),
     ),
     "commitment": (
         ("kotha dilam", 5), ("promise", 5), ("promis", 4),
@@ -80,6 +100,12 @@ CUES = {
         ("peye jabe", 3), ("dhore nao", 3), ("ধরে নাও", 3),
         ("you will have it", 5), ("you'll have it", 5),
         ("পেয়ে যাবে", 3),
+        ("যাবো", 3), ("করবো", 3), ("দিবো", 3), ("পাঠাবো", 3),
+        ("আসবো", 3), ("থাকবো", 3), ("হবো", 2), ("দিমু", 4),
+        ("যামু", 4), ("করমু", 4), ("থাকমু", 4), ("যামুই", 5),
+        ("দেখামুই", 5), ("দেখামু", 4), ("dimu", 4), ("jamu", 4),
+        ("kormu", 4), ("anmu", 4), ("thakmu", 4), ("koirum", 4),
+        ("কইরুম", 4), ("ঠিকই যাবো", 5), ("দেখে নিও", 3),
     ),
     "order": (
         ("order dao", 5), ("order koro", 5), ("order korte", 4),
@@ -93,6 +119,15 @@ CUES = {
         ("ship", 3), ("reserve", 3), ("রিজার্ভ রাখো", 4),
         ("রিজার্ভ", 3), ("হোম ডেলিভারি", 4),
         ("can i get", 4), ("sent over", 3),
+        ("পাঠাইয়া দেন", 5), ("পাঠাই দেন", 5), ("পাঠাইয়া", 3),
+        ("আনাইয়া দাও", 5), ("আনাইয়া", 3), ("রিচার্জ করে দাও", 5),
+        ("পাঠানোর ব্যবস্থা", 4), ("লাগবো", 2), ("book me", 5),
+        ("parcel koren", 5), ("pathaiya den", 5), ("pathai den", 5),
+        ("anaiya dao", 5), ("recharge kore dao", 5), ("dako", 3),
+        ("rakhen", 2), ("রাখেন", 2), ("lagbo", 2),
+        ("পাঠান", 3), ("দিয়েন", 3), ("pathan", 3), ("diyen", 3),
+        ("ডেলিভারি দিতে", 4), ("delivery dite", 4),
+        ("পাঠিয়ে দিন", 5), ("pathiye din", 5), ("dakho", 3),
     ),
     "query": (
         ("koto", 3), ("kobe", 3), ("kothay", 3), ("keno", 3),
@@ -107,6 +142,8 @@ CUES = {
         ("tell me if", 5), ("tell me whether", 5),
         ("kina janao", 5), ("কিনা জানাও", 5),
         ("kina", 2), ("কিনা", 2),
+        ("দেখাও", 3), ("দেখতে চাই", 4), ("dekhte chai", 4),
+        ("কী কী", 3),
     ),
 }
 
@@ -117,7 +154,8 @@ SELF_FUTURE = ("dibo", "pathabo", "korbo", "asbo", "jabo", "kinbo",
 # Second-person imperative endings: other acts.
 OTHER_IMPERATIVE = ("dao", "koro", "pathao", "ano", "dekhao", "kholo", "dio", "dis", "den", "দিও",
                     "bondho", "rakho", "banao", "likho", "poro",
-                    "দাও", "করো", "পাঠাও", "আনো", "দেখাও", "খোলো")
+                    "দাও", "করো", "পাঠাও", "আনো", "দেখাও", "খোলো", "দেন",
+                    "পাঠাইয়া", "আনাইয়া", "koren", "dako", "rakhen")
 # Obligation forms: actor is whoever the context names (often self).
 OBLIGATION = ("korte hobe", "pathate hobe", "jete hobe", "dite hobe",
               "kinte hobe", "ante hobe", "dekhte hobe", "likhte hobe",
@@ -151,4 +189,5 @@ STOPWORDS = frozenset(
 
 EN_IMPERATIVE = frozenset(
     "call send buy bring finish submit check write read visit meet "
-    "prepare clean arrange confirm update".split())
+    "prepare clean arrange confirm update summarize translate "
+    "compare review draft organize make plan print upload".split())

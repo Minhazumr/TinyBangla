@@ -51,7 +51,10 @@ object AgenticHeads {
     // (?!\w), not \b: Bangla units end in a vowel sign, so \b fires
     // inside a time expression ("9টা" in "৯টায়") and counts it as qty.
     private val QTY = AgenticRegex.compile(
-        """(\d+(?:[.,]\d+)?)\s*(kg|g|gram|litre|liter|l|ml|ta|ti|piece|pcs|dozen|কেজি|গ্রাম|লিটার|টা|টি|ডজন)(?!\w)""")
+        """(\d+(?:[.,]\d+)?|এক|দুই|তিন|চার|পাঁচ|আধা|ek|dui|tin)\s*(kg|g|gram|litre|liter|l|ml|ta|ti|piece|pcs|dozen|কেজি|গ্রাম|লিটার|টা|টি|ডজন)(?!\w)""")
+    private val QTY_WORDS = mapOf("এক" to 1.0, "দুই" to 2.0, "তিন" to 3.0,
+        "চার" to 4.0, "পাঁচ" to 5.0, "আধা" to 0.5, "ek" to 1.0,
+        "dui" to 2.0, "tin" to 3.0)
     private val RECIPIENT = AgenticRegex.compile(
         """(?<!\w)([^\s,.;।!?]+)\s+(ke|কে)(?!\w)""")
     private val QUERY_INITIAL = setOf(
@@ -62,9 +65,16 @@ object AgenticHeads {
 
     private fun isSelfFuture(tok: String): Boolean {
         if (tok in AgenticLexicon.SELF_FUTURE) return true
-        if (tok.endsWith("bo") && tok.length >= 5 &&
+        if (tok.endsWith("bo") && tok.length >= 4 &&
             tok.all { it.code < 128 }) return true
-        return tok.endsWith("ব") && tok.length >= 3
+        if (tok.all { it.code < 128 } && tok.length >= 4 &&
+            listOf("jamu", "dimu", "kormu", "anmu", "thakmu",
+                   "dekhamu", "koirum", "guchamu")
+                .any { tok.endsWith(it) }) return true
+        return (tok.endsWith("ব") && tok.length >= 3) ||
+            (tok.endsWith("বো") && tok.length >= 3) ||
+            ((tok.endsWith("মু") || tok.endsWith("মুই")) &&
+                tok.length >= 3)
     }
 
     private fun ruleScores(low: String):
@@ -121,7 +131,9 @@ object AgenticHeads {
                 .add("<lagbe-is-price/duration>")
         }
         if (toks.any { it in AgenticLexicon.OTHER_IMPERATIVE } &&
-            QTY.matcher(low).find())
+            QTY.matcher(low).find() &&
+            listOf("বানাইয়া", "বানাও", "লিখে দাও", "banaiya", "banao",
+                   "likhe dao", "summary").none { it in low })
             add("order", 3, "<imperative+quantity>")
         if (QTY.matcher(low).find() &&
             listOf("lagbe", "লাগবে").any { it in low })
@@ -132,11 +144,25 @@ object AgenticHeads {
                 "pathano jabe", "dewa jabe", "পাঠানো যাবে", "দেওয়া যাবে")
                 .any { it in low })
             add("order", 9, "<qty+passive-delivery>")
+        if (QTY.matcher(low).find() &&
+            listOf("lagbo", "লাগবো").any { it in low })
+            add("order", 2, "<quantity+lagbo>")
+        if (!QTY.matcher(low).find() &&
+            listOf("লাগবো", "হইবো", "lagbo", "hoibo").any { it in low })
+            add("task", 3, "<dialect-obligation>")
+        if (AgenticRegex.compile(
+                """(remind|মনে করাই\w*|mone korai\w*)\s+(korio\s+)?(na|না)(?!\w)""")
+                .matcher(low).find() && (scores["reminder"] ?: 0) != 0) {
+            scores["reminder"] = -5
+            evidence.getOrPut("reminder") { ArrayList() }
+                .add("<reminder-cancelled>")
+        }
         // Explicit reminder frame: following obligation is its
         // content, not a competing task (Python <reminder-frame>).
         if (listOf("korte hobe", "করতে হবে").none { it in low } &&
             listOf("mathay rekho", "মাথায় রেখো", "mone rekho",
                 "মনে রেখো", "mone koriye", "মনে করিয়ে",
+                "mone koray", "মনে করাই",
                 "kheyal rekho", "খেয়াল রেখো").any { it in low })
             add("reminder", 2, "<reminder-frame>")
         // "consider <action> done" assurance (Python
@@ -203,6 +229,9 @@ object AgenticHeads {
         val modelSecond = modelRanked[1].second
         val candidates = (ranked.map { it.first } +
             modelRanked.map { it.first }).distinct()
+        if ((scoresIn[modelLabel] ?: 0) <= -5)
+            return Decision(null, "ambiguous", "hybrid", 0.0,
+                            candidates, "cancelled_action")
         val ruleStrong = ruleTop >= 3 && ruleTop - ruleSecond >= 2
         val modelStrong = modelTop >= 0.55 &&
             modelTop - modelSecond >= 0.20
@@ -289,7 +318,7 @@ object AgenticHeads {
         val amount = if (am.find()) am.group(1).toDouble() else null
         val qm = QTY.matcher(low)
         val qty = if (qm.find())
-            AgenticQuantity(qm.group(1).toDouble(), qm.group(2)) else null
+            AgenticQuantity(QTY_WORDS[qm.group(1)] ?: qm.group(1).toDouble(), qm.group(2)) else null
         val temporal = AgenticTemporal.extractTemporal(text, referenceDate)
         var residual = low
         for (cues in AgenticLexicon.CUES.values)

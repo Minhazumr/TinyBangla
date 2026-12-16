@@ -1,4 +1,25 @@
-# Evaluation — prototype v0.1 (2026-12-14)
+# Evaluation — TinyBangla
+
+How to read this file (separated 2026-12-16 after external review):
+
+- **Current shipped**: Personal v5 + selective lexicon (dev 91.7%),
+  Store v3 (dev **71.0%** — same-head figure for the shipped head),
+  agentic heads Python+Kotlin parity. Complete assets 1,170,005 B
+  under the ≤2 MB cap.
+- **Best experimental candidate (not shipped)**: Store v7 (dev 83.6%),
+  agentic candidate hybrid 99.9% synthetic selection — held pending
+  blind eval on real phrasing + owner go-ahead.
+- **Independent / pseudo-blind eval**: agent-authored held-out sets,
+  frozen before evaluation — [docs/PSEUDO-BLIND-EVAL.md](docs/PSEUDO-BLIND-EVAL.md)
+  (round 1 agentic 40.8% → 86.7% after morphology fixes; fresh
+  round 2 untouched 55.8%, 63.3% after a small general batch).
+- **Real-world eval**: none yet. No consented real-message set exists;
+  no number in this repo is a real-world accuracy claim.
+- **Historical experiments**: everything below this header, in
+  chronological order. Figures there (incl. Store 73.0% dev) belong
+  to the head named in that section — v5, not shipped v3.
+
+---
 
 ## Setup
 - Synthetic data only, no user data. Personal train 26,400, test 7,200;
@@ -170,7 +191,7 @@ soft drink/drink/beverage -> cat.beverage (taxonomy/, 14/14 tests).
 Ambiguity gate: bare amount/person + low-confidence -> ask user
 (exp_devset taxonomy A1-A7); auto-record only above calibrated threshold.
 
-## Best system (within 5MB)
+## Best system (historical, within then-5MB budget)
 Personal v5 + selective lexicon: **99.0%** test (EN 99.6 / বাংলা 97.5 /
 Banglish 98.8 model-only), dev 91.7%, hard 91.3% model-only.
 Store v3: **99.6%** test (EN 98.9 / বাংলা 99.9 / Banglish 100.0);

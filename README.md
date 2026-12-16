@@ -8,14 +8,14 @@ Structured understanding for informal Bangla, Banglish, and English — on-devic
 
 [Capabilities](#capabilities) · [Use it](#use-it) · [Results](#results) · [How it works](#how-it-works) · [Status & limits](#status--limits)
 
-[![License Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE) [![CI passing](https://github.com/Minhazumr/TinyBangla/actions/workflows/ci.yml/badge.svg)](https://github.com/Minhazumr/TinyBangla/actions/workflows/ci.yml) [![GitHub stars](https://img.shields.io/github/stars/Minhazumr/TinyBangla)](https://github.com/Minhazumr/TinyBangla/stargazers) [![Assets 1.165 MB, under 2 MB](https://img.shields.io/badge/assets-1.165%20MB%20%C2%B7%20%E2%89%A42%20MB-green.svg)](#results) [![Languages Bangla Banglish English](https://img.shields.io/badge/languages-%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%20%C2%B7%20Banglish%20%C2%B7%20EN-orange.svg)](#capabilities) [![Offline on-device](https://img.shields.io/badge/offline-on--device-brightgreen.svg)](#how-it-works) [![Agentic heads](https://img.shields.io/badge/agentic-5%20heads-blue.svg)](#capabilities) [![Transactions Personal and Store](https://img.shields.io/badge/transactions-Personal%20%2B%20Store-blue.svg)](#capabilities) [![Python Kotlin parity 182 PASS](https://img.shields.io/badge/Python%20%2B%20Kotlin%2FAndroid%20parity-182%20PASS-brightgreen.svg)](#how-it-works) [![Structured output, abstains when unsure](https://img.shields.io/badge/output-structured%20%C2%B7%20abstains-purple.svg)](#how-it-works)
+[![License Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE) [![CI passing](https://github.com/Minhazumr/TinyBangla/actions/workflows/ci.yml/badge.svg)](https://github.com/Minhazumr/TinyBangla/actions/workflows/ci.yml) [![GitHub stars](https://img.shields.io/github/stars/Minhazumr/TinyBangla)](https://github.com/Minhazumr/TinyBangla/stargazers) [![Assets 1.170 MB, under 2 MB](https://img.shields.io/badge/assets-1.165%20MB%20%C2%B7%20%E2%89%A42%20MB-green.svg)](#results) [![Languages Bangla Banglish English](https://img.shields.io/badge/languages-%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%20%C2%B7%20Banglish%20%C2%B7%20EN-orange.svg)](#capabilities) [![Offline on-device](https://img.shields.io/badge/offline-on--device-brightgreen.svg)](#how-it-works) [![Agentic heads](https://img.shields.io/badge/agentic-5%20heads-blue.svg)](#capabilities) [![Transactions Personal and Store](https://img.shields.io/badge/transactions-Personal%20%2B%20Store-blue.svg)](#capabilities) [![Python Kotlin parity 192 PASS](https://img.shields.io/badge/Python%20%2B%20Kotlin%2FAndroid%20parity-192%20PASS-brightgreen.svg)](#how-it-works) [![Structured output, abstains when unsure](https://img.shields.io/badge/output-structured%20%C2%B7%20abstains-purple.svg)](#how-it-works)
 
 </div>
 
 TinyBangla turns short, informal text into **structured data an app can
 act on**: the label, the values present, who acts / who is owed, what is
 missing, and whether the app should ask instead of guessing. Complete
-assets are 1,164,521 B (~1.16 MB); inference runs on-device with no
+assets are 1,170,005 B (~1.16 MB); inference runs on-device with no
 server, upload code, or telemetry in this repo. Fetching release weights
 uses the network once; inference does not.
 
@@ -92,7 +92,7 @@ val result = AgenticHeads.analyzeAgentic("ami taka pathiye dibo, tumi mone koriy
 result.labels      // [commitment, reminder] — same input/output as Python
 ```
 
-Verify (expect Python suite 254 OK, Kotlin parity 182 PASS; without
+Verify (expect Python suite 259 OK, Kotlin parity 192 PASS; without
 fetched weights, weight-dependent tests skip):
 
 ```bash
@@ -111,14 +111,14 @@ Training/eval: [`experiments/`](experiments/README.md) · [EVAL.md](EVAL.md)
 |---|---:|---:|
 | Personal transactions | 99.0% (n=7,200) | 91.7% |
 | Store transactions (shipped head) | 99.6% (n=9,450) | 71.0% |
-| Agentic, 5 heads (each) | 100% synthetic selection | not measured yet |
-| Agentic overall / OOD abstention | 99.0% / 94.2% shipped | not measured yet |
+| Agentic, 5 heads (each) | 100% synthetic selection | 45.8–87.5% pseudo-blind round 2 |
+| Agentic overall / OOD abstention | 99.0% / 94.2% shipped | 63.3% pseudo-blind (agent-authored, not real-user) |
 
-- **Size:** 1,164,521 B complete assets, under the ≤2 MB cap
+- **Size:** 1,170,005 B complete assets, under the ≤2 MB cap
   (`python3 size_manifest.py` for the breakdown; runtime/host-app size
   excluded).
-- **Tests:** Python suite 254 OK, taxonomy 14/14, Kotlin differential
-  parity 182 PASS in CI.
+- **Tests:** Python suite 259 OK, taxonomy 14/14, Kotlin differential
+  parity 192 PASS in CI.
 - **Weak spots:** unseen brands/items and unseen synonyms; Store
   confidence does not transfer to new phrasings — Store must not
   auto-record without confirmation. Unknowns trigger a question, never
@@ -127,7 +127,7 @@ Training/eval: [`experiments/`](experiments/README.md) · [EVAL.md](EVAL.md)
   protected transaction metrics, abstention, and size before merge
   ([CONTRIBUTING.md](CONTRIBUTING.md)).
 
-Full history: [EVAL.md](EVAL.md) · [docs/BASELINE.md](docs/BASELINE.md)
+Pseudo-blind held-out: [docs/PSEUDO-BLIND-EVAL.md](docs/PSEUDO-BLIND-EVAL.md) · Full history: [EVAL.md](EVAL.md) · [docs/BASELINE.md](docs/BASELINE.md)
 
 ## How it works
 

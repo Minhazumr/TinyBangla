@@ -327,6 +327,40 @@ class CompoundTest(unittest.TestCase):
                              part["text"])
 
 
+class PseudoBlindGeneralisationTest(unittest.TestCase):
+    """Forms found by 2026-12-16 pseudo-blind eval (agent-authored,
+    frozen before eval; docs/PSEUDO-BLIND-EVAL.md). General
+    morphology, not the frozen sentences themselves."""
+
+    def label(self, text):
+        return analyze_agentic(text, REF)["labels"]
+
+    def test_dialect_reminder_stems(self):
+        self.assertEqual(self.label("bikale mone koraiya dio"), ["reminder"])
+        self.assertEqual(self.label("সন্ধ্যায় মনে করাইও"), ["reminder"])
+        self.assertEqual(self.label("ping me before the deadline"),
+                         ["reminder"])
+
+    def test_dialect_self_future_commitment(self):
+        self.assertEqual(self.label("ami sondhay jamu"), ["commitment"])
+        self.assertEqual(self.label("টাকাটা কাল দিমু"), ["commitment"])
+        self.assertEqual(self.label("আমি কাল যাবো"), ["commitment"])
+
+    def test_creation_imperative_is_task_not_order(self):
+        self.assertEqual(self.label("panchta slide banaiya dao"), ["task"])
+        self.assertEqual(self.label("summarize the report please"), ["task"])
+
+    def test_word_numeral_quantity_order(self):
+        got = analyze_agentic("dui kg chal pathaiya den", REF)
+        self.assertEqual(got["labels"], ["order"])
+        self.assertEqual(got["clauses"][0]["slots"]["quantity"],
+                         {"value": 2.0, "unit": "kg"})
+
+    def test_cancelled_reminder_asks(self):
+        got = analyze_agentic("remind korio na, plan cancel", REF)
+        self.assertNotEqual(got["status"], "resolved")
+
+
 class ModelTest(unittest.TestCase):
     def test_proba_distribution(self):
         proba = model.predict_proba("ami kalke taka dibo")
