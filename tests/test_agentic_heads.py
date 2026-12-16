@@ -479,6 +479,30 @@ class PseudoBlindGeneralisationTest(unittest.TestCase):
             self.assertEqual(got["status"], "resolved", text)
             self.assertIn("reminder", got["labels"], text)
 
+    def test_task_order_boundary(self):
+        # Errand fetch / tradesperson call / utility booking /
+        # infinitive-dao / polite imperative are tasks; measured-
+        # goods fetch, hospitality booking, transport hire and
+        # self-placed orders stay order. কত must not fire inside
+        # ডাকতে (Bangla vowel-sign boundary).
+        for text in ("library theke boi gula niye asis",
+                     "dry clean theke shirt gula tule ano",
+                     "plumber dako, kol leak korche",
+                     "প্লাম্বার ডাকতে হবে",
+                     "gas cylinder book koro",
+                     "kapor gula shukate dao",
+                     "ছাদে কাপড় শুকাতে দাও",
+                     "please print the nid copy"):
+            got = analyze_agentic(text, REF)
+            self.assertEqual(got["labels"], ["task"], text)
+        for text in ("bazar theke dui kg chal niye asho",
+                     "table book koro duijoner jonno",
+                     "rickshaw dako",
+                     "discount thakle shoes ta order korbo",
+                     "please send two shirts to my address"):
+            got = analyze_agentic(text, REF)
+            self.assertEqual(got["labels"], ["order"], text)
+
 
 class ModelTest(unittest.TestCase):
     def test_proba_distribution(self):

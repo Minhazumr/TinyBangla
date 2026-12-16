@@ -19,8 +19,11 @@ internal object AgenticRegex {
         return Pattern.compile(translated,
                                Pattern.UNICODE_CHARACTER_CLASS)
     }
+    // Lookbehind also excludes the Bangla block (Python parity):
+    // vowel signs are not \w, so কত would fire inside ডাকতে.
     fun wholePhrase(phrase: String): Pattern =
-        compile("(?<!\\w)" + Pattern.quote(phrase) + "(?!\\w)")
+        compile("(?<![\\w\\u0980-\\u09FF])" + Pattern.quote(phrase) +
+                "(?!\\w)")
     val TOKEN: Pattern = compile("""[^\s,.;।!?]+""")
     fun tokens(text: String): List<String> {
         val m = TOKEN.matcher(text); val out = ArrayList<String>()

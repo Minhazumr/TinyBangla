@@ -30,7 +30,11 @@ from .lexicon import (BUY_VERBS, CONDITIONALS, CUES, GIVE_VERBS, LABELS,
                       EN_IMPERATIVE, SELF_RECIPIENTS, SELF_SUBJECTS, SELL_VERBS,
                       STOPWORDS)
 
-_PATTERNS = {label: [(re.compile(r"(?<!\w)" + re.escape(p) + r"(?!\w)"), p, w)
+# Lookbehind also excludes the Bangla block: Python \w excludes
+# vowel signs, so "কত" would fire inside "ডাকতে" (preceded by া).
+# Lookahead stays (?!\w) so আসব still matches আসবে, অর্ডার in অর্ডারটা.
+_PATTERNS = {label: [(re.compile(r"(?<![\w\u0980-\u09ff])" +
+                                 re.escape(p) + r"(?!\w)"), p, w)
                      for p, w in cues] for label, cues in CUES.items()}
 _AMOUNT = re.compile(r"(\d+(?:[.,]\d+)?)\s*(taka|tk|টাকা|৳)\b")
 # (?!\w), not \b: Bangla units end in a vowel sign, so \b fires
@@ -187,8 +191,15 @@ def _rule_scores(low):
             scores["commitment"] += 1
             evidence["commitment"].append("<self-subject+future>")
     # Bring/send imperative + source ("bazar theke mach ano") is an
-    # order to fetch goods, not a bare weak cue.
-    if any(t in ("ano", "আনো", "pathao", "পাঠাও") for t in toks) and \
+    # order to fetch goods, not a bare weak cue. Errand-fetch forms
+    # ("niye asho", "tule ano": come bringing / pick up) are tasks
+    # below, so the order boost does not fire for them.
+    errand = any(p in low for p in (
+        "niye asho", "niye aso", "niye asis", "niye esho",
+        "tule ano", "tule asho", "নিয়ে আসো", "নিয়ে আসিস",
+        "নিয়ে এসো", "নিয়ে আয়", "তুলে আনো", "তুলে আসো"))
+    if not errand and \
+            any(t in ("ano", "আনো", "pathao", "পাঠাও") for t in toks) and \
             any(t in ("theke", "থেকে") for t in toks):
         scores["order"] = scores.get("order", 0) + 1
         evidence.setdefault("order", []).append("<bring+source>")
@@ -224,8 +235,14 @@ def _rule_scores(low):
         evidence.setdefault("query", []).append("<final-naki>")
     # English imperative-initial clause is a task unless goods/quantity
     # make it an order ("call the doctor" vs "send 2kg chal").
-    if toks and toks[0] in EN_IMPERATIVE and not _QTY.search(low) \
-            and "order" not in low:
+    # Polite prefix ("please print ...") is the same construction;
+    # delivery verbs stay orders ("please send two shirts ...").
+    en_imp = toks and (toks[0] in EN_IMPERATIVE or
+                       (toks[0] in ("please", "plz") and len(toks) > 1
+                        and toks[1] in EN_IMPERATIVE
+                        and toks[1] not in ("send", "bring", "buy",
+                                            "submit")))
+    if en_imp and not _QTY.search(low) and "order" not in low:
         scores["task"] = scores.get("task", 0) + 3
         evidence.setdefault("task", []).append("<en-imperative>")
     # "koto taka/din lagbe" asks a price/duration; lagbe there is not
@@ -388,6 +405,56 @@ def _rule_scores(low):
                 scores[label] = scores.get(label, 0) + 3
                 evidence.setdefault(label, []).append(
                     "<conditional-request>")
+    # Task/order boundary (2026-12-16, blind2 lever): an errand
+    # fetch ("niye asho" come bringing, "tule ano" pick up), a
+    # tradesperson call ("plumber dako": arrange a home service,
+    # vs "rickshaw dako" hiring transport = order), a utility
+    # refill booking ("cylinder book koro", vs table/ticket
+    # booking = order) and infinitive+dao ("shukate dao" put to
+    # dry) are tasks to be done, not goods delivered to the
+    # speaker. Defining constructions: must clear the competing
+    # ano/dako/book-koro/dao order cues with margin.
+    # Quantity-gated: fetching measured goods ("dokan theke 2 kg
+    # chal niye asho", mass/volume/dozen units) is an order;
+    # fetching a thing ("library theke boi niye asis" -- count
+    # units included, "shirt tule ano") is an errand task.
+    goods_qty = re.search(
+        r"(?<!\w)(\d+(?:[.,]\d+)?|এক|দুই|তিন|চার|পাঁচ|আধা|ek|dui|tin)"
+        r"\s*(kg|g|gram|litre|liter|l|ml|dozen|কেজি|গ্রাম|লিটার|ডজন)"
+        r"(?!\w)", low)
+    if errand and not goods_qty:
+        scores["task"] = scores.get("task", 0) + 5
+        evidence.setdefault("task", []).append("<errand-fetch>")
+    elif errand:
+        scores["order"] = scores.get("order", 0) + 3
+        evidence.setdefault("order", []).append("<fetch-goods>")
+    if any(t in tokset for t in (
+            "plumber", "electrician", "mistri", "mechanic",
+            "প্লাম্বার", "ইলেকট্রিশিয়ান", "মিস্ত্রি", "মেকানিক")) and \
+            any(t in tokset for t in (
+                "dako", "dakho", "dakte", "ডাকো", "ডাকতে", "ডাকেন")):
+        scores["task"] = scores.get("task", 0) + 5
+        evidence.setdefault("task", []).append("<tradesperson-call>")
+    if any(p in low for p in ("cylinder book", "gas book",
+                              "cylinder refill", "সিলিন্ডার বুক",
+                              "গ্যাস বুক")):
+        scores["task"] = scores.get("task", 0) + 5
+        evidence.setdefault("task", []).append("<utility-booking>")
+    if re.search(r"(?<!\w)(?!pathate\s)\w+te\s+dao(?!\w)", low) or \
+            re.search(r"(?<![\w\u0980-\u09ff])(?!পাঠাতে\s)"
+                      r"[^\s]+তে\s+দাও(?!\w)", low):
+        scores["task"] = scores.get("task", 0) + 4
+        evidence.setdefault("task", []).append("<infinitive-dao>")
+    # Self-placed order ("discount thakle order korbo", "ami
+    # kalke pizza order korbo"): the explicit order noun makes it
+    # an order the speaker will place (flagged conditional when
+    # conditional), not a bare commitment -- korbo alone ties
+    # order 4 vs commitment 4 and abstains.
+    if not interrogative and \
+            any(t in tokset for t in ("order", "অর্ডার")) and \
+            any(_is_self_future(t) for t in toks):
+        scores["order"] = scores.get("order", 0) + 3
+        evidence.setdefault("order", []).append("<self-order>")
     return scores, evidence
 
 

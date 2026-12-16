@@ -190,4 +190,5 @@ STOPWORDS = frozenset(
 EN_IMPERATIVE = frozenset(
     "call send buy bring finish submit check write read visit meet "
     "prepare clean arrange confirm update summarize translate "
-    "compare review draft organize make plan print upload".split())
+    "compare review draft organize make plan print upload "
+    "keep scan photocopy store".split())

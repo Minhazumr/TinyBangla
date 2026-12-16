@@ -183,7 +183,15 @@ object AgenticHeads {
                 toks.any { it in AgenticLexicon.SELF_SUBJECTS })
                 add("commitment", 1, "<self-subject+future>")
         }
-        if (toks.any { it in listOf("ano", "আনো", "pathao", "পাঠাও") } &&
+        // Errand-fetch forms are tasks below (Python errand);
+        // the bring+source order boost does not fire for them.
+        val errand = listOf(
+            "niye asho", "niye aso", "niye asis", "niye esho",
+            "tule ano", "tule asho", "নিয়ে আসো", "নিয়ে আসিস",
+            "নিয়ে এসো", "নিয়ে আয়", "তুলে আনো", "তুলে আসো")
+            .any { it in low }
+        if (!errand &&
+            toks.any { it in listOf("ano", "আনো", "pathao", "পাঠাও") } &&
             toks.any { it in listOf("theke", "থেকে") })
             add("order", 1, "<bring+source>")
         if (AgenticRegex.compile("""(?<!\w)\w+(te hobe|তে হবে)(?!\w)""")
@@ -201,8 +209,14 @@ object AgenticHeads {
             add("query", 2, "<question-particle>")
         if (toks.isNotEmpty() && toks.last() in listOf("naki", "নাকি"))
             add("query", 2, "<final-naki>")
-        if (toks.isNotEmpty() && toks[0] in AgenticLexicon.EN_IMPERATIVE &&
-            !QTY.matcher(low).find() && "order" !in low)
+        // Polite prefix is the same construction; delivery verbs
+        // stay orders ("please send two shirts ...").
+        val enImp = toks.isNotEmpty() &&
+            (toks[0] in AgenticLexicon.EN_IMPERATIVE ||
+             (toks[0] in listOf("please", "plz") && toks.size > 1 &&
+              toks[1] in AgenticLexicon.EN_IMPERATIVE &&
+              toks[1] !in listOf("send", "bring", "buy", "submit")))
+        if (enImp && !QTY.matcher(low).find() && "order" !in low)
             add("task", 3, "<en-imperative>")
         if ((scores["query"] ?: 0) >= 3 &&
             "lagbe" in (evidence["order"] ?: emptyList()) &&
@@ -353,6 +367,40 @@ object AgenticHeads {
                 }
             }
         }
+        // Task/order boundary (Python <errand-fetch>/<fetch-goods>/
+        // <tradesperson-call>/<utility-booking>/<infinitive-dao>/
+        // <self-order>): errand fetch, tradesperson call, utility
+        // refill booking and infinitive+dao are tasks; measured-
+        // goods fetch and self-placed orders stay order.
+        val goodsQty = AgenticRegex.compile(
+            """(?<!\w)(\d+(?:[.,]\d+)?|এক|দুই|তিন|চার|পাঁচ|আধা|ek|dui|tin)\s*(kg|g|gram|litre|liter|l|ml|dozen|কেজি|গ্রাম|লিটার|ডজন)(?!\w)""")
+            .matcher(low).find()
+        if (errand && !goodsQty)
+            add("task", 5, "<errand-fetch>")
+        else if (errand)
+            add("order", 3, "<fetch-goods>")
+        if (tokset.intersect(setOf(
+                "plumber", "electrician", "mistri", "mechanic",
+                "প্লাম্বার", "ইলেকট্রিশিয়ান", "মিস্ত্রি", "মেকানিক"))
+                .isNotEmpty() &&
+            tokset.intersect(setOf(
+                "dako", "dakho", "dakte", "ডাকো", "ডাকতে", "ডাকেন"))
+                .isNotEmpty())
+            add("task", 5, "<tradesperson-call>")
+        if (listOf("cylinder book", "gas book", "cylinder refill",
+                "সিলিন্ডার বুক", "গ্যাস বুক").any { it in low })
+            add("task", 5, "<utility-booking>")
+        if (AgenticRegex.compile(
+                """(?<!\w)(?!pathate\s)\w+te\s+dao(?!\w)""")
+                .matcher(low).find() ||
+            AgenticRegex.compile(
+                """(?<![\w\u0980-\u09FF])(?!পাঠাতে\s)[^\s]+তে\s+দাও(?!\w)""")
+                .matcher(low).find())
+            add("task", 4, "<infinitive-dao>")
+        if (!interrogative &&
+            tokset.intersect(setOf("order", "অর্ডার")).isNotEmpty() &&
+            toks.any { isSelfFuture(it) })
+            add("order", 3, "<self-order>")
         return scores to evidence
     }
 
