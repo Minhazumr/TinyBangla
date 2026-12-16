@@ -37,7 +37,7 @@ CUES = {
         ("nudge me", 5), ("buzz me", 5), ("make sure i remember", 5),
         ("kheyal rekho", 4), ("খেয়াল রেখো", 4), ("নাড়া দিও", 4),
         ("mathay rekho", 5), ("মাথায় রেখো", 5), ("nara dio", 4),
-        ("give me a heads up", 5), ("heads up", 3),
+        ("give me a heads up", 5), ("heads up", 2),
     ),
     "task": (
         ("korte hobe", 4), ("pathate hobe", 4), ("jete hobe", 4),
@@ -54,7 +54,7 @@ CUES = {
         ("kaj baki roilo", 5), ("কাজ বাকি রইল", 5),
         ("baki kaj", 5), ("বাকি কাজ", 5), ("pending work", 5),
         ("jot down", 5), ("likhe nao", 5), ("লিখে নাও", 5),
-        ("on the plate", 4), ("baki kajer", 5), ("বাকি কাজের", 5),
+        ("thing on the plate", 4), ("on my plate", 4), ("on your plate", 4), ("baki kajer", 5), ("বাকি কাজের", 5),
         ("keep track", 4),
     ),
     "commitment": (

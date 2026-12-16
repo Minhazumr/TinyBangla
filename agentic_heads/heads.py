@@ -161,8 +161,12 @@ def _rule_scores(low):
         evidence.setdefault("reminder", []).append("<reminder-frame>")
     # "consider <action> done" is the consider-it-done assurance
     # with the action spelled out; bare "consider" alone is not.
+    # Passive "consider what can be done / has been done" is not
+    # an assurance either.
     if "consider it done" not in evidence.get("commitment", []) and \
-            re.search(r"(?<!\w)consider\b[^.!?]*\bdone(?!\w)", low):
+            re.search(r"(?<!\w)consider\b[^.!?]*"
+                      r"(?<!be )(?<!been )(?<!is )(?<!was )"
+                      r"\bdone(?!\w)", low):
         scores["commitment"] = scores.get("commitment", 0) + 5
         evidence.setdefault("commitment", []).append(
             "<consider-action-done>")
@@ -173,6 +177,20 @@ def _rule_scores(low):
             if cue in evidence.get("commitment", []):
                 scores["commitment"] -= 3
                 evidence["commitment"].append("<dhore-nao-hypothetical>")
+    # "boi kina baki ache" is buying (kina = purchase), not the
+    # whether-particle; cancel the bare kina/কিনা query cue there.
+    if re.search(r"(?<!\w)(?:kina|কিনা)\s+(?:baki|বাকি|holo|হলো)(?!\w)",
+                 low):
+        for cue in ("kina", "কিনা"):
+            if cue in evidence.get("query", []):
+                scores["query"] -= 2
+                evidence["query"].append("<kina-is-buying>")
+        # The কি cue also fires inside কিনা; cancel that substring
+        # hit unless কি stands alone as its own token.
+        if "কি" in evidence.get("query", []) and \
+                "কি" not in low.split():
+            scores["query"] -= 2
+            evidence["query"].append("<ki-inside-kina>")
     return scores, evidence
 
 

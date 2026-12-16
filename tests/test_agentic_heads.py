@@ -185,6 +185,31 @@ class SingleHeadTest(unittest.TestCase):
         got = classify_clause("consider the report carefully", REF)
         self.assertNotEqual(got["label"], "commitment")
 
+    def test_precision_watch_items(self):
+        # Gemini 2026-12-16 flags: bare "heads up" FYI notices,
+        # passive consider-done, kina-as-buying, literal plate
+        # must not resolve; request/assurance forms still do.
+        for text in ("just a quick heads up, the meeting moved",
+                     "heads up: the server is down",
+                     "boi kina baki ache",
+                     "বই কিনা বাকি আছে",
+                     "put the rice on the plate"):
+            got = classify_clause(text, REF)
+            self.assertNotEqual(got["status"], "resolved", text)
+        for text in ("we should consider what can be done",
+                     "consider what has been done so far"):
+            got = classify_clause(text, REF)
+            self.assertNotEqual(got["label"], "commitment", text)
+        for text, label in (
+                ("give me a heads up before you leave", "reminder"),
+                ("consider the report done by friday",
+                 "commitment"),
+                ("office khola thakbe kina janao", "query"),
+                ("a lot on my plate this week", "task")):
+            got = classify_clause(text, REF)
+            self.assertEqual((got["label"], got["status"]),
+                             (label, "resolved"), text)
+
     def test_bring_send_source_bangla_script_mirror(self):
         # আনো/পাঠাও + থেকে mirrors ano/pathao + theke; without a
         # source the narrow +1 must not fire.

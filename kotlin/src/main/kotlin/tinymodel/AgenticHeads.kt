@@ -144,7 +144,7 @@ object AgenticHeads {
         if ("consider it done" !in (evidence["commitment"]
                 ?: emptyList()) &&
             AgenticRegex.compile(
-                """(?<!\w)consider\b[^.!?]*\bdone(?!\w)""")
+                """(?<!\w)consider\b[^.!?]*(?<!be )(?<!been )(?<!is )(?<!was )\bdone(?!\w)""")
                 .matcher(low).find())
             add("commitment", 5, "<consider-action-done>")
         // "dhore nao x = 5" hypothetical cancels the assurance cue.
@@ -157,6 +157,24 @@ object AgenticHeads {
                     evidence.getOrPut("commitment") { ArrayList() }
                         .add("<dhore-nao-hypothetical>")
                 }
+            }
+        }
+        // "boi kina baki ache" is buying, not whether-particle.
+        if (AgenticRegex.compile(
+                """(?<!\w)(?:kina|কিনা)\s+(?:baki|বাকি|holo|হলো)(?!\w)""")
+                .matcher(low).find()) {
+            for (cue in listOf("kina", "কিনা")) {
+                if (cue in (evidence["query"] ?: emptyList())) {
+                    scores["query"] = (scores["query"] ?: 0) - 2
+                    evidence.getOrPut("query") { ArrayList() }
+                        .add("<kina-is-buying>")
+                }
+            }
+            if ("কি" in (evidence["query"] ?: emptyList()) &&
+                "কি" !in low.split(Regex("\\s+"))) {
+                scores["query"] = (scores["query"] ?: 0) - 2
+                evidence.getOrPut("query") { ArrayList() }
+                    .add("<ki-inside-kina>")
             }
         }
         return scores to evidence
