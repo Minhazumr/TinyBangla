@@ -130,6 +130,36 @@ class SingleHeadTest(unittest.TestCase):
             self.assertEqual((got["label"], got["status"]),
                              ("order", "resolved"), text)
 
+    def test_polite_passive_delivery_and_watch_notes(self):
+        # Quantity-gated polite passive delivery is an order;
+        # non-quantity and money-only forms stay query.
+        for text in ("5 kg chal pathano jabe ki?",
+                     "৫ কেজি চাল পাঠানো যাবে কি?",
+                     "2 litre dudh dewa jabe ki?",
+                     "৩টা ডিম দেওয়া যাবে কি?"):
+            got = classify_clause(text, REF)
+            self.assertEqual((got["label"], got["status"]),
+                             ("order", "resolved"), text)
+            self.assertIn("<qty+passive-delivery>", got["evidence"], text)
+        for text in ("eta ki pathano jabe?",
+                     "500 taka pathano jabe ki?"):
+            got = classify_clause(text, REF)
+            self.assertEqual((got["label"], got["status"]),
+                             ("query", "resolved"), text)
+            self.assertNotIn("<qty+passive-delivery>",
+                             got["evidence"], text)
+        got = classify_clause("im on it, report by friday", REF)
+        self.assertEqual((got["label"], got["status"]),
+                         ("commitment", "resolved"))
+        # Hypothetical equation cancels dhore nao; assurance keeps it.
+        got = classify_clause("dhore nao x = 5", REF)
+        self.assertNotEqual(got["label"], "commitment")
+        self.assertIn("<dhore-nao-hypothetical>",
+                      got["evidence"]["commitment"])
+        got = classify_clause("dhore nao kalke peye jaba", REF)
+        self.assertEqual((got["label"], got["status"]),
+                         ("commitment", "resolved"))
+
     def test_bring_send_source_bangla_script_mirror(self):
         # আনো/পাঠাও + থেকে mirrors ano/pathao + theke; without a
         # source the narrow +1 must not fire.

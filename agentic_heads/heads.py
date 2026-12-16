@@ -137,6 +137,23 @@ def _rule_scores(low):
     if _QTY.search(low) and any(p in low for p in ("lagbe", "লাগবে")):
         scores["order"] = scores.get("order", 0) + 2
         evidence.setdefault("order", []).append("<quantity+lagbe>")
+    # Polite passive delivery request with a goods quantity ("5 kg
+    # chal pathano jabe ki?") is an order, like "can i get 5 milk
+    # sent over?"; strictly quantity-gated so non-qty ("eta ki
+    # pathano jabe?") and money-only ("500 taka pathano jabe ki?")
+    # stay query. Defining construction: must clear the polite
+    # query stack (ki cue + "?" + particle = 7) with margin.
+    if _QTY.search(low) and any(p in low for p in (
+            "pathano jabe", "dewa jabe", "পাঠানো যাবে", "দেওয়া যাবে")):
+        scores["order"] = scores.get("order", 0) + 9
+        evidence.setdefault("order", []).append("<qty+passive-delivery>")
+    # "dhore nao x = 5" is a hypothetical, not an assurance; the
+    # equation shape cancels the dhore nao / ধরে নাও cue.
+    if re.search(r"(?<!\w)[a-z]\s*=|=\s*\d", low):
+        for cue in ("dhore nao", "ধরে নাও"):
+            if cue in evidence.get("commitment", []):
+                scores["commitment"] -= 3
+                evidence["commitment"].append("<dhore-nao-hypothetical>")
     return scores, evidence
 
 

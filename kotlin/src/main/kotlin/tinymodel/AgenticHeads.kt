@@ -126,6 +126,24 @@ object AgenticHeads {
         if (QTY.matcher(low).find() &&
             listOf("lagbe", "লাগবে").any { it in low })
             add("order", 2, "<quantity+lagbe>")
+        // Polite passive delivery request, quantity-gated (Python
+        // <qty+passive-delivery>): non-qty/money-only stays query.
+        if (QTY.matcher(low).find() && listOf(
+                "pathano jabe", "dewa jabe", "পাঠানো যাবে", "দেওয়া যাবে")
+                .any { it in low })
+            add("order", 9, "<qty+passive-delivery>")
+        // "dhore nao x = 5" hypothetical cancels the assurance cue.
+        if (AgenticRegex.compile("""(?<!\w)[a-z]\s*=|=\s*\d""")
+                .matcher(low).find()) {
+            for (cue in listOf("dhore nao", "ধরে নাও")) {
+                if (cue in (evidence["commitment"] ?: emptyList())) {
+                    scores["commitment"] =
+                        (scores["commitment"] ?: 0) - 3
+                    evidence.getOrPut("commitment") { ArrayList() }
+                        .add("<dhore-nao-hypothetical>")
+                }
+            }
+        }
         return scores to evidence
     }
 
