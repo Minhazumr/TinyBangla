@@ -557,6 +557,37 @@ class PseudoBlindGeneralisationTest(unittest.TestCase):
             got = analyze_agentic(text, REF)
             self.assertNotEqual(got["status"], "resolved", text)
 
+    def test_context_clause_does_not_block(self):
+        # Background/spec/cause clauses carry no act of their own.
+        for text, label in (
+                ("আগামী সোমবার ডাক্তারের অ্যাপয়েন্টমেন্ট আছে, "
+                 "আগের রাতে মনে করিয়ে দিও", "reminder"),
+                ("আজ রাতের জন্য দুইজনের বিরিয়ানি অর্ডার কর, "
+                 "ঝাল কম দিতে বলিস", "order"),
+                ("exam er routine ta koi paoa jabe, kew jano?",
+                 "query"),
+                ("বাজার থেকে ধনেপাতা আর কাঁচা মরিচ আনতে হবে, "
+                 "ফ্রিজে নাই", "task")):
+            got = analyze_agentic(text, REF)
+            self.assertEqual(got["status"], "resolved", text)
+            self.assertIn(label, got["labels"], text)
+        # Conditional context resolves but flags confirmation.
+        got = analyze_agentic(
+            "jodi brishti na hoy, shondha 6tay chade kapor tulte "
+            "mone koriye dio", REF)
+        self.assertEqual(got["status"], "resolved")
+        self.assertIn("conditional_action",
+                      got["needs_confirmation"])
+        # Vague imperative + confirmation question, negated
+        # imperative and bare-negated present statement still ask.
+        for text in ("oita pathai dio, bujhso to konta?",
+                     "ekhon ar phone dio na, meeting e achi, "
+                     "pore kotha hobe",
+                     "moter pump ta check koirum bikel e, "
+                     "pani uthtese na thikmoto"):
+            got = analyze_agentic(text, REF)
+            self.assertNotEqual(got["status"], "resolved", text)
+
 
 class ModelTest(unittest.TestCase):
     def test_proba_distribution(self):

@@ -701,12 +701,61 @@ object AgenticHeads {
                 it.status == "resolved" && it.polarity == "positive" &&
                 it.label != "query" &&
                 "cancel_action" !in it.needsConfirmation }
-        val needs = (if (corrected) real else clauses)
-            .flatMap { it.needsConfirmation }.distinct()
+        // Context clauses ("appointment ache", "jhal kom dite
+        // bolis", "fridge e nai"): background/spec/cause with no
+        // or weak rule evidence carries no act, so it does not
+        // block a clear main act (every resolved clause positive,
+        // strong rule evidence, no cancellation). Guards: a
+        // negated imperative is an instruction, a bare-negated
+        // present statement is unresolved business (absence
+        // "nai"/conditional are background), and beside a
+        // resolved query the context must itself be
+        // interrogative. Conditional context flags
+        // conditional_action.
+        val interrogative = setOf(
+            "koi", "koytay", "koto", "kobe", "kothay", "ki",
+            "kemon", "kokhon", "ke", "keno", "কই", "কয়টায়",
+            "কত", "কবে", "কোথায়", "কি", "কী", "কেমন", "কখন",
+            "কে", "কেন")
+        val negatedImperative = AgenticRegex.compile(
+            """\b(dio|dao|korio|koro|diben|diyen|den|pathaio|pathao)\s+(na|না)\b|দিও\s+না|দাও\s+না""")
+        val resolved = clauses.filter { it.status == "resolved" }
+        fun isContext(c: AgenticResult): Boolean {
+            if (c.reason !in listOf("insufficient_evidence",
+                                    "rule_model_disagree")) return false
+            if ((c.ruleScores.values.maxOrNull() ?: 0) > 2) return false
+            val text = agenticNormalise(c.text ?: "")
+            val toks = AgenticRegex.tokens(text)
+            if (toks.isEmpty() || toks.size > 8) return false
+            if (toks.any { it in listOf("cancel", "batil", "বাতিল") })
+                return false
+            if (negatedImperative.matcher(text).find()) return false
+            if (c.polarity == "negative" && !c.conditional &&
+                toks.none { it in listOf("nai", "নাই", "hoyni", "হয়নি") })
+                return false
+            if (resolved.any { it.label == "query" } &&
+                toks.none { it in interrogative }) return false
+            return true
+        }
+        val context = clauses.filter { it.status != "resolved" }
+        val contextual = resolved.isNotEmpty() &&
+            context.isNotEmpty() && resolved.all {
+                it.polarity == "positive" &&
+                "cancel_action" !in it.needsConfirmation &&
+                (it.ruleScores[it.label] ?: 0) >=
+                    (if (it.label == "query") 3 else 4) } &&
+            context.all { isContext(it) }
+        val needs = when {
+            corrected -> real.flatMap { it.needsConfirmation }
+            contextual -> resolved.flatMap { it.needsConfirmation } +
+                (if (context.any { it.conditional })
+                     listOf("conditional_action") else emptyList())
+            else -> clauses.flatMap { it.needsConfirmation }
+        }.distinct()
         val status = when {
             clauses.isEmpty() ||
                 clauses.all { it.status == "abstain" } -> "abstain"
-            corrected ||
+            corrected || contextual ||
                 clauses.all { it.status == "resolved" } -> "resolved"
             else -> "ambiguous"
         }

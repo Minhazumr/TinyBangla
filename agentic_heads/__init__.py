@@ -18,6 +18,13 @@ from .heads import classify_clause
 from .lexicon import LABELS
 
 _TOKEN = re.compile(r"[^\s,.;।!?]+")
+_INTERROGATIVE = frozenset(
+    "koi koytay koto kobe kothay ki kemon kokhon ke keno "
+    "কই কয়টায় কত কবে কোথায় কি কী কেমন কখন কে কেন".split())
+_NEGATED_IMPERATIVE = re.compile(
+    r"\b(dio|dao|korio|koro|diben|diyen|den|pathaio|pathao)"
+    r"\s+(na|না)\b|দিও\s+না|দাও\s+না")
+_ABSENCE = frozenset(("nai", "নাই", "hoyni", "হয়নি"))
 
 
 def _is_correction_fragment(clause):
@@ -31,6 +38,39 @@ def _is_correction_fragment(clause):
         return False
     toks = _TOKEN.findall(normalise(clause["text"] or ""))
     return 0 < len(toks) <= 4 and toks[-1] in ("na", "না")
+
+
+def _is_context_clause(clause, resolved):
+    """A background/specification/cause clause ("appointment
+    ache", "jhal kom dite bolis", "fridge e nai") with no or weak
+    rule evidence carries no act of its own. Guards keep real
+    second acts asking: a negated imperative ("phone dio na") is
+    an instruction, a bare-negated present statement ("pani
+    uthtese na") is unresolved business (absence "nai" and
+    conditional clauses are background), and beside a resolved
+    query the context must itself be interrogative -- otherwise
+    "oita pathai dio, bujhso konta?" would resolve on the
+    confirmation question alone."""
+    if clause["reason"] not in ("insufficient_evidence",
+                                 "rule_model_disagree"):
+        return False
+    if max(clause["rule_scores"].values(), default=0) > 2:
+        return False
+    text = normalise(clause["text"] or "")
+    toks = _TOKEN.findall(text)
+    if not 0 < len(toks) <= 8:
+        return False
+    if any(t in ("cancel", "batil", "বাতিল") for t in toks):
+        return False
+    if _NEGATED_IMPERATIVE.search(text):
+        return False
+    if clause["polarity"] == "negative" and not clause["conditional"] \
+            and not _ABSENCE.intersection(toks):
+        return False
+    if any(c["label"] == "query" for c in resolved) and \
+            not _INTERROGATIVE.intersection(toks):
+        return False
+    return True
 
 __all__ = ["analyze_agentic", "split_clauses", "classify_clause", "LABELS"]
 __version__ = "0.1.0-prototype"
@@ -89,12 +129,35 @@ def analyze_agentic(text, reference_date=None):
             and c["label"] != "query"
             and "cancel_action" not in c["needs_confirmation"]
             for c in real)
-    needs = list(dict.fromkeys(
-        n for c in (real if corrected else clauses)
-        for n in c["needs_confirmation"]))
+    # Context clauses (above) likewise do not block a clear main
+    # act: every resolved clause positive with strong rule
+    # evidence (query >= 3 beside an interrogative context, else
+    # >= 4), no cancellation. A conditional context still flags
+    # conditional_action so the app confirms before acting.
+    resolved = [c for c in clauses if c["status"] == "resolved"]
+    context = [c for c in clauses if c["status"] != "resolved"]
+    contextual = bool(resolved) and bool(context) and \
+        all(c["polarity"] == "positive" and
+            "cancel_action" not in c["needs_confirmation"] and
+            c["rule_scores"].get(c["label"], 0) >=
+            (3 if c["label"] == "query" else 4)
+            for c in resolved) and \
+        all(_is_context_clause(c, resolved) for c in context)
+    if corrected:
+        needs = list(dict.fromkeys(
+            n for c in real for n in c["needs_confirmation"]))
+    elif contextual:
+        needs = list(dict.fromkeys(
+            [n for c in resolved for n in c["needs_confirmation"]] +
+            (["conditional_action"]
+             if any(c["conditional"] for c in context) else [])))
+    else:
+        needs = list(dict.fromkeys(
+            n for c in clauses for n in c["needs_confirmation"]))
     if not clauses or all(c["status"] == "abstain" for c in clauses):
         status = "abstain"
-    elif corrected or all(c["status"] == "resolved" for c in clauses):
+    elif corrected or contextual or \
+            all(c["status"] == "resolved" for c in clauses):
         status = "resolved"
     else:
         status = "ambiguous"
