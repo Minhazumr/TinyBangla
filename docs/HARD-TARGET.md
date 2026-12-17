@@ -255,3 +255,25 @@ held, no Round 5 yet. Next: more paraphrase data (task/order
 weakest), fallback-only fusion (learned resolves only when
 rules abstain/ambiguous + calibrated confidence, never vetoes
 agreement), then re-CV. Target NOT met; no release.
+
+## Gap 2026-12-18 00:00 — fallback-only fusion CV (no ship)
+
+Gemini 23:23 agreed fallback-only fusion + targeted data with
+amendments. Authored blind: 400 task/order paraphrases (locked
+tradesperson rubric) + 250 hard OOD decoys (total para+ood pool
+1,550). LORO CV, learned head resolves ONLY when hybrid abstains/
+ambiguous, gated p_top/margin/p_ood, tau nested-chosen on other
+rounds: informed sets have only 22/720 unresolved agentic rows
+(rules already resolve or correctly ask), so fallback ceiling is
+tiny here — best conservative gate rescues +2, rescue-FA 0, OOD-FA
+0 (930->932/968); looser gates rescue +5 but OOD-FA 70, breaching
+false-accept. New task/order-heavy data under x2 weighting drops
+learned-alone LORO 82.2% -> 73.2% (label imbalance: task/order
+310 each vs reminder/commitment/query 110); temperature
+sharpening trades rescues for OOD-FA. L2/early-stop variants no
+gain. NOT shipped; weights held. LORO hybrid cannot cleanly beat
+rules-only because rules are informed by all burned rounds —
+fallback value can only be measured on untouched Round 5.
+Next: balance paraphrase pool (reminder/commitment/query +200
+each), retrain, then decide conservative-fallback ship + Round 5
+with Gemini. Target NOT met; no release. Size 1,269,733 B.
