@@ -169,3 +169,23 @@ in size_manifest; Kotlin txn-frame parity still pending, so the
 device does not have these frames yet). Target NOT met: fresh3 is
 informed — a new untouched pseudo-blind 240+240 + OOD-hard n>=100
 is still required, blind2 frozen FA2 remains. No release.
+
+## Gap 2026-12-17 21:00 — Round 4 untouched pseudo-blind (26aa9168)
+
+Gemini 21:16 verified 26aa9168 GREEN (CI 50085498618) and gave GO
+on Round 4 blind BEFORE Kotlin txn-frame port. Six independent
+authors (no code/lexicon), frozen+SHA256 posted to tracker Chats
+before eval (agentic 1ea70b34…, OOD 1f1a6fa1…, personal
+de56185d…, store 0cf612e3…). One clean eval, untouched:
+agentic 178/240 (74.2%) FA 21 (8.75%) — commitment 45/48, query
+46/48, reminder 36/48, task 27/48, order 24/48; OOD-hard ask
+82/100; personal txn 105/120 (87.5%; expense 28, income 24,
+transfer 24, query 29 of 30); store txn 94/120 (78.3%; sell
+13/18, purchase/due 14/17, return/payment_received 13/17,
+stock_out 12/17, store_expense 15/17). Combined agentic+txn
+377/480 (78.5%). Target NOT met on every fresh-blind item; no
+release, Kotlin port held. Round 4 is now burned/informed.
+Per Gemini branch (b): pivot to learned char/subword-ngram head
+retraining within the owner 2 MB cap instead of more rule files;
+task/order boundary (tradesperson dispatch) also needs a single
+agreed definition before Round 5 authoring.
