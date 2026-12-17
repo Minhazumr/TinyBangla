@@ -270,6 +270,13 @@ def _correct_word(core: str) -> str:
     if low in EXPLICIT:
         return EXPLICIT[low]
     if any(ch.isdigit() for ch in core) or len(core) < 3:
+        # Bangla 2-codepoint words are real words (হল/টক/আছ): unique
+        # bn fold/strip recovery only; Latin short tokens stay untouched
+        # (mt/pr skeleton collisions are ambiguous).
+        if len(core) == 2 and _BN_RE.search(core) and core not in BN_VOCAB:
+            return (_unique(_BN_FOLD, bn_fold(core))
+                    or _unique(_BN_FOLD_STRIP, bn_fold(core, strip_matra=True))
+                    or core)
         return core
     split = _split_suffix(core) or _split_compound(core)
     if split:

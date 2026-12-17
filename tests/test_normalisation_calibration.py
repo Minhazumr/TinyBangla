@@ -99,6 +99,15 @@ class ProtectedWordsTest(unittest.TestCase):
         self.assertEqual(N2.normalize("আমার বিকাশে কত টাকা আছে"),
                          "আমার বিকাশ এ কত টাকা আছে")
 
+    def test_bn_short_token_and_common_vocab_fold(self):
+        # Bangla 2-codepoint words recover via unique bn fold/strip;
+        # Latin short tokens and protected words stay untouched.
+        for text, want in [("হল", "হলো"), ("টক", "টাকা"), ("আছ", "আছে"),
+                           ("liklam", "likhlam"), ("raklam", "rakhlam"),
+                           ("utlo", "uthlo"), ("wallt", "wallet"),
+                           ("এখণ", "এখন"), ("mt", "mt"), ("pr", "pr")]:
+            self.assertEqual(N2.normalize(text), want, text)
+
     def test_safe_tier_does_not_rewrite_words(self):
         # store head trained with no normalisation: safe = unicode/amount
         self.assertEqual(N2.normalize("bajar pachsho tk", "safe"),

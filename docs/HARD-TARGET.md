@@ -62,3 +62,22 @@ vs 75, safe-handling unmeasured vs 95 · fresh pseudo-blind
 suite 277 · parity 282. CI: 0fd846bb Kotlin job failed
 (TB-14); identical files/compiler pass locally (276 parity),
 next push re-triggers CI.
+
+## Gap 2026-12-17 14:00
+
+Typo safe-handling measured (dev bl/bn noisy n=2400/level, synthetic
+informed; auto=understood+correct, safe=auto OR ask-state):
+before light auto 56.7% safe 99.1%, medium 52.0%/99.0%, heavy
+43.1%/98.9%; token recovery full-tier light 88.1 medium 78.9
+heavy 64.9 (explicit heavy 56.1). Fix: Bangla 2-codepoint tokens
+(হল/টক/আছ) unique bn fold/strip recovery (len<3 guard blocked
+them) + 46 Latin / 45 Bangla common vocab additions so phonetic
+fold fires (liklam->likhlam, wallt->wallet). After: token full
+light 90.8 medium 85.2 heavy 75.3; correct light 92.0 medium 91.3
+heavy 89.2; auto light 78.3 medium 75.9 heavy 66.7 (target >=75:
+light/medium met, heavy gap); safe-handling light 97.4 medium
+97.4 heavy 98.2 (target >=95 met all levels; unsafe understood-
+wrong rises as inflated unknown-asks drop, disclosed). blind1
+114/120 FA0, blind2 frozen 115/120 FA2 unchanged; dev 92.81 vs
+95; fresh pseudo-blind 240+240 + OOD-hard n>=100 not run; size
+1,221,684 B; suite 278; Kotlin parity 282.

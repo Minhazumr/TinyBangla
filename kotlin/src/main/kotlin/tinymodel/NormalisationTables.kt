@@ -37,7 +37,7 @@ object NormalisationTables {
         "spending spent spoiled spotify staff stationery sthanio stock store strip sugar summary supplier " +
         "supply syrup taka takay tea tel teler test theke this ticket tk to today took total towaler " +
         "towel train transferred transport tray tshirt tuition uber unit upohar upoharer vai vara " +
-        "vegetables via visit vitamin wages wasted watch water week what wholesale wholesaler wifi"
+        "vegetables via visit vitamin wages wasted watch water week what wholesale wholesaler wifi te hate likhlam diary wallet janao takar jog dike por ese chilo dao ekhon uthlo rakhlam nishchit sondhay sokale oboshishto deoya saptahik beriye beriyeche komlo pouchalo poriman halka hostantor egiye peyeche somponno koreche masjure bohirgomon note countere pockete dhakka utsho byayer jogfol sonchoye barlo porlo berolo"
     ).split(' ').toSet()
     val BN_VOCAB: Set<String> = (
         "অন্য অফিস অর্ডার আছে আজ আজকে আটা আটার আদায় আমার আয় আলু ইন্টারনেট ইয়ারফোন ঈদ উপহার উপহারের " +
@@ -57,7 +57,7 @@ object NormalisationTables {
         "মাসিক মাসে মাসের মেট্রো মেয়াদ মোট মোবাইল রকেট রক্ত রঙের রহিম রাতের রিকশা রিচার্জ রিফান্ড রিম " +
         "রুম রেমিট্যান্স রেস্টুরেন্ট লট লাগলো শাড়ির শার্ট শার্টের শেষ শোধ শ্যাম্পুর সপ্তাহে সবজি সয়াবিন " +
         "সরবরাহকারী সরবরাহকারীকে সাবানের সালামি সিএনজি সিনেমার সিমেন্টের সিরাপের স্কুল স্টক স্টকে স্টোর " +
-        "স্থানীয় স্ন্যাকস স্পটিফাই হয়ে হয়েছে হলো হাসপাতাল হাসান হিসাব হিসেবে"
+        "স্থানীয় স্ন্যাকস স্পটিফাই হয়ে হয়েছে হলো হাসপাতাল হাসান হিসাব হিসেবে হাতে লিখলাম ডায়েরিতে মানিব্যাগ জানাও টাকার যোগ দিকে পর এসে ছিল দাও এখন উঠল রাখলাম নিশ্চিত সন্ধ্যায় সকালে অবশিষ্ট দেওয়া সাপ্তাহিক বেরিয়ে বেরিয়েছে কমল পৌঁছাল পরিমাণ হালকা হস্তান্তর এগিয়ে পেয়েছে সম্পন্ন করেছে মাসজুড়ে বহির্গমন নোট কাউন্টারে পকেটে ধাক্কা উৎস ব্যয়ের যোগফল সঞ্চয়ে বাড়ল পড়ল বেরোল"
     ).split(' ').toSet()
     val BN_TO_BL: Map<String, String> = mapOf(
         "আছে" to "ache", "আজ" to "aj", "আজকে" to "ajke", "আটা" to "ata",

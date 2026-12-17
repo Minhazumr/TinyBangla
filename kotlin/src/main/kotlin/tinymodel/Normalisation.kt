@@ -255,7 +255,16 @@ object Normalisation {
         if (low in tables.PROTECTED || core in tables.PROTECTED) return core
         tables.ABBREV[low]?.let { return it }
         explicit[low]?.let { return it }
-        if (core.any { it.isDigit() } || core.length < 3) return core
+        if (core.any { it.isDigit() } || core.length < 3) {
+            // Bangla 2-codepoint words are real words: unique bn fold/strip
+            // recovery only; Latin short tokens stay untouched.
+            if (core.length == 2 && hasBn(core) && core !in tables.BN_VOCAB) {
+                return unique(bnFoldIdx, bnFold(core))
+                    ?: unique(bnFoldStripIdx, bnFold(core, stripMatra = true))
+                    ?: core
+            }
+            return core
+        }
         splitSuffix(core)?.let { return it }
         splitCompound(core)?.let { return it }
         typoMap[low]?.let { return it }
