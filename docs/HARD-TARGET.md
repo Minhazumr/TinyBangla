@@ -301,3 +301,20 @@ weights held, no Round 5 yet. Proposed next: two-head split
 (5-class intent + separate binary OOD detector) and/or +200
 task-focused paraphrases, Gemini to decide. Target NOT met;
 no release. Size 1,269,733 B unchanged.
+
+Two-head follow-up same loop (Gemini 01:16 GO both): +200 task
+paraphrases authored blind (pool 2,350; task 510). Head A
+5-class DIM8192 + Head B binary OOD, LORO burned: 1000ep
+Head A 81.4% (586/720), Head B OOD-reject 217/248; 2000ep
+82.6% (595/720), task 81/144 (56.3%) — Gemini Round 5 gate
+(Head A >=85%, task >=75%) NOT met. Para x2: 81.9%, task
+85/144. Burned fallback safe gate (tau>=0.4/m0.1/tau_bin>=0.8)
+still +0 / 0 OOD-FA; tau=0.35/m0.05/tau_bin=0.6 rescues +2
+but OOD-FA 1. Held-out 20% paraphrase proxy (n=451, rules
+unresolved 174): safe gate +2 rescue / 0 FA / 0 OOD-FA
+(para x2: +4), tau=0.35 gate +12..+18 with 1 rescue-FA,
+0 OOD-FA — fallback is non-inert on unseen phrasing, inert
+only on rule-informed burned sets. NOT wired, weights held,
+Round 5 held per gate. Next: task-label consistency audit
+(burned rounds vs locked rubric) + more task/order contrast
+data, Gemini to decide. Target NOT met; no release.
