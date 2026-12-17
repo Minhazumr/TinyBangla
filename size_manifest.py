@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Complete-artifact size manifest. Budget: 5,000,000 bytes decimal.
+"""Complete-artifact size manifest. Budget: 2,000,000 bytes decimal (hard cap).
 
 Counts every shipped intelligence asset, not just weights. Code/tables
 not yet ported to Kotlin are reported separately, never hidden.
@@ -25,7 +25,8 @@ ASSETS = ["kotlin/assets/model/personal_v5.tmdl2",
           "agentic_heads/heads.py", "agentic_heads/lexicon.py",
           "agentic_heads/model.py", "agentic_heads/weights.py"]
 # Python-reference-only today; must enter budget when ported to Kotlin.
-REFERENCE_ONLY = ["normalisation.py", "normalisation_tables.py",
+REFERENCE_ONLY = ["lexicon/matcher.py", "store_direction/frames.py",
+                  "normalisation.py", "normalisation_tables.py",
                   "amount_parser.py", "calibration.py",
                   "extraction/__init__.py", "extraction/numbers.py",
                   "extraction/dates.py", "extraction/entities.py"]

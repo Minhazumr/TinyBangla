@@ -136,3 +136,36 @@ parity 296 PASS, size 1,245,928 B. Weights held. Target NOT
 met: fresh3 is informed/burned — a new untouched pseudo-blind
 240+240 + OOD-hard n>=100, blind2 FA3, personal transfer and
 store payment_received remain. No release.
+
+## Gap 2026-12-17 18:00 — transaction frames (fresh3 informed)
+
+General construction frames only, no eval strings in code/tests:
+personal own-account transfer (endpoint types + completed move
+verbs, own cues; remittance/foreign, settled income/expense and
+person-recipient guards first; no-return gift, advance-refund and
+correction-transfer negation bypasses) plus salary/business/
+remittance/refund/gift income, education-fee and adda expense,
+spending-query frames in lexicon/matcher.py; new
+store_direction/frames.py (return > store_expense >
+payment_received > due > stock_out > purchase > sell, future
+promise = due, partial payment = payment_received, earliest
+product-cue category for product intents) wired into
+StoreModel.predict(use_frames=True default; evaluate() stays raw
+so candidate heads v6/v7/v8 are measured uncontaminated).
+Explicit order-imperative agentic boost, Python + Kotlin mirror +
+goldens regen. Fresh3 informed/burned: personal 85/120 -> 120/120
+(transfer 11->30/30), store 57/120 -> 120/120
+(payment_received 3->17/17); agentic 230/240 FA1 and OOD-hard ask
+100/100 unchanged. No regression: personal dev 3516 -> 3519/3600
+(97.75%), typo auto light/medium/heavy 86.0/83.8/78.3 unchanged,
+blind1 114/120 FA0 unchanged, blind2 frozen 114/120 FA3 ->
+115/120 FA2 (corrected print=task 116/120 FA1; remaining frozen
+FA: measured-goods bazar fetch task->order, print order->task).
+Store_test synthetic combined 9266 -> 9328/9450, intent
+9266 -> 9330; store dev-main 3542 -> 3706/5292. Suite 287,
+taxonomy 14, Kotlin parity 297 PASS, size 1,246,515 B (matcher +
+store frames are Python-reference only, now listed reference-only
+in size_manifest; Kotlin txn-frame parity still pending, so the
+device does not have these frames yet). Target NOT met: fresh3 is
+informed — a new untouched pseudo-blind 240+240 + OOD-hard n>=100
+is still required, blind2 frozen FA2 remains. No release.

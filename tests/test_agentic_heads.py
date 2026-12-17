@@ -760,6 +760,16 @@ class PseudoBlindGeneralisationTest(unittest.TestCase):
             got = analyze_agentic(text, REF)
             self.assertNotEqual(got["status"], "resolved", text)
 
+    def test_explicit_order_imperative(self):
+        # 18:00: order noun + do/keep imperative is an order, not a
+        # generic task; asking about an order stays a query.
+        got = analyze_agentic(
+            "আগামীকালের জন্য ফুলের তোড়াটা অর্ডার করে রাখো", REF)
+        self.assertEqual(got["status"], "resolved")
+        self.assertIn("order", got["labels"])
+        got = analyze_agentic("amar order ta ki pouchaise?", REF)
+        self.assertIn("query", got["labels"])
+
 
 class ModelTest(unittest.TestCase):
     def test_proba_distribution(self):

@@ -650,6 +650,15 @@ def _rule_scores(low):
             any(_is_self_future(t) for t in toks):
         scores["order"] = scores.get("order", 0) + 3
         evidence.setdefault("order", []).append("<self-order>")
+    # Explicit order imperative ("order kore rakho" / Bangla
+    # equivalent): the order noun plus do/keep imperative is an
+    # order even when rakho stacks generic task cues past it.
+    if not interrogative and any(p in low for p in (
+            "order kore rakho", "order kore dao", "অর্ডার করে রাখো",
+            "অর্ডার করে দাও", "অর্ডারটা করে রাখো")):
+        scores["order"] = scores.get("order", 0) + 5
+        evidence.setdefault("order", []).append(
+            "<explicit-order-imperative>")
     # Notify-me reminder (fresh3): "amake janais / khobor dio /
     # message diyen / ping dio" defines a reminder even when a
     # subordinate clause carries self-future ("ami nibo") or an

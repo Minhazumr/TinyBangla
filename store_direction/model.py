@@ -42,7 +42,15 @@ class StoreModel:
             out.append(sc - np.log(np.exp(sc).sum()))
         return np.array(out)
 
-    def predict(self, rows):
+    def predict(self, rows, use_frames=True):
+        """Raw head decode, then (default) the Python-reference store
+        frame layer (store_direction/frames.py). Frames override
+        intent/category only; confidence stays the raw head's, so a
+        confidence gate may still ask. use_frames=False measures the
+        raw head. accuracy_X/predict_X always measure the raw head.
+        Default ON 2026-12-17: store_test synthetic combined
+        9266 -> 9328/9450, store dev-main 3542 -> 3706/5292.
+        Kotlin TinyModel has no frame layer yet (parity pending)."""
         li, lc = self._logp(self.Wi, self.bi, rows), self._logp(self.Wc, self.bc, rows)
         joint = self.alpha * li[:, :, None] + lc[:, None, :] + self.compat[None]
         flat = joint.reshape(len(rows), -1).argmax(1)
@@ -50,11 +58,24 @@ class StoreModel:
         z = np.where(joint.reshape(len(rows), -1) < -1e8, -1e9,
                      joint.reshape(len(rows), -1) / 0.35)
         z = z - z.max(1, keepdims=True); pr = np.exp(z); pr /= pr.sum(1, keepdims=True)
-        return flat // len(self.cats), flat % len(self.cats), pr.max(1)
+        pi, pc = flat // len(self.cats), flat % len(self.cats)
+        if use_frames:
+            from store_direction.frames import store_frame_prediction
+            for k, r in enumerate(rows):
+                frame = store_frame_prediction(
+                    r["text"], self.intents[pi[k]], self.cats[pc[k]])
+                if frame is not None and frame[0] in self.intents \
+                        and frame[1] in self.cats:
+                    pi[k] = self.intents.index(frame[0])
+                    pc[k] = self.cats.index(frame[1])
+        return pi, pc, pr.max(1)
 
 
-def evaluate(model, rows):
-    pi, pc, conf = model.predict(rows)
+def evaluate(model, rows, use_frames=False):
+    """Head evaluation: raw by default so candidate heads (v6/v7/v8)
+    are measured uncontaminated by the v3 frame layer. Pass
+    use_frames=True for the shipped-pipeline reading."""
+    pi, pc, conf = model.predict(rows, use_frames=use_frames)
     yi = np.array([model.intents.index(r["intent"]) for r in rows])
     yc = np.array([model.cats.index(r["category"]) for r in rows])
     ok_i, ok_c = pi == yi, pc == yc
@@ -77,9 +98,9 @@ def evaluate(model, rows):
     return res
 
 
-def group_dev_errors(model, rows):
+def group_dev_errors(model, rows, use_frames=False):
     """Group dev-main errors: confusion pair, template, lang, semantic class."""
-    pi, pc, conf = model.predict(rows)
+    pi, pc, conf = model.predict(rows, use_frames=use_frames)
     errs = [i for i, r in enumerate(rows)
             if model.intents[pi[i]] != r["intent"] or model.cats[pc[i]] != r["category"]]
     intent_errs = [i for i in errs if model.intents[pi[i]] != rows[i]["intent"]]

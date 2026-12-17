@@ -110,6 +110,52 @@ class ShippedLexiconTest(unittest.TestCase):
                 lex.match(text), text, mi, mc, 0.99)
             self.assertEqual((intent, cat), (ei, ec), text)
 
+    def test_transaction_construction_frames(self):
+        # 2026-12-17 18:00: newly worded variants of the general
+        # own-account / income / expense / query classes.
+        lex = Lexicon(ENTRIES)
+        cases = [
+            ("nagad theke bank account e 7000 taka soralam",
+             "income", "remittance", "transfer", "transfer"),
+            ("moved 3000 taka from rocket to upay",
+             "expense", "shopping", "transfer", "transfer"),
+            ("কার্ড থেকে নগদে ৪০০০ টাকা আনলাম",
+             "income", "salary", "transfer", "transfer"),
+            ("office er beton nagad e elo 28000 taka",
+             "expense", "transport", "income", "salary"),
+            ("meye college er beton joma dilam 6000 taka",
+             "income", "salary", "expense", "education"),
+            ("malaysia theke bhai taka pathaise 90000",
+             "transfer", "transfer", "income", "remittance"),
+            ("bon khushi hoye 800 taka pathalo, ferot lagbe na",
+             "expense", "transport", "income", "gift"),
+            ("booking cancel kore advance ferot pelam 3000 taka",
+             "transfer", "transfer", "income", "refund"),
+            ("purano laptop bikri kore 22000 taka pelam",
+             "expense", "shopping", "income", "business_income"),
+            ("bondhuder sathe adday cha nasta 260 taka",
+             "expense", "dining", "expense", "entertainment"),
+            ("goto mase recharge e koto taka gelo",
+             "query", "balance_query", "query", "spending_query"),
+        ]
+        for text, mi, mc, ei, ec in cases:
+            intent, cat, _src = hybrid_prediction(
+                lex.match(text), text, mi, mc, 0.99)
+            self.assertEqual((intent, cat), (ei, ec), text)
+        # guards: person send and recharge buy are not own-transfer
+        # frames; a directly negated move never fires
+        for text, mi, mc in (
+                ("chacha ke bkash e 2000 taka pathalam",
+                 "transfer", "transfer"),
+                ("bkash e recharge nilam 200 taka", "expense", "bills"),
+                ("bkash theke bank e soralam na", "expense", "bills"),
+                ("bkash e koto taka ache bolo", "query",
+                 "balance_query")):
+            intent, cat, src = hybrid_prediction(
+                lex.match(text), text, mi, mc, 0.99)
+            self.assertNotEqual(src, "frame_own_transfer", text)
+            self.assertEqual((intent, cat), (mi, mc), text)
+
 
 class TypoTableTest(unittest.TestCase):
     def test_counts_and_guards(self):

@@ -551,6 +551,13 @@ object AgenticHeads {
             tokset.intersect(setOf("order", "অর্ডার")).isNotEmpty() &&
             toks.any { isSelfFuture(it) })
             add("order", 3, "<self-order>")
+        // Explicit order imperative (Python
+        // <explicit-order-imperative>).
+        if (!interrogative && listOf(
+                "order kore rakho", "order kore dao",
+                "অর্ডার করে রাখো", "অর্ডার করে দাও",
+                "অর্ডারটা করে রাখো").any { it in low })
+            add("order", 5, "<explicit-order-imperative>")
         // Notify-me reminder dominance (Python <notify-me>).
         val notify = toks.any { it.startsWith("janai") ||
                 it.startsWith("জানাই") ||

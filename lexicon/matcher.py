@@ -131,13 +131,196 @@ _INCOME_SOURCE = (
 )
 _INCOME_CATS = frozenset(c for _, c in _INCOME_SOURCE)
 
+# --- transaction construction frames (2026-12-17 18:00 loop) ---
+# General vocabulary/classes only. Order matters: remittance/foreign
+# and settled income/expense sources beat own-account transfer;
+# a person recipient with no account endpoints never becomes a
+# transfer frame here (the model already labels person sends).
+# Python-reference only today: Kotlin TinyModel has no matcher/frame
+# layer yet, so shipped-device parity for these frames is pending.
+
+def _has(s, toks, *phrases):
+    pad = " " + s + " "
+    return any((" " + p + " ") in pad or p in toks for p in phrases)
+
+
+def _stem(toks, *stems):
+    return any(t.startswith(st) for t in toks for st in stems)
+
+
+_ENDPOINTS = (
+    ("bkash", ("bkash",), ("বিকাশ",)),
+    ("nagad", ("nagad",), ("নগদ",)),
+    ("upay", ("upay",), ("উপায়",)),
+    ("rocket", ("rocket",), ("রকেট",)),
+    ("bank", ("bank",), ("ব্যাংক",)),
+    ("card", ("card",), ("কার্ড",)),
+    ("savings", ("savings", "saving"), ("সেভিংস", "জমানো")),
+    ("joint", ("joint",), ("যৌথ",)),
+    ("dps", ("dps",), ("ডিপিএস",)),
+    ("fdr", ("fdr",), ("এফডিআর",)),
+    ("sanchaypatra", ("sanchaypatra", "sonchoypotro"), ("সঞ্চয়পত্র",)),
+    ("account", ("account", "hisab", "hisabe"), ("অ্যাকাউন্ট", "একাউন্ট",
+                                                 "হিসাব")),
+    ("wallet", ("wallet", "manibag"), ("মানিব্যাগ",)),
+)
+
+
+def _endpoints(s, toks):
+    found = set()
+    for name, latin, bangla in _ENDPOINTS:
+        if toks & set(latin) or _stem(toks, *bangla):
+            found.add(name)
+    if _has(s, toks, "mobile banking") or _stem(toks, "ব্যাংকিং"):
+        found.add("mobile_banking")
+    if _has(s, toks, "current account", "cholti hisab") or \
+            (_stem(toks, "চলতি") and "account" in found):
+        found.add("current")
+    if _has(s, toks, "cash in hand", "haate thaka", "hate thaka",
+            "haate cash", "hate cash") or _stem(toks, "হাতে"):
+        if _has(s, toks, "cash", "taka", "টাকা") or _stem(toks, "হাতে"):
+            found.add("cash_hand")
+    if "cash" in toks:
+        found.add("cash")
+    # "one account -> another account": a second account mention is a
+    # second endpoint even though the type repeats.
+    if _has(s, toks, "arek account", "arek hisab", "another account",
+            "alada account", "alada hisab") or \
+            s.count("account") >= 2 or s.count("হিসাব") >= 2:
+        found.add("account_2")
+    return found
+
+
+_MOVE_STRONG = frozenset(
+    "moved shift shifted transferred deposited withdrew withdrawn "
+    "soralam soriye sorano rakhlam rekhechi dhukalam dhukiye nilam "
+    "anlam tullam tule সরিয়ে সরালাম রাখলাম রেখেছি ঢুকালাম নিলাম "
+    "আনলাম তুললাম তুলে".split())
+_MOVE_MEDIUM = frozenset(
+    "pathalam dilam dhuklo পাঠালাম দিলাম ঢুকল".split())
+_RECEIVE = frozenset(
+    "pelam pailam peyechi paisi asche aslo elo eseche dhukse dhuklo "
+    "got received paid পেলাম পেয়েছি আসছে এলো এসেছে ঢুকেছে ঢুকল".split())
+_FOREIGN = frozenset(
+    "probashi probash bidesh remittance qatar saudi dubai malaysia "
+    "singapore italy london america canada kuwait oman bahrain korea "
+    "japan australia germany france spain portugal greece প্রবাসী "
+    "প্রবাস বিদেশ রেমিট্যান্স কাতার সৌদি দুবাই মালয়েশিয়া".split())
+
+
+def _txn_frames(s, toks):
+    """Income/expense/query/transfer frames; (intent, cat, src)|None."""
+    # spending query: how-much + money-out verb (balance vetoed)
+    if _has(s, toks, "koto", "how much", "কত") and toks & {
+            "gelo", "lagse", "laglo", "jacche", "jay", "khoroch",
+            "berolo", "beriyeche", "spent", "গেল", "লাগছে", "লাগল",
+            "যাচ্ছে", "যায়", "খরচ"} and not _BALANCE_VETO.search(s):
+        return "query", "spending_query", "frame_spending_query"
+    # remittance beats transfer: foreign source + sent/received
+    if (toks & _FOREIGN or _has(s, toks, "western union",
+                                "ওয়েস্টার্ন ইউনিয়ন")) and toks & (
+            _RECEIVE | {"pathaise", "pathiyeche", "pathalo", "pathaisen",
+                        "tullam", "পাঠাইছে", "পাঠিয়েছে", "পাঠালো"}):
+        return "income", "remittance", "frame_remittance"
+    # refund: refund word received, or advance/deposit returned
+    if (_has(s, toks, "refund", "রিফান্ড") and toks & (
+            _RECEIVE | {"back", "ferot", "ফেরত"})) or (
+            _has(s, toks, "advance", "jamanot", "জামানত", "cancel",
+                 "cancelled", "বাতিল") and _has(
+                     s, toks, "ferot", "ফেরত", "refund", "রিফান্ড") and
+            toks & {"dilo", "pelam", "elo", "aslo", "দিলো", "পেলাম",
+                    "এলো"}):
+        return "income", "refund", "frame_refund"
+    # gift: gift noun received, or gladly sent with no return owed
+    if (_has(s, toks, "upohar", "gift", "salami", "উপহার", "সালামি")
+            and toks & (_RECEIVE | {"pathalo", "dilo", "barlo", "in",
+                                    "পাঠালো", "দিলো"})) or (
+            _has(s, toks, "khushi hoye", "খুশি হয়ে") and toks & {
+                "pathalo", "dilo", "পাঠালো", "দিলো"}):
+        return "income", "gift", "frame_gift"
+    # education expense beats salary: school/college fee paid out
+    if toks & {"school", "college", "madrasa", "coaching", "স্কুলের",
+               "কলেজের", "মাদ্রাসার", "স্কুল", "কলেজ"} and toks & {
+            "beton", "fee", "bhorti", "বেতন", "ফি", "ভর্তি"} and toks & {
+            "dilam", "diyechi", "joma", "porishodh", "দিলাম", "দিয়েছি",
+            "জমা", "পরিশোধ"} and not toks & {"asche", "pelam", "আসছে",
+                                              "পেলাম"}:
+        return "expense", "education", "frame_education_fee"
+    if _has(s, toks, "tuition fee", "tution fee") and toks & {
+            "dilam", "diyechi", "দিলাম"}:
+        return "expense", "education", "frame_education_fee"
+    # salary income: pay noun + money-in verb (beton dilam excluded)
+    if toks & {"beton", "salary", "wages", "mojuri", "bonus", "বেতন",
+               "মজুরি", "বোনাস"} and toks & _RECEIVE:
+        return "income", "salary", "frame_salary_in"
+    # business income: teaching for pay, profit, shop/page order money,
+    # selling an old item, freelance/client payment
+    if ((_has(s, toks, "tuition", "tution", "টিউশন") and toks & {
+            "poriye", "porai", "pai", "paisi", "pelam", "পড়িয়ে",
+            "পাই", "পেলাম"}) or
+            (toks & {"profit", "labh", "লাভ"} and toks & (
+                _RECEIVE | {"earned", "holo", "হলো"})) or
+            (_has(s, toks, "dokan", "page", "order", "দোকান", "পেজ",
+                  "অর্ডার") and _has(s, toks, "taka", "টাকা") and
+             toks & {"pelam", "aslo", "asche", "পেলাম", "আসছে"}) or
+            (toks & {"sold", "bikri", "বিক্রি"} and toks & (
+                {"old", "purano", "পুরানো", "for"} | _RECEIVE)) or
+            (_has(s, toks, "freelance", "freelancing", "client") and
+             toks & (_RECEIVE | {"payment", "ese", "porlo"}))):
+        return "income", "business_income", "frame_business_in"
+    # entertainment: adda / friends + tea-snacks spend
+    if (toks & {"adda", "আড্ডা"} or _has(
+            s, toks, "bondhuder sathe", "with friends",
+            "বন্ধুদের সাথে")) and toks & {
+            "cha", "nasta", "snacks", "tea", "spent", "khoroch", "চা",
+            "নাস্তা", "খরচ"}:
+        return "expense", "entertainment", "frame_adda"
+    # own-account transfer: endpoint(s) + completed move verb
+    ends = _endpoints(s, toks)
+    own = _has(s, toks, "dutai amar", "both mine", "nijer", "নিজের",
+               "amar vag", "আমার ভাগ")
+    cash_move = _has(s, toks, "cash in", "cashed out", "cash out")
+    expense_noun = toks & {"bill", "bhara", "vara", "fee", "recharge",
+                           "বিল", "ভাড়া", "ফি", "রিচার্জ"}
+    if ends and not (expense_noun and not own):
+        if cash_move or toks & _MOVE_STRONG or (
+                (len(ends) >= 2 or own) and toks & _MOVE_MEDIUM):
+            # a pay noun with no second endpoint is a deposit of pay,
+            # not evidence of an own-account move on its own
+            if toks & {"beton", "salary", "বেতন"} and len(ends) < 2:
+                return None
+            return "transfer", "transfer", "frame_own_transfer"
+    return None
+
 
 def _frame_prediction(match_result, text, model_intent, model_category):
     """Return (intent, category, src) or None. Frame-gated, see above."""
     s = normalize(text)
-    if s.startswith("mode store") or _NEG_FUTURE.search(s):
+    if s.startswith("mode store"):
         return None
     toks = set(s.split())
+    if _NEG_FUTURE.search(s):
+        # Settled frames whose negation is part of the construction:
+        # no-return gift, advance returned after work fell through,
+        # and correction ("not X, kept it in Y") with a completed
+        # move verb. A move verb directly negated never fires.
+        if _has(s, toks, "ferot dite hobe na", "ferot lagbe na",
+                "no need to return", "ফেরত দিতে হবে না") and toks & {
+                "pathalo", "dilo", "পাঠালো", "দিলো"}:
+            return "income", "gift", "frame_gift_no_return"
+        frame = _txn_frames(s, toks)
+        if frame is not None and frame[2] in (
+                "frame_refund", "frame_gift"):
+            return frame
+        if frame is not None and frame[2] == "frame_own_transfer" and \
+                not re.search(r"\b(" + "|".join(
+                    re.escape(v) for v in _MOVE_STRONG) +
+                    r")\s+(na|না)\b", s):
+            return frame
+        return None
+    frame = _txn_frames(s, toks)
+    if frame is not None:
+        return frame
     # aggregate-spending query: only relabels a query reading
     if model_intent == "query" and model_category in (
             "balance_query", "spending_query") \
