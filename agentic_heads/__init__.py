@@ -148,25 +148,46 @@ def analyze_agentic(text, reference_date=None):
             len(toks) <= 4 and \
             not any(s > 0 for s in c["rule_scores"].values())
     # A resolved negative correction with no rule evidence of its
-    # own ("na, ami 4tay na") beside a strong positive clause of
-    # the same label states what NOT to pick; the positive clause
-    # is the act, so background context may still clear.
+    # own ("na, ami 4tay na") beside a positive clause of the
+    # same label states what NOT to pick; the positive clause is
+    # the act, so background context may still clear. A promise
+    # main ("6tay pouchabo bole dilam", score 2) counts: the
+    # correction itself anchors that a choice was made.
     def _is_resolved_correction(c):
         return c["polarity"] == "negative" and \
             not any(s > 0 for s in c["rule_scores"].values()) and \
             any(o is not c and o["label"] == c["label"] and
                 o["polarity"] == "positive" and
-                o["rule_scores"].get(o["label"], 0) >= 4
+                o["rule_scores"].get(o["label"], 0) >= 2
                 for o in resolved)
     main = [c for c in resolved if not _is_resolved_correction(c)]
+    # Same correction, unresolved shape ("na, ami sokale na"
+    # beside "bikele asbo bole dilam"): na-framed, no rule
+    # evidence, beside a positive main -- states what NOT to
+    # pick, carries no act of its own.
+    def _is_correction_context(c):
+        toks = _TOKEN.findall(normalise(c["text"] or ""))
+        return c["polarity"] == "negative" and \
+            not any(s > 0 for s in c["rule_scores"].values()) and \
+            not _NEGATED_IMPERATIVE.search(normalise(c["text"] or "")) and \
+            0 < len(toks) <= 6 and \
+            (toks[0] in ("na", "না") or toks[-1] in ("na", "না")) and \
+            any(o["polarity"] == "positive" and
+                o["label"] != "query" and
+                o["rule_scores"].get(o["label"], 0) >= 2
+                for o in resolved)
+    has_correction = any(_is_resolved_correction(c) for c in resolved) \
+        or any(_is_correction_context(c) for c in context)
     contextual = bool(main) and bool(context) and \
         all(c["polarity"] == "positive" and
             "cancel_action" not in c["needs_confirmation"] and
             c["rule_scores"].get(c["label"], 0) >=
-            (3 if c["label"] == "query" or
+            (2 if has_correction else
+             3 if c["label"] == "query" or
              all(_is_fallback(x) for x in context) else 4)
             for c in main) and \
         all(_is_context_clause(c, resolved) or _is_fallback(c)
+            or _is_correction_context(c)
             for c in context)
     if corrected:
         needs = list(dict.fromkeys(
@@ -179,8 +200,17 @@ def analyze_agentic(text, reference_date=None):
     else:
         needs = list(dict.fromkeys(
             n for c in clauses for n in c["needs_confirmation"]))
+    # A bare negative correction alone ("na, ami 5tay na")
+    # names no act: resolved-negative with no rule evidence
+    # and no positive partner asks instead of resolving.
+    bare_negative = bool(clauses) and all(
+        c["status"] == "resolved" and c["polarity"] == "negative"
+        and not any(s > 0 for s in c["rule_scores"].values())
+        for c in clauses)
     if not clauses or all(c["status"] == "abstain" for c in clauses):
         status = "abstain"
+    elif bare_negative:
+        status = "ambiguous"
     elif corrected or contextual or \
             all(c["status"] == "resolved" for c in clauses):
         status = "resolved"

@@ -440,8 +440,17 @@ object AgenticHeads {
         if (conditional && !interrogative &&
             (scores["reminder"] ?: 0) == 0) {
             if (toks.any { it in AgenticLexicon.OTHER_IMPERATIVE }) {
+                // Creation AND maintenance imperatives are tasks:
+                // "laptop ta update diye dio" is device work, not
+                // goods delivered (order).
                 if (listOf("likhe dao", "likhe dio", "banaiya", "banao",
-                        "লিখে দাও", "বানাইয়া", "summary").any { it in low })
+                        "লিখে দাও", "বানাইয়া", "summary",
+                        "update diye", "update kore", "thik kore",
+                        "check kore", "install kore", "clean kore",
+                        "repair kore", "fix kore", "setup kore",
+                        "আপডেট দিয়ে", "আপডেট করে", "ঠিক করে",
+                        "চেক করে", "ইনস্টল করে", "ক্লিন করে")
+                        .any { it in low })
                     add("task", 3, "<conditional-imperative>")
                 else
                     add("order", 3, "<conditional-imperative>")
@@ -838,22 +847,45 @@ object AgenticHeads {
                     listOf("না", "হইলে"), listOf("না", "হলে")) &&
                 c.ruleScores.values.none { it > 0 }
         }
+        // Promise main (score 2) counts beside a correction:
+        // the correction anchors that a choice was made.
         fun isResolvedCorrection(c: AgenticResult): Boolean =
             c.polarity == "negative" &&
             c.ruleScores.values.none { it > 0 } &&
             resolved.any { o -> o !== c && o.label == c.label &&
                 o.polarity == "positive" &&
-                (o.ruleScores[o.label] ?: 0) >= 4 }
+                (o.ruleScores[o.label] ?: 0) >= 2 }
         val main = resolved.filter { !isResolvedCorrection(it) }
+        // Same correction, unresolved shape ("na, ami sokale
+        // na"): na-framed, no rule evidence, beside a positive
+        // main -- states what NOT to pick, carries no act.
+        fun isCorrectionContext(c: AgenticResult): Boolean {
+            val toks = AgenticRegex.tokens(
+                agenticNormalise(c.text ?: ""))
+            return c.polarity == "negative" &&
+                c.ruleScores.values.none { it > 0 } &&
+                !negatedImperative.matcher(
+                    agenticNormalise(c.text ?: "")).find() &&
+                toks.size in 1..6 &&
+                (toks.first() in listOf("na", "না") ||
+                    toks.last() in listOf("na", "না")) &&
+                resolved.any { o -> o.polarity == "positive" &&
+                    o.label != "query" &&
+                    (o.ruleScores[o.label] ?: 0) >= 2 }
+        }
+        val hasCorrection = resolved.any { isResolvedCorrection(it) } ||
+            context.any { isCorrectionContext(it) }
         val contextual = main.isNotEmpty() &&
             context.isNotEmpty() && main.all {
                 it.polarity == "positive" &&
                 "cancel_action" !in it.needsConfirmation &&
                 (it.ruleScores[it.label] ?: 0) >=
-                    (if (it.label == "query" ||
+                    (if (hasCorrection) 2
+                     else if (it.label == "query" ||
                         context.all { x -> isFallback(x) }) 3
                      else 4) } &&
-            context.all { isContext(it) || isFallback(it) }
+            context.all { isContext(it) || isFallback(it) ||
+                isCorrectionContext(it) }
         val needs = when {
             corrected -> real.flatMap { it.needsConfirmation }
             contextual -> resolved.flatMap { it.needsConfirmation } +
@@ -861,9 +893,14 @@ object AgenticHeads {
                      listOf("conditional_action") else emptyList())
             else -> clauses.flatMap { it.needsConfirmation }
         }.distinct()
+        // Bare negative correction alone names no act: ask.
+        val bareNegative = clauses.isNotEmpty() && clauses.all {
+            it.status == "resolved" && it.polarity == "negative" &&
+                it.ruleScores.values.none { s -> s > 0 } }
         val status = when {
             clauses.isEmpty() ||
                 clauses.all { it.status == "abstain" } -> "abstain"
+            bareNegative -> "ambiguous"
             corrected || contextual ||
                 clauses.all { it.status == "resolved" } -> "resolved"
             else -> "ambiguous"

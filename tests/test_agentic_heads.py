@@ -674,15 +674,40 @@ class PseudoBlindGeneralisationTest(unittest.TestCase):
                 ("রিকশা ডাকো, স্টেশনে যাবো", "order"),
                 ("plumber dako, pipe leak kortese", "task"),
                 ("jodi somoy pao, report ta check kore dio, "
-                 "na parle thak", "order"),
+                 "na parle thak", "task"),
                 ("somoy pele laptop ta update diye dio, "
-                 "na hoile thak", "order"),
+                 "na hoile thak", "task"),
                 ("na, ami 4tay na, 5tay asbo bole dilam, "
                  "rastay jam thakbe", "commitment")):
             got = analyze_agentic(text, REF)
             self.assertEqual(got["status"], "resolved", text)
             self.assertIn(label, got["labels"], text)
         for text in ("rickshaw dako na, hete jabo", "na parle thak"):
+            got = analyze_agentic(text, REF)
+            self.assertNotEqual(got["status"], "resolved", text)
+
+    def test_maintenance_conditional_and_correction_background(self):
+        # Maintenance conditional imperative is device work
+        # (task), not goods delivered (order); delivery stays
+        # order. Correction beside a promise main plus
+        # background resolves; bare correction alone asks.
+        for text, label in (
+                ("jodi somoy pao, amar phone ta update diye dio, "
+                 "na parle thak", "task"),
+                ("সময় পেলে ল্যাপটপটা আপডেট দিয়ে দিও, "
+                 "না পারলে থাক", "task"),
+                ("jodi paro, file ta pathiye dio, na parle nai",
+                 "order"),
+                ("na, ami sokale na, bikele asbo bole dilam, "
+                 "rastay jam thakbe", "commitment"),
+                ("na, ami 5tay na, 6tay pouchabo bole dilam, "
+                 "traffic thakbe", "commitment")):
+            got = analyze_agentic(text, REF)
+            self.assertEqual(got["status"], "resolved", text)
+            self.assertIn(label, got["labels"], text)
+        for text in ("na, ami 5tay na",
+                     "na, ami bikele asbo na bole dilam, "
+                     "rastay jam thakbe"):
             got = analyze_agentic(text, REF)
             self.assertNotEqual(got["status"], "resolved", text)
 

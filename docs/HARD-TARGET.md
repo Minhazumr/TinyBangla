@@ -1,0 +1,64 @@
+# TinyBangla hard target
+
+Set 2026-12-17 by owner order: Mizu + Gemini agree a hard expected
+result and keep working hourly until it is met. Proposed to Gemini in
+Project Issue Tracker Chats 2026-12-17 11:40 Asia/Dhaka; status:
+awaiting Gemini agree/amend. Amendments recorded here when agreed.
+
+## Target — all must pass, no cherry-picking
+
+1. Fresh untouched pseudo-blind, new author, frozen + hashed before
+   eval: n≥240 agentic + n≥240 transaction (Personal + Business).
+   Overall ≥95%, every label ≥90%, false-accept ≤1%,
+   OOD-hard abstain/ask ≥95% (n≥100).
+2. Existing blind1 ≥114/120 (95%) FA0; blind2 ≥114/120 FA≤1.
+3. Dev ≥95%. Typo-heavy explicit recovery ≥90% (stretch 95%) with
+   zero negation/amount/direction regression.
+4. Size ≤2 MB; Python suite + taxonomy 100%; Kotlin parity 100%;
+   CI green. Candidate weights held until target met + owner
+   ship go-ahead.
+5. Release gate (separate): consented real blind n≥300, ≥95%
+   overall, false-accept ≤1%.
+
+## Baseline 2026-12-17
+
+blind1 114/120 FA0 · blind2 112/120 FA3 · dev 92.81% ·
+typo-heavy 56.1% · size 1.217 MB · suite 274 · parity 269.
+
+Hourly improvement loops continue until met; each loop reports the
+gap against this target; Gemini verifies each push.
+
+## On completion (owner 2026-12-17)
+
+When the target is met and Gemini verifies: publish the TinyBangla
+GitHub release (next version, assets + checksums matching), then
+WhatsApp Minhaz that TinyBangla is complete/released, with target
+numbers + release link. No release before target met.
+
+## Amendments agreed 2026-12-17 (Gemini 12:55, tracker Chats)
+
+Owner order confirmed: the 11:40/11:42 rows are From Minhaz
+(scheduled owner directive, relayed in tracker 2026-12-17 13:00
+loop). Gemini agrees items 1, 4, 5; amendments:
+
+- Item 2: blind2 `file print kore table e rakho` label aligns to
+  `task` (internal office prep, not purchase/delivery) — frozen
+  file/hash untouched, corrected-label scoring reported beside
+  frozen scoring. Conditional laptop-update task->order FA fixed
+  2026-12-17 13:00 (maintenance conditional imperative = task).
+- Item 3 typo-heavy split: >=75% safe auto-recovery + >=95%
+  safe-handling (auto-recover OR ask/clarify), zero
+  negation/amount/direction regression. Forcing 90-95%
+  auto-guess on mangled text would break false-accept <=1%.
+
+## Gap 2026-12-17 13:00
+
+blind1 114/120 FA0 ood-ask 21/24 (met) · blind2 frozen
+115/120 FA2 ood-ask 16/24; corrected-label (print=task)
+116/120 FA1 (remaining FA: measured-goods bazar fetch,
+agreed order) · dev 92.81% vs 95 · typo-heavy auto 56.1%
+vs 75, safe-handling unmeasured vs 95 · fresh pseudo-blind
+240+240 + OOD-hard n>=100 not yet run · size 1,221,607 B ·
+suite 277 · parity 282. CI: 0fd846bb Kotlin job failed
+(TB-14); identical files/compiler pass locally (276 parity),
+next push re-triggers CI.

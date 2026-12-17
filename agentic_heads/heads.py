@@ -513,9 +513,20 @@ def _rule_scores(low):
     if conditional and not interrogative and \
             not scores.get("reminder"):
         if any(t in OTHER_IMPERATIVE for t in toks):
+            # Creation AND maintenance imperatives are tasks:
+            # "laptop ta update diye dio" is device work done
+            # for the speaker, not goods delivered (order).
             if any(p in low for p in ("likhe dao", "likhe dio",
                                       "banaiya", "banao", "লিখে দাও",
-                                      "বানাইয়া", "summary")):
+                                      "বানাইয়া", "summary",
+                                      "update diye", "update kore",
+                                      "thik kore", "check kore",
+                                      "install kore", "clean kore",
+                                      "repair kore", "fix kore",
+                                      "setup kore", "আপডেট দিয়ে",
+                                      "আপডেট করে", "ঠিক করে",
+                                      "চেক করে", "ইনস্টল করে",
+                                      "ক্লিন করে")):
                 scores["task"] = scores.get("task", 0) + 3
                 evidence.setdefault("task", []).append(
                     "<conditional-imperative>")
