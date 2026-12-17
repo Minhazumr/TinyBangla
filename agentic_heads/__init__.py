@@ -52,7 +52,8 @@ def _is_context_clause(clause, resolved):
     "oita pathai dio, bujhso konta?" would resolve on the
     confirmation question alone."""
     if clause["reason"] not in ("insufficient_evidence",
-                                 "rule_model_disagree"):
+                                 "rule_model_disagree",
+                                 "vague_query"):
         return False
     if max(clause["rule_scores"].values(), default=0) > 2:
         return False

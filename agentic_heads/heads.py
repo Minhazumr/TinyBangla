@@ -124,7 +124,10 @@ def _completed_guard(low, toks, tokset, label):
             tokset & {"will", "'ll", "ll"}:
         return None
     if tokset & {"dao", "dio", "den", "koro", "koren", "দাও", "দিও",
-                 "দেন", "করো", "করেন"}:
+                 "দেন", "করো", "করেন", "dis", "diyo", "esho", "eno",
+                 "দিস", "দিয়ো", "এসো", "এনো", "বলো", "ডাকো", "জানাও",
+                 "জানাস", "janash", "জানিয়ে", "janiye", "aishis",
+                 "ashish"}:
         return None
     if "consider" in tokset and "done" in tokset:
         return None
@@ -159,22 +162,91 @@ def _completed_guard(low, toks, tokset, label):
 # ("chal er dam koto mone hoy?").
 _CONCRETE_Q = frozenset(
     "koto koytay kobe kothay konta keno kivabe kokhon how when where "
-    "কত কয়টায় কবে কোথায় কোনটা কেন কীভাবে কখন".split())
+    "kotokhon kotokkhon কত কয়টায় কবে কোথায় কোনটা কেন কীভাবে কখন "
+    "কতক্ষণ".split())
 _VAGUE_Q_PHRASES = (
     "mone hoy", "মনে হয়", "bujlam na", "bujhlam na", "বুঝলাম না",
     "bolte chaisila", "bolte chaichile", "bolte chaisile",
     "বলতে চাইছিলা", "বলতে চাইছিলে", "dekha jak", "দেখা যাক")
 
 
-def _vague_query(low, tokset):
+def _ood_vague(low, tokset):
+    """OOD-hard guards (2026-12-17 22:00): greeting-only, bare
+    cancel with no domain/object, dismissal, philosophical/vague
+    and naki-alternative with uncertainty name no act or answerable
+    fact -- ask whatever label the hybrid leaned to. Concrete
+    objects, domain nouns and actionable questions exempt."""
+    toks = _TOKEN.findall(low)
+    if "long time no see" in low:
+        return True
+    if toks and toks[0] in ("hi", "hello", "hey", "হ্যালো") and \
+            len(toks) <= 6 and not tokset & {
+                "dao", "dio", "koro", "pathao", "ano", "দাও", "দিও",
+                "করো", "পাঠাও", "আনো", "send", "call", "order"}:
+        return True
+    if tokset & {"cancel", "batil", "বাতিল"}:
+        obj = [t for t in toks if t not in (
+            "cancel", "batil", "বাতিল", "kore", "dao", "kor", "do",
+            "করে", "দাও", "করেন", "koren", "please", "plz", "na",
+            "না", "thak", "থাক", "whatever", "was", "ja", "যা")]
+        if not obj or all(t in _VAGUE for t in obj):
+            return True
+    if tokset & {"thakuk", "থাকুক"} and (
+            any(p in low for p in ("lagbe na", "লাগবে না")) or
+            len(toks) <= 5):
+        return True
+    if any(p in low for p in ("lagbe na", "লাগবে না")) and tokset & {
+            "oishob", "ওইসব", "egula", "এগুলা", "oigula", "ওইগুলা"}:
+        return True
+    if tokset & {"hoto", "হতো"} and tokset & {"jodi", "যদি", "if"}:
+        return True
+    if any(p in low for p in ("ke jane", "কে জানে", "vaggo", "ভাগ্য",
+                              "udas", "উদাস", "thik hoye jabe naki",
+                              "ঠিক হয়ে যাবে নাকি")):
+        return True
+    if tokset & {"jeno", "যেন"} and tokset & {
+            "dekhechi", "দেখেছি", "chilo", "ছিল", "mone", "মনে"}:
+        return True
+    # Bare direction alternative ("upore naki niche") names no
+    # actionable choice.
+    if tokset & {"naki", "নাকি"} and len(toks) <= 5 and tokset & {
+            "upore", "niche", "samne", "pechone", "bam", "dan",
+            "উপরে", "নিচে", "সামনে", "পেছনে", "বাম", "ডান"}:
+        return True
+    if tokset & {"naki", "নাকি"} and any(p in low for p in (
+            "bujhtesi na", "bujhina", "bujha jay na", "bojha jay na",
+            "mone nai", "jekono", "jetai hok", "jekhanei hok",
+            "duitai", "kothay jeno", "jani na", "sure na",
+            "বুঝতেছি না", "বোঝা যায় না", "মনে নাই", "যেকোনো",
+            "যেটাই হোক", "যেখানেই হোক", "দুটাই", "জানি না")) and \
+            not tokset & {"koto", "kobe", "কত", "কবে"}:
+        return True
+    if toks and toks[-1] in ("naki", "নাকি") and tokset & {
+            "eta", "eita", "ota", "oita", "sheta", "seta",
+            "এটা", "ওটা", "ওইটা", "সেটা"} and any(
+            t.endswith(("so", "cho", "ছো")) for t in toks):
+        return True
+    return False
+
+
+def _vague_query(low, tokset, label=None):
+    if _ood_vague(low, tokset):
+        return True
+    if label not in (None, "query"):
+        # A clear imperative/task/order beside vague background
+        # ("chula off kore dao, bhat hoye gese mone hoy") is the
+        # act; vague-question wording only guards queries.
+        return False
     if ("bollo na" in low or "বলল না" in low) and \
             tokset & {"kobe", "kokhon", "কবে", "কখন"}:
         return True
     # Greetings/smalltalk and vague-referent questions name no
     # answerable fact ("kemon acho?", "oi jinish ta lagbe naki?",
     # "what if sob ulta palta hoy?"): ask, do not card as query.
+    _greet_len = len(_TOKEN.findall(low))
     if any(p in low for p in (
             "kemon acho", "kemon achen", "কেমন আছো", "কেমন আছেন",
+            ) if _greet_len <= 6) or any(p in low for p in (
             "ki khobor", "ki obostha", "assalamu alaikum",
             "shuvo sokal", "শুভ সকাল", "good morning",
             "valo acho", "ভালো আছো", "ভালো আছেন", "ki koro",
@@ -294,7 +366,9 @@ def _rule_scores(low):
     # below, so the order boost does not fire for them.
     errand = any(p in low for p in (
         "niye asho", "niye aso", "niye asis", "niye esho",
-        "niye ashish", "tule ano", "tule asho", "নিয়ে আসো",
+        "niye ashish", "niye aishis", "niye aisho", "tule ano",
+        "tule asho",
+        "নিয়ে আসো",
         "নিয়ে আসিস", "নিয়ে এসো", "নিয়ে আয়", "তুলে আনো",
         "তুলে আসো"))
     if not errand and \
@@ -311,8 +385,8 @@ def _rule_scores(low):
     _reminder_frame = any(p in low for p in (
         "mathay rekho", "মাথায় রেখো", "mone rekho", "মনে রেখো",
         "mone koriye", "মনে করিয়ে", "mone koray", "মনে করাই",
-        "mone koraio", "mone korio", "mone koraiya",
-        "মনে করাইও", "মনে করিও", "মনে করাইয়া",
+        "mone koraio", "mone korio", "mone koraiya", "mone koraiyo",
+        "মনে করাইও", "মনে করিও", "মনে করাইয়া", "মনে করাইয়ো",
         "kheyal rekho", "খেয়াল রেখো"))
     if re.search(r"(?<!\w)\w+(te hobe|তে হবে)(?!\w)", low) and not (
             _reminder_frame and not any(
@@ -412,7 +486,8 @@ def _rule_scores(low):
     if scores.get("query", 0) >= 3 and "lagbe" in \
             evidence.get("order", []) and any(
                 t in toks for t in ("taka", "din", "somoy", "ghonta",
-                                    "টাকা", "দিন")):
+                                    "kotokhon", "kotokkhon",
+                                    "টাকা", "দিন", "কতক্ষণ")):
         scores["order"] -= 2
         evidence["order"].append("<lagbe-is-price/duration>")
     if any(t in OTHER_IMPERATIVE for t in toks) and _QTY.search(low) \
@@ -565,7 +640,10 @@ def _rule_scores(low):
                                       "thik kore", "check kore",
                                       "install kore", "clean kore",
                                       "repair kore", "fix kore",
-                                      "setup kore", "আপডেট দিয়ে",
+                                      "setup kore", "tule dio",
+                                      "tule dao", "namiye", "uthiye",
+                                      "তুলে দিও", "তুলে দাও", "নামিয়ে",
+                                      "উঠিয়ে", "আপডেট দিয়ে",
                                       "আপডেট করে", "ঠিক করে",
                                       "চেক করে", "ইনস্টল করে",
                                       "ক্লিন করে")):
@@ -607,9 +685,11 @@ def _rule_scores(low):
     elif errand:
         scores["order"] = scores.get("order", 0) + 3
         evidence.setdefault("order", []).append("<fetch-goods>")
-    if any(t in tokset for t in (
+    if (any(t in tokset for t in (
             "plumber", "electrician", "mistri", "mechanic",
-            "প্লাম্বার", "ইলেকট্রিশিয়ান", "মিস্ত্রি", "মেকানিক")) and \
+            "প্লাম্বার", "ইলেকট্রিশিয়ান", "মিস্ত্রি", "মেকানিক")) or
+            any(t.startswith(("plumber", "mistri", "প্লাম্বার",
+                              "মিস্ত্রি")) for t in toks)) and \
             any(t in tokset for t in (
                 "dako", "dakho", "dakte", "ডাকো", "ডাকতে", "ডাকেন")):
         scores["task"] = scores.get("task", 0) + 5
@@ -664,7 +744,8 @@ def _rule_scores(low):
     # subordinate clause carries self-future ("ami nibo") or an
     # obligation ("dite hobe") -- those are the reminder's reason,
     # not competing acts.
-    _notify = any(t.startswith(("janai", "জানাই")) or
+    _notify = any(t.startswith(("janai", "জানাই", "janiye",
+                                "জানিয়ে", "janash", "জানাস")) or
                   t in ("janaben", "জানাবেন", "janio", "জানিও")
                   for t in toks) or any(p in low for p in (
         "khobor dis", "khobor dio", "khobor diyen", "খবর দিস",
@@ -676,13 +757,31 @@ def _rule_scores(low):
         "koiya dis", "কইয়া দিস", "mone korais", "mone koraben",
         "মনে করাবেন", "ping me", "koio", "কইও", "koiyen",
         "কইয়েন", "text diyen", "mone korai dis",
-        "মনে করাই দিস", "janai dis", "জানাই দিস"))
+        "মনে করাই দিস", "janai dis", "জানাই দিস", "janiye dis",
+        "janiye diyo", "janiye deben", "জানিয়ে দিস",
+        "জানিয়ে দিয়ো", "জানিয়ে দেবেন", "message dis",
+        "মেসেজ দিস", "text me", "message me", "deke dis",
+        "deke dio", "ডেকে দিস", "ডেকে দিও",         "mone koraiyo", "মনে করাইয়ো", "ফোন দিস",
+        "ফোন দিও", "ফোন দিয়ো", "phone dis", "phone dio"))
     if _notify and scores.get("reminder", 0) >= 3:
         scores["reminder"] = scores.get("reminder", 0) + 4
         evidence.setdefault("reminder", []).append("<notify-me>")
         # Subordinate reason ("dokandar ke dite hobe", "beton
         # pailei diye dibo") is why to notify, not a competing act.
-        for _sub in ("task", "commitment"):
+        for _sub in ("task", "commitment", "order"):
+            if _sub == "commitment" and tokset & {
+                    "ami", "আমি", "আঁই"} and any(
+                    _is_self_future(t) for t in toks):
+                # Self-promise first, notify after = commitment
+                # main; notify imperative first, self-location
+                # after = reminder main, promise is its reason.
+                _ami = min(i for i, t in enumerate(toks)
+                           if t in ("ami", "আমি", "আঁই"))
+                _ntf = [i for i, t in enumerate(toks) if t in (
+                    "message", "phone", "text", "call", "janiye",
+                    "জানিয়ে", "মেসেজ", "ফোন", "knock", "নক")]
+                if not _ntf or _ami < _ntf[0]:
+                    continue
             if scores.get(_sub):
                 scores[_sub] -= 4
                 evidence[_sub].append("<notify-subordinate>")
@@ -695,7 +794,8 @@ def _rule_scores(low):
             "jeyo", "jeo", "ashish", "asis", "asho", "dekho",
             "rekho", "nish", "ay", "দিও", "দিস", "দেন", "দাও",
             "দিয়েন", "রাখো", "রাখেন", "যেও", "আসিস", "আসো",
-            "দেখো", "দিয়ো", "আয়", "রেখো", "নিস")
+            "দেখো", "দিয়ো", "আয়", "রেখো", "নিস", "de",
+            "এসো", "এনো", "বলো", "ডাকো", "জানাও")
     if not _QTY.search(low) and scores.get("reminder", 0) < 4 and \
             any(t in _imp for t in toks) and \
             any(t in ("kore", "করে", "diye", "দিয়ে", "kiye",
@@ -705,7 +805,9 @@ def _rule_scores(low):
                       "diya", "দিয়া", "lekhi", "লেখি", "miliye",
                       "মিলিয়ে", "tule", "তুলে", "chete", "ছেঁটে",
                       "sajiye", "সাজিয়ে", "likhe", "লিখে", "dekhe",
-                      "দেখে", "selai", "সেলাই")
+                      "দেখে", "selai", "সেলাই", "banaiya", "baniye",
+                      "বানাইয়া", "বানিয়ে", "bosaiya", "বসাইয়া",
+                      "namiye", "নামিয়ে", "uthiye", "উঠিয়ে")
                 for t in toks) and \
             not any(p in low for p in ("pathiye dao", "pathiye dio",
                     "pathiye den", "পাঠিয়ে দাও", "পাঠিয়ে দিও",
@@ -720,7 +822,8 @@ def _rule_scores(low):
     m = re.search(r"(?<!\w)(?:can|could)\s+you\s+(?:please\s+|plz\s+)?(\w+)", low)
     if m and m.group(1) in EN_IMPERATIVE:
         label = "order" if m.group(1) in ("send", "bring", "buy",
-                                          "submit") else "task"
+                                          "submit", "hire", "book",
+                                          "get") else "task"
         scores[label] = scores.get(label, 0) + 6
         evidence.setdefault(label, []).append("<can-you-request>")
         if scores.get("query"):
@@ -761,12 +864,16 @@ def _rule_scores(low):
     # task for the other person, not goods delivered to speaker.
     if tokset & {"sobaike", "সবাইকে", "everyone", "sobaire"} and \
             any(x in low for x in ("pathiye", "পাঠিয়ে", "mail",
-                                   "মেইল", "ইমেইলে")):
+                                   "মেইল", "ইমেইলে", "janiye",
+                                   "জানিয়ে", "janao", "জানাও")):
         scores["task"] = scores.get("task", 0) + 6
         evidence.setdefault("task", []).append("<distribute-send>")
         if scores.get("order"):
             scores["order"] -= 3
             evidence["order"].append("<distribute-not-order>")
+        if scores.get("reminder"):
+            scores["reminder"] -= 5
+            evidence["reminder"].append("<distribute-not-me>")
     # Tradesperson dispatch ("mistri/electrician pathaben/pathate
     # parben") is a service order; calling one (dako) stays task.
     if tokset & {"plumber", "electrician", "mistri", "mechanic",
@@ -775,6 +882,9 @@ def _rule_scores(low):
         scores["order"] = scores.get("order", 0) + 8
         evidence.setdefault("order", []).append(
             "<tradesperson-dispatch>")
+        if scores.get("task"):
+            scores["task"] -= 8
+            evidence["task"].append("<dispatch-not-task>")
     # Delivery obligation ("cake delivery dite hobe") is an order
     # to deliver, not a generic task obligation.
     if any(x in low for x in ("delivery dite hobe",
@@ -876,6 +986,218 @@ def _rule_scores(low):
         scores["commitment"] = scores.get("commitment", 0) + 5
         evidence.setdefault("commitment", []).append(
             "<self-progressive>")
+    # ---- general construction frames (2026-12-17 22:00 loop) ----
+    # Classes only, no eval strings. Order = buy/bring/hire/book/
+    # vara/thik-kore-rakho dispatch; task = do-it imperatives and
+    # info-send; tradesperson boundary unchanged (call=dako/deke
+    # task, dispatch=pathano/aste-bolo order, print=task).
+    _imp2 = tokset & {"dao", "dio", "dis", "diyo", "den", "diyen",
+                      "rakho", "rakhen", "ano", "esho", "eno", "asho",
+                      "de", "দাও", "দিও", "দিস", "দিয়ো", "দেন",
+                      "দিয়েন", "রাখো", "রাখেন", "আনো", "এসো", "এনো",
+                      "আসো"}
+    # Transport/room/table booking or hire arrangement.
+    if tokset & {"taxi", "ট্যাক্সি", "cng", "সিএনজি", "rickshaw",
+                 "রিকশা", "microbus", "মাইক্রোবাস", "bus", "বাস",
+                 "car", "গাড়ি", "hotel", "হোটেল", "room", "রুম",
+                 "seat", "সিট", "launch", "লঞ্চ", "train", "ট্রেন"} \
+            and (tokset & {"book", "বুক", "vara", "ভাড়া", "reserve",
+                           "রিজার্ভ"} or any(x in low for x in (
+                "thik kore rakho", "thik kore dao", "ঠিক করে রাখো",
+                "ঠিক করে দাও", "book kore", "বুক করে",
+                "vara kore", "ভাড়া করে"))):
+        scores["order"] = scores.get("order", 0) + 8
+        evidence.setdefault("order", []).append("<hire-book>")
+        if scores.get("task"):
+            scores["task"] -= 4
+            evidence["task"].append("<hire-book-not-task>")
+    # Buy-and-bring / buy-and-keep imperative.
+    if tokset & {"kine", "কিনে", "kinna", "কিন্না"} and _imp2 and \
+            not any(_is_self_future(t) for t in toks):
+        scores["order"] = scores.get("order", 0) + 8
+        evidence.setdefault("order", []).append("<buy-bring>")
+        if scores.get("task"):
+            scores["task"] -= 5
+            evidence["task"].append("<buy-bring-not-errand>")
+    # For-me bring (goods fetched for the speaker) is an order;
+    # a bare errand fetch without for-me/buy stays task.
+    if any(x in low for x in ("amar jonno", "আমার জন্য")) and any(
+            x in low for x in ("niye esho", "niye asho", "niye ano",
+                               "niye eno", "নিয়ে এসো", "নিয়ে আসো",
+                               "নিয়ে আনো", "নিয়ে এনো")):
+        scores["order"] = scores.get("order", 0) + 8
+        evidence.setdefault("order", []).append("<for-me-bring>")
+        if scores.get("task"):
+            scores["task"] -= 5
+            evidence["task"].append("<for-me-not-errand>")
+    # English hire/book/get-me-from-shop.
+    if "hire" in tokset and (toks and toks[0] in ("hire", "please")
+                             or any(x in low for x in (
+                                 "can you hire", "could you hire",
+                                 "please hire"))):
+        scores["order"] = scores.get("order", 0) + 8
+        evidence.setdefault("order", []).append("<en-hire>")
+        if scores.get("task"):
+            scores["task"] -= 4
+            evidence["task"].append("<hire-not-task>")
+        if scores.get("query"):
+            scores["query"] -= 4
+            evidence["query"].append("<hire-not-query>")
+    if re.search(r"(?<!\w)get me\b[^.!?]*\bfrom\b", low):
+        scores["order"] = scores.get("order", 0) + 8
+        evidence.setdefault("order", []).append("<get-me-from>")
+        if scores.get("query"):
+            scores["query"] -= 4
+            evidence["query"].append("<get-me-not-query>")
+    # Info-send is a task, not goods delivery: send-me + info noun,
+    # photo/scan capture-and-send, scan/print/edit/transfer chains.
+    _info = tokset & {"notes", "note", "report", "file", "link",
+                      "details", "photo", "picture", "copy",
+                      "screenshot", "document", "info", "information",
+                      "chobi", "ছবি", "নোট", "রিপোর্ট", "ফাইল"}
+    if _info and (any(x in low for x in (
+            "send me", "email kore", "ইমেইল করে", "mail kore")) or
+            (tokset & {"chobi", "ছবি", "photo", "screenshot", "scan"}
+             and any(x in low for x in (
+                 "pathiye dio", "pathiye dao", "pathiye dis",
+                 "পাঠিয়ে দিও", "পাঠিয়ে দাও", "পাঠিয়ে দিস")))):
+        scores["task"] = scores.get("task", 0) + 8
+        evidence.setdefault("task", []).append("<info-send>")
+        if scores.get("order"):
+            scores["order"] -= 4
+            evidence["order"].append("<info-not-goods>")
+    if tokset & {"scan", "print", "edit", "transfer", "স্ক্যান",
+                 "প্রিন্ট", "এডিট"} and tokset & {
+            "kore", "করে", "ready", "রেডি"} and _imp2:
+        scores["task"] = scores.get("task", 0) + 8
+        evidence.setdefault("task", []).append("<doc-task>")
+        if scores.get("order"):
+            scores["order"] -= 4
+            evidence["order"].append("<doc-not-order>")
+    # Device/appliance on-off-start-stop imperative.
+    if tokset & {"off", "start", "stop", "chalu", "চালু"} and \
+            tokset & {"kore", "diye", "করে", "দিয়ে"} and _imp2:
+        scores["task"] = scores.get("task", 0) + 7
+        evidence.setdefault("task", []).append("<device-switch>")
+    # Phone-and-tell someone else (notify-other) is a task;
+    # notify-me (amake janiye dis) stays reminder above.
+    if tokset & {"phone", "ফোন"} and tokset & {"kore", "করে"} and \
+            tokset & {"bol", "bolo", "bolis", "janao", "বল", "বলো",
+                      "জানাও"} and not tokset & {"amake", "আমাকে"}:
+        scores["task"] = scores.get("task", 0) + 7
+        evidence.setdefault("task", []).append("<phone-tell-other>")
+        if scores.get("commitment"):
+            scores["commitment"] -= 3
+            evidence["commitment"].append("<tell-content-sub>")
+        if scores.get("reminder"):
+            scores["reminder"] -= 3
+            evidence["reminder"].append("<tell-other-not-me>")
+    # Tradesperson variants on the agreed boundary: deke+dekhiye
+    # and thik-korar-lok dako are call-tasks; aste-bolo dispatch
+    # is a service order.
+    _trade = tokset & {"plumber", "electrician", "mistri",
+                       "mechanic", "technician", "প্লাম্বার",
+                       "ইলেকট্রিশিয়ান", "মিস্ত্রি", "মেকানিক",
+                       "টেকনিশিয়ান"} or any(
+        t.startswith(("plumber", "mistri", "technician",
+                      "প্লাম্বার", "মিস্ত্রি")) for t in toks)
+    if _trade and tokset & {"deke", "ডেকে"} and tokset & {
+            "dekhiye", "দেখিয়ে", "nio", "নিও", "dekhao", "দেখাও"}:
+        scores["task"] = scores.get("task", 0) + 6
+        evidence.setdefault("task", []).append("<tradesperson-call>")
+    if tokset & {"lok", "লোক"} and tokset & {"dako", "ডাকো",
+                                             "daken", "ডাকেন"} and \
+            any(x in low for x in ("thik korar", "ঠিক করার",
+                                   "thik korte", "ঠিক করতে")):
+        scores["task"] = scores.get("task", 0) + 6
+        evidence.setdefault("task", []).append("<tradesperson-call>")
+    if _trade and any(x in low for x in (
+            "aste bolo", "aste bolen", "আসতে বলো", "আসতে বলেন",
+            "basay aste", "বাসায় আসতে")):
+        scores["order"] = scores.get("order", 0) + 8
+        evidence.setdefault("order", []).append(
+            "<tradesperson-dispatch>")
+        if scores.get("task"):
+            scores["task"] -= 8
+            evidence["task"].append("<dispatch-not-task>")
+    if _trade and any(x in low for x in (
+            "thik koriye nao", "ঠিক করিয়ে নাও", "thik koriye nin",
+            "ঠিক করিয়ে নিন")):
+        scores["order"] = scores.get("order", 0) + 8
+        evidence.setdefault("order", []).append(
+            "<tradesperson-dispatch>")
+        if scores.get("task"):
+            scores["task"] -= 8
+            evidence["task"].append("<dispatch-not-task>")
+    if re.search(r"(?<!\w)book\s+(a|an|the|me)\s+\w+", low):
+        scores["order"] = scores.get("order", 0) + 8
+        evidence.setdefault("order", []).append("<book-a>")
+        if scores.get("task"):
+            scores["task"] -= 4
+            evidence["task"].append("<book-not-task>")
+    # Fetch-from-source bring ("pharmacy theke oshudh ene dio").
+    if tokset & {"theke", "থেকে", "from"} and tokset & {
+            "ene", "এনে"} and _imp2:
+        scores["order"] = scores.get("order", 0) + 7
+        evidence.setdefault("order", []).append("<fetch-from-source>")
+        if scores.get("task"):
+            scores["task"] -= 4
+            evidence["task"].append("<fetch-not-errand>")
+    if tokset & {"bolo", "বলো", "bolen", "বলেন"} and tokset & {
+            "wait", "opekkha", "অপেক্ষা"}:
+        scores["task"] = scores.get("task", 0) + 6
+        evidence.setdefault("task", []).append("<tell-wait>")
+    # Polite infinitive + parba/parbe request ("niye ashte
+    # parba?") asks the other person to do it: task.
+    if tokset & {"parba", "parbe", "parben", "পারবা", "পারবে",
+                 "পারবেন"} and not tokset & {"ami", "আমি"} and \
+            not tokset & _CONCRETE_Q and \
+            not tokset & {"bolte", "বলতে"} and any(
+            (t.endswith("te") and len(t) >= 4 and t.isascii()) or
+            (t.endswith("তে") and len(t) >= 3) for t in toks):
+        _dispatch = tokset & {"pathaite", "pathate", "পাঠাতে",
+                              "পাঠাইতে"} and (
+            _QTY.search(low) or tokset & {"lagbo", "lagbe", "লাগবে",
+                                          "লাগবো"} or _trade)
+        _lab = "order" if _dispatch else "task"
+        scores[_lab] = scores.get(_lab, 0) + 7
+        evidence.setdefault(_lab, []).append("<polite-infinitive>")
+        if scores.get("query"):
+            scores["query"] -= 4
+            evidence["query"].append("<polite-not-query>")
+        if scores.get("commitment"):
+            scores["commitment"] -= 3
+            evidence["commitment"].append("<polite-not-self>")
+    # Commitment: planning/no-matter/charbo-na and preparatory
+    # guchiye/sajiye + self-future keep.
+    if any(x in low for x in ("planning to", "no matter what",
+                              "no matter how", "charbo na",
+                              "ছাড়ব না")):
+        scores["commitment"] = scores.get("commitment", 0) + 7
+        evidence.setdefault("commitment", []).append(
+            "<planning-commitment>")
+        if scores.get("query"):
+            scores["query"] -= 3
+            evidence["query"].append("<planning-not-query>")
+    if tokset & {"ami", "আমি", "আঁই", "mui", "মুই"} and any(
+            _is_self_future(t) for t in toks) and not interrogative \
+            and not (_notify and any(
+                t in ("message", "phone", "text", "call", "janiye",
+                      "জানিয়ে", "মেসেজ", "ফোন", "knock", "নক")
+                for t in toks[:min(
+                    i for i, t in enumerate(toks)
+                    if t in ("ami", "আমি", "আঁই", "mui", "মুই"))])) \
+            and not any(
+                x in low for x in ("te oibe", "te oibo",
+                                   "তে অইবে", "তে অইবো")):
+        scores["commitment"] = scores.get("commitment", 0) + 3
+        evidence.setdefault("commitment", []).append(
+            "<explicit-self-future>")
+    if tokset & {"guchiye", "sajiye", "গুছিয়ে", "সাজিয়ে"} and any(
+            _is_self_future(t) for t in toks):
+        scores["commitment"] = scores.get("commitment", 0) + 3
+        evidence.setdefault("commitment", []).append(
+            "<preparatory-self>")
     return scores, evidence
 
 
@@ -1046,9 +1368,14 @@ def classify_clause(text, reference_date=None):
     _assurance = any(x in low for x in (
         "chinta koiro na", "chinta koro na", "চিন্তা করো না",
         "tension nio na", "টেনশন নিও না"))
-    negated = (bool(tokset & set(NEGATIONS)) and not _assurance) or \
-        bool(tokset & {"won't", "wont"}) or \
-        any(n in low for n in NEGATIONS if " " in n or "'" in n)
+    _soft_na = bool(re.search(r"(?<!\w)(dao|দাও)\s+(na|না)(?!\w)",
+                              low)) and not (
+        tokset - {"na", "না"}) & (set(NEGATIONS) - {"na", "না"})
+    negated = ((bool(tokset & set(NEGATIONS)) and not _assurance
+                and not _soft_na) or
+               bool(tokset & {"won't", "wont"}) or
+               any(n in low for n in NEGATIONS
+                   if " " in n or "'" in n))
     conditional = bool(tokset & set(CONDITIONALS)) or \
         bool(tokset & _COND_SUFFIX)
     direction = _direction(low, label)
@@ -1077,13 +1404,25 @@ def classify_clause(text, reference_date=None):
         elif "do it" in low and ("don't do" in low or
                                  "do not do" in low):
             guard = "contradictory_action"
-        elif _vague_query(low, tokset):
+        elif ("kemon acho" in low or "কেমন আছো" in low) and \
+                any(t in tokset for t in ("hello", "hi", "হ্যালো")):
+            guard = "smalltalk"
+        elif _vague_query(low, tokset, label):
             guard = "vague_query"
-        elif any(u in low for u in _UNCERTAIN) and label != "query":
+        elif label == "query" and "?" not in low and \
+                not tokset & _QUERY_INITIAL and \
+                tokset & {"ache", "আছে", "ase"} and len(toks) <= 4:
+            # Bare existence statement ("kotha ache") beside a
+            # main act is context, not an information query.
+            guard = "vague_query"
+        elif any(u in low for u in _UNCERTAIN) and label != "query" \
+                and not tokset & set(OTHER_IMPERATIVE):
             guard = "uncertain_action"
-        elif tokset & _REPORTED and label != "query":
+        elif tokset & _REPORTED and label != "query" \
+                and not tokset & set(OTHER_IMPERATIVE):
             guard = "reported_action"
         elif label != "reminder" and tokset & _THIRD_FUTURE and \
+                not tokset & set(OTHER_IMPERATIVE) and \
                 not tokset & \
                 {"ami", "আমি", "i", "tumi", "apni", "তুমি", "আপনি",
                  "you"} and not any(_is_self_future(t) for t in toks) \
@@ -1095,7 +1434,8 @@ def classify_clause(text, reference_date=None):
                      toks[-1] not in ("naki", "নাকি"))):
             guard = "third_person_action"
         elif any(t.endswith(("silam", "chilam", "ছিলাম"))
-                 for t in toks) and label not in ("query", "reminder"):
+                 for t in toks) and label not in ("query", "reminder") \
+                and not tokset & set(OTHER_IMPERATIVE):
             guard = "past_action"
         elif _completed_guard(low, toks, tokset, label):
             guard = _completed_guard(low, toks, tokset, label)
@@ -1112,7 +1452,9 @@ def classify_clause(text, reference_date=None):
         needs.append("negated_action")
     if conditional:
         needs.append("conditional_action")
-    if any(c in low for c in _CANCEL):
+    if any(c in low for c in _CANCEL) and not (
+            "<device-switch>" in evidence.get(label, []) and
+            not tokset & {"cancel", "batil", "বাতিল"}):
         needs.append("cancel_action")
     needs += [e["reason"] for e in slots["temporal"]
               if e["status"] in ("ambiguous", "unresolved") and e["reason"]]

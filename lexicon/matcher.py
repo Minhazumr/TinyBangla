@@ -180,13 +180,16 @@ def _endpoints(s, toks):
             "haate cash", "hate cash") or _stem(toks, "হাতে"):
         if _has(s, toks, "cash", "taka", "টাকা") or _stem(toks, "হাতে"):
             found.add("cash_hand")
-    if "cash" in toks:
+    if "cash" in toks or _stem(toks, "ক্যাশ"):
         found.add("cash")
     # "one account -> another account": a second account mention is a
     # second endpoint even though the type repeats.
     if _has(s, toks, "arek account", "arek hisab", "another account",
-            "alada account", "alada hisab") or \
-            s.count("account") >= 2 or s.count("হিসাব") >= 2:
+            "alada account", "alada hisab", "onno bank",
+            "onno account", "onno hisab", "অন্য ব্যাংক",
+            "অন্য অ্যাকাউন্ট") or \
+            s.count("account") >= 2 or s.count("হিসাব") >= 2 or \
+            s.count("bank") >= 2:
         found.add("account_2")
     return found
 
@@ -195,12 +198,14 @@ _MOVE_STRONG = frozenset(
     "moved shift shifted transferred deposited withdrew withdrawn "
     "soralam soriye sorano rakhlam rekhechi dhukalam dhukiye nilam "
     "anlam tullam tule সরিয়ে সরালাম রাখলাম রেখেছি ঢুকালাম নিলাম "
-    "আনলাম তুললাম তুলে".split())
+    "আনলাম তুললাম তুলে deposit transfer ট্রান্সফার ঢোকালাম "
+    "ঢুকিয়েছি সরিয়েছি".split())
 _MOVE_MEDIUM = frozenset(
     "pathalam dilam dhuklo পাঠালাম দিলাম ঢুকল".split())
 _RECEIVE = frozenset(
-    "pelam pailam peyechi paisi asche aslo elo eseche dhukse dhuklo "
-    "got received paid পেলাম পেয়েছি আসছে এলো এসেছে ঢুকেছে ঢুকল".split())
+    "pelam pailam peyechi paisi asche aslo ashlo elo eseche esheche "
+    "dhukse dhuklo got received paid পেলাম পেয়েছি আসছে এলো এসেছে "
+    "ঢুকেছে ঢুকল ঢুকলো আসলো এসেছি পেয়েছি".split())
 _FOREIGN = frozenset(
     "probashi probash bidesh remittance qatar saudi dubai malaysia "
     "singapore italy london america canada kuwait oman bahrain korea "
@@ -211,6 +216,9 @@ _FOREIGN = frozenset(
 def _txn_frames(s, toks):
     """Income/expense/query/transfer frames; (intent, cat, src)|None."""
     # spending query: how-much + money-out verb (balance vetoed)
+    if _has(s, toks, "what did i spend", "how much did i spend",
+            "spend on", "spent on") and not _BALANCE_VETO.search(s):
+        return "query", "spending_query", "frame_spending_query"
     if _has(s, toks, "koto", "how much", "কত") and toks & {
             "gelo", "lagse", "laglo", "jacche", "jay", "khoroch",
             "berolo", "beriyeche", "spent", "গেল", "লাগছে", "লাগল",
@@ -220,11 +228,15 @@ def _txn_frames(s, toks):
     if (toks & _FOREIGN or _has(s, toks, "western union",
                                 "ওয়েস্টার্ন ইউনিয়ন")) and toks & (
             _RECEIVE | {"pathaise", "pathiyeche", "pathalo", "pathaisen",
-                        "tullam", "পাঠাইছে", "পাঠিয়েছে", "পাঠালো"}):
+                        "pathano", "tullam", "পাঠাইছে", "পাঠিয়েছে",
+                        "পাঠালো", "পাঠানো", "পাঠিয়েছেন"}):
         return "income", "remittance", "frame_remittance"
     # refund: refund word received, or advance/deposit returned
     if (_has(s, toks, "refund", "রিফান্ড") and toks & (
             _RECEIVE | {"back", "ferot", "ফেরত"})) or (
+            _has(s, toks, "ferot", "ফেরত") and toks & {
+                "dilo", "dilen", "দিলো", "দিলেন", "দিল"} and
+            not toks & {"ami", "আমি"}) or (
             _has(s, toks, "advance", "jamanot", "জামানত", "cancel",
                  "cancelled", "বাতিল") and _has(
                      s, toks, "ferot", "ফেরত", "refund", "রিফান্ড") and
@@ -234,7 +246,8 @@ def _txn_frames(s, toks):
     # gift: gift noun received, or gladly sent with no return owed
     if (_has(s, toks, "upohar", "gift", "salami", "উপহার", "সালামি")
             and toks & (_RECEIVE | {"pathalo", "dilo", "barlo", "in",
-                                    "পাঠালো", "দিলো"})) or (
+                                    "diyechen", "dilen", "পাঠালো",
+                                    "দিলো", "দিয়েছেন", "দিলেন"})) or (
             _has(s, toks, "khushi hoye", "খুশি হয়ে") and toks & {
                 "pathalo", "dilo", "পাঠালো", "দিলো"}):
         return "income", "gift", "frame_gift"
@@ -250,8 +263,9 @@ def _txn_frames(s, toks):
             "dilam", "diyechi", "দিলাম"}:
         return "expense", "education", "frame_education_fee"
     # salary income: pay noun + money-in verb (beton dilam excluded)
-    if toks & {"beton", "salary", "wages", "mojuri", "bonus", "বেতন",
-               "মজুরি", "বোনাস"} and toks & _RECEIVE:
+    if (toks & {"beton", "salary", "wages", "mojuri", "bonus",
+                "মজুরি", "বোনাস"} or _stem(toks, "বেতন", "beton")) \
+            and toks & _RECEIVE:
         return "income", "salary", "frame_salary_in"
     # business income: teaching for pay, profit, shop/page order money,
     # selling an old item, freelance/client payment
@@ -266,7 +280,9 @@ def _txn_frames(s, toks):
             (toks & {"sold", "bikri", "বিক্রি"} and toks & (
                 {"old", "purano", "পুরানো", "for"} | _RECEIVE)) or
             (_has(s, toks, "freelance", "freelancing", "client") and
-             toks & (_RECEIVE | {"payment", "ese", "porlo"}))):
+             toks & (_RECEIVE | {"payment", "ese", "porlo"})) or
+            (toks & {"ay", "আয়"} and toks & {"holo", "হলো", "hoyeche",
+                                              "হয়েছে"})):
         return "income", "business_income", "frame_business_in"
     # entertainment: adda / friends + tea-snacks spend
     if (toks & {"adda", "আড্ডা"} or _has(
@@ -275,11 +291,29 @@ def _txn_frames(s, toks):
             "cha", "nasta", "snacks", "tea", "spent", "khoroch", "চা",
             "নাস্তা", "খরচ"}:
         return "expense", "entertainment", "frame_adda"
+    # groceries: supershop basket or several grocery staples bought
+    _groc = {"dim", "dudh", "pauruti", "chal", "dal", "ata", "chini",
+             "lobon", "tel", "mach", "murgi", "ডিম", "দুধ", "পাউরুটি",
+             "চাল", "ডাল", "আটা", "চিনি", "লবণ", "তেল", "মাছ",
+             "মুরগি", "সবজি", "sobji"}
+    if (toks & {"supershop", "সুপারশপে", "সুপারশপ"} or
+            len(toks & _groc) >= 3) and toks & {
+            "bill", "বিল", "nilam", "নিলাম", "kinlam", "কিনলাম",
+            "bazar", "বাজার", "khoroch", "খরচ"}:
+        return "expense", "groceries", "frame_groceries"
+    # entertainment ticket (match/cinema/concert), not travel ticket
+    if (toks & {"ticket", "টিকিট", "টিকিটে"} or _stem(toks, "টিকিট")) \
+            and toks & {"khela", "খেলা", "cinema", "সিনেমা", "movie",
+                        "concert", "কনসার্ট", "match", "ম্যাচ",
+                        "theatre", "থিয়েটার"}:
+        return "expense", "entertainment", "frame_entertainment"
     # own-account transfer: endpoint(s) + completed move verb
     ends = _endpoints(s, toks)
     own = _has(s, toks, "dutai amar", "both mine", "nijer", "নিজের",
                "amar vag", "আমার ভাগ")
-    cash_move = _has(s, toks, "cash in", "cashed out", "cash out")
+    cash_move = _has(s, toks, "cash in", "cashed out", "cash out",
+                     "ক্যাশ ইন", "ক্যাশ আউট", "move korlam",
+                     "মুভ করলাম")
     expense_noun = toks & {"bill", "bhara", "vara", "fee", "recharge",
                            "বিল", "ভাড়া", "ফি", "রিচার্জ"}
     if ends and not (expense_noun and not own):

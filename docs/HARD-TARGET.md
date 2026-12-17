@@ -189,3 +189,45 @@ Per Gemini branch (b): pivot to learned char/subword-ngram head
 retraining within the owner 2 MB cap instead of more rule files;
 task/order boundary (tradesperson dispatch) also needs a single
 agreed definition before Round 5 authoring.
+
+## Gap 2026-12-17 22:00 — general-frame batch (Round4 informed)
+
+General construction frames only, no Round4/fresh3/blind strings
+in code/tests (fresh invented variants in
+tests/test_general_frames_2200.py): notify-me reminder dominance
+(janiye/phone/message/deke + dis/diyo/deben, mone koraiyo beside
+obligation), Bangla-script imperative morphology, order =
+buy-bring/for-me-bring/hire/book/vara/thik-kore-rakho dispatch,
+task = can-you + verb, info-send, scan/print/edit/transfer,
+device on/off/start, phone-tell-other, polite infinitive+parba;
+OOD guards (bare cancel, naki-uncertainty, greeting-only,
+thakuk/lagbe-na dismissal, philosophical/vague); personal
+own-account transfer Bangla-script endpoints + cash-in/deposit/
+move, refund/salary/remittance/gift morphology, groceries
+basket, entertainment ticket, EN spending query; store due
+unpaid (baki roilo dilo na, porishodh koreni, mas-sheshe-debe),
+payment_received (dam babod, paid credit/toward balance),
+van fare / dokan vara advance, product lexicon additions.
+Tradesperson boundary unchanged (call dako/deke = task, dispatch
+pathano/aste-bolo = order, print = task); Round4 authors label
+plumber-dako both ways -- single agreed definition still needed
+before Round 5. Battery category is author-inconsistent
+(fresh3 electronics vs Round4 general beside torch); kept
+fresh3 (no regression), Round4 store 119/120 on that row.
+Agentic mirrored in Kotlin + lexicon/goldens regen; txn/store
+frames Python-reference only (Kotlin port held per Gemini).
+Measured: Round4 informed/burned agentic 178 -> 236/240 FA1
+(0.42%), OOD ask 82 -> 100/100, personal 105 -> 120/120, store
+94 -> 119/120; fresh3 informed agentic 230/240 FA0, OOD 100/100,
+personal/store 120/120; blind1 114/120 FA0, blind2 frozen
+115/120 FA2 (corrected 116 FA1) unchanged; dev 97.75%
+(3519/3600) and typo auto/safe unchanged; fresh variant slice
+16/16 + OOD 5/5; suite 294, Kotlin parity 306 PASS, size
+1,269,733 B (<=2 MB). Target NOT met: no untouched set has met
+it -- Round 5 fresh untouched 240+240 + OOD-hard n>=100 still
+required, blind2 frozen FA2 remains. No release. Learned-head
+note: existing hashed n-gram head (DIM 1024, 5 labels, int8
+5,120 B) + synthetic-template train.py; headroom 730,267 B
+allows DIM 8192-32768 with an OOD class easily, but honest
+training data beyond synthetic templates is the constraint --
+burned sets are dev only, target claim needs untouched Round 5.

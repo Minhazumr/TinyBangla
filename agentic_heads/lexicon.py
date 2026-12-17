@@ -76,6 +76,18 @@ CUES = {
         ("ফোন দিয়েন", 4), ("text diyen", 4), ("mone korai dis", 5),
         ("মনে করাই দিস", 5), ("janai dis", 5), ("জানাই দিস", 5),
         ("ping kore dio", 5), ("ping koro", 5),
+        # Notify-me morphology variants (2026-12-17 22:00 general
+        # frames): janiye/phone/message + dis/diyo/deben, wake-me
+        # deke dis, mone koraiyo beside koraiya/koraio.
+        ("janiye dis", 5), ("janiye diyo", 5), ("janiye deben", 5),
+        ("janiye diben", 5), ("জানিয়ে দিস", 5), ("জানিয়ে দিয়ো", 5),
+        ("জানিয়ে দেবেন", 5), ("জানিয়ে দাও", 4), ("janash", 4),
+        ("janas", 4), ("জানাস", 4), ("mone koraiyo", 5),
+        ("মনে করাইয়ো", 5), ("message dis", 5), ("মেসেজ দিস", 5),
+        ("text me", 5), ("message me", 5), ("call me", 4),
+        ("deke dis", 4), ("deke dio", 4), ("ডেকে দিস", 4),
+        ("ডেকে দিও", 4), ("knock dis", 5), ("নক দিস", 5),
+        ("phone kore janiye", 5), ("ফোন করে জানিয়ে", 5),
     ),
     "task": (
         ("korte hobe", 4), ("pathate hobe", 4), ("jete hobe", 4),
@@ -127,6 +139,11 @@ CUES = {
         ("upokar hoy", 4), ("উপকার হয়", 4), ("upokar hobe", 4),
         ("উপকার হবে", 4), ("bhulo na", 4), ("ভুলো না", 4),
         ("bhulben na", 4), ("ভুলবেন না", 4),
+        ("banaiya dio", 4), ("banaiya dis", 4), ("baniye dio", 4),
+        ("বানাইয়া দিও", 4), ("বানিয়ে দিও", 4), ("তৈরি করে দিও", 4),
+        ("bebostha koro", 4), ("ব্যবস্থা করো", 4),
+        ("chalu koro", 4), ("চালু করো", 4),
+        ("bondho kore dao", 4), ("বন্ধ করে দাও", 4),
     ),
     "commitment": (
         ("kotha dilam", 5), ("promise", 5), ("promis", 4),
@@ -172,6 +189,8 @@ CUES = {
         # 1st-person future (diyum) beside kotha dilam/dimu.
         ("hota dilam", 5), ("হতা দিলাম", 5),
         ("diyum", 4), ("দিয়ুম", 4),
+        ("charbo na", 5), ("ছাড়ব না", 5), ("planning to", 4),
+        ("no matter what", 4), ("no matter how", 4),
     ),
     "order": (
         ("order dao", 5), ("order koro", 5), ("order korte", 4),
@@ -211,6 +230,12 @@ CUES = {
         ("daken", 3), ("dakun", 3), ("ডাকেন", 3), ("deke den", 4),
         ("ডেকে দেন", 4), ("deke dao", 4), ("ডেকে দাও", 4),
         ("delivery charge", 3), ("ডেলিভারি চার্জ", 3),
+        ("book kore dao", 5), ("বুক করে দাও", 5),
+        ("vara kore rakho", 5), ("ভাড়া করে রাখো", 5),
+        ("kine ano", 5), ("কিনে আনো", 5), ("kine dao", 5),
+        ("কিনে দাও", 5), ("kine rakho", 5), ("কিনে রাখো", 5),
+        ("kine esho", 5), ("কিনে এসো", 5), ("kine eno", 5),
+        ("কিনে এনো", 5), ("hire", 3),
     ),
     "query": (
         ("koto", 3), ("kobe", 3), ("kothay", 3), ("keno", 3),
@@ -227,7 +252,8 @@ CUES = {
         ("kina", 2), ("কিনা", 2),
         ("দেখাও", 3), ("দেখতে চাই", 4), ("dekhte chai", 4),
         ("কী", 2),
-        ("কী কী", 3),
+        ("কী কী", 3), ("kotokhon", 3), ("kotokkhon", 3),
+        ("কতক্ষণ", 3),
     ),
 }
 
@@ -241,7 +267,13 @@ SELF_FUTURE = ("dibo", "pathabo", "korbo", "asbo", "jabo", "kinbo",
 OTHER_IMPERATIVE = ("dao", "koro", "pathao", "ano", "dekhao", "kholo", "dio", "dis", "den", "দিও",
                     "bondho", "rakho", "banao", "likho", "poro",
                     "দাও", "করো", "পাঠাও", "আনো", "দেখাও", "খোলো", "দেন",
-                    "পাঠাইয়া", "আনাইয়া", "koren", "dako", "rakhen", "jeyo", "jeo", "যেও")
+                    "পাঠাইয়া", "আনাইয়া", "koren", "dako", "rakhen", "jeyo", "jeo", "যেও",
+                    # Bangla-script imperative morphology beside the
+                    # Banglish forms: esho/eno/dis/diyo/bolo/dako.
+                    "এসো", "এনো", "দিস", "দিয়ো", "বলো", "ডাকো", "জানাও",
+                    "নিও", "আসিস", "যেয়ো", "রাখো", "করো",
+                    "esho", "eno", "diyo", "bolo", "janao", "nio",
+                    "ashish", "aishis", "de")
 # Obligation forms: actor is whoever the context names (often self).
 OBLIGATION = ("korte hobe", "pathate hobe", "jete hobe", "dite hobe",
               "kinte hobe", "ante hobe", "dekhte hobe", "likhte hobe",
@@ -279,4 +311,6 @@ EN_IMPERATIVE = frozenset(
     "prepare clean arrange confirm update summarize translate "
     "compare review draft organize make plan print upload "
     "keep scan photocopy store forward drop fix help lock throw "
-    "wash iron sign move delete remove open close".split())
+    "wash iron sign move delete remove open close "
+    "water feed edit transfer start stop turn switch collect "
+    "charge pick hire book get".split())
