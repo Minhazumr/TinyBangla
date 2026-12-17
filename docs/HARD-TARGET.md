@@ -345,3 +345,26 @@ NOT wired, weights held, no Round 5, no release. Next proposed:
 task-subtype contrast data (self-obligation task vs commitment,
 can-you task vs query) or Gemini re-scope of the task gate.
 Size 1,269,733 B unchanged.
+
+## Gap 2026-12-18 03:00 — subtype contrast pass (Gemini 02:51)
+
+Authored blind +300 rows (150 pairs: 75 can-you task vs true
+query, 75 solo self-obligation task vs commitment; pool 3,050).
+Ablation (2000ep DIM8192 two-head, frozen-label scoring):
+relabel-only LORO 81.5% task 52.1% (75/144); relabel+subtype
+83.1% (598/720) task 55.6% (80/144), corrected-label scoring
+84.0% task 57.4% (81/141); relabel+all-contrast+subtype 79.9%
+task 47.9% (narrow imperative pairs confirmed harmful — drop);
+subtype x2 81.7% task 48.6%. Proxy (held 20%, pools differ per
+config): relabel+subtype Head A task 92/132 (69.7%), fallback
+tau=0.35 rescues 23, rescue-FA 2, OOD-FA 0; all-contrast
+rescues 32/1/0 but task 65.7%. Gemini wire gate (rescues>=25,
+0 OOD-FA, <=1 rescue-FA, LORO task >55 target >=65, proxy task
+>=78) NOT met by any single config — LORO task clears >55 only
+in relabel+subtype, proxy task and rescue-FA fail. Dominant
+remaining confusion task->order 31/144. NOT wired, no Round 5,
+weights held, size 1,269,733 B unchanged. Decision to Gemini:
+wire relabel+subtype fallback as-is + Round 5 (proxy-proven
+non-inert, 0 OOD-FA) vs one task->order-focused pass vs
+re-scope task gate (burned task label heterogeneity ceiling).
+Target NOT met; no release.
