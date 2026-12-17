@@ -209,6 +209,11 @@ fun main(args: Array<String>) {
     norm("taka paini", NormTier.FULL, "taka paini"); norm("kalke bazar kinbo 500 taka", NormTier.FULL, "kalke bazar kinbo 500 taka")
     norm("new shirt kinlam 800", NormTier.FULL, "new shirt kinlam 800"); norm("ajke weather kemon", NormTier.FULL, "ajke weather kemon")
     norm("tin ta shirt kinlam", NormTier.FULL, "tin ta shirt kinlam")
+    // Heavy-typo folds (2026-12-17): transposition/skeleton/vowel-length/ABBREV
+    norm("wllt", NormTier.FULL, "wallet"); norm("hte", NormTier.FULL, "hate")
+    norm("hoolo", NormTier.FULL, "holo"); norm("kooto", NormTier.FULL, "koto")
+    norm("liklam:", NormTier.FULL, "likhlam:"); norm("bazra", NormTier.FULL, "bazar")
+    norm("mt pr jg taak", NormTier.FULL, "mot por jog taka")
     // SAFE tier: unicode/amount only, words untouched (store)
     norm("bajar pachsho tk", NormTier.SAFE, "bajar 500 tk"); norm("[MODE=STORE] shirt bikri 5k", NormTier.SAFE, "[MODE=STORE] shirt bikri 5000")
     norm("bkashe 500 pathalam", NormTier.SAFE, "bkashe 500 pathalam")

@@ -83,6 +83,34 @@ class ShippedLexiconTest(unittest.TestCase):
                          ("expense", "groceries", "ambiguous_abstain_model"))
 
 
+    def test_direction_and_aggregate_query_frames(self):
+        # 2026-12-17: frames fire at any confidence, even with no
+        # lexicon match; balance veto / negation / store mode guard.
+        lex = Lexicon(ENTRIES)
+        cases = [
+            ("goto soptahe amar beyer jogfol bolo", "query",
+             "balance_query", "query", "spending_query"),
+            ("amar balance koto ache janao", "query", "balance_query",
+             "query", "balance_query"),
+            ("oshudh er jonno pocket e 450 takar dhakka laglo",
+             "transfer", "transfer", "expense", "health"),
+            ("diary te likhlam: ma er dike berolo 2000 taka",
+             "expense", "transport", "transfer", "transfer"),
+            ("diary te likhlam: beton dhuklo 25000 taka",
+             "expense", "dining", "income", "salary"),
+            ("wallet is 5000 heavier thanks to wages",
+             "transfer", "transfer", "income", "salary"),
+            ("[MODE=STORE] godown e dhuklo 2 carton shirt",
+             "purchase", "clothing", "purchase", "clothing"),
+            ("beton dhuklo na ekhono", "income", "salary",
+             "income", "salary"),
+        ]
+        for text, mi, mc, ei, ec in cases:
+            intent, cat, _src = hybrid_prediction(
+                lex.match(text), text, mi, mc, 0.99)
+            self.assertEqual((intent, cat), (ei, ec), text)
+
+
 class TypoTableTest(unittest.TestCase):
     def test_counts_and_guards(self):
         doc = json.load(open(os.path.join(ROOT, "spelling/misspell_map.json"),

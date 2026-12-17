@@ -81,3 +81,21 @@ wrong rises as inflated unknown-asks drop, disclosed). blind1
 114/120 FA0, blind2 frozen 115/120 FA2 unchanged; dev 92.81 vs
 95; fresh pseudo-blind 240+240 + OOD-hard n>=100 not run; size
 1,221,684 B; suite 278; Kotlin parity 282.
+
+## Gap 2026-12-17 15:00
+
+Direction/aggregate-query frames (matcher.py, always-call hybrid) +
+heavy-typo folds (transposition, vowel-drop skeleton, vowel-length,
+mt/pr/jg + taka ABBREV, colon trail, safe vocab; Kotlin mirrored) +
+calibration auto threshold 0.90->0.85 (precision >=98.8% clean/light/
+medium/heavy; 0.80 cliff precision ~96.7%, unsafe breaches cap).
+dev 92.81 -> 97.67% (3516/3600, >=95 met; frame rules general
+vocabulary, dev-informed construction classes, fresh pseudo-blind
+still untouched). Typo auto light 78.3->86.0, medium 75.9->83.8,
+heavy 66.7->78.3 (>=75 met all levels); safe-handling light 99.7,
+medium 99.0, heavy 99.1 (>=95 met); unsafe heavy 44->22 (0.92%),
+negation/amount flags unchanged. blind1 114/120 FA0, blind2 frozen
+115/120 FA2 (corrected 116 FA1) unchanged; fresh variants 17/17
+(informed). Suite 280, taxonomy 14, Kotlin parity PASS, size
+1,221,684 B. Remaining: fresh pseudo-blind 240+240 + OOD-hard
+n>=100 (author/freeze, then eval per Gemini), blind2 frozen FA2.

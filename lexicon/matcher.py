@@ -99,6 +99,79 @@ _INCOME_FRAME = re.compile(
     r"\b(salary|income|refund|pelam|pailam|peyechi|dhukse|aslo|"
     r"বেতন|পেলাম|পেয়েছি|ঢুকেছে)\b")
 
+# --- direction / aggregate-query frames (2026-12-17 hard-target loop) ---
+# General construction vocabulary, not dev strings. Dev error analysis:
+# 150/259 errors were aggregate-spending queries read as balance_query;
+# most of the rest were direction frames (pocket-hit expense, money-out
+# toward a person, money-in, wallet-heavier income) read with the wrong
+# direction at high confidence, so confidence gating cannot rescue them.
+# Callers must call hybrid_prediction even with match_result=None or
+# these rules never fire. Negated/future frames never fire (direction
+# is not settled); store-mode rows are excluded (godown-in is purchase).
+_SPEND_AGG = re.compile(
+    r"\b(outflow|outgoings?|expenditure|spending|jogfol|bohirgomon|"
+    r"beyer|byayer|যোগফল|বহির্গমন|ব্যয়ের|ব্যয়)\b"
+    r"|\b(khoroch|khorocher|খরচ|খরচের)\b[^.]{0,24}\b(mot|jog|total|মোট|যোগ)\b"
+    r"|\b(mot|total|মোট)\b[^.]{0,24}\b(khoroch|খরচ|bey|ব্যয়)\b")
+_BALANCE_VETO = re.compile(
+    r"\b(balance|baki|bakir|oboshishto|remaining|ব্যালেন্স|বাকি|বাকির|"
+    r"অবশিষ্ট)\b")
+_NEG_FUTURE = re.compile(
+    r"\b(na|nai|nei|hobe|lagbe|kinbo|dibo|pathabo|না|নেই|হবে|লাগবে|"
+    r"কিনবো|দিবো|পাঠাবো)\b")
+_INCOME_SOURCE = (
+    (re.compile(r"\b(salary|beton|wages|bonus|mojuri|monthly pay|"
+                r"বেতন|বোনাস|মজুরি)\b"), "salary"),
+    (re.compile(r"\b(refund|money back|jamanot ferot|রিফান্ড|জামানত ফেরত)\b"),
+     "refund"),
+    (re.compile(r"\b(remittance|রেমিট্যান্স)\b"), "remittance"),
+    (re.compile(r"\b(gift|upohar|upoharer|উপহার|উপহারের)\b"), "gift"),
+    (re.compile(r"\b(sales|business income|dokaner bikri|dokane bikri|"
+                r"দোকানের বিক্রি|ব্যবসার আয়)\b"), "business_income"),
+)
+_INCOME_CATS = frozenset(c for _, c in _INCOME_SOURCE)
+
+
+def _frame_prediction(match_result, text, model_intent, model_category):
+    """Return (intent, category, src) or None. Frame-gated, see above."""
+    s = normalize(text)
+    if s.startswith("mode store") or _NEG_FUTURE.search(s):
+        return None
+    toks = set(s.split())
+    # aggregate-spending query: only relabels a query reading
+    if model_intent == "query" and model_category in (
+            "balance_query", "spending_query") \
+            and _SPEND_AGG.search(s) and not _BALANCE_VETO.search(s):
+        return "query", "spending_query", "frame_spending_query"
+    # pocket-hit expense: "X er jonno pocket e N takar dhakka laglo"
+    if ({"dhakka", "ধাক্কা"} & toks) and ({"laglo", "লাগল", "লাগলো"} & toks) \
+            and ({"pocket", "pockete", "পকেটে", "পকেট"} & toks):
+        cat = model_category
+        if match_result is not None:
+            e = match_result["entry"]
+            if e["category_current"] in _EXPENSE_CATS:
+                cat = e["category_current"]
+        return "expense", cat, "frame_pocket_hit"
+    # money out toward a person: "X er dike berolo N taka" (not a refund)
+    if ({"berolo", "বেরোল"} & toks) and ({"dike", "দিকে"} & toks) \
+            and not ({"ferot", "ফেরত"} & toks):
+        return "transfer", "transfer", "frame_money_out"
+    # money in / wallet heavier: income, category from source cue
+    money_in = bool({"dhuklo", "ঢুকল"} & toks) and not (
+        {"godown", "gudam", "গুদামে", "গুদাম"} & toks)
+    heavier = bool({"heavier", "ভারী", "bhari"} & toks) and bool(
+        {"wallet", "manibag", "মানিব্যাগ"} & toks)
+    if money_in or heavier:
+        for pat, cat in _INCOME_SOURCE:
+            if pat.search(s):
+                return "income", cat, "frame_money_in"
+        if model_category in _INCOME_CATS:
+            return "income", model_category, "frame_money_in"
+        if heavier:
+            return None  # no source: do not guess the income category
+    return None
+
+
 def hybrid_prediction(match_result, text, model_intent, model_category,
                       confidence, threshold=0.85):
     """Selective override, plus exact-brand rule (2026-12-17).
@@ -110,7 +183,13 @@ def hybrid_prediction(match_result, text, model_intent, model_category,
     remaining miss was an exact brand hit blocked by the gate --
     and, in an amount frame with no income verb, also fixes intent
     to expense (Frooto/Red Bull/Monas read as income/refund/salary).
-    Ambiguous hits never override."""
+    Ambiguous hits never override. Direction/aggregate-query frames
+    (_frame_prediction) fire first, at any confidence, and also when
+    match_result is None -- callers must not skip this call."""
+    frame = _frame_prediction(match_result, text, model_intent,
+                              model_category)
+    if frame is not None:
+        return frame
     if match_result is None:
         return model_intent, model_category, "model_fallback"
     e = match_result["entry"]

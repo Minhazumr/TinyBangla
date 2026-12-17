@@ -53,8 +53,8 @@ class TablesParityTest(unittest.TestCase):
     def test_vocab(self):
         self.assertEqual(parse_vocab(self.src, "LATIN_VOCAB"), T.LATIN_VOCAB)
         self.assertEqual(parse_vocab(self.src, "BN_VOCAB"), T.BN_VOCAB)
-        self.assertEqual(len(T.LATIN_VOCAB), 469)
-        self.assertEqual(len(T.BN_VOCAB), 306)
+        self.assertEqual(len(T.LATIN_VOCAB), 475)
+        self.assertEqual(len(T.BN_VOCAB), 312)
 
     def test_string_maps(self):
         self.assertEqual(parse_map(self.src, "BN_TO_BL"), T.BN_TO_BL)

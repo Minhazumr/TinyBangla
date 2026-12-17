@@ -223,7 +223,7 @@ class StateResult:
 
 @dataclass
 class Thresholds:
-    auto: float = 0.90
+    auto: float = 0.85  # refit 2026-12-17: prec>=98.8% clean/light/med/heavy, unsafe<=1.1%; 0.80 cliff prec~96.7%
     confirm: float = 0.55
     auto_margin: float = 0.20
     unknown_below: float = 0.35

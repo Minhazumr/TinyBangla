@@ -186,8 +186,8 @@ def evaluate(rows, lex, model, thresh=0.85):
     for r in rows:
         pi, pc, conf = model.predict(r["text"])
         m = lex.match(r["text"]) if lex else None
-        hi, hc, _src = hybrid_prediction(m, r["text"], pi, pc, conf, thresh) \
-            if m else (pi, pc, "model_fallback")
+        # always call: direction/query frames fire without a lexicon hit
+        hi, hc, _src = hybrid_prediction(m, r["text"], pi, pc, conf, thresh)
         if hc != pc:
             s["overrides"] += 1
             s["fix"] += hc == r["category"] and pc != r["category"]

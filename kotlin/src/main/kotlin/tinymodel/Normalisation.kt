@@ -197,8 +197,10 @@ object Normalisation {
         Map<String, Set<String>> =
         vocab.groupBy(key).mapValues { it.value.toSet() }
 
+    private fun vowelLen(w: String): String = Regex("""([aeiou])\1+""").replace(w.lowercase(), "$1") // hoolo->holo
     private val latinFoldIdx by lazy { index(tables.LATIN_VOCAB, ::latinFold) }
     private val latinSkelIdx by lazy { index(tables.LATIN_VOCAB, ::skeleton) }
+    private val latinVlenIdx by lazy { index(tables.LATIN_VOCAB, ::vowelLen) }
     private val bnFoldIdx by lazy { index(tables.BN_VOCAB) { bnFold(it) } }
     private val bnFoldStripIdx by lazy {
         index(tables.BN_VOCAB) { bnFold(it, stripMatra = true) }
@@ -277,12 +279,13 @@ object Normalisation {
         }
         if (low in tables.LATIN_VOCAB) return core
         unique(latinFoldIdx, latinFold(low))?.let { return it }
-        val sk = skeleton(low)
-        if (sk.length >= 3 && low.length >= 5) { // v1 >=4: tin->in harms
+        unique(latinVlenIdx, vowelLen(low))?.let { if (it !in forbidFuzzy && low !in forbidFuzzy) return it }
+        transposition(low)?.let { return it }
+        val sk = skeleton(low) // vowel-drop: wllt->wallet; canonical no shorter (weather->water blocked)
+        if (sk.length >= 2 && low.length >= 3 && low !in forbidFuzzy && !nearForbidden(low)) {
             val hit = unique(latinSkelIdx, sk)
-            if (hit != null && latinFold(hit).firstOrNull() == latinFold(low).firstOrNull() &&
-                kotlin.math.abs(hit.length - low.length) <= 1
-            ) return hit // weather->water (len diff 2) must not fire
+            if (hit != null && hit !in forbidFuzzy && latinFold(hit).firstOrNull() == latinFold(low).firstOrNull() &&
+                hit.length - low.length in 0..2) return hit
         }
         return guardedLongFuzzy(low) ?: core // no broad edit-distance
     }
@@ -309,6 +312,20 @@ object Normalisation {
         return prev[b.length]
     }
 
+    private fun nearForbidden(low: String): Boolean = forbidFuzzy.any {
+        kotlin.math.abs(it.length - low.length) <= 1 && editDist(low, it, 1) <= 1 }
+    // Adjacent-swap typo -> unique canonical; forbidden words never neighbour/target.
+    private fun transposition(low: String): String? {
+        if (low.length < 4 || low in forbidFuzzy || nearForbidden(low)) return null
+        val hits = mutableSetOf<String>()
+        for (i in 0 until low.length - 1) {
+            if (low[i] == low[i + 1]) continue
+            val sw = low.substring(0, i) + low[i + 1] + low[i] + low.substring(i + 2)
+            if (sw in tables.LATIN_VOCAB && sw !in forbidFuzzy) hits.add(sw)
+            else explicit[sw]?.let { if (it !in forbidFuzzy) hits.add(it) }
+        }
+        return hits.singleOrNull()
+    }
     // Narrow typo-heavy recovery: long tokens only, unique best, strict
     // margin, protected/negation/amount words forbidden both sides.
     private fun guardedLongFuzzy(low: String): String? {
@@ -336,8 +353,8 @@ object Normalisation {
     private fun splitPunct(tok: String): Triple<String, String, String> {
         var start = 0
         var end = tok.length
-        while (start < end && tok[start] in ".,!?") start++
-        while (end > start && tok[end - 1] in ".,!?") end--
+        while (start < end && tok[start] in ".,!?;:") start++
+        while (end > start && tok[end - 1] in ".,!?;:") end--
         return Triple(tok.substring(0, start), tok.substring(start, end),
             tok.substring(end))
     }

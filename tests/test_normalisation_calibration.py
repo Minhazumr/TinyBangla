@@ -101,12 +101,23 @@ class ProtectedWordsTest(unittest.TestCase):
 
     def test_bn_short_token_and_common_vocab_fold(self):
         # Bangla 2-codepoint words recover via unique bn fold/strip;
-        # Latin short tokens and protected words stay untouched.
+        # vowel-dropped totals expand via ABBREV (2026-12-17).
         for text, want in [("হল", "হলো"), ("টক", "টাকা"), ("আছ", "আছে"),
                            ("liklam", "likhlam"), ("raklam", "rakhlam"),
                            ("utlo", "uthlo"), ("wallt", "wallet"),
-                           ("এখণ", "এখন"), ("mt", "mt"), ("pr", "pr")]:
+                           ("এখণ", "এখন"), ("mt", "mot"), ("pr", "por"), ("jg", "jog")]:
             self.assertEqual(N2.normalize(text), want, text)
+
+    def test_transposition_skeleton_vowel_length_folds(self):
+        # 2026-12-17 heavy-typo folds; harms stay blocked
+        for text, want in [("wllt", "wallet"), ("hte", "hate"),
+                           ("hoolo", "holo"), ("kooto", "koto"),
+                           ("liklam:", "likhlam:"), ("taak", "taka"),
+                           ("weather", "weather"), ("paini", "paini"),
+                           ("kinbo", "kinbo"), ("new", "new")]:
+            self.assertEqual(N2.normalize(text), want, text)
+        # adjacent swap of a vocab word recovers uniquely
+        self.assertEqual(N2.normalize("bazra"), "bazar")
 
     def test_safe_tier_does_not_rewrite_words(self):
         # store head trained with no normalisation: safe = unicode/amount

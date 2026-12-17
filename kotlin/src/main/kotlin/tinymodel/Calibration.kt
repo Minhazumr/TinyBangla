@@ -234,7 +234,7 @@ object Calibration {
     )
 
     data class Thresholds(
-        val auto: Double = 0.90,
+        val auto: Double = 0.85, // refit 2026-12-17, see calibration.py
         val confirm: Double = 0.55,
         val autoMargin: Double = 0.20,
         val unknownBelow: Double = 0.35,

@@ -152,8 +152,15 @@ def _index(vocab, keyfn):
     return idx
 
 
+def _vowel_len(w: str) -> str:
+    # doubled-vowel typos: hoolo->holo, kooto->koto (latin_fold maps
+    # oo->u, which folds these AWAY from the canonical form)
+    return re.sub(r"([aeiou])\1+", r"\1", w.lower())
+
+
 _LATIN_FOLD = _index(LATIN_VOCAB, latin_fold)
 _LATIN_SKEL = _index(LATIN_VOCAB, _skeleton)
+_LATIN_VLEN = _index(LATIN_VOCAB, _vowel_len)
 _BN_FOLD = _index(BN_VOCAB, bn_fold)
 _BN_FOLD_STRIP = _index(BN_VOCAB, lambda w: bn_fold(w, strip_matra=True))
 KNOWN = LATIN_VOCAB | BN_VOCAB | set(EXPLICIT) | set(EXPLICIT.values()) | \
@@ -260,6 +267,30 @@ def _guarded_long_fuzzy(low: str):
     return scored[0][1]
 
 
+def _near_forbidden(low: str) -> bool:
+    return any(abs(len(p) - len(low)) <= 1 and _edit_dist(low, p, 1) <= 1
+               for p in _FORBID_FUZZY)
+
+
+def _transposition(low: str):
+    """Adjacent-swap typo -> unique vocab/EXPLICIT canonical (len>=4).
+
+    Protected/negation/amount words are forbidden as source-neighbour
+    and target, same guard as _guarded_long_fuzzy."""
+    if len(low) < 4 or low in _FORBID_FUZZY or _near_forbidden(low):
+        return None
+    hits = set()
+    for i in range(len(low) - 1):
+        if low[i] == low[i + 1]:
+            continue
+        sw = low[:i] + low[i + 1] + low[i] + low[i + 2:]
+        if sw in LATIN_VOCAB and sw not in _FORBID_FUZZY:
+            hits.add(sw)
+        elif sw in EXPLICIT and EXPLICIT[sw] not in _FORBID_FUZZY:
+            hits.add(EXPLICIT[sw])
+    return next(iter(hits)) if len(hits) == 1 else None
+
+
 @lru_cache(maxsize=8192)
 def _correct_word(core: str) -> str:
     low = core.lower()
@@ -296,12 +327,24 @@ def _correct_word(core: str) -> str:
     hit = _unique(_LATIN_FOLD, latin_fold(low))
     if hit:
         return hit
+    hit = _unique(_LATIN_VLEN, _vowel_len(low))
+    if hit and hit not in _FORBID_FUZZY and low not in _FORBID_FUZZY:
+        return hit
+    hit = _transposition(low)
+    if hit:
+        return hit
     sk = _skeleton(low)
-    if len(sk) >= 3 and len(low) >= 5:   # v1 used >=4: tin->in class harms
+    # Vowel-drop skeleton recovery (wllt->wallet, hte->hate): unique,
+    # same first fold letter, canonical no shorter than the typo and
+    # at most 2 longer -- weather->water (canonical shorter) and
+    # tin->in class harms stay blocked; forbidden words never target.
+    if len(sk) >= 2 and len(low) >= 3 and low not in _FORBID_FUZZY \
+            and not _near_forbidden(low):
         hit = _unique(_LATIN_SKEL, sk)
-        if hit and latin_fold(hit)[:1] == latin_fold(low)[:1] \
-                and abs(len(hit) - len(low)) <= 1:
-            return hit  # weather->water (len diff 2) must not fire
+        if hit and hit not in _FORBID_FUZZY \
+                and latin_fold(hit)[:1] == latin_fold(low)[:1] \
+                and 0 <= len(hit) - len(low) <= 2:
+            return hit
     return _guarded_long_fuzzy(low) or core  # no broad edit-distance
 
 
@@ -311,7 +354,7 @@ def _explicit_only(text: str) -> str:
         prefix, body = "[MODE=STORE] ", body[len("[MODE=STORE] "):]
     out = []
     for tok in body.split(" "):
-        m = re.match(r"^([.,!?]*)(.*?)([.,!?]*)$", tok)
+        m = re.match(r"^([.,!?;:]*)(.*?)([.,!?;:]*)$", tok)
         lead, core, trail = m.groups()
         out.append(lead + EXPLICIT.get(core.lower(),
                                        TYPO_MAP.get(core.lower(),
@@ -344,7 +387,7 @@ def analyse(text: str, tier: str = "full") -> NormResult:
             flags.add("mixed_script")
         out_tokens = []
         for tok in tokens:
-            m = re.match(r"^([.,!?]*)(.*?)([.,!?]*)$", tok)
+            m = re.match(r"^([.,!?;:]*)(.*?)([.,!?;:]*)$", tok)
             lead, core, trail = m.groups()
             if not core:
                 out_tokens.append(tok)
