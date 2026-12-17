@@ -9,7 +9,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "lexicon"))
 sys.path.insert(0, os.path.join(ROOT, "spelling"))
-from matcher import Lexicon, normalize  # noqa: E402
+from matcher import Lexicon, normalize, hybrid_prediction  # noqa: E402
 import normalisation as N2  # noqa: E402
 from normalisation_tables import EXPLICIT, LATIN_VOCAB, PROTECTED, TYPO_MAP  # noqa: E402
 
@@ -21,8 +21,8 @@ ENTRIES = LEX["entries"]
 class ShippedLexiconTest(unittest.TestCase):
     def test_counts(self):
         self.assertEqual(LEX["version"], "0.2")
-        self.assertEqual(len(ENTRIES), 437)
-        self.assertEqual(sum(len(e["variants"]) for e in ENTRIES), 17795)
+        self.assertEqual(len(ENTRIES), 478)
+        self.assertEqual(sum(len(e["variants"]) for e in ENTRIES), 18468)
         self.assertEqual(sum(1 for e in ENTRIES
                              if not e["category_current"]), 23)
 
@@ -60,6 +60,27 @@ class ShippedLexiconTest(unittest.TestCase):
             m = lex.match(text)
             self.assertIsNotNone(m, text)
             self.assertEqual(m["entry"]["category_current"], cat, text)
+
+    def test_exact_brand_overrides_confident_model_and_intent(self):
+        lex = Lexicon(ENTRIES)
+        for text, cat in (("Noorjahan 530 taka", "groceries"),
+                          ("Frooto 60 taka", "dining"),
+                          ("Monas babod 300 taka gelo", "health"),
+                          ("Link3 810 taka", "bills")):
+            intent, got, src = hybrid_prediction(
+                lex.match(text), text, "income", "refund", 0.99)
+            self.assertEqual((intent, got), ("expense", cat), text)
+            self.assertEqual(src, "lexicon_brand", text)
+        # income frame and ambiguous/generic gates stay safe
+        intent, _cat, _src = hybrid_prediction(
+            lex.match("frooto salary pelam 500 taka"),
+            "frooto salary pelam 500 taka", "income", "salary", 0.4)
+        self.assertEqual(intent, "income")
+        intent, cat, src = hybrid_prediction(
+            lex.match("pran 500 taka"), "pran 500 taka",
+            "expense", "groceries", 0.4)
+        self.assertEqual((intent, cat, src),
+                         ("expense", "groceries", "ambiguous_abstain_model"))
 
 
 class TypoTableTest(unittest.TestCase):

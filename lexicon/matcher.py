@@ -91,3 +91,39 @@ def hybrid_category(match_result, model_category, schema="current"):
     if schema == "new":
         return e["category_proposed"], "lexicon"
     return e["category_current"], "lexicon"
+
+_EXPENSE_CATS = frozenset(
+    "groceries dining transport bills rent health education shopping "
+    "entertainment".split())
+_INCOME_FRAME = re.compile(
+    r"\b(salary|income|refund|pelam|pailam|peyechi|dhukse|aslo|"
+    r"বেতন|পেলাম|পেয়েছি|ঢুকেছে)\b")
+
+def hybrid_prediction(match_result, text, model_intent, model_category,
+                      confidence, threshold=0.85):
+    """Selective override, plus exact-brand rule (2026-12-17).
+
+    A generic cue overrides only below ``threshold`` (full override
+    regressed dev 92.17% -> 90.33%). An exact distinctive-brand hit
+    (subcategory contains ``brand``) overrides category at any
+    confidence -- bare-brand rows were the below-60 slice and every
+    remaining miss was an exact brand hit blocked by the gate --
+    and, in an amount frame with no income verb, also fixes intent
+    to expense (Frooto/Red Bull/Monas read as income/refund/salary).
+    Ambiguous hits never override."""
+    if match_result is None:
+        return model_intent, model_category, "model_fallback"
+    e = match_result["entry"]
+    if e["category_proposed"] == "ambiguous":
+        return model_intent, model_category, "ambiguous_abstain_model"
+    is_brand = "brand" in (e.get("subcategory") or "") or \
+        (e.get("canonical") or "")[:1].isupper()
+    if not is_brand and confidence >= threshold:
+        return model_intent, model_category, "model_confident"
+    intent = model_intent
+    if e["category_current"] in _EXPENSE_CATS and \
+            re.search(r"\d", normalize(text)) and \
+            not _INCOME_FRAME.search(normalize(text)):
+        intent = "expense"
+    return intent, e["category_current"], \
+        "lexicon_brand" if is_brand else "lexicon"

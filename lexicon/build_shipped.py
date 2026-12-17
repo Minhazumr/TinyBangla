@@ -27,7 +27,7 @@ sys.path.insert(0, ROOT); sys.path.insert(0, os.path.join(ROOT, "lexicon"))
 sys.path.insert(0, os.path.join(ROOT, "experiments"))
 sys.path.insert(0, os.path.join(ROOT, "spelling"))
 from lexicon_data import ENTRIES, AMBIGUOUS_CANDIDATES  # noqa: E402
-from matcher import Lexicon, normalize  # noqa: E402
+from matcher import Lexicon, normalize, hybrid_prediction  # noqa: E402
 
 CURRENT = lambda c: "dining" if c == "soft_drink" else c  # noqa: E731
 # Authored canonicals present before 2026-12-15 expansion: candidate
@@ -185,18 +185,16 @@ def evaluate(rows, lex, model, thresh=0.85):
     s = dict(n=0, model=0, hybrid=0, overrides=0, fix=0, break_=0)
     for r in rows:
         pi, pc, conf = model.predict(r["text"])
-        hc = pc
         m = lex.match(r["text"]) if lex else None
-        if m and m["entry"]["category_proposed"] != "ambiguous" \
-                and conf < thresh:
-            hc = m["entry"]["category_current"]
-            if hc != pc:
-                s["overrides"] += 1
-                s["fix"] += hc == r["category"] and pc != r["category"]
-                s["break_"] += hc != r["category"] and pc == r["category"]
+        hi, hc, _src = hybrid_prediction(m, r["text"], pi, pc, conf, thresh) \
+            if m else (pi, pc, "model_fallback")
+        if hc != pc:
+            s["overrides"] += 1
+            s["fix"] += hc == r["category"] and pc != r["category"]
+            s["break_"] += hc != r["category"] and pc == r["category"]
         s["n"] += 1
         s["model"] += pi == r["intent"] and pc == r["category"]
-        s["hybrid"] += pi == r["intent"] and hc == r["category"]
+        s["hybrid"] += hi == r["intent"] and hc == r["category"]
     s["model_acc"] = round(s["model"] / s["n"], 4)
     s["hybrid_acc"] = round(s["hybrid"] / s["n"], 4)
     return s

@@ -5,12 +5,12 @@ BASE teacher + misspellings candidate merged into shipped `lexicon/lexicon.json`
 ```json
 {
  "info": {
-  "authored": 289,
+  "authored": 330,
   "base_teacher": 148,
   "base_generic_made_ambiguous": 5,
-  "new_brand_generated_variants": 3564,
-  "entries_shipped": 437,
-  "variants_shipped": 17795,
+  "new_brand_generated_variants": 4086,
+  "entries_shipped": 478,
+  "variants_shipped": 18468,
   "ambiguous_entries": 23,
   "typo_source_entries": 3302,
   "typo_shipped": 3302
@@ -20,128 +20,128 @@ BASE teacher + misspellings candidate merged into shipped `lexicon/lexicon.json`
    "shipped_old": {
     "n": 3600,
     "model": 3302,
-    "hybrid": 3318,
+    "hybrid": 3335,
     "overrides": 33,
     "fix": 33,
     "break_": 0,
     "model_acc": 0.9172,
-    "hybrid_acc": 0.9217
+    "hybrid_acc": 0.9264
    },
    "merged": {
     "n": 3600,
     "model": 3302,
-    "hybrid": 3318,
+    "hybrid": 3336,
     "overrides": 34,
     "fix": 34,
     "break_": 0,
     "model_acc": 0.9172,
-    "hybrid_acc": 0.9217
+    "hybrid_acc": 0.9267
    },
    "merged_plus_typo_model_input_rejected": {
     "n": 3600,
     "model": 3302,
-    "hybrid": 3318,
+    "hybrid": 3336,
     "overrides": 34,
     "fix": 34,
     "break_": 0,
     "model_acc": 0.9172,
-    "hybrid_acc": 0.9217
+    "hybrid_acc": 0.9267
    }
   },
   "noisy_light": {
    "shipped_old": {
     "n": 2400,
     "model": 2185,
-    "hybrid": 2198,
+    "hybrid": 2204,
     "overrides": 19,
     "fix": 19,
     "break_": 0,
     "model_acc": 0.9104,
-    "hybrid_acc": 0.9158
+    "hybrid_acc": 0.9183
    },
    "merged": {
     "n": 2400,
     "model": 2185,
-    "hybrid": 2198,
+    "hybrid": 2204,
     "overrides": 19,
     "fix": 19,
     "break_": 0,
     "model_acc": 0.9104,
-    "hybrid_acc": 0.9158
+    "hybrid_acc": 0.9183
    },
    "merged_plus_typo_model_input_rejected": {
     "n": 2400,
     "model": 2185,
-    "hybrid": 2198,
+    "hybrid": 2204,
     "overrides": 19,
     "fix": 19,
     "break_": 0,
     "model_acc": 0.9104,
-    "hybrid_acc": 0.9158
+    "hybrid_acc": 0.9183
    }
   },
   "noisy_medium": {
    "shipped_old": {
     "n": 2400,
     "model": 2158,
-    "hybrid": 2172,
+    "hybrid": 2175,
     "overrides": 17,
     "fix": 17,
     "break_": 0,
     "model_acc": 0.8992,
-    "hybrid_acc": 0.905
+    "hybrid_acc": 0.9062
    },
    "merged": {
     "n": 2400,
     "model": 2158,
-    "hybrid": 2174,
+    "hybrid": 2179,
     "overrides": 22,
     "fix": 21,
     "break_": 0,
     "model_acc": 0.8992,
-    "hybrid_acc": 0.9058
+    "hybrid_acc": 0.9079
    },
    "merged_plus_typo_model_input_rejected": {
     "n": 2400,
     "model": 2156,
-    "hybrid": 2172,
+    "hybrid": 2177,
     "overrides": 22,
     "fix": 21,
     "break_": 0,
     "model_acc": 0.8983,
-    "hybrid_acc": 0.905
+    "hybrid_acc": 0.9071
    }
   },
   "noisy_heavy": {
    "shipped_old": {
     "n": 2400,
     "model": 2098,
-    "hybrid": 2104,
+    "hybrid": 2113,
     "overrides": 15,
     "fix": 15,
     "break_": 0,
     "model_acc": 0.8742,
-    "hybrid_acc": 0.8767
+    "hybrid_acc": 0.8804
    },
    "merged": {
     "n": 2400,
     "model": 2098,
-    "hybrid": 2108,
+    "hybrid": 2120,
     "overrides": 24,
     "fix": 23,
     "break_": 1,
     "model_acc": 0.8742,
-    "hybrid_acc": 0.8783
+    "hybrid_acc": 0.8833
    },
    "merged_plus_typo_model_input_rejected": {
     "n": 2400,
     "model": 2097,
-    "hybrid": 2107,
+    "hybrid": 2119,
     "overrides": 24,
     "fix": 23,
     "break_": 1,
     "model_acc": 0.8738,
-    "hybrid_acc": 0.8779
+    "hybrid_acc": 0.8829
    }
   },
   "unseen_brand": {
@@ -158,118 +158,118 @@ BASE teacher + misspellings candidate merged into shipped `lexicon/lexicon.json`
    "merged": {
     "n": 96,
     "model": 46,
-    "hybrid": 60,
-    "overrides": 17,
-    "fix": 15,
-    "break_": 1,
+    "hybrid": 95,
+    "overrides": 49,
+    "fix": 49,
+    "break_": 0,
     "model_acc": 0.4792,
-    "hybrid_acc": 0.625
+    "hybrid_acc": 0.9896
    },
    "merged_plus_typo_model_input_rejected": {
     "n": 96,
     "model": 46,
-    "hybrid": 60,
-    "overrides": 17,
-    "fix": 15,
-    "break_": 1,
+    "hybrid": 95,
+    "overrides": 49,
+    "fix": 49,
+    "break_": 0,
     "model_acc": 0.4792,
-    "hybrid_acc": 0.625
+    "hybrid_acc": 0.9896
    }
   },
   "variant_robustness": {
    "shipped_old": {
     "n": 392,
     "model": 273,
-    "hybrid": 354,
-    "overrides": 81,
-    "fix": 81,
+    "hybrid": 360,
+    "overrides": 87,
+    "fix": 87,
     "break_": 0,
     "model_acc": 0.6964,
-    "hybrid_acc": 0.9031
+    "hybrid_acc": 0.9184
    },
    "merged": {
     "n": 392,
     "model": 273,
-    "hybrid": 376,
-    "overrides": 103,
-    "fix": 103,
+    "hybrid": 386,
+    "overrides": 113,
+    "fix": 113,
     "break_": 0,
     "model_acc": 0.6964,
-    "hybrid_acc": 0.9592
+    "hybrid_acc": 0.9847
    },
    "merged_plus_typo_model_input_rejected": {
     "n": 392,
     "model": 273,
-    "hybrid": 376,
-    "overrides": 103,
-    "fix": 103,
+    "hybrid": 386,
+    "overrides": 113,
+    "fix": 113,
     "break_": 0,
     "model_acc": 0.6964,
-    "hybrid_acc": 0.9592
+    "hybrid_acc": 0.9847
    }
   },
   "seen_lexicon": {
    "shipped_old": {
     "n": 511,
     "model": 331,
-    "hybrid": 454,
-    "overrides": 131,
-    "fix": 131,
+    "hybrid": 477,
+    "overrides": 146,
+    "fix": 146,
     "break_": 0,
     "model_acc": 0.6477,
-    "hybrid_acc": 0.8885
+    "hybrid_acc": 0.9335
    },
    "merged": {
     "n": 511,
     "model": 331,
-    "hybrid": 454,
-    "overrides": 131,
-    "fix": 131,
+    "hybrid": 477,
+    "overrides": 146,
+    "fix": 146,
     "break_": 0,
     "model_acc": 0.6477,
-    "hybrid_acc": 0.8885
+    "hybrid_acc": 0.9335
    },
    "merged_plus_typo_model_input_rejected": {
     "n": 511,
     "model": 331,
-    "hybrid": 454,
-    "overrides": 131,
-    "fix": 131,
+    "hybrid": 477,
+    "overrides": 146,
+    "fix": 146,
     "break_": 0,
     "model_acc": 0.6477,
-    "hybrid_acc": 0.8885
+    "hybrid_acc": 0.9335
    }
   },
   "new_brand_probe": {
    "shipped_old": {
-    "n": 222,
-    "model": 78,
-    "hybrid": 84,
-    "overrides": 6,
-    "fix": 6,
+    "n": 274,
+    "model": 82,
+    "hybrid": 89,
+    "overrides": 7,
+    "fix": 7,
     "break_": 0,
-    "model_acc": 0.3514,
-    "hybrid_acc": 0.3784
+    "model_acc": 0.2993,
+    "hybrid_acc": 0.3248
    },
    "merged": {
-    "n": 222,
-    "model": 78,
-    "hybrid": 195,
-    "overrides": 117,
-    "fix": 117,
+    "n": 274,
+    "model": 82,
+    "hybrid": 265,
+    "overrides": 183,
+    "fix": 183,
     "break_": 0,
-    "model_acc": 0.3514,
-    "hybrid_acc": 0.8784
+    "model_acc": 0.2993,
+    "hybrid_acc": 0.9672
    },
    "merged_plus_typo_model_input_rejected": {
-    "n": 222,
-    "model": 78,
-    "hybrid": 195,
-    "overrides": 117,
-    "fix": 117,
+    "n": 274,
+    "model": 82,
+    "hybrid": 265,
+    "overrides": 183,
+    "fix": 183,
     "break_": 0,
-    "model_acc": 0.3514,
-    "hybrid_acc": 0.8784
+    "model_acc": 0.2993,
+    "hybrid_acc": 0.9672
    }
   },
   "typo_explicit_token_recovery": {

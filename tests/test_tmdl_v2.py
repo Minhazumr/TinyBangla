@@ -153,8 +153,8 @@ class TestSyntheticRoundTrip(unittest.TestCase):
             self.assertLess(m["v2_bytes"], m["whole_file_zlib9_bytes"])
         # lexicon v0.2 (353,802 B) + typo table (72,035 B) merged 2026-12-15;
         # v1-form total exceeds 5 MB, shipped v2 form does not.
-        self.assertEqual(r["complete_assets_v1_bytes"], 5_384_428)
-        self.assertEqual(r["complete_assets_v2_projected_bytes"], 1_080_941)
+        self.assertEqual(r["complete_assets_v1_bytes"], 5_400_333)
+        self.assertEqual(r["complete_assets_v2_projected_bytes"], 1_096_846)
         self.assertGreater(r["headroom_v2_projected_bytes"], 3_900_000)
 
 
