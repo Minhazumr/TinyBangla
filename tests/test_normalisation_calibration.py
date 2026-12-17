@@ -73,6 +73,14 @@ class ProtectedWordsTest(unittest.TestCase):
         self.assertNotIn("water", N2.normalize("ajke weather kemon"))
         self.assertNotIn("বাজার", N2.normalize("সাড়ে তিন হাজার টাকা"))
 
+    def test_guarded_long_fuzzy_only(self):
+        # long-token typo recovery fires; protected/amount/negation intact
+        self.assertEqual(N2.normalize("frelance payment 500 taka"),
+                         "freelance payment 500 taka")
+        self.assertEqual(N2.normalize("taka paini dedh hajar"),
+                         "taka paini 1500")
+        self.assertNotIn("water", N2.normalize("ajke weather kemon"))
+
     def test_phonetic_and_abbrev_still_work(self):
         self.assertEqual(N2.normalize("bajar e khoroc 500 tk"),
                          "bazar e khoroch 500 taka")

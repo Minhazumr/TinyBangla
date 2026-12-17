@@ -275,7 +275,53 @@ object Normalisation {
                 kotlin.math.abs(hit.length - low.length) <= 1
             ) return hit // weather->water (len diff 2) must not fire
         }
-        return core // NO edit-distance-1
+        return guardedLongFuzzy(low) ?: core // no broad edit-distance
+    }
+
+    private val forbidFuzzy: Set<String> by lazy {
+        tables.PROTECTED + tables.UNITS.keys + tables.MULTIPLIERS.keys +
+            tables.NEGATION
+    }
+
+    private fun editDist(a: String, b: String, cap: Int): Int {
+        if (kotlin.math.abs(a.length - b.length) > cap) return cap + 1
+        var prev = IntArray(b.length + 1) { it }
+        for (i in 1..a.length) {
+            val cur = IntArray(b.length + 1)
+            cur[0] = i
+            for (j in 1..b.length) {
+                cur[j] = minOf(
+                    prev[j] + 1, cur[j - 1] + 1,
+                    prev[j - 1] + if (a[i - 1] == b[j - 1]) 0 else 1,
+                )
+            }
+            prev = cur
+        }
+        return prev[b.length]
+    }
+
+    // Narrow typo-heavy recovery: long tokens only, unique best, strict
+    // margin, protected/negation/amount words forbidden both sides.
+    private fun guardedLongFuzzy(low: String): String? {
+        if (low.length < 8 || low in forbidFuzzy) return null
+        if (forbidFuzzy.any {
+                kotlin.math.abs(it.length - low.length) <= 1 &&
+                    editDist(low, it, 1) <= 1
+            }
+        ) return null
+        val sk = skeleton(low).take(3)
+        val scored = tables.LATIN_VOCAB
+            .filter {
+                it !in forbidFuzzy && it.firstOrNull() == low.firstOrNull() &&
+                    kotlin.math.abs(it.length - low.length) <= 2 &&
+                    skeleton(it).take(3) == sk
+            }
+            .map { editDist(low, it, 2) to it }
+            .filter { it.first <= 2 }
+            .sortedWith(compareBy({ it.first }, { it.second }))
+        if (scored.isEmpty()) return null
+        if (scored.size > 1 && scored[1].first <= scored[0].first) return null
+        return scored[0].second
     }
 
     private fun splitPunct(tok: String): Triple<String, String, String> {

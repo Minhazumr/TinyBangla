@@ -211,6 +211,55 @@ def _split_compound(core: str):
     return hits[0][0] + " " + hits[0][1] if len(hits) == 1 else None
 
 
+_FORBID_FUZZY = PROTECTED | set(UNITS) | set(MULTIPLIERS) | set(NEGATION)
+
+
+def _edit_dist(a: str, b: str, cap: int = 2) -> int:
+    if abs(len(a) - len(b)) > cap:
+        return cap + 1
+    prev = list(range(len(b) + 1))
+    for i, ca in enumerate(a, 1):
+        cur = [i] + [0] * len(b)
+        for j, cb in enumerate(b, 1):
+            cur[j] = min(prev[j] + 1, cur[j - 1] + 1,
+                         prev[j - 1] + (ca != cb))
+        prev = cur
+    return prev[-1]
+
+
+def _guarded_long_fuzzy(low: str):
+    """Typo-heavy recovery, narrowly gated (2026-12-17 Gemini consult).
+
+    Only long Latin tokens (>=8), edit distance <=2, same first letter and
+    same 3-letter consonant-skeleton prefix, unique best candidate with a
+    strict margin. Protected/negation/amount words are forbidden as both
+    source-neighbour (abstain) and target, so negation/amounts/direction
+    can never be created or destroyed. Broader fuzzy variants measured
+    harmful on light noise (weather->water class) and are not shipped.
+    """
+    if len(low) < 8 or low in _FORBID_FUZZY:
+        return None
+    if any(abs(len(p) - len(low)) <= 1 and _edit_dist(low, p, 1) <= 1
+           for p in _FORBID_FUZZY):
+        return None
+    sk = _skeleton(low)[:3]
+    scored = []
+    for cand in LATIN_VOCAB:
+        if cand in _FORBID_FUZZY or cand[:1] != low[:1] \
+                or abs(len(cand) - len(low)) > 2 \
+                or _skeleton(cand)[:3] != sk:
+            continue
+        d = _edit_dist(low, cand, 2)
+        if d <= 2:
+            scored.append((d, cand))
+    if not scored:
+        return None
+    scored.sort()
+    if len(scored) > 1 and scored[1][0] <= scored[0][0]:
+        return None
+    return scored[0][1]
+
+
 @lru_cache(maxsize=8192)
 def _correct_word(core: str) -> str:
     low = core.lower()
@@ -246,7 +295,7 @@ def _correct_word(core: str) -> str:
         if hit and latin_fold(hit)[:1] == latin_fold(low)[:1] \
                 and abs(len(hit) - len(low)) <= 1:
             return hit  # weather->water (len diff 2) must not fire
-    return core          # NO edit-distance-1: see module docstring
+    return _guarded_long_fuzzy(low) or core  # no broad edit-distance
 
 
 def _explicit_only(text: str) -> str:

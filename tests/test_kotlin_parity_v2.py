@@ -94,7 +94,8 @@ class PortShapeTest(unittest.TestCase):
 
     def test_no_edit_distance_1_in_port(self):
         src = read("Normalisation.kt")
-        self.assertIn("NO edit-distance-1", src)
+        self.assertIn("no broad edit-distance", src)
+        self.assertIn("guardedLongFuzzy", src)
         self.assertIn("PROTECTED", src)
 
 
