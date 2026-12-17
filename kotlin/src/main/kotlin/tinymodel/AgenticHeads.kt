@@ -156,6 +156,14 @@ object AgenticHeads {
         if (("bollo na" in low || "বলল না" in low) &&
             tokset.intersect(setOf("kobe", "kokhon", "কবে", "কখন"))
                 .isNotEmpty()) return true
+        if (listOf("kemon acho", "kemon achen", "কেমন আছো",
+                "কেমন আছেন", "ki khobor", "ki obostha",
+                "assalamu alaikum", "shuvo sokal", "শুভ সকাল",
+                "good morning", "oi jinish ta", "oi bepar", "oi lok",
+                "shei bepar", "ওই জিনিস", "সেই ব্যাপার", "what if")
+                .any { it in low } &&
+            tokset.intersect(setOf("hello", "hi", "হ্যালো"))
+                .isEmpty()) return true
         if (tokset.intersect(CONCRETE_Q).isNotEmpty()) return false
         if (VAGUE_Q_PHRASES.any { it in low }) return true
         return tokset.intersect(setOf("eta", "eita", "এটা", "এইটা"))
@@ -515,6 +523,55 @@ object AgenticHeads {
             tokset.intersect(setOf("order", "অর্ডার")).isNotEmpty() &&
             toks.any { isSelfFuture(it) })
             add("order", 3, "<self-order>")
+        // Notify-me reminder dominance (Python <notify-me>).
+        val notify = toks.any { it.startsWith("janai") ||
+                it.startsWith("জানাই") ||
+                it in listOf("janaben", "জানাবেন", "janio", "জানিও") } ||
+            listOf("khobor dis", "khobor dio", "khobor diyen",
+                "খবর দিস", "খবর দিও", "খবর দিয়েন", "call dis",
+                "call dio", "call diyen", "text dis", "text dio",
+                "message dio", "message diyen", "মেসেজ দিও",
+                "মেসেজ দিয়েন", "ping dio", "ping dis",
+                "let me know", "uthai dio", "uthai dis", "উঠাই দিও",
+                "dak diyen", "ডাক দিয়েন", "koiya dis", "কইয়া দিস",
+                "mone korais", "mone koraben", "মনে করাবেন")
+                .any { it in low }
+        if (notify && (scores["reminder"] ?: 0) >= 3)
+            add("reminder", 4, "<notify-me>")
+        // General task imperative (Python <task-imperative>).
+        val imp = listOf("dio", "dis", "den", "dao", "diyen",
+            "rakho", "rakhen", "jeyo", "jeo", "ashish", "asis",
+            "asho", "dekho", "দিও", "দিস", "দেন", "দাও", "দিয়েন",
+            "রাখো", "রাখেন", "যেও", "আসিস", "আসো", "দেখো", "দিয়ো")
+        if (!QTY.matcher(low).find() &&
+            (scores["reminder"] ?: 0) < 4 &&
+            toks.any { it in imp } &&
+            toks.any { it in listOf("kore", "করে", "diye", "দিয়ে",
+                "kiye", "niye", "নিয়ে", "rekhe", "রেখে", "guchiye",
+                "গুছিয়ে", "lagiye", "লাগিয়ে", "dhukiye", "ঢুকিয়ে",
+                "khule", "খুলে", "dhuye", "ধুয়ে") } &&
+            listOf("pathiye dao", "pathiye dio", "pathiye den",
+                "পাঠিয়ে দাও", "পাঠিয়ে দিও", "পাঠিয়ে দিন",
+                "delivery", "ডেলিভারি", "recharge", "রিচার্জ")
+                .none { it in low } &&
+            !(toks.size <= 6 && tokset.intersect(setOf("ওইটা",
+                "ওটা", "oita", "ota", "এটা", "eta")).isNotEmpty()))
+            add("task", 4, "<task-imperative>")
+        // Can/could-you request (Python <can-you-request>).
+        val canYou = AgenticRegex.compile(
+            """(?<!\w)(?:can|could)\s+you\s+(\w+)""")
+            .matcher(low)
+        if (canYou.find() &&
+            canYou.group(1) in AgenticLexicon.EN_IMPERATIVE) {
+            val label = if (canYou.group(1) in listOf("send",
+                    "bring", "buy", "submit")) "order" else "task"
+            add(label, 6, "<can-you-request>")
+            if ((scores["query"] ?: 0) != 0) {
+                scores["query"] = (scores["query"] ?: 0) - 3
+                evidence.getOrPut("query") { mutableListOf() }
+                    .add("<can-you-not-query>")
+            }
+        }
         return scores to evidence
     }
 

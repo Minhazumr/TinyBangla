@@ -99,3 +99,21 @@ negation/amount flags unchanged. blind1 114/120 FA0, blind2 frozen
 (informed). Suite 280, taxonomy 14, Kotlin parity PASS, size
 1,221,684 B. Remaining: fresh pseudo-blind 240+240 + OOD-hard
 n>=100 (author/freeze, then eval per Gemini), blind2 frozen FA2.
+
+## Gap 2026-12-17 16:00 — fresh pseudo-blind round 3 (untouched)
+
+Fresh authors (no lexicon/code access), frozen+SHA256 before eval:
+agentic n=240, OOD-hard n=100, personal txn n=120, store txn
+n=120. Untouched: agentic 52.9% (127/240) FA 12.9% — reminder
+39.6, task 10.4, commitment 83.3, order 52.1, query 79.2;
+OOD-hard ask 73.0%; personal txn 70.8% (transfer 11/30);
+store txn 47.5% (payment_received 3/17). Target NOT met;
+no release. General batch (notify-me reminder dominance,
+task-imperative morphology, can-you task, greeting/vague guard,
+order frames; Kotlin mirrored): fresh3 informed agentic 72.9%
+(175/240) FA 6.7%, OOD ask 79%; blind1 114/120 FA0 restored,
+blind2 114/120 FA3; suite 281, parity 288, size 1,228,646 B.
+Next levers: task/order/query generalisation, own-account
+transfer frames, store head (v3 shipped is the weak head).
+Fresh set is now informed/burned for target scoring; a new
+untouched set is required for the target claim.

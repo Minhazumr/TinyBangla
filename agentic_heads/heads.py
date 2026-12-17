@@ -165,6 +165,17 @@ def _vague_query(low, tokset):
     if ("bollo na" in low or "বলল না" in low) and \
             tokset & {"kobe", "kokhon", "কবে", "কখন"}:
         return True
+    # Greetings/smalltalk and vague-referent questions name no
+    # answerable fact ("kemon acho?", "oi jinish ta lagbe naki?",
+    # "what if sob ulta palta hoy?"): ask, do not card as query.
+    if any(p in low for p in (
+            "kemon acho", "kemon achen", "কেমন আছো", "কেমন আছেন",
+            "ki khobor", "ki obostha", "assalamu alaikum",
+            "shuvo sokal", "শুভ সকাল", "good morning",
+            "oi jinish ta", "oi bepar", "oi lok", "shei bepar",
+            "ওই জিনিস", "সেই ব্যাপার", "what if")) and \
+            not tokset & {"hello", "hi", "হ্যালো"}:
+        return True
     if tokset & _CONCRETE_Q:
         return False
     if any(p in low for p in _VAGUE_Q_PHRASES):
@@ -605,6 +616,60 @@ def _rule_scores(low):
             any(_is_self_future(t) for t in toks):
         scores["order"] = scores.get("order", 0) + 3
         evidence.setdefault("order", []).append("<self-order>")
+    # Notify-me reminder (fresh3): "amake janais / khobor dio /
+    # message diyen / ping dio" defines a reminder even when a
+    # subordinate clause carries self-future ("ami nibo") or an
+    # obligation ("dite hobe") -- those are the reminder's reason,
+    # not competing acts.
+    _notify = any(t.startswith(("janai", "জানাই")) or
+                  t in ("janaben", "জানাবেন", "janio", "জানিও")
+                  for t in toks) or any(p in low for p in (
+        "khobor dis", "khobor dio", "khobor diyen", "খবর দিস",
+        "খবর দিও", "খবর দিয়েন", "call dis", "call dio",
+        "call diyen", "text dis", "text dio", "message dio",
+        "message diyen", "মেসেজ দিও", "মেসেজ দিয়েন",
+        "ping dio", "ping dis", "let me know", "uthai dio",
+        "uthai dis", "উঠাই দিও", "dak diyen", "ডাক দিয়েন",
+        "koiya dis", "কইয়া দিস", "mone korais", "mone koraben",
+        "মনে করাবেন"))
+    if _notify and scores.get("reminder", 0) >= 3:
+        scores["reminder"] = scores.get("reminder", 0) + 4
+        evidence.setdefault("reminder", []).append("<notify-me>")
+    # General task imperative (fresh3): second-person imperative
+    # morphology with a do-chain/object ("fan ta khule porishkar
+    # kore dis", "shirt ta dhuye istri kore rakho", "dorja
+    # lagiye jeyo") is an errand task. Goods quantity, reminder
+    # frames and send/delivery verbs keep their labels.
+    _imp = ("dio", "dis", "den", "dao", "diyen", "rakho", "rakhen",
+            "jeyo", "jeo", "ashish", "asis", "asho", "dekho",
+            "দিও", "দিস", "দেন", "দাও", "দিয়েন", "রাখো", "রাখেন",
+            "যেও", "আসিস", "আসো", "দেখো", "দিয়ো")
+    if not _QTY.search(low) and scores.get("reminder", 0) < 4 and \
+            any(t in _imp for t in toks) and \
+            any(t in ("kore", "করে", "diye", "দিয়ে", "kiye",
+                      "niye", "নিয়ে", "rekhe", "রেখে", "guchiye",
+                      "গুছিয়ে", "lagiye", "লাগিয়ে", "dhukiye",
+                      "ঢুকিয়ে", "khule", "খুলে", "dhuye", "ধুয়ে")
+                for t in toks) and \
+            not any(p in low for p in ("pathiye dao", "pathiye dio",
+                    "pathiye den", "পাঠিয়ে দাও", "পাঠিয়ে দিও",
+                    "পাঠিয়ে দিন", "delivery", "ডেলিভারি",
+                    "recharge", "রিচার্জ")) and \
+            not (len(toks) <= 6 and tokset & {
+                "ওইটা", "ওটা", "oita", "ota", "এটা", "eta"}):
+        scores["task"] = scores.get("task", 0) + 4
+        evidence.setdefault("task", []).append("<task-imperative>")
+    # "Can/could you <verb> ...?" is a task request, not an
+    # information query (delivery verbs stay orders).
+    m = re.search(r"(?<!\w)(?:can|could)\s+you\s+(\w+)", low)
+    if m and m.group(1) in EN_IMPERATIVE:
+        label = "order" if m.group(1) in ("send", "bring", "buy",
+                                          "submit") else "task"
+        scores[label] = scores.get(label, 0) + 6
+        evidence.setdefault(label, []).append("<can-you-request>")
+        if scores.get("query"):
+            scores["query"] -= 3
+            evidence["query"].append("<can-you-not-query>")
     return scores, evidence
 
 

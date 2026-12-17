@@ -55,6 +55,20 @@ CUES = {
         # rakhai (keep in mind) beside standard mone koriye/rekho.
         ("mono khorai", 5), ("mono korai", 5), ("mon ot rakhai", 5),
         ("মনো খরাই", 5), ("মনত রাখাই", 5), ("মনোত রাখাই", 5),
+        ("janais", 4), ("janaiyen", 4), ("janaben", 4), ("janio", 4),
+        ("janaiya dis", 5), ("janaiya dio", 5), ("janaiya diyen", 5),
+        ("জানাইস", 4), ("জানাইয়েন", 4), ("জানাবেন", 4), ("জানিও", 4),
+        ("জানাইয়া দিস", 5), ("জানাইয়া দিও", 5),
+        ("khobor dis", 5), ("khobor dio", 5), ("khobor diyen", 5),
+        ("খবর দিস", 5), ("খবর দিও", 5), ("খবর দিয়েন", 5),
+        ("call dis", 4), ("call dio", 4), ("call diyen", 4),
+        ("text dis", 4), ("text dio", 4), ("message dio", 4),
+        ("message diyen", 4), ("মেসেজ দিও", 4), ("মেসেজ দিয়েন", 4),
+        ("ping dio", 5), ("ping dis", 5), ("let me know", 5),
+        ("uthai dio", 5), ("uthai dis", 5), ("উঠাই দিও", 5),
+        ("dak diyen", 4), ("ডাক দিয়েন", 4), ("koiya dis", 4),
+        ("কইয়া দিস", 4), ("mone koraben", 5), ("মনে করাবেন", 5),
+        ("mone korais", 5), ("phone kore janais", 5),
     ),
     "task": (
         ("korte hobe", 4), ("pathate hobe", 4), ("jete hobe", 4),
@@ -91,6 +105,16 @@ CUES = {
         # Task-list nominal ("report likha, mail pathano, tin tai
         # ajker kaj"): the list header names the label.
         ("ajker kaj", 5), ("আজকের কাজ", 5), ("ajker kam", 4),
+        ("diye asho", 4), ("diye ashish", 4), ("diye asis", 4),
+        ("দিয়ে আসো", 4), ("দিয়ে আসিস", 4), ("rekhe dao", 4),
+        ("রেখে দাও", 4), ("rekhe jao", 4), ("রেখে যাও", 4),
+        ("bondho kore", 3), ("বন্ধ করে", 3), ("thik kore", 3),
+        ("ঠিক করে", 3), ("guchiye rakho", 4), ("guchiye rakhen", 4),
+        ("গুছিয়ে রাখো", 4), ("lagiye dio", 4), ("লাগিয়ে দিও", 4),
+        ("dhukiye dio", 4), ("ঢুকিয়ে দিও", 4), ("joma diye", 4),
+        ("জমা দিয়ে", 4), ("ferot diye", 3), ("ফেরত দিয়ে", 3),
+        ("niye jao", 3), ("নিয়ে যাও", 3), ("pouchhe dio", 4),
+        ("পৌঁছে দিও", 4), ("help me", 4), ("forward", 3),
     ),
     "commitment": (
         ("kotha dilam", 5), ("promise", 5), ("promis", 4),
@@ -163,6 +187,14 @@ CUES = {
         ("kinna anis", 5), ("কিন্না আনিস", 5), ("kinna ano", 4),
         ("banaiya deo", 4), ("বানাইয়া দেও", 4),
         ("deo", 2), ("দেও", 2),
+        ("book kore", 4), ("বুক করে", 4), ("book a", 4),
+        ("vara korte", 4), ("ভাড়া নিতে", 4), ("ভাড়া করে", 4),
+        ("recharge kore den", 5), ("রিচার্জ করে দেন", 5),
+        ("cash on delivery", 4), ("ক্যাশ অন ডেলিভারি", 4),
+        ("want to buy", 4), ("pathaben", 3), ("পাঠাবেন", 3),
+        ("diye jan", 3), ("দিয়ে যান", 3), ("diya jao", 4),
+        ("দিয়া যাও", 4), ("delivery dite hobe", 4),
+        ("ডেলিভারি দিতে হবে", 4),
     ),
     "query": (
         ("koto", 3), ("kobe", 3), ("kothay", 3), ("keno", 3),
@@ -229,4 +261,5 @@ EN_IMPERATIVE = frozenset(
     "call send buy bring finish submit check write read visit meet "
     "prepare clean arrange confirm update summarize translate "
     "compare review draft organize make plan print upload "
-    "keep scan photocopy store".split())
+    "keep scan photocopy store forward drop fix help lock "
+    "wash iron sign move delete remove open close".split())

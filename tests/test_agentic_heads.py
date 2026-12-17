@@ -711,6 +711,27 @@ class PseudoBlindGeneralisationTest(unittest.TestCase):
             got = analyze_agentic(text, REF)
             self.assertNotEqual(got["status"], "resolved", text)
 
+    def test_fresh3_notify_task_imperative_greeting(self):
+        # Fresh pseudo-blind round 3 classes: notify-me reminder
+        # dominates subordinate self-future/obligation; general
+        # task imperative morphology; can-you request is task;
+        # greetings/vague questions ask instead of query.
+        for text, label in (
+                ("bus late korle amare janais, ami rickshaw nibo",
+                 "reminder"),
+                ("fan ta khule porishkar kore dis", "task"),
+                ("shirt ta dhuye istri kore rakho", "task"),
+                ("Can you drop my sister at the coaching centre?",
+                 "task"),
+                ("recharge kore dao 100 taka", "order")):
+            got = analyze_agentic(text, REF)
+            self.assertEqual(got["status"], "resolved", text)
+            self.assertIn(label, got["labels"], text)
+        for text in ("kemon acho?", "oi jinish ta lagbe naki?",
+                     "kalke oita kore dio to"):
+            got = analyze_agentic(text, REF)
+            self.assertNotEqual(got["status"], "resolved", text)
+
 
 class ModelTest(unittest.TestCase):
     def test_proba_distribution(self):
