@@ -318,3 +318,30 @@ only on rule-informed burned sets. NOT wired, weights held,
 Round 5 held per gate. Next: task-label consistency audit
 (burned rounds vs locked rubric) + more task/order contrast
 data, Gemini to decide. Target NOT met; no release.
+
+## Gap 2026-12-18 02:00 — relabel + contrast pairs (Gemini 01:58 b+a)
+
+Gemini 01:58: (b) audit/relabel burned task/order to locked rubric
+for TRAINING ONLY (frozen files untouched), (a) +200 minimal-edit
+task-vs-order contrast pairs, then (c) wire only if Head A task
+>=70% LORO + proxy task >=80% + proxy rescues >=15 at 0 OOD-FA,
+<=1 rescue-FA. Done: 13 training relabels (8 task->order bazar-
+fetch/hire-tradesperson/book-cylinder, 5 order->task print/mail/
+make-tea/household), 1 drop; 400 contrast rows authored blind
+(200 pairs, pool 2,750). Measured (2000ep DIM8192 two-head,
+frozen-label scoring): base LORO 81.7% task 53.5% (77/144);
++contrast 78.5% task 44.4%; +contrast+relabel 78.6% task 44.4%
+order 107/144; relabel-only 81.5% task 52.1%. Contrast
+downweighted 0.25/0.5 also worse (75.7/77.4%). Proxy (held 20%
+pool n=540, +contrast+relabel): Head A task 104/142 (73.2%),
+fallback tau=0.35/m=0.05/tau_bin=0.6 rescues 33, rescue-FA 1,
+OOD-FA 0 — rescue gate met, task gates NOT met (LORO 44% vs 70,
+proxy 73% vs 80). Diagnosis: burned `task` is heterogeneous
+(imperative-to-known-person + self-obligation "korte hobe" +
+can-you request); confusions task->query 26, ->commitment 20,
+->order 18, ->reminder 14. Narrow imperative contrast pairs
+shift the head away from self-obligation/can-you task rows.
+NOT wired, weights held, no Round 5, no release. Next proposed:
+task-subtype contrast data (self-obligation task vs commitment,
+can-you task vs query) or Gemini re-scope of the task gate.
+Size 1,269,733 B unchanged.
