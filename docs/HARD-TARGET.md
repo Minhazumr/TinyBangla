@@ -277,3 +277,27 @@ fallback value can only be measured on untouched Round 5.
 Next: balance paraphrase pool (reminder/commitment/query +200
 each), retrain, then decide conservative-fallback ship + Round 5
 with Gemini. Target NOT met; no release. Size 1,269,733 B.
+
+## Gap 2026-12-18 01:00 — balanced paraphrase pool (Gemini 00:08 Step 1)
+
+Gemini 00:08 agreed: balance +200 each reminder/commitment/query
+(all 5 intents 310), retrain DIM8192 6-class, standalone LORO
+>82.4%, then conservative fallback + Round 5. Authored blind by
+3 independent authors (600 rows, 0 duplicates vs pool; pool now
+2,150 incl. 600 OOD). LORO over burned rounds (dev only):
+same-config old pool 68.1% (490/720) -> balanced 81.5%
+(587/720, w1/ood0.5, 1000ep); l2=3e-4 81.9%; 2000ep 82.8%
+(596/720, FA121, OOD argmax 21/248); ood-weight 0.1 83.1%
+(598/720, FA122, OOD argmax 0/248) — standalone gate >82.4%
+met only by collapsing the OOD class. Raising OOD weight to 1.0
+restores OOD argmax 145/248 but drops agentic to 78.5%.
+Task remains weakest label (92/144, 63.9%). Conservative
+fallback gate (tau>=0.4, margin>=0.1, p_ood<=0.25) rescues +0
+with 0 rescue-FA / 0 OOD-FA in every balanced config; looser
+tau=0.3 rescues +3..+5 but OOD-FA 11..20, breaching
+false-accept. So Step 2 wiring today would ship an inert
+fallback (safe gate) or an unsafe one (loose gate) — NOT wired,
+weights held, no Round 5 yet. Proposed next: two-head split
+(5-class intent + separate binary OOD detector) and/or +200
+task-focused paraphrases, Gemini to decide. Target NOT met;
+no release. Size 1,269,733 B unchanged.
