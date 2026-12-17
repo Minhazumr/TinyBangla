@@ -231,3 +231,27 @@ note: existing hashed n-gram head (DIM 1024, 5 labels, int8
 allows DIM 8192-32768 with an OOD class easily, but honest
 training data beyond synthetic templates is the constraint --
 burned sets are dev only, target claim needs untouched Round 5.
+
+## Gap 2026-12-17 23:00 — learned 6-class head CV (no ship)
+
+Per Gemini 22:24 (pause rule growth, learned head + CV before
+Round 5): 900 new multi-author rows authored blind to code
+(650 paraphrase 110/label + 250 OOD-hard negatives, locked
+tradesperson rubric). Leave-one-round-out CV over burned
+blind1/blind2/fresh3/round4 (720 agentic + 248 OOD; burned =
+dev only): shipped 5-class head alone 37-50% per round;
+learned 6-class DIM8192 burned-only 73.3% FA132 OOD 71.8%;
++paraphrase x2 73.2% FA87 OOD 85.9% (213/248);
++paraphrase x2 + OOD-neg x1, 1000 epochs 82.4% FA111 but OOD
+argmax 117/248. Synthetic templates collapse the head to OOD
+(class-balance overweights OOD beside 2,427 no-OOD synthetic
+rows) — excluded. DIM16384 no better than 8192. Probabilities
+are flat (max <0.3 at 250 epochs); temperature 2-3 helps
+hybrid slightly, 5 hurts. Hybrid swap regresses informed sets:
+695/720 FA3 OOD 235/248 (current) -> best 687/720 FA4 OOD
+230/248 — agreement-path loss (rule_top=2 resolves need model
+agreement; new head disagrees more). NOT shipped, weights
+held, no Round 5 yet. Next: more paraphrase data (task/order
+weakest), fallback-only fusion (learned resolves only when
+rules abstain/ambiguous + calibrated confidence, never vetoes
+agreement), then re-CV. Target NOT met; no release.
