@@ -65,7 +65,8 @@ _VAGUE_OK = _VAGUE | frozenset(
 # instead of creating.
 _UNCERTAIN = ("hoyto", "হয়তো", "maybe", "probably", "perhaps",
               "mone hoy", "মনে হয়", "sure na", "jani na", "জানি না",
-              "thik nai", "ঠিক নাই")
+              "thik nai", "ঠিক নাই", "mone hocche", "মনে হচ্ছে",
+              "hoito", "not sure")
 _REPORTED = frozenset(
     "bollo bolse bolese boleche বলল বলসে বলেছে said told".split())
 _THIRD_FUTURE = frozenset(
@@ -88,6 +89,7 @@ _COMPLETED_SUFFIX = ("echi", "echo", "eche",
                      "লেছি", "লেছো", "লেছে", "নেছি", "নেছো", "নেছে")
 _COMPLETED_TOKENS = frozenset(
     "dilam dile dilo korlam korle korlo pathalam pathale pathalo "
+    "disi uthsi felsi bolsi "
     "fellam fellam gelam gelo "
     "দিলাম দিলে দিল করলাম করলে করল পাঠালাম পাঠালে পাঠাল ফেললাম গেলাম গেল".split())
 _COMPLETED_PHRASES = ("hoye geche", "hoye gelo", "হয়ে গেছে", "হয়ে গেল",
@@ -128,6 +130,9 @@ def _completed_guard(low, toks, tokset, label):
         return None
     if any(p in low for p in ("dilam na", "দিলাম না")):
         return "completed_action"  # negated promise: no promise made
+    if any(p in low for p in ("upokar hoy", "উপকার হয়",
+                              "upokar hobe", "উপকার হবে")):
+        return None  # "kore dile upokar hoy" requests, not reports
     if any(p in low for p in ("lege gechi", "লেগে গেছি", "kotha dilam",
                               "কথা দিলাম", "hota dilam", "হতা দিলাম")):
         return None  # "ami lege gechi" = I'm on it (assurance)
@@ -172,9 +177,32 @@ def _vague_query(low, tokset):
             "kemon acho", "kemon achen", "কেমন আছো", "কেমন আছেন",
             "ki khobor", "ki obostha", "assalamu alaikum",
             "shuvo sokal", "শুভ সকাল", "good morning",
+            "valo acho", "ভালো আছো", "ভালো আছেন", "ki koro",
+            "khela dekho", "ki jeno", "not sure what",
+            "something about it", "accha, tarpor", "accha tarpor",
             "oi jinish ta", "oi bepar", "oi lok", "shei bepar",
-            "ওই জিনিস", "সেই ব্যাপার", "what if")) and \
-            not tokset & {"hello", "hi", "হ্যালো"}:
+            "ওই জিনিস", "সেই ব্যাপার", "what if")) and not (
+            any(x in low for x in ("kemon acho", "kemon achen",
+                                   "কেমন আছো", "কেমন আছেন")) and
+            tokset & {"hello", "hi", "হ্যালো"}):
+        return True
+    # Hypothetical ("jodi sob free hoto", "ami na thakle ki hoto")
+    # names no answerable fact.
+    if tokset & {"hoto", "হতো"}:
+        return True
+    # Short vague-referent question ("seta ki ekhono ache?",
+    # "egula ekhon ki korbo?", "oita thik ache to?"): the referent
+    # names nothing the app can look up. Concrete interrogatives
+    # and longer specified questions stay query.
+    toks = _TOKEN.findall(low)
+    if "?" in low and len(toks) <= 7 and \
+            tokset & {"eta", "eita", "ota", "oita", "sheta", "seta",
+                      "egula", "egulo", "jeta", "এটা", "ওটা", "ওইটা",
+                      "সেটা", "এগুলা", "যেটা"} and \
+            not tokset & _CONCRETE_Q and \
+            not any(x in low for x in ("pathano jabe", "dewa jabe",
+                                       "পাঠানো যাবে", "দেওয়া যাবে")) and \
+            not tokset & {"dam", "দাম", "price", "taka", "টাকা"}:
         return True
     if tokset & _CONCRETE_Q:
         return False
@@ -202,7 +230,7 @@ def _is_self_future(tok):
     # oibo/oibe alone ("delivery oibo") is a future-event
     # promise; only infinitive+oibo is obligation (structural).
     if tok in ("lagbo", "hoibo", "jaibo",
-               "লাগবো", "হইবো", "যাইবো"):
+               "লাগবো", "হইবো", "যাইবো", "খুব"):
         return False
     if tok in SELF_FUTURE:
         return True
@@ -266,8 +294,9 @@ def _rule_scores(low):
     # below, so the order boost does not fire for them.
     errand = any(p in low for p in (
         "niye asho", "niye aso", "niye asis", "niye esho",
-        "tule ano", "tule asho", "নিয়ে আসো", "নিয়ে আসিস",
-        "নিয়ে এসো", "নিয়ে আয়", "তুলে আনো", "তুলে আসো"))
+        "niye ashish", "tule ano", "tule asho", "নিয়ে আসো",
+        "নিয়ে আসিস", "নিয়ে এসো", "নিয়ে আয়", "তুলে আনো",
+        "তুলে আসো"))
     if not errand and \
             any(t in ("ano", "আনো", "pathao", "পাঠাও") for t in toks) and \
             any(t in ("theke", "থেকে") for t in toks):
@@ -527,7 +556,9 @@ def _rule_scores(low):
             # Creation AND maintenance imperatives are tasks:
             # "laptop ta update diye dio" is device work done
             # for the speaker, not goods delivered (order).
-            if any(p in low for p in ("likhe dao", "likhe dio",
+            if any(p in low for p in ("kori dio", "kore dio",
+                                      "puron kore", "puron kori",
+                                      "likhe dao", "likhe dio",
                                       "banaiya", "banao", "লিখে দাও",
                                       "বানাইয়া", "summary",
                                       "update diye", "update kore",
@@ -591,8 +622,11 @@ def _rule_scores(low):
     if any(t in tokset for t in (
             "rickshaw", "rikshaw", "cng", "uber", "pathao", "auto",
             "রিকশা", "সিএনজি", "উবার", "পাঠাও", "অটো")) and \
-            any(t in tokset for t in (
-                "dako", "dakho", "dakte", "ডাকো", "ডাকতে", "ডাকেন")) and \
+            (any(t in tokset for t in (
+                "dako", "dakho", "dakte", "daken", "dakun",
+                "ডাকো", "ডাকতে", "ডাকেন")) or
+             any(p in low for p in ("deke den", "deke dao",
+                                    "ডেকে দেন", "ডেকে দাও"))) and \
             not re.search(r"(dako|dakho|ডাকো)\s+(na|না)(?!\w)", low):
         scores["order"] = scores.get("order", 0) + 8
         evidence.setdefault("order", []).append("<transport-hire>")
@@ -631,10 +665,18 @@ def _rule_scores(low):
         "ping dio", "ping dis", "let me know", "uthai dio",
         "uthai dis", "উঠাই দিও", "dak diyen", "ডাক দিয়েন",
         "koiya dis", "কইয়া দিস", "mone korais", "mone koraben",
-        "মনে করাবেন"))
+        "মনে করাবেন", "ping me", "koio", "কইও", "koiyen",
+        "কইয়েন", "text diyen", "mone korai dis",
+        "মনে করাই দিস", "janai dis", "জানাই দিস"))
     if _notify and scores.get("reminder", 0) >= 3:
         scores["reminder"] = scores.get("reminder", 0) + 4
         evidence.setdefault("reminder", []).append("<notify-me>")
+        # Subordinate reason ("dokandar ke dite hobe", "beton
+        # pailei diye dibo") is why to notify, not a competing act.
+        for _sub in ("task", "commitment"):
+            if scores.get(_sub):
+                scores[_sub] -= 4
+                evidence[_sub].append("<notify-subordinate>")
     # General task imperative (fresh3): second-person imperative
     # morphology with a do-chain/object ("fan ta khule porishkar
     # kore dis", "shirt ta dhuye istri kore rakho", "dorja
@@ -642,14 +684,19 @@ def _rule_scores(low):
     # frames and send/delivery verbs keep their labels.
     _imp = ("dio", "dis", "den", "dao", "diyen", "rakho", "rakhen",
             "jeyo", "jeo", "ashish", "asis", "asho", "dekho",
-            "দিও", "দিস", "দেন", "দাও", "দিয়েন", "রাখো", "রাখেন",
-            "যেও", "আসিস", "আসো", "দেখো", "দিয়ো")
+            "rekho", "nish", "ay", "দিও", "দিস", "দেন", "দাও",
+            "দিয়েন", "রাখো", "রাখেন", "যেও", "আসিস", "আসো",
+            "দেখো", "দিয়ো", "আয়", "রেখো", "নিস")
     if not _QTY.search(low) and scores.get("reminder", 0) < 4 and \
             any(t in _imp for t in toks) and \
             any(t in ("kore", "করে", "diye", "দিয়ে", "kiye",
                       "niye", "নিয়ে", "rekhe", "রেখে", "guchiye",
                       "গুছিয়ে", "lagiye", "লাগিয়ে", "dhukiye",
-                      "ঢুকিয়ে", "khule", "খুলে", "dhuye", "ধুয়ে")
+                      "ঢুকিয়ে", "khule", "খুলে", "dhuye", "ধুয়ে",
+                      "diya", "দিয়া", "lekhi", "লেখি", "miliye",
+                      "মিলিয়ে", "tule", "তুলে", "chete", "ছেঁটে",
+                      "sajiye", "সাজিয়ে", "likhe", "লিখে", "dekhe",
+                      "দেখে", "selai", "সেলাই")
                 for t in toks) and \
             not any(p in low for p in ("pathiye dao", "pathiye dio",
                     "pathiye den", "পাঠিয়ে দাও", "পাঠিয়ে দিও",
@@ -661,7 +708,7 @@ def _rule_scores(low):
         evidence.setdefault("task", []).append("<task-imperative>")
     # "Can/could you <verb> ...?" is a task request, not an
     # information query (delivery verbs stay orders).
-    m = re.search(r"(?<!\w)(?:can|could)\s+you\s+(\w+)", low)
+    m = re.search(r"(?<!\w)(?:can|could)\s+you\s+(?:please\s+|plz\s+)?(\w+)", low)
     if m and m.group(1) in EN_IMPERATIVE:
         label = "order" if m.group(1) in ("send", "bring", "buy",
                                           "submit") else "task"
@@ -670,6 +717,156 @@ def _rule_scores(low):
         if scores.get("query"):
             scores["query"] -= 3
             evidence["query"].append("<can-you-not-query>")
+    # Polite other-future request (17:00 generalisation): "<conj>
+    # kore/diye/sajiye ... deben/parben?" asks the other person to
+    # do it -- task, not the speaker's commitment (deben contains
+    # the 1st-person deb cue substring) and not an info query.
+    # Goods dispatch (stock/size/COD + pathiye) stays order.
+    _polite = tokset & {"deben", "diben", "korben", "parben",
+                        "parbe", "parba", "anba", "anbi", "korba",
+                        "দেবেন", "দিবেন", "করবেন", "পারবেন", "পারবে",
+                        "পারবা", "আনবা", "আনবি"}
+    _conj = tokset & {"kore", "diye", "sajiye", "guchiye", "likhe",
+                      "dekhe", "dite", "pathiye", "করে", "দিয়ে",
+                      "সাজিয়ে", "গুছিয়ে", "লিখে", "দেখে", "দিতে",
+                      "পাঠিয়ে", "দিয়া", "diya"}
+    if _polite and _conj and not tokset & {"ami", "আমি"} and \
+            not tokset & {"kothay", "kobe", "koto", "kokhon",
+                          "কোথায়", "কবে", "কত", "কখন"}:
+        _goods = bool(tokset & {"stock", "size", "medium", "large",
+                                "স্টকে", "সাইজ", "সাইজে"}) or any(
+            x in low for x in ("cash on delivery",
+                               "ক্যাশ অন ডেলিভারি", "delivery charge"))
+        _label = "order" if (_goods and tokset & {
+            "pathiye", "পাঠিয়ে"}) or tokset & {
+            "delivery", "ডেলিভারি"} else "task"
+        scores[_label] = scores.get(_label, 0) + 7
+        evidence.setdefault(_label, []).append("<polite-request>")
+        if scores.get("commitment"):
+            scores["commitment"] -= 3
+            evidence["commitment"].append("<polite-not-self>")
+        if scores.get("query"):
+            scores["query"] -= 4
+            evidence["query"].append("<polite-not-query>")
+    # Distribution send ("notes guchiye sobaike pathiye dao") is a
+    # task for the other person, not goods delivered to speaker.
+    if tokset & {"sobaike", "সবাইকে", "everyone", "sobaire"} and \
+            any(x in low for x in ("pathiye", "পাঠিয়ে", "mail",
+                                   "মেইল", "ইমেইলে")):
+        scores["task"] = scores.get("task", 0) + 6
+        evidence.setdefault("task", []).append("<distribute-send>")
+        if scores.get("order"):
+            scores["order"] -= 3
+            evidence["order"].append("<distribute-not-order>")
+    # Tradesperson dispatch ("mistri/electrician pathaben/pathate
+    # parben") is a service order; calling one (dako) stays task.
+    if tokset & {"plumber", "electrician", "mistri", "mechanic",
+                 "প্লাম্বার", "ইলেকট্রিশিয়ান", "মিস্ত্রি", "মেকানিক"} and \
+            any(t.startswith(("patha", "পাঠা")) for t in toks):
+        scores["order"] = scores.get("order", 0) + 8
+        evidence.setdefault("order", []).append(
+            "<tradesperson-dispatch>")
+    # Delivery obligation ("cake delivery dite hobe") is an order
+    # to deliver, not a generic task obligation.
+    if any(x in low for x in ("delivery dite hobe",
+                              "ডেলিভারি দিতে হবে")):
+        scores["order"] = scores.get("order", 0) + 6
+        evidence.setdefault("order", []).append(
+            "<delivery-obligation>")
+        if scores.get("task"):
+            scores["task"] -= 4
+            evidence["task"].append("<delivery-not-task>")
+    # Serve frame: table/food-drink + serve imperative (din/den/
+    # dao) is a restaurant order (food vocab is a class).
+    _serve = tokset & {"din", "den", "dao", "দিন", "দেন", "দাও"}
+    _food = tokset & {"cha", "coffee", "biriyani", "biryani",
+                      "singara", "samosa", "pani", "cake", "burger",
+                      "pizza", "চা", "কফি", "বিরিয়ানি", "সিঙ্গারা",
+                      "পানি", "কেক", "বোরহানি", "borhani"}
+    if _serve and (_food or tokset & {"table", "টেবিলে", "টেবিল"}):
+        scores["order"] = scores.get("order", 0) + 6
+        evidence.setdefault("order", []).append("<serve-order>")
+    # Ticket purchase ("train ticket kete dao") is an order;
+    # printing a ticket stays task (no kete/book verb).
+    if tokset & {"ticket", "টিকিট"} and tokset & {
+            "kete", "book", "kinte", "কেটে", "বুক"}:
+        scores["order"] = scores.get("order", 0) + 6
+        evidence.setdefault("order", []).append("<ticket-order>")
+    # Purchase intent + COD/delivery-charge: order dominates the
+    # subordinate notify-me ("total pathaben janaiyen").
+    if tokset & {"nibo", "nebo", "নিব", "নেব", "নিবো"} and any(
+            x in low for x in ("cash on delivery",
+                               "ক্যাশ অন ডেলিভারি", "delivery charge",
+                               "ডেলিভারি চার্জ")):
+        scores["order"] = scores.get("order", 0) + 8
+        evidence.setdefault("order", []).append("<purchase-cod>")
+        if scores.get("reminder"):
+            scores["reminder"] -= 4
+            evidence["reminder"].append("<purchase-notify-sub>")
+    # Size specification + give imperative is a goods order.
+    if _serve and tokset & {"size", "medium", "large", "সাইজ"}:
+        scores["order"] = scores.get("order", 0) + 5
+        evidence.setdefault("order", []).append("<size-order>")
+    # English negated imperative ("don't throw the papers away,
+    # keep them...") is a task instruction; don't forget/remind
+    # are not EN_IMPERATIVE, don't send/bring/buy stay order.
+    _neg_imp = re.search(r"(?<!\w)(?:don't|dont|do not)\s+(\w+)", low)
+    if _neg_imp and _neg_imp.group(1) in EN_IMPERATIVE and \
+            _neg_imp.group(1) not in ("send", "bring", "buy"):
+        scores["task"] = scores.get("task", 0) + 5
+        evidence.setdefault("task", []).append("<en-neg-imperative>")
+    # Clause-initial English imperative with "?" is a request,
+    # not an information query.
+    if toks and toks[0] in EN_IMPERATIVE and "?" in low and \
+            scores.get("query"):
+        scores["query"] -= 3
+        evidence["query"].append("<en-imperative-request>")
+    # Task-imperative chain cancels the generic give-imperative
+    # order cue (diyen/den) that ties it ("dal chete diyen").
+    if "<task-imperative>" in evidence.get("task", []) and \
+            scores.get("order") and set(
+                evidence.get("order", [])) <= {
+                "diyen", "দিয়েন", "den", "দেন", "dao", "দাও"}:
+        scores["order"] -= 3
+        evidence["order"].append("<task-imp-not-order>")
+    # Concrete interrogative + obligation question ("form ta
+    # kothay joma dite hobe?"): obligation is question content.
+    if "?" in low and tokset & {"kothay", "kobe", "kokhon", "koto",
+                                "কোথায়", "কবে", "কখন", "কত"} and \
+            scores.get("task") and scores.get("query"):
+        scores["task"] -= 4
+        evidence["task"].append("<obligation-is-question>")
+        scores["query"] += 2
+        evidence["query"].append("<concrete-question>")
+    # Conditional emphatic self ("jodi brishti na hoy, ami nije
+    # giye ... diye asbo") commits, flagged conditional.
+    if conditional and tokset & {"ami", "আমি"} and \
+            any(_is_self_future(t) for t in toks) and \
+            not interrogative:
+        scores["commitment"] = scores.get("commitment", 0) + 3
+        evidence.setdefault("commitment", []).append(
+            "<conditional-self>")
+    # Delivery-charge + send/notify ("delivery charge shoho total
+    # pathaben janaiyen") is a purchase order, notify subordinate.
+    if "delivery charge" in low and tokset & {"pathaben", "পাঠাবেন"}:
+        scores["order"] = scores.get("order", 0) + 8
+        evidence.setdefault("order", []).append("<purchase-cod>")
+        if scores.get("reminder"):
+            scores["reminder"] -= 4
+            evidence["reminder"].append("<purchase-notify-sub>")
+    # Emphatic self ("ami nijei ... bolbo") and self present-
+    # progressive errand ("ami giye oshudh niye aschi") commit.
+    if tokset & {"nijei", "নিজেই", "আমিই", "amii"} and \
+            any(_is_self_future(t) for t in toks):
+        scores["commitment"] = scores.get("commitment", 0) + 3
+        evidence.setdefault("commitment", []).append(
+            "<emphatic-self>")
+    if tokset & {"ami", "আমি"} and tokset & {
+            "aschi", "ashchi", "ashtesi", "ashtechi", "আসছি",
+            "যাচ্ছি", "jacchi"}:
+        scores["commitment"] = scores.get("commitment", 0) + 5
+        evidence.setdefault("commitment", []).append(
+            "<self-progressive>")
     return scores, evidence
 
 
@@ -837,7 +1034,10 @@ def classify_clause(text, reference_date=None):
     proba = model.predict_proba(text or "")
     label, status, source, conf, candidates, reason = _decide(scores, proba)
     tokset = set(_TOKEN.findall(low))
-    negated = bool(tokset & set(NEGATIONS)) or \
+    _assurance = any(x in low for x in (
+        "chinta koiro na", "chinta koro na", "চিন্তা করো না",
+        "tension nio na", "টেনশন নিও না"))
+    negated = (bool(tokset & set(NEGATIONS)) and not _assurance) or \
         bool(tokset & {"won't", "wont"}) or \
         any(n in low for n in NEGATIONS if " " in n or "'" in n)
     conditional = bool(tokset & set(CONDITIONALS)) or \
@@ -857,13 +1057,25 @@ def classify_clause(text, reference_date=None):
         guard = None
         if _REMINDER_CANCEL.search(low):
             guard = "cancelled_action"
+        elif label == "reminder" and len(toks) <= 4 and \
+                tokset & {"oita", "ota", "eta", "ওইটা", "ওটা", "এটা"}:
+            guard = "vague_referent"
+        elif any(c in low for c in _CANCEL) and \
+                ("korte hobe na" in low or "করতে হবে না" in low) and \
+                not tokset & {"reminder", "রিমাইন্ডার", "order",
+                              "অর্ডার", "alarm", "অ্যালার্ম"}:
+            guard = "cancelled_action"
+        elif "do it" in low and ("don't do" in low or
+                                 "do not do" in low):
+            guard = "contradictory_action"
         elif _vague_query(low, tokset):
             guard = "vague_query"
         elif any(u in low for u in _UNCERTAIN) and label != "query":
             guard = "uncertain_action"
         elif tokset & _REPORTED and label != "query":
             guard = "reported_action"
-        elif tokset & _THIRD_FUTURE and not tokset & \
+        elif label != "reminder" and tokset & _THIRD_FUTURE and \
+                not tokset & \
                 {"ami", "আমি", "i", "tumi", "apni", "তুমি", "আপনি",
                  "you"} and not any(_is_self_future(t) for t in toks) \
                 and "hobe" not in tokset and "হবে" not in tokset \

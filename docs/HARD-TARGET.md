@@ -117,3 +117,22 @@ Next levers: task/order/query generalisation, own-account
 transfer frames, store head (v3 shipped is the weak head).
 Fresh set is now informed/burned for target scoring; a new
 untouched set is required for the target claim.
+
+## Gap 2026-12-17 17:00 — generalisation batch (fresh3 informed)
+
+General frames only (polite other-future request, notify-me
+dominance over subordinate reason, tradesperson dispatch,
+serve/ticket/COD/size order frames, distribution-send task,
+EN negated imperative, query beside statement background,
+negated-correction/vocative context, greeting/vague/past OOD
+guards; Python + Kotlin mirror + goldens + test). Fresh3
+informed agentic 72.9% FA6.7% -> 95.8% (230/240) FA1 (0.42%):
+reminder 47/48, task 46/48, commitment 46/48, order 46/48,
+query 45/48; OOD-hard ask 79% -> 100% (informed). blind1
+114/120 FA0 ood-ask 21/24 unchanged; blind2 114/120 FA3
+ood-ask 14/24 unchanged; dev 97.67% unchanged; typo
+auto/safe/neg/amt unchanged; suite 282, taxonomy 14, Kotlin
+parity 296 PASS, size 1,245,928 B. Weights held. Target NOT
+met: fresh3 is informed/burned — a new untouched pseudo-blind
+240+240 + OOD-hard n>=100, blind2 FA3, personal transfer and
+store payment_received remain. No release.

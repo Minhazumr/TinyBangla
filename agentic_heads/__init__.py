@@ -68,7 +68,16 @@ def _is_context_clause(clause, resolved):
             and not _ABSENCE.intersection(toks):
         return False
     if any(c["label"] == "query" for c in resolved) and \
-            not _INTERROGATIVE.intersection(toks):
+            not _INTERROGATIVE.intersection(toks) and \
+            any(t in ("dio", "dao", "koro", "den", "diyen",
+                      "pathao", "ano", "rakho", "দিও", "দাও",
+                      "করো", "দেন", "পাঠাও", "আনো", "রাখো")
+                for t in toks):
+        # Imperative context beside a confirmation question
+        # ("oita kore dio, bujhso konta?") is the real act and
+        # still asks; statement background beside a question
+        # ("parcel pouchaise? tracking e bujhtesi na", "if I pay
+        # today, when...?") carries no act of its own.
         return False
     return True
 
@@ -176,6 +185,45 @@ def analyze_agentic(text, reference_date=None):
                 o["label"] != "query" and
                 o["rule_scores"].get(o["label"], 0) >= 2
                 for o in resolved)
+    def _is_negated_correction(c):
+        # "Don't remind me today, remind me Monday" / "don't send
+        # the red one, send the green" / "na na, delete koiro na,
+        # upload kore rakho": the negated clause states what NOT
+        # to pick beside one clear positive main label. Two main
+        # labels or a cancellation still ask.
+        toks = _TOKEN.findall(normalise(c["text"] or ""))
+        labels = {o["label"] for o in main}
+        if labels == {"query"}:
+            # Negative statement background beside a question
+            # ("parcel pouchaise? tracking e bujhtesi na") carries
+            # no act; uncertainty about the answer ("sure na")
+            # still asks.
+            return c["polarity"] == "negative" and \
+                0 < len(toks) <= 9 and not any(
+                    x in normalise(c["text"] or "") for x in
+                    ("sure na", "jani na", "জানি না", "hoyto",
+                     "হয়তো")) and all(
+                    o["rule_scores"].get("query", 0) >= 5
+                    for o in main)
+        return c["polarity"] == "negative" and len(labels) == 1 and \
+            (toks[0] in ("don't", "dont", "do", "na", "না") or
+             _NEGATED_IMPERATIVE.search(
+                 normalise(c["text"] or ""))) and \
+            not (labels != {"reminder"} and any(
+                x in normalise(c["text"] or "") for x in
+                ("knock", "remind", "mone kor", "নক", "মনে কর"))) and \
+            0 < len(toks) <= 9 and \
+            "cancel_action" not in c["needs_confirmation"] and \
+            all(o["polarity"] == "positive" and
+                o["rule_scores"].get(o["label"], 0) >= 3
+                for o in main)
+    def _is_vocative_ack(c):
+        toks = _TOKEN.findall(normalise(c["text"] or ""))
+        return 0 < len(toks) <= 3 and all(t in (
+            "thik", "ache", "ঠিক", "আছে", "accha", "আচ্ছা", "ok",
+            "bhaiya", "ভাইয়া", "apu", "আপু", "chacha", "চাচা",
+            "sir", "স্যার", "mama", "মামা", "ma", "মা", "khalamma",
+            "খালাম্মা", "na", "না") for t in toks)
     has_correction = any(_is_resolved_correction(c) for c in resolved) \
         or any(_is_correction_context(c) for c in context)
     contextual = bool(main) and bool(context) and \
@@ -188,6 +236,7 @@ def analyze_agentic(text, reference_date=None):
             for c in main) and \
         all(_is_context_clause(c, resolved) or _is_fallback(c)
             or _is_correction_context(c)
+            or _is_negated_correction(c) or _is_vocative_ack(c)
             for c in context)
     if corrected:
         needs = list(dict.fromkeys(

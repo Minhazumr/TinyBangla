@@ -72,7 +72,8 @@ object AgenticHeads {
     // past/greeting ask; conditional/negated/cancel keep label+flag.
     private val UNCERTAIN = listOf(
         "hoyto", "হয়তো", "maybe", "probably", "perhaps", "mone hoy",
-        "মনে হয়", "sure na", "jani na", "জানি না", "thik nai", "ঠিক নাই")
+        "মনে হয়", "sure na", "jani na", "জানি না", "thik nai", "ঠিক নাই",
+        "mone hocche", "মনে হচ্ছে", "hoito", "not sure")
     private val REPORTED = setOf(
         "bollo", "bolse", "bolese", "boleche", "বলল", "বলসে", "বলেছে",
         "said", "told")
@@ -95,6 +96,7 @@ object AgenticHeads {
     private val COMPLETED_TOKENS = setOf(
         "dilam", "dile", "dilo", "korlam", "korle", "korlo", "pathalam",
         "pathale", "pathalo", "fellam", "gelam", "gelo",
+        "disi", "uthsi", "felsi", "bolsi",
         "দিলাম", "দিলে", "দিল", "করলাম", "করলে", "করল", "পাঠালাম",
         "পাঠালে", "পাঠাল", "ফেললাম", "গেলাম", "গেল")
     private val COMPLETED_PHRASES = listOf(
@@ -126,6 +128,9 @@ object AgenticHeads {
         if ("consider" in tokset && "done" in tokset) return null
         if (listOf("dilam na", "দিলাম না").any { it in low })
             return "completed_action"  // negated promise
+        if (listOf("upokar hoy", "উপকার হয়", "upokar hobe",
+                "উপকার হবে").any { it in low })
+            return null  // benefit-conditional request
         if (listOf("lege gechi", "লেগে গেছি", "kotha dilam", "কথা দিলাম", "hota dilam", "হতা দিলাম").any { it in low })
             return null  // "ami lege gechi" = I'm on it (assurance)
         if (NOT_YET.any { it in low } &&
@@ -159,11 +164,29 @@ object AgenticHeads {
         if (listOf("kemon acho", "kemon achen", "কেমন আছো",
                 "কেমন আছেন", "ki khobor", "ki obostha",
                 "assalamu alaikum", "shuvo sokal", "শুভ সকাল",
-                "good morning", "oi jinish ta", "oi bepar", "oi lok",
+                "good morning", "valo acho", "ভালো আছো",
+                "ভালো আছেন", "ki koro", "khela dekho", "ki jeno",
+                "not sure what", "something about it",
+                "accha, tarpor", "accha tarpor",
+                "oi jinish ta", "oi bepar", "oi lok",
                 "shei bepar", "ওই জিনিস", "সেই ব্যাপার", "what if")
+                .any { it in low } && !(listOf("kemon acho",
+                "kemon achen", "কেমন আছো", "কেমন আছেন")
                 .any { it in low } &&
-            tokset.intersect(setOf("hello", "hi", "হ্যালো"))
-                .isEmpty()) return true
+                tokset.intersect(setOf("hello", "hi", "হ্যালো"))
+                    .isNotEmpty())) return true
+        if (tokset.intersect(setOf("hoto", "হতো")).isNotEmpty())
+            return true
+        val vtoks = AgenticRegex.tokens(low)
+        if ("?" in low && vtoks.size <= 7 &&
+            tokset.intersect(setOf("eta", "eita", "ota", "oita",
+                "sheta", "seta", "egula", "egulo", "jeta", "এটা",
+                "ওটা", "ওইটা", "সেটা", "এগুলা", "যেটা")).isNotEmpty() &&
+            tokset.intersect(CONCRETE_Q).isEmpty() &&
+            listOf("pathano jabe", "dewa jabe", "পাঠানো যাবে",
+                "দেওয়া যাবে").none { it in low } &&
+            tokset.intersect(setOf("dam", "দাম", "price", "taka",
+                "টাকা")).isEmpty()) return true
         if (tokset.intersect(CONCRETE_Q).isNotEmpty()) return false
         if (VAGUE_Q_PHRASES.any { it in low }) return true
         return tokset.intersect(setOf("eta", "eita", "এটা", "এইটা"))
@@ -178,7 +201,7 @@ object AgenticHeads {
     private fun isSelfFuture(tok: String): Boolean {
         // Impersonal necessity (lagbo/hoibo/jaibo) names no speaker.
         if (tok in listOf("lagbo", "hoibo", "jaibo",
-                "লাগবো", "হইবো", "যাইবো")) return false
+                "লাগবো", "হইবো", "যাইবো", "খুব")) return false
         if (tok in AgenticLexicon.SELF_FUTURE) return true
         if (tok.endsWith("bo") && tok.length >= 4 &&
             tok.all { it.code < 128 }) return true
@@ -231,8 +254,9 @@ object AgenticHeads {
         // the bring+source order boost does not fire for them.
         val errand = listOf(
             "niye asho", "niye aso", "niye asis", "niye esho",
-            "tule ano", "tule asho", "নিয়ে আসো", "নিয়ে আসিস",
-            "নিয়ে এসো", "নিয়ে আয়", "তুলে আনো", "তুলে আসো")
+            "niye ashish", "tule ano", "tule asho", "নিয়ে আসো",
+            "নিয়ে আসিস", "নিয়ে এসো", "নিয়ে আয়", "তুলে আনো",
+            "তুলে আসো")
             .any { it in low }
         if (!errand &&
             toks.any { it in listOf("ano", "আনো", "pathao", "পাঠাও") } &&
@@ -451,7 +475,9 @@ object AgenticHeads {
                 // Creation AND maintenance imperatives are tasks:
                 // "laptop ta update diye dio" is device work, not
                 // goods delivered (order).
-                if (listOf("likhe dao", "likhe dio", "banaiya", "banao",
+                if (listOf("kori dio", "kore dio", "puron kore",
+                        "puron kori", "likhe dao", "likhe dio",
+                        "banaiya", "banao",
                         "লিখে দাও", "বানাইয়া", "summary",
                         "update diye", "update kore", "thik kore",
                         "check kore", "install kore", "clean kore",
@@ -502,9 +528,11 @@ object AgenticHeads {
                 "rickshaw", "rikshaw", "cng", "uber", "pathao",
                 "auto", "রিকশা", "সিএনজি", "উবার", "পাঠাও", "অটো"))
                 .isNotEmpty() &&
-            tokset.intersect(setOf(
-                "dako", "dakho", "dakte", "ডাকো", "ডাকতে", "ডাকেন"))
-                .isNotEmpty() &&
+            (tokset.intersect(setOf(
+                "dako", "dakho", "dakte", "daken", "dakun",
+                "ডাকো", "ডাকতে", "ডাকেন")).isNotEmpty() ||
+             listOf("deke den", "deke dao", "ডেকে দেন", "ডেকে দাও")
+                .any { it in low }) &&
             !AgenticRegex.compile(
                 """(dako|dakho|ডাকো)\s+(na|না)(?!\w)""")
                 .matcher(low).find())
@@ -534,22 +562,33 @@ object AgenticHeads {
                 "মেসেজ দিয়েন", "ping dio", "ping dis",
                 "let me know", "uthai dio", "uthai dis", "উঠাই দিও",
                 "dak diyen", "ডাক দিয়েন", "koiya dis", "কইয়া দিস",
-                "mone korais", "mone koraben", "মনে করাবেন")
+                "mone korais", "mone koraben", "মনে করাবেন",
+                "ping me", "koio", "কইও", "koiyen", "কইয়েন",
+                "text diyen", "mone korai dis", "মনে করাই দিস",
+                "janai dis", "জানাই দিস")
                 .any { it in low }
-        if (notify && (scores["reminder"] ?: 0) >= 3)
+        if (notify && (scores["reminder"] ?: 0) >= 3) {
             add("reminder", 4, "<notify-me>")
+            for (sub in listOf("task", "commitment"))
+                if ((scores[sub] ?: 0) != 0)
+                    add(sub, -4, "<notify-subordinate>")
+        }
         // General task imperative (Python <task-imperative>).
         val imp = listOf("dio", "dis", "den", "dao", "diyen",
             "rakho", "rakhen", "jeyo", "jeo", "ashish", "asis",
-            "asho", "dekho", "দিও", "দিস", "দেন", "দাও", "দিয়েন",
-            "রাখো", "রাখেন", "যেও", "আসিস", "আসো", "দেখো", "দিয়ো")
+            "asho", "dekho", "rekho", "nish", "ay", "দিও", "দিস",
+            "দেন", "দাও", "দিয়েন", "রাখো", "রাখেন", "যেও", "আসিস",
+            "আসো", "দেখো", "দিয়ো", "আয়", "রেখো", "নিস")
         if (!QTY.matcher(low).find() &&
             (scores["reminder"] ?: 0) < 4 &&
             toks.any { it in imp } &&
             toks.any { it in listOf("kore", "করে", "diye", "দিয়ে",
                 "kiye", "niye", "নিয়ে", "rekhe", "রেখে", "guchiye",
                 "গুছিয়ে", "lagiye", "লাগিয়ে", "dhukiye", "ঢুকিয়ে",
-                "khule", "খুলে", "dhuye", "ধুয়ে") } &&
+                "khule", "খুলে", "dhuye", "ধুয়ে", "diya", "দিয়া",
+                "lekhi", "লেখি", "miliye", "মিলিয়ে", "tule", "তুলে",
+                "chete", "ছেঁটে", "sajiye", "সাজিয়ে", "likhe",
+                "লিখে", "dekhe", "দেখে", "selai", "সেলাই") } &&
             listOf("pathiye dao", "pathiye dio", "pathiye den",
                 "পাঠিয়ে দাও", "পাঠিয়ে দিও", "পাঠিয়ে দিন",
                 "delivery", "ডেলিভারি", "recharge", "রিচার্জ")
@@ -559,7 +598,7 @@ object AgenticHeads {
             add("task", 4, "<task-imperative>")
         // Can/could-you request (Python <can-you-request>).
         val canYou = AgenticRegex.compile(
-            """(?<!\w)(?:can|could)\s+you\s+(\w+)""")
+            """(?<!\w)(?:can|could)\s+you\s+(?:please\s+|plz\s+)?(\w+)""")
             .matcher(low)
         if (canYou.find() &&
             canYou.group(1) in AgenticLexicon.EN_IMPERATIVE) {
@@ -572,6 +611,143 @@ object AgenticHeads {
                     .add("<can-you-not-query>")
             }
         }
+        // Polite other-future request (Python <polite-request>):
+        // "<conj> kore/diye ... deben/parben?" is a task for the
+        // other person; goods dispatch/delivery stays order.
+        val polite = tokset.intersect(setOf(
+            "deben", "diben", "korben", "parben", "parbe", "parba",
+            "anba", "anbi", "korba", "দেবেন", "দিবেন", "করবেন",
+            "পারবেন", "পারবে", "পারবা", "আনবা", "আনবি"))
+        val conj = tokset.intersect(setOf(
+            "kore", "diye", "sajiye", "guchiye", "likhe", "dekhe",
+            "dite", "pathiye", "করে", "দিয়ে", "সাজিয়ে", "গুছিয়ে",
+            "লিখে", "দেখে", "দিতে", "পাঠিয়ে", "দিয়া", "diya"))
+        if (polite.isNotEmpty() && conj.isNotEmpty() &&
+            tokset.intersect(setOf("ami", "আমি")).isEmpty() &&
+            tokset.intersect(setOf("kothay", "kobe", "koto",
+                "kokhon", "কোথায়", "কবে", "কত", "কখন")).isEmpty()) {
+            val goods = tokset.intersect(setOf("stock", "size",
+                "medium", "large", "স্টকে", "সাইজ", "সাইজে"))
+                .isNotEmpty() || listOf("cash on delivery",
+                "ক্যাশ অন ডেলিভারি", "delivery charge")
+                .any { it in low }
+            val label = if ((goods && tokset.intersect(
+                    setOf("pathiye", "পাঠিয়ে")).isNotEmpty()) ||
+                tokset.intersect(setOf("delivery", "ডেলিভারি"))
+                    .isNotEmpty()) "order" else "task"
+            add(label, 7, "<polite-request>")
+            if ((scores["commitment"] ?: 0) != 0)
+                add("commitment", -3, "<polite-not-self>")
+            if ((scores["query"] ?: 0) != 0)
+                add("query", -4, "<polite-not-query>")
+        }
+        // Distribution send (Python <distribute-send>).
+        if (tokset.intersect(setOf("sobaike", "সবাইকে", "everyone",
+                "sobaire")).isNotEmpty() &&
+            listOf("pathiye", "পাঠিয়ে", "mail", "মেইল", "ইমেইলে")
+                .any { it in low }) {
+            add("task", 6, "<distribute-send>")
+            if ((scores["order"] ?: 0) != 0)
+                add("order", -3, "<distribute-not-order>")
+        }
+        // Tradesperson dispatch (Python <tradesperson-dispatch>).
+        if (tokset.intersect(setOf("plumber", "electrician",
+                "mistri", "mechanic", "প্লাম্বার", "ইলেকট্রিশিয়ান",
+                "মিস্ত্রি", "মেকানিক")).isNotEmpty() &&
+            toks.any { it.startsWith("patha") ||
+                it.startsWith("পাঠা") })
+            add("order", 8, "<tradesperson-dispatch>")
+        // Delivery obligation (Python <delivery-obligation>).
+        if (listOf("delivery dite hobe", "ডেলিভারি দিতে হবে")
+                .any { it in low }) {
+            add("order", 6, "<delivery-obligation>")
+            if ((scores["task"] ?: 0) != 0)
+                add("task", -4, "<delivery-not-task>")
+        }
+        // Serve frame (Python <serve-order>).
+        val serve = tokset.intersect(setOf("din", "den", "dao",
+            "দিন", "দেন", "দাও"))
+        val food = tokset.intersect(setOf("cha", "coffee",
+            "biriyani", "biryani", "singara", "samosa", "pani",
+            "cake", "burger", "pizza", "চা", "কফি", "বিরিয়ানি",
+            "সিঙ্গারা", "পানি", "কেক", "বোরহানি", "borhani"))
+        if (serve.isNotEmpty() && (food.isNotEmpty() ||
+                tokset.intersect(setOf("table", "টেবিলে", "টেবিল"))
+                    .isNotEmpty()))
+            add("order", 6, "<serve-order>")
+        // Ticket purchase (Python <ticket-order>).
+        if (tokset.intersect(setOf("ticket", "টিকিট")).isNotEmpty() &&
+            tokset.intersect(setOf("kete", "book", "kinte", "কেটে",
+                "বুক")).isNotEmpty())
+            add("order", 6, "<ticket-order>")
+        // Purchase intent + COD (Python <purchase-cod>).
+        if (tokset.intersect(setOf("nibo", "nebo", "নিব", "নেব",
+                "নিবো")).isNotEmpty() &&
+            listOf("cash on delivery", "ক্যাশ অন ডেলিভারি",
+                "delivery charge", "ডেলিভারি চার্জ")
+                .any { it in low }) {
+            add("order", 8, "<purchase-cod>")
+            if ((scores["reminder"] ?: 0) != 0)
+                add("reminder", -4, "<purchase-notify-sub>")
+        }
+        // Size specification + give imperative (Python
+        // <size-order>).
+        if (serve.isNotEmpty() && tokset.intersect(setOf("size",
+                "medium", "large", "সাইজ")).isNotEmpty())
+            add("order", 5, "<size-order>")
+        // English negated imperative (Python <en-neg-imperative>).
+        val negImp = AgenticRegex.compile(
+            """(?<!\w)(?:don't|dont|do not)\s+(\w+)""").matcher(low)
+        if (negImp.find() && negImp.group(1) in
+                AgenticLexicon.EN_IMPERATIVE &&
+            negImp.group(1) !in listOf("send", "bring", "buy"))
+            add("task", 5, "<en-neg-imperative>")
+        // Clause-initial English imperative with "?" is a request
+        // (Python <en-imperative-request>).
+        if (toks.isNotEmpty() &&
+            toks[0] in AgenticLexicon.EN_IMPERATIVE && "?" in low &&
+            (scores["query"] ?: 0) != 0)
+            add("query", -3, "<en-imperative-request>")
+        // Task-imperative chain cancels generic give cue (Python
+        // <task-imp-not-order>).
+        if ("<task-imperative>" in (evidence["task"]
+                ?: emptyList()) && (scores["order"] ?: 0) != 0 &&
+            (evidence["order"] ?: emptyList()).toSet()
+                .subtract(setOf("diyen", "দিয়েন", "den", "দেন",
+                    "dao", "দাও")).isEmpty())
+            add("order", -3, "<task-imp-not-order>")
+        // Concrete interrogative + obligation question (Python
+        // <obligation-is-question>).
+        if ("?" in low && tokset.intersect(setOf("kothay", "kobe",
+                "kokhon", "koto", "কোথায়", "কবে", "কখন", "কত"))
+                .isNotEmpty() && (scores["task"] ?: 0) != 0 &&
+            (scores["query"] ?: 0) != 0) {
+            add("task", -4, "<obligation-is-question>")
+            add("query", 2, "<concrete-question>")
+        }
+        // Conditional emphatic self (Python <conditional-self>).
+        if (conditional &&
+            tokset.intersect(setOf("ami", "আমি")).isNotEmpty() &&
+            toks.any { isSelfFuture(it) } && !interrogative)
+            add("commitment", 3, "<conditional-self>")
+        // Delivery-charge + send (Python <purchase-cod>).
+        if ("delivery charge" in low && tokset.intersect(
+                setOf("pathaben", "পাঠাবেন")).isNotEmpty()) {
+            add("order", 8, "<purchase-cod>")
+            if ((scores["reminder"] ?: 0) != 0)
+                add("reminder", -4, "<purchase-notify-sub>")
+        }
+        // Emphatic self / self-progressive (Python
+        // <emphatic-self>/<self-progressive>).
+        if (tokset.intersect(setOf("nijei", "নিজেই", "আমিই",
+                "amii")).isNotEmpty() &&
+            toks.any { isSelfFuture(it) })
+            add("commitment", 3, "<emphatic-self>")
+        if (tokset.intersect(setOf("ami", "আমি")).isNotEmpty() &&
+            tokset.intersect(setOf("aschi", "ashchi", "ashtesi",
+                "ashtechi", "আসছি", "যাচ্ছি", "jacchi"))
+                .isNotEmpty())
+            add("commitment", 5, "<self-progressive>")
         return scores to evidence
     }
 
@@ -726,8 +902,12 @@ object AgenticHeads {
         val proba = AgenticModel.predictProba(text ?: "")
         val d = decide(scores, proba)
         val tokset = AgenticRegex.tokens(low).toSet()
-        val negated = tokset.intersect(
-            AgenticLexicon.NEGATIONS.toSet()).isNotEmpty() ||
+        val assurance = listOf("chinta koiro na", "chinta koro na",
+            "চিন্তা করো না", "tension nio na", "টেনশন নিও না")
+            .any { it in low }
+        val negated = (tokset.intersect(
+            AgenticLexicon.NEGATIONS.toSet()).isNotEmpty() &&
+            !assurance) ||
             tokset.intersect(setOf("won't", "wont")).isNotEmpty() ||
             AgenticLexicon.NEGATIONS.any {
                 (" " in it || "'" in it) && it in low }
@@ -754,12 +934,25 @@ object AgenticHeads {
             val guard: String? = when {
                 REMINDER_CANCEL.matcher(low).find() ->
                     "cancelled_action"
+                label == "reminder" && toks.size <= 4 &&
+                    tokset.intersect(setOf("oita", "ota", "eta",
+                        "ওইটা", "ওটা", "এটা")).isNotEmpty() ->
+                    "vague_referent"
+                CANCEL.any { it in low } &&
+                    ("korte hobe na" in low ||
+                     "করতে হবে না" in low) &&
+                    tokset.intersect(setOf("reminder", "রিমাইন্ডার",
+                        "order", "অর্ডার", "alarm", "অ্যালার্ম"))
+                        .isEmpty() -> "cancelled_action"
+                "do it" in low && ("don't do" in low ||
+                    "do not do" in low) -> "contradictory_action"
                 vagueQuery(low, tokset) -> "vague_query"
                 UNCERTAIN.any { it in low } && label != "query" ->
                     "uncertain_action"
                 tokset.intersect(REPORTED).isNotEmpty() &&
                     label != "query" -> "reported_action"
-                tokset.intersect(THIRD_FUTURE).isNotEmpty() &&
+                label != "reminder" &&
+                    tokset.intersect(THIRD_FUTURE).isNotEmpty() &&
                     tokset.intersect(setOf("ami", "আমি", "i", "tumi",
                         "apni", "তুমি", "আপনি", "you")).isEmpty() &&
                     toks.none { isSelfFuture(it) } &&
@@ -885,7 +1078,11 @@ object AgenticHeads {
                 toks.none { it in listOf("nai", "নাই", "hoyni", "হয়নি") })
                 return false
             if (resolved.any { it.label == "query" } &&
-                toks.none { it in interrogative }) return false
+                toks.none { it in interrogative } &&
+                toks.any { it in listOf("dio", "dao", "koro",
+                    "den", "diyen", "pathao", "ano", "rakho",
+                    "দিও", "দাও", "করো", "দেন", "পাঠাও", "আনো",
+                    "রাখো") }) return false
             return true
         }
         val context = clauses.filter { it.status != "resolved" }
@@ -930,6 +1127,44 @@ object AgenticHeads {
                     o.label != "query" &&
                     (o.ruleScores[o.label] ?: 0) >= 2 }
         }
+        // Negated correction beside one clear positive main
+        // (Python _is_negated_correction); vocative/ack fragment
+        // (Python _is_vocative_ack) carries no act.
+        fun isNegatedCorrection(c: AgenticResult): Boolean {
+            val toks = AgenticRegex.tokens(
+                agenticNormalise(c.text ?: ""))
+            val labels = main.map { it.label }.toSet()
+            if (labels == setOf("query")) {
+                return c.polarity == "negative" &&
+                    toks.size in 1..9 &&
+                    listOf("sure na", "jani na", "জানি না",
+                        "hoyto", "হয়তো").none {
+                        it in agenticNormalise(c.text ?: "") } &&
+                    main.all { (it.ruleScores["query"] ?: 0) >= 5 }
+            }
+            return c.polarity == "negative" && labels.size == 1 &&
+                toks.isNotEmpty() &&
+                (toks.first() in listOf("don't", "dont", "do",
+                    "na", "না") ||
+                 negatedImperative.matcher(
+                    agenticNormalise(c.text ?: "")).find()) &&
+                !(labels != setOf("reminder") && listOf("knock",
+                    "remind", "mone kor", "নক", "মনে কর").any {
+                    it in agenticNormalise(c.text ?: "") }) &&
+                toks.size in 1..9 &&
+                "cancel_action" !in c.needsConfirmation &&
+                main.all { it.polarity == "positive" &&
+                    (it.ruleScores[it.label] ?: 0) >= 3 }
+        }
+        fun isVocativeAck(c: AgenticResult): Boolean {
+            val toks = AgenticRegex.tokens(
+                agenticNormalise(c.text ?: ""))
+            return toks.size in 1..3 && toks.all { it in listOf(
+                "thik", "ache", "ঠিক", "আছে", "accha", "আচ্ছা",
+                "ok", "bhaiya", "ভাইয়া", "apu", "আপু", "chacha",
+                "চাচা", "sir", "স্যার", "mama", "মামা", "ma", "মা",
+                "khalamma", "খালাম্মা", "na", "না") }
+        }
         val hasCorrection = resolved.any { isResolvedCorrection(it) } ||
             context.any { isCorrectionContext(it) }
         val contextual = main.isNotEmpty() &&
@@ -942,7 +1177,8 @@ object AgenticHeads {
                         context.all { x -> isFallback(x) }) 3
                      else 4) } &&
             context.all { isContext(it) || isFallback(it) ||
-                isCorrectionContext(it) }
+                isCorrectionContext(it) || isNegatedCorrection(it) ||
+                isVocativeAck(it) }
         val needs = when {
             corrected -> real.flatMap { it.needsConfirmation }
             contextual -> resolved.flatMap { it.needsConfirmation } +

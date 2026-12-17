@@ -732,6 +732,34 @@ class PseudoBlindGeneralisationTest(unittest.TestCase):
             got = analyze_agentic(text, REF)
             self.assertNotEqual(got["status"], "resolved", text)
 
+    def test_generalisation_polite_notify_order_context(self):
+        # 17:00 generalisation classes (fresh variants, not the
+        # burned fresh3 strings): polite other-future request,
+        # notify dominance, dispatch/serve/ticket order, query
+        # beside statement background, negated correction.
+        for text, label in (
+                ("tumi ki report ta sajiye dite parba?", "task"),
+                ("bus pouchale amake janaiyen, office e jete hobe",
+                 "reminder"),
+                ("kalke ekjon electrician pathaben, fan nosto",
+                 "order"),
+                ("amader table e duita cha ar ekta singara din",
+                 "order"),
+                ("online e ekta bus ticket kete dao", "order"),
+                ("amar parcel ta ki pouchaise? tracking e kichu "
+                 "bujhtesi na", "query"),
+                ("don't send the blue one, send the black shirt, "
+                 "cash on delivery", "order"),
+                ("Don't throw the old files away, keep them in "
+                 "the shelf", "task")):
+            got = analyze_agentic(text, REF)
+            self.assertEqual(got["status"], "resolved", text)
+            self.assertIn(label, got["labels"], text)
+        for text in ("hi, ki khobor?", "oita pore janaiyo",
+                     "plan ta batil, kichu korte hobe na"):
+            got = analyze_agentic(text, REF)
+            self.assertNotEqual(got["status"], "resolved", text)
+
 
 class ModelTest(unittest.TestCase):
     def test_proba_distribution(self):

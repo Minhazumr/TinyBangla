@@ -69,6 +69,13 @@ CUES = {
         ("dak diyen", 4), ("ডাক দিয়েন", 4), ("koiya dis", 4),
         ("কইয়া দিস", 4), ("mone koraben", 5), ("মনে করাবেন", 5),
         ("mone korais", 5), ("phone kore janais", 5),
+        # Notify variants: Sylheti koio (tell me), phone/text me,
+        # mone korai dis -- same notify-me frame, other morphology.
+        ("koio", 4), ("কইও", 4), ("koiyen", 4), ("কইয়েন", 4), ("phone dis", 4), ("phone dio", 4),
+        ("phone diyen", 4), ("ফোন দিস", 4), ("ফোন দিও", 4),
+        ("ফোন দিয়েন", 4), ("text diyen", 4), ("mone korai dis", 5),
+        ("মনে করাই দিস", 5), ("janai dis", 5), ("জানাই দিস", 5),
+        ("ping kore dio", 5), ("ping koro", 5),
     ),
     "task": (
         ("korte hobe", 4), ("pathate hobe", 4), ("jete hobe", 4),
@@ -115,6 +122,11 @@ CUES = {
         ("জমা দিয়ে", 4), ("ferot diye", 3), ("ফেরত দিয়ে", 3),
         ("niye jao", 3), ("নিয়ে যাও", 3), ("pouchhe dio", 4),
         ("পৌঁছে দিও", 4), ("help me", 4), ("forward", 3),
+        # Benefit-conditional request ("kore dile upokar hoy") and
+        # don't-forget-the-object ("tiffin box nite bhulo na").
+        ("upokar hoy", 4), ("উপকার হয়", 4), ("upokar hobe", 4),
+        ("উপকার হবে", 4), ("bhulo na", 4), ("ভুলো না", 4),
+        ("bhulben na", 4), ("ভুলবেন না", 4),
     ),
     "commitment": (
         ("kotha dilam", 5), ("promise", 5), ("promis", 4),
@@ -195,6 +207,10 @@ CUES = {
         ("diye jan", 3), ("দিয়ে যান", 3), ("diya jao", 4),
         ("দিয়া যাও", 4), ("delivery dite hobe", 4),
         ("ডেলিভারি দিতে হবে", 4),
+        # Polite hire/serve imperatives (daken/deke den) beside dako.
+        ("daken", 3), ("dakun", 3), ("ডাকেন", 3), ("deke den", 4),
+        ("ডেকে দেন", 4), ("deke dao", 4), ("ডেকে দাও", 4),
+        ("delivery charge", 3), ("ডেলিভারি চার্জ", 3),
     ),
     "query": (
         ("koto", 3), ("kobe", 3), ("kothay", 3), ("keno", 3),
@@ -210,6 +226,7 @@ CUES = {
         ("kina janao", 5), ("কিনা জানাও", 5),
         ("kina", 2), ("কিনা", 2),
         ("দেখাও", 3), ("দেখতে চাই", 4), ("dekhte chai", 4),
+        ("কী", 2),
         ("কী কী", 3),
     ),
 }
@@ -217,9 +234,9 @@ CUES = {
 # First-person future verb endings (Banglish/Bangla): speaker commits.
 SELF_FUTURE = ("dibo", "pathabo", "korbo", "asbo", "jabo", "kinbo",
                "anbo", "dekhbo", "likhbo", "porbo", "khelbo", "thakbo",
-               "debo", "nebo",
+               "debo", "nebo", "hobo",
                "দিব", "পাঠাব", "করব", "আসব", "যাব", "কিনব", "আনব",
-               "দেব", "নেব")
+               "দেব", "নেব", "হব")
 # Second-person imperative endings: other acts.
 OTHER_IMPERATIVE = ("dao", "koro", "pathao", "ano", "dekhao", "kholo", "dio", "dis", "den", "দিও",
                     "bondho", "rakho", "banao", "likho", "poro",
@@ -261,5 +278,5 @@ EN_IMPERATIVE = frozenset(
     "call send buy bring finish submit check write read visit meet "
     "prepare clean arrange confirm update summarize translate "
     "compare review draft organize make plan print upload "
-    "keep scan photocopy store forward drop fix help lock "
+    "keep scan photocopy store forward drop fix help lock throw "
     "wash iron sign move delete remove open close".split())
