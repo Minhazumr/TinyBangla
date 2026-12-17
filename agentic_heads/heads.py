@@ -54,8 +54,8 @@ _VAGUE = frozenset(
     "this এটা এইটা ওটা ওইটা সেটা জিনিসটা জিনিস".split())
 _VAGUE_OK = _VAGUE | frozenset(
     "oi ei ta ti to please plz niye esho ano pathao pathiye dio dao "
-    "kore lagbe send do ওই এই টা টি তো নিয়ে এসো আনো পাঠাও করে "
-    "দিও দাও লাগবে".split())
+    "kore lagbe send do na ওই এই টা টি তো নিয়ে এসো আনো পাঠাও করে "
+    "দিও দাও লাগবে না".split())
 
 # OOD-hard guards (2026-12-16): uncertain / reported / third-person /
 # past / greeting actions nobody committed to must ask, not resolve.
@@ -109,7 +109,8 @@ _REMINDER_CANCEL = re.compile(
     r"(?<!\w)(?:never|don't|dont|do not|stop)\s+"
     r"(?:remind|reminding)(?!\w)"
     r"|(?<!\w)(?:remind|mone kor\w*|মনে কর[^\s]*)"
-    r"(?:\s+(?:korio|koro|koren|dio|dao|diyen|diben|den|দিও|দাও|দিয়েন|দিবেন|দেন))?\s+(?:na|না)(?!\w)")
+    r"(?:\s+(?:korio|koro|koren|dio|dao|diyen|diben|den|দিও|দাও|দিয়েন|দিবেন|দেন))?\s+(?:na|না)(?!\w)"
+    r"|(?<!\w)(?:knock|nok|নক)\s+(?:dio|diyo|দিও|দিয়ো)\s+(?:na|না)(?!\w)")
 
 
 def _completed_guard(low, toks, tokset, label):
@@ -180,6 +181,10 @@ _QUERY_INITIAL = frozenset(
 def _is_self_future(tok):
     """Banglish/Bangla 1st-person future is regular: -bo / -ব ending
     (dibo, janabo, khabo, দিব, জানাব). Known forms plus the pattern."""
+    # Impersonal necessity forms end -bo/-বো but name no speaker
+    # ("bodlan lagbo", "milate hoibo", "bosano jaibo").
+    if tok in ("lagbo", "hoibo", "jaibo", "লাগবো", "হইবো", "যাইবো"):
+        return False
     if tok in SELF_FUTURE:
         return True
     if tok.endswith("bo") and len(tok) >= 4 and tok.isascii():
@@ -188,6 +193,10 @@ def _is_self_future(tok):
     if tok.isascii() and len(tok) >= 4 and tok.endswith(
             ("jamu", "dimu", "kormu", "anmu", "thakmu", "dekhamu",
              "koirum", "guchamu")):
+        return True
+    # Generic dialect -mu (khulmu/shunmu/bolmu): 1st-person future
+    # like -bo; len>=5 keeps short non-verbs out.
+    if tok.isascii() and len(tok) >= 5 and tok.endswith("mu"):
         return True
     # Standard Bangla future -বো (যাবো/করবো/হবো) and dialect -মু/-মুই
     # (যামু/দিমু/করমু/দেখামুই): speaker commits.
@@ -222,6 +231,13 @@ def _rule_scores(low):
                 any(t in SELF_SUBJECTS for t in toks):
             scores["commitment"] += 1
             evidence["commitment"].append("<self-subject+future>")
+        # Dialect -mu verb carries cue weight like korbo (cue 2 +
+        # structural 2); bare "dokan khulmu" abstained at +2 alone.
+        if not interrogative and any(
+                t.isascii() and len(t) >= 5 and t.endswith("mu")
+                for t in toks):
+            scores["commitment"] += 2
+            evidence["commitment"].append("<dialect-mu>")
     # Bring/send imperative + source ("bazar theke mach ano") is an
     # order to fetch goods, not a bare weak cue. Errand-fetch forms
     # ("niye asho", "tule ano": come bringing / pick up) are tasks
@@ -245,6 +261,12 @@ def _rule_scores(low):
     if toks and toks[0] in _QUERY_INITIAL:
         scores["query"] = scores.get("query", 0) + 3
         evidence.setdefault("query", []).append("<initial-question>")
+        # "kobe kisti dite hobe?" asks when; the obligation stack
+        # (dite hobe 3 + <obligation> 4 + hobe 1) nearly ties it.
+        if "?" in low and re.search(
+                r"(?<!\w)\w+(te hobe|তে হবে)(?!\w)", low):
+            scores["query"] += 2
+            evidence["query"].append("<when-obligation>")
     # Interrogative + self-future ("ami kokhon jabo") asks, not
     # promises; narrow to that conflict so "dam koto janiye dio"
     # stays a reminder. Particles ki/naki are below.
@@ -286,9 +308,11 @@ def _rule_scores(low):
         scores["order"] -= 2
         evidence["order"].append("<lagbe-is-price/duration>")
     if any(t in OTHER_IMPERATIVE for t in toks) and _QTY.search(low) \
+            and scores.get("reminder", 0) < 4 \
             and not any(p in low for p in
                         ("বানাইয়া", "বানাও", "লিখে দাও", "banaiya",
-                         "banao", "likhe dao", "summary")):
+                         "banao", "likhe dao", "summary",
+                         "kore dao", "করে দাও")):
         scores["order"] = scores.get("order", 0) + 3
         evidence.setdefault("order", []).append("<imperative+quantity>")
     if _QTY.search(low) and any(p in low for p in ("lagbe", "লাগবে")):
@@ -313,6 +337,12 @@ def _rule_scores(low):
                                     ("লাগবো", "হইবো", "lagbo", "hoibo")):
         scores["task"] = scores.get("task", 0) + 3
         evidence.setdefault("task", []).append("<dialect-obligation>")
+        # lagbo here is the obligation, not a goods request; its
+        # order cue would tie the task score.
+        for cue in ("lagbo", "লাগবো"):
+            if cue in evidence.get("order", []):
+                scores["order"] -= 2
+                evidence["order"].append("<lagbo-is-obligation>")
     # Negated reminder ("remind korio na, meeting cancel"): the
     # reminder is cancelled, not requested -- cancel its cues.
     if _REMINDER_CANCEL.search(low):

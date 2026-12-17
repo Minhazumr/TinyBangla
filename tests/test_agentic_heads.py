@@ -589,6 +589,28 @@ class PseudoBlindGeneralisationTest(unittest.TestCase):
             self.assertNotEqual(got["status"], "resolved", text)
 
 
+    def test_dialect_weak_cues(self):
+        # Impersonal lagbo obligation, knock reminder, kore-dao
+        # edit, when-obligation question, dialect -mu commitment.
+        for text, label in (
+                ("fan ta thik koran lagbo, gorom lagtese", "task"),
+                ("15 tarikhe bill, ager din ekta knock dio to",
+                 "reminder"),
+                ("chobita crop kore dao", "task"),
+                ("kobe amar loan er next kisti dite hobe?",
+                 "query"),
+                ("kalke dokan ta khulmu sokale", "commitment"),
+                ("2 kg chal lagbo", "order"),
+                ("recharge kore dao 100 taka", "order")):
+            got = analyze_agentic(text, REF)
+            self.assertEqual(got["status"], "resolved", text)
+            self.assertIn(label, got["labels"], text)
+        for text in ("knock dio na, ami nijei mone rakhbo",
+                     "eta kore dao na please"):
+            got = analyze_agentic(text, REF)
+            self.assertNotEqual(got["status"], "resolved", text)
+
+
 class ModelTest(unittest.TestCase):
     def test_proba_distribution(self):
         proba = model.predict_proba("ami kalke taka dibo")

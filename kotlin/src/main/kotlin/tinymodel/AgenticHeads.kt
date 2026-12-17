@@ -66,7 +66,7 @@ object AgenticHeads {
     private val VAGUE_OK = VAGUE + setOf(
         "oi", "ei", "ta", "ti", "to", "please", "plz", "niye", "esho",
         "ano", "pathao", "pathiye", "dio", "dao", "kore", "lagbe",
-        "send", "do", "ওই", "এই", "টা", "টি", "তো", "নিয়ে", "এসো",
+        "send", "do", "na", "না", "ওই", "এই", "টা", "টি", "তো", "নিয়ে", "এসো",
         "আনো", "পাঠাও", "করে", "দিও", "দাও", "লাগবে")
     // OOD-hard guards (heads.py): uncertain/reported/third-person/
     // past/greeting ask; conditional/negated/cancel keep label+flag.
@@ -111,7 +111,7 @@ object AgenticHeads {
     // reminder. Strict adjacency keeps negated content, "don't
     // let me forget" and date corrections positive.
     private val REMINDER_CANCEL = AgenticRegex.compile(
-        """(?<!\w)(?:never|don't|dont|do not|stop)\s+(?:remind|reminding)(?!\w)|(?<!\w)(?:remind|mone kor\w*|মনে কর[^\s]*)(?:\s+(?:korio|koro|koren|dio|dao|diyen|diben|den|দিও|দাও|দিয়েন|দিবেন|দেন))?\s+(?:na|না)(?!\w)""")
+        """(?<!\w)(?:never|don't|dont|do not|stop)\s+(?:remind|reminding)(?!\w)|(?<!\w)(?:remind|mone kor\w*|মনে কর[^\s]*)(?:\s+(?:korio|koro|koren|dio|dao|diyen|diben|den|দিও|দাও|দিয়েন|দিবেন|দেন))?\s+(?:na|না)(?!\w)|(?<!\w)(?:knock|nok|নক)\s+(?:dio|diyo|দিও|দিয়ো)\s+(?:na|না)(?!\w)""")
 
     private fun completedGuard(low: String, toks: List<String>,
                                tokset: Set<String>,
@@ -166,6 +166,9 @@ object AgenticHeads {
         "কখন", "কেমন", "কি", "কী", "নাকি")
 
     private fun isSelfFuture(tok: String): Boolean {
+        // Impersonal necessity (lagbo/hoibo/jaibo) names no speaker.
+        if (tok in listOf("lagbo", "hoibo", "jaibo",
+                "লাগবো", "হইবো", "যাইবো")) return false
         if (tok in AgenticLexicon.SELF_FUTURE) return true
         if (tok.endsWith("bo") && tok.length >= 4 &&
             tok.all { it.code < 128 }) return true
@@ -173,6 +176,9 @@ object AgenticHeads {
             listOf("jamu", "dimu", "kormu", "anmu", "thakmu",
                    "dekhamu", "koirum", "guchamu")
                 .any { tok.endsWith(it) }) return true
+        // Generic dialect -mu (khulmu/shunmu), 1st-person future.
+        if (tok.all { it.code < 128 } && tok.length >= 5 &&
+            tok.endsWith("mu")) return true
         return (tok.endsWith("ব") && tok.length >= 3) ||
             (tok.endsWith("বো") && tok.length >= 3) ||
             ((tok.endsWith("মু") || tok.endsWith("মুই")) &&
@@ -202,6 +208,11 @@ object AgenticHeads {
             if (!interrogative &&
                 toks.any { it in AgenticLexicon.SELF_SUBJECTS })
                 add("commitment", 1, "<self-subject+future>")
+            // Dialect -mu carries cue weight like korbo.
+            if (!interrogative && toks.any {
+                    it.all { c -> c.code < 128 } &&
+                    it.length >= 5 && it.endsWith("mu") })
+                add("commitment", 2, "<dialect-mu>")
         }
         // Errand-fetch forms are tasks below (Python errand);
         // the bring+source order boost does not fire for them.
@@ -219,6 +230,12 @@ object AgenticHeads {
             add("task", 4, "<obligation>")
         if (toks.isNotEmpty() && toks[0] in QUERY_INITIAL) {
             add("query", 3, "<initial-question>")
+            // "kobe kisti dite hobe?" asks when (Python
+            // <when-obligation>).
+            if ("?" in low && AgenticRegex.compile(
+                    """(?<!\w)\w+(te hobe|তে হবে)(?!\w)""")
+                    .matcher(low).find())
+                add("query", 2, "<when-obligation>")
         } else if (toks.any { isSelfFuture(it) } &&
             toks.any { it in QUERY_INITIAL -
                 setOf("ki", "কি", "কী", "naki", "নাকি") }) {
@@ -248,8 +265,10 @@ object AgenticHeads {
         }
         if (toks.any { it in AgenticLexicon.OTHER_IMPERATIVE } &&
             QTY.matcher(low).find() &&
+            (scores["reminder"] ?: 0) < 4 &&
             listOf("বানাইয়া", "বানাও", "লিখে দাও", "banaiya", "banao",
-                   "likhe dao", "summary").none { it in low })
+                   "likhe dao", "summary", "kore dao", "করে দাও")
+                .none { it in low })
             add("order", 3, "<imperative+quantity>")
         if (QTY.matcher(low).find() &&
             listOf("lagbe", "লাগবে").any { it in low })
@@ -264,8 +283,17 @@ object AgenticHeads {
             listOf("lagbo", "লাগবো").any { it in low })
             add("order", 2, "<quantity+lagbo>")
         if (!QTY.matcher(low).find() &&
-            listOf("লাগবো", "হইবো", "lagbo", "hoibo").any { it in low })
+            listOf("লাগবো", "হইবো", "lagbo", "hoibo").any { it in low }) {
             add("task", 3, "<dialect-obligation>")
+            // lagbo is the obligation, not a goods request.
+            for (cue in listOf("lagbo", "লাগবো")) {
+                if (cue in (evidence["order"] ?: emptyList())) {
+                    scores["order"] = (scores["order"] ?: 0) - 2
+                    evidence.getOrPut("order") { ArrayList() }
+                        .add("<lagbo-is-obligation>")
+                }
+            }
+        }
         if (REMINDER_CANCEL.matcher(low).find()) {
             scores["reminder"] = -5
             evidence.getOrPut("reminder") { ArrayList() }
