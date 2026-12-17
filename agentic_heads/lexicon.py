@@ -192,7 +192,7 @@ SELF_FUTURE = ("dibo", "pathabo", "korbo", "asbo", "jabo", "kinbo",
 OTHER_IMPERATIVE = ("dao", "koro", "pathao", "ano", "dekhao", "kholo", "dio", "dis", "den", "দিও",
                     "bondho", "rakho", "banao", "likho", "poro",
                     "দাও", "করো", "পাঠাও", "আনো", "দেখাও", "খোলো", "দেন",
-                    "পাঠাইয়া", "আনাইয়া", "koren", "dako", "rakhen")
+                    "পাঠাইয়া", "আনাইয়া", "koren", "dako", "rakhen", "jeyo", "jeo", "যেও")
 # Obligation forms: actor is whoever the context names (often self).
 OBLIGATION = ("korte hobe", "pathate hobe", "jete hobe", "dite hobe",
               "kinte hobe", "ante hobe", "dekhte hobe", "likhte hobe",

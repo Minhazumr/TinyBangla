@@ -482,7 +482,7 @@ def _rule_scores(low):
     tokset = set(toks)
     conditional = bool(tokset & set(CONDITIONALS)) or \
         bool(tokset & _COND_SUFFIX) or \
-        bool(tokset & {"tahole", "তাহলে", "paile", "পাইলে"})
+        bool(tokset & {"tahole", "তাহলে", "paile", "পাইলে", "pele", "পেলে"})
     interrogative = "?" in low or bool(tokset & _QUERY_INITIAL)
     # Standard -bo/-ব forms only: dialect -mu/-মু and impersonal
     # jaibo/যাইবো ("ranna bosano jaibo na") are necessity/task
@@ -561,6 +561,19 @@ def _rule_scores(low):
                 "dako", "dakho", "dakte", "ডাকো", "ডাকতে", "ডাকেন")):
         scores["task"] = scores.get("task", 0) + 5
         evidence.setdefault("task", []).append("<tradesperson-call>")
+    # Transport hire ("rickshaw/cng/uber dako, station jete hobe"):
+    # hiring a vehicle is an order fulfilled by the driver, not a
+    # task -- the destination obligation ("jete hobe") otherwise
+    # stacks task past the bare dako order cue. Negated call
+    # ("rickshaw dako na") stays an instruction to ask about.
+    if any(t in tokset for t in (
+            "rickshaw", "rikshaw", "cng", "uber", "pathao", "auto",
+            "রিকশা", "সিএনজি", "উবার", "পাঠাও", "অটো")) and \
+            any(t in tokset for t in (
+                "dako", "dakho", "dakte", "ডাকো", "ডাকতে", "ডাকেন")) and \
+            not re.search(r"(dako|dakho|ডাকো)\s+(na|না)(?!\w)", low):
+        scores["order"] = scores.get("order", 0) + 8
+        evidence.setdefault("order", []).append("<transport-hire>")
     if any(p in low for p in ("cylinder book", "gas book",
                               "cylinder refill", "সিলিন্ডার বুক",
                               "গ্যাস বুক")):

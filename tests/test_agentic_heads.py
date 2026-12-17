@@ -662,6 +662,30 @@ class PseudoBlindGeneralisationTest(unittest.TestCase):
         got = analyze_agentic("mone korio na, meeting cancel", REF)
         self.assertNotEqual(got["status"], "resolved")
 
+    def test_transport_hire_fallback_correction(self):
+        # Transport hire is an order even with a destination
+        # obligation; tradesperson call stays task; negated call
+        # asks. A fallback clause does not block a conditional
+        # imperative, and a correction beside a strong commitment
+        # plus background resolves.
+        for text, label in (
+                ("tarari cng dako, hospital jete hobe", "order"),
+                ("uber dako, airport jabo", "order"),
+                ("রিকশা ডাকো, স্টেশনে যাবো", "order"),
+                ("plumber dako, pipe leak kortese", "task"),
+                ("jodi somoy pao, report ta check kore dio, "
+                 "na parle thak", "order"),
+                ("somoy pele laptop ta update diye dio, "
+                 "na hoile thak", "order"),
+                ("na, ami 4tay na, 5tay asbo bole dilam, "
+                 "rastay jam thakbe", "commitment")):
+            got = analyze_agentic(text, REF)
+            self.assertEqual(got["status"], "resolved", text)
+            self.assertIn(label, got["labels"], text)
+        for text in ("rickshaw dako na, hete jabo", "na parle thak"):
+            got = analyze_agentic(text, REF)
+            self.assertNotEqual(got["status"], "resolved", text)
+
 
 class ModelTest(unittest.TestCase):
     def test_proba_distribution(self):

@@ -410,7 +410,7 @@ object AgenticHeads {
         val conditional = tokset.intersect(
             AgenticLexicon.CONDITIONALS.toSet()).isNotEmpty() ||
             tokset.intersect(COND_SUFFIX).isNotEmpty() ||
-            tokset.intersect(setOf("tahole", "তাহলে", "paile", "পাইলে"))
+            tokset.intersect(setOf("tahole", "তাহলে", "paile", "পাইলে", "pele", "পেলে"))
                 .isNotEmpty()
         val interrogative = "?" in low ||
             tokset.intersect(QUERY_INITIAL).isNotEmpty()
@@ -478,6 +478,20 @@ object AgenticHeads {
                 "dako", "dakho", "dakte", "ডাকো", "ডাকতে", "ডাকেন"))
                 .isNotEmpty())
             add("task", 5, "<tradesperson-call>")
+        // Transport hire (Python <transport-hire>): hiring a
+        // vehicle is an order; destination obligation otherwise
+        // stacks task past the bare dako cue. Negated excluded.
+        if (tokset.intersect(setOf(
+                "rickshaw", "rikshaw", "cng", "uber", "pathao",
+                "auto", "রিকশা", "সিএনজি", "উবার", "পাঠাও", "অটো"))
+                .isNotEmpty() &&
+            tokset.intersect(setOf(
+                "dako", "dakho", "dakte", "ডাকো", "ডাকতে", "ডাকেন"))
+                .isNotEmpty() &&
+            !AgenticRegex.compile(
+                """(dako|dakho|ডাকো)\s+(na|না)(?!\w)""")
+                .matcher(low).find())
+            add("order", 8, "<transport-hire>")
         if (listOf("cylinder book", "gas book", "cylinder refill",
                 "সিলিন্ডার বুক", "গ্যাস বুক").any { it in low })
             add("task", 5, "<utility-booking>")
@@ -809,13 +823,37 @@ object AgenticHeads {
             return true
         }
         val context = clauses.filter { it.status != "resolved" }
-        val contextual = resolved.isNotEmpty() &&
-            context.isNotEmpty() && resolved.all {
+        // Pure fallback ("na parle thak") after a conditional
+        // imperative does not block a resolved conditional main
+        // at score >= 3; a resolved negative correction with no
+        // rule evidence beside a strong positive same-label
+        // clause is not the act.
+        fun isFallback(c: AgenticResult): Boolean {
+            val toks = AgenticRegex.tokens(
+                agenticNormalise(c.text ?: ""))
+            return toks.size in 2..4 &&
+                toks.subList(0, 2) in listOf(
+                    listOf("na", "parle"), listOf("na", "hoile"),
+                    listOf("na", "hole"), listOf("না", "পারলে"),
+                    listOf("না", "হইলে"), listOf("না", "হলে")) &&
+                c.ruleScores.values.none { it > 0 }
+        }
+        fun isResolvedCorrection(c: AgenticResult): Boolean =
+            c.polarity == "negative" &&
+            c.ruleScores.values.none { it > 0 } &&
+            resolved.any { o -> o !== c && o.label == c.label &&
+                o.polarity == "positive" &&
+                (o.ruleScores[o.label] ?: 0) >= 4 }
+        val main = resolved.filter { !isResolvedCorrection(it) }
+        val contextual = main.isNotEmpty() &&
+            context.isNotEmpty() && main.all {
                 it.polarity == "positive" &&
                 "cancel_action" !in it.needsConfirmation &&
                 (it.ruleScores[it.label] ?: 0) >=
-                    (if (it.label == "query") 3 else 4) } &&
-            context.all { isContext(it) }
+                    (if (it.label == "query" ||
+                        context.all { x -> isFallback(x) }) 3
+                     else 4) } &&
+            context.all { isContext(it) || isFallback(it) }
         val needs = when {
             corrected -> real.flatMap { it.needsConfirmation }
             contextual -> resolved.flatMap { it.needsConfirmation } +

@@ -136,13 +136,38 @@ def analyze_agentic(text, reference_date=None):
     # conditional_action so the app confirms before acting.
     resolved = [c for c in clauses if c["status"] == "resolved"]
     context = [c for c in clauses if c["status"] != "resolved"]
-    contextual = bool(resolved) and bool(context) and \
+    # A pure fallback clause ("na parle thak", "na hoile nai")
+    # after a conditional imperative only says the act is
+    # optional; it carries no act and does not block a resolved
+    # conditional main clause at score >= 3.
+    def _is_fallback(c):
+        toks = _TOKEN.findall(normalise(c["text"] or ""))
+        return toks[:2] in (["na", "parle"], ["na", "hoile"],
+                            ["na", "hole"], ["না", "পারলে"],
+                            ["না", "হইলে"], ["না", "হলে"]) and \
+            len(toks) <= 4 and \
+            not any(s > 0 for s in c["rule_scores"].values())
+    # A resolved negative correction with no rule evidence of its
+    # own ("na, ami 4tay na") beside a strong positive clause of
+    # the same label states what NOT to pick; the positive clause
+    # is the act, so background context may still clear.
+    def _is_resolved_correction(c):
+        return c["polarity"] == "negative" and \
+            not any(s > 0 for s in c["rule_scores"].values()) and \
+            any(o is not c and o["label"] == c["label"] and
+                o["polarity"] == "positive" and
+                o["rule_scores"].get(o["label"], 0) >= 4
+                for o in resolved)
+    main = [c for c in resolved if not _is_resolved_correction(c)]
+    contextual = bool(main) and bool(context) and \
         all(c["polarity"] == "positive" and
             "cancel_action" not in c["needs_confirmation"] and
             c["rule_scores"].get(c["label"], 0) >=
-            (3 if c["label"] == "query" else 4)
-            for c in resolved) and \
-        all(_is_context_clause(c, resolved) for c in context)
+            (3 if c["label"] == "query" or
+             all(_is_fallback(x) for x in context) else 4)
+            for c in main) and \
+        all(_is_context_clause(c, resolved) or _is_fallback(c)
+            for c in context)
     if corrected:
         needs = list(dict.fromkeys(
             n for c in real for n in c["needs_confirmation"]))
