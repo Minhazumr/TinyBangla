@@ -610,6 +610,33 @@ class PseudoBlindGeneralisationTest(unittest.TestCase):
             got = analyze_agentic(text, REF)
             self.assertNotEqual(got["status"], "resolved", text)
 
+    def test_regional_dialect_forms(self):
+        # Sylheti mono khorai / Chattogram mon ot rakhai reminder,
+        # Noakhali/Barishal -te oibo/oibe obligation, Chattogram
+        # hota dilam + -yum promise, kinna anis / amare deo order.
+        for text, label in (
+                ("kalke sokale amare mono korai dio, "
+                 "office jaite oibo", "reminder"),
+                ("raite amare mon ot rakhai dio, "
+                 "oshudh khaite oibo", "reminder"),
+                ("kal hokale hat o jaite oibo, kam ache onek",
+                 "task"),
+                ("mui kalke sokale bazar e jamu, "
+                 "chaul kinte oibe", "task"),
+                ("ai kailya tor e hota dilam, taka diyum",
+                 "commitment"),
+                ("mor laigya hat theke ekta gamcha kinna anis",
+                 "order"),
+                ("amare ek cup cha banaiya deo, chini kom dio",
+                 "order")):
+            got = analyze_agentic(text, REF)
+            self.assertEqual(got["status"], "resolved", text)
+            self.assertIn(label, got["labels"], text)
+        for text in ("mono khorai dio na",
+                     "hota dilam na to, vul bujhso"):
+            got = analyze_agentic(text, REF)
+            self.assertNotEqual(got["status"], "resolved", text)
+
 
 class ModelTest(unittest.TestCase):
     def test_proba_distribution(self):

@@ -51,6 +51,10 @@ CUES = {
         ("মনে করাও", 5), ("কইও আমারে", 4), ("mone korio", 5),
         ("koio amake", 4), ("mone koraiya dio", 5),
         ("mone korai", 5), ("mone koraba", 5), ("মনে করাবা", 5),
+        # Regional: Sylheti mono khorai/korai, Chattogram mon ot
+        # rakhai (keep in mind) beside standard mone koriye/rekho.
+        ("mono khorai", 5), ("mono korai", 5), ("mon ot rakhai", 5),
+        ("মনো খরাই", 5), ("মনত রাখাই", 5), ("মনোত রাখাই", 5),
     ),
     "task": (
         ("korte hobe", 4), ("pathate hobe", 4), ("jete hobe", 4),
@@ -79,6 +83,11 @@ CUES = {
         ("pore dekho", 3),
         ("point kore bolo", 3),
         ("baniye felo", 4), ("upload dao", 3),
+        # Regional obligation -te oibo/oibe (Noakhali/Barishal
+        # jaite oibo, dite oibe) + kam ache (work pending).
+        ("jaite oibo", 4), ("jaite oibe", 4), ("যাইতে অইবো", 4),
+        ("dite oibe", 4), ("দিতে অইবে", 4), ("kam ache", 3),
+        ("কাম আছে", 3),
     ),
     "commitment": (
         ("kotha dilam", 5), ("promise", 5), ("promis", 4),
@@ -120,6 +129,10 @@ CUES = {
         ("চিন্তা করো না", 4), ("চিন্তা করবেন না", 4),
         ("tension nio na", 4), ("tension niben na", 4),
         ("টেনশন নিও না", 4),
+        # Chattogram promise: hota dilam (gave my word) + -yum
+        # 1st-person future (diyum) beside kotha dilam/dimu.
+        ("hota dilam", 5), ("হতা দিলাম", 5),
+        ("diyum", 4), ("দিয়ুম", 4),
     ),
     "order": (
         ("order dao", 5), ("order koro", 5), ("order korte", 4),
@@ -142,6 +155,11 @@ CUES = {
         ("পাঠান", 3), ("দিয়েন", 3), ("pathan", 3), ("diyen", 3),
         ("ডেলিভারি দিতে", 4), ("delivery dite", 4),
         ("পাঠিয়ে দিন", 5), ("pathiye din", 5), ("dakho", 3),
+        # Regional fetch/serve: kinna anis (buy and bring),
+        # banaiya deo / deo (make/give to me, Sylheti/Chattogram).
+        ("kinna anis", 5), ("কিন্না আনিস", 5), ("kinna ano", 4),
+        ("banaiya deo", 4), ("বানাইয়া দেও", 4),
+        ("deo", 2), ("দেও", 2),
     ),
     "query": (
         ("koto", 3), ("kobe", 3), ("kothay", 3), ("keno", 3),

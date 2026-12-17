@@ -110,7 +110,9 @@ _REMINDER_CANCEL = re.compile(
     r"(?:remind|reminding)(?!\w)"
     r"|(?<!\w)(?:remind|mone kor\w*|মনে কর[^\s]*)"
     r"(?:\s+(?:korio|koro|koren|dio|dao|diyen|diben|den|দিও|দাও|দিয়েন|দিবেন|দেন))?\s+(?:na|না)(?!\w)"
-    r"|(?<!\w)(?:knock|nok|নক)\s+(?:dio|diyo|দিও|দিয়ো)\s+(?:na|না)(?!\w)")
+    r"|(?<!\w)(?:knock|nok|নক)\s+(?:dio|diyo|দিও|দিয়ো)\s+(?:na|না)(?!\w)"
+    r"|(?<!\w)(?:mono (?:khorai|korai)|mon ot rakhai|মনো খরাই|মনত রাখাই|মনোত রাখাই)"
+    r"(?:\s+(?:dio|দিও))?\s+(?:na|না)(?!\w)")
 
 
 def _completed_guard(low, toks, tokset, label):
@@ -124,7 +126,10 @@ def _completed_guard(low, toks, tokset, label):
         return None
     if "consider" in tokset and "done" in tokset:
         return None
-    if any(p in low for p in ("lege gechi", "লেগে গেছি", "kotha dilam", "কথা দিলাম")):
+    if any(p in low for p in ("dilam na", "দিলাম না")):
+        return "completed_action"  # negated promise: no promise made
+    if any(p in low for p in ("lege gechi", "লেগে গেছি", "kotha dilam",
+                              "কথা দিলাম", "hota dilam", "হতা দিলাম")):
         return None  # "ami lege gechi" = I'm on it (assurance)
     if any(p in low for p in _NOT_YET) and \
             ("ni" in tokset or "নি" in tokset or
@@ -183,7 +188,10 @@ def _is_self_future(tok):
     (dibo, janabo, khabo, দিব, জানাব). Known forms plus the pattern."""
     # Impersonal necessity forms end -bo/-বো but name no speaker
     # ("bodlan lagbo", "milate hoibo", "bosano jaibo").
-    if tok in ("lagbo", "hoibo", "jaibo", "লাগবো", "হইবো", "যাইবো"):
+    # oibo/oibe alone ("delivery oibo") is a future-event
+    # promise; only infinitive+oibo is obligation (structural).
+    if tok in ("lagbo", "hoibo", "jaibo",
+               "লাগবো", "হইবো", "যাইবো"):
         return False
     if tok in SELF_FUTURE:
         return True
@@ -198,11 +206,14 @@ def _is_self_future(tok):
     # like -bo; len>=5 keeps short non-verbs out.
     if tok.isascii() and len(tok) >= 5 and tok.endswith("mu"):
         return True
+    # Chattogram 1st-person future -yum (diyum/koriyum).
+    if tok.isascii() and len(tok) >= 5 and tok.endswith("yum"):
+        return True
     # Standard Bangla future -বো (যাবো/করবো/হবো) and dialect -মু/-মুই
     # (যামু/দিমু/করমু/দেখামুই): speaker commits.
     return (tok.endswith("ব") and len(tok) >= 3) or \
         (tok.endswith("বো") and len(tok) >= 3) or \
-        (tok.endswith(("মু", "মুই")) and len(tok) >= 3)
+        (tok.endswith(("মু", "মুই", "য়ুম")) and len(tok) >= 3)
 
 
 def _rule_scores(low):
@@ -256,6 +267,35 @@ def _rule_scores(low):
     if re.search(r"(?<!\w)\w+(te hobe|তে হবে)(?!\w)", low):
         scores["task"] = scores.get("task", 0) + 4
         evidence.setdefault("task", []).append("<obligation>")
+    # Regional obligation "<verb>te oibo/oibe / <verb>তে অইবো"
+    # (jaite oibo, sar dite oibe): same construction as -te hobe.
+    # A dialect -mu verb beside it names the task actor, not a
+    # promise, so its commitment boost is cancelled there.
+    # Reminder-frame content ("kheyal korai dis, teha dite
+    # oibo") keeps the reminder label; the obligation is what
+    # to remind about, not a competing task.
+    if scores.get("reminder", 0) < 4 and (
+            re.search(r"(?<!\w)\w+(te oibo|te oibe)(?!\w)", low) or
+            re.search(r"(?<![\w\u0980-\u09ff])[^\s]+তে (অইবো|অইবে)(?!\w)",
+                      low)):
+        scores["task"] = scores.get("task", 0) + 4
+        evidence.setdefault("task", []).append("<dialect-obligation-te>")
+        # Bare self-future beside the obligation names its actor
+        # ("mui ... jamu, sar dite oibe" = task); an explicit
+        # promise phrase keeps the commitment reading.
+        if "<self-future-verb>" in evidence.get("commitment", []) and \
+                not any(p in evidence.get("commitment", []) for p in
+                        ("kotha dilam", "কথা দিলাম", "hota dilam",
+                         "হতা দিলাম", "promise")):
+            scores["commitment"] = scores.get("commitment", 0) - 4
+            evidence.setdefault("commitment", []).append(
+                "<future-is-obligation-actor>")
+    # Recipient + serve imperative ("amare ek glass pani deo"):
+    # goods served to the speaker is an order, like can-i-get.
+    if any(t in ("amare", "আমারে") for t in toks) and \
+            any(t in ("deo", "দেও") for t in toks):
+        scores["order"] = scores.get("order", 0) + 3
+        evidence.setdefault("order", []).append("<recipient+deo>")
     # Sentence-initial interrogative defines a query even when the
     # verb is a future form ("kivabe korbo" asks, not promises).
     if toks and toks[0] in _QUERY_INITIAL:

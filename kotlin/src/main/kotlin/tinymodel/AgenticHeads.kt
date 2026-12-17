@@ -111,7 +111,7 @@ object AgenticHeads {
     // reminder. Strict adjacency keeps negated content, "don't
     // let me forget" and date corrections positive.
     private val REMINDER_CANCEL = AgenticRegex.compile(
-        """(?<!\w)(?:never|don't|dont|do not|stop)\s+(?:remind|reminding)(?!\w)|(?<!\w)(?:remind|mone kor\w*|মনে কর[^\s]*)(?:\s+(?:korio|koro|koren|dio|dao|diyen|diben|den|দিও|দাও|দিয়েন|দিবেন|দেন))?\s+(?:na|না)(?!\w)|(?<!\w)(?:knock|nok|নক)\s+(?:dio|diyo|দিও|দিয়ো)\s+(?:na|না)(?!\w)""")
+        """(?<!\w)(?:never|don't|dont|do not|stop)\s+(?:remind|reminding)(?!\w)|(?<!\w)(?:remind|mone kor\w*|মনে কর[^\s]*)(?:\s+(?:korio|koro|koren|dio|dao|diyen|diben|den|দিও|দাও|দিয়েন|দিবেন|দেন))?\s+(?:na|না)(?!\w)|(?<!\w)(?:knock|nok|নক)\s+(?:dio|diyo|দিও|দিয়ো)\s+(?:na|না)(?!\w)|(?<!\w)(?:mono (?:khorai|korai)|mon ot rakhai|মনো খরাই|মনত রাখাই|মনোত রাখাই)(?:\s+(?:dio|দিও))?\s+(?:na|না)(?!\w)""")
 
     private fun completedGuard(low: String, toks: List<String>,
                                tokset: Set<String>,
@@ -124,7 +124,9 @@ object AgenticHeads {
                 "দাও", "দিও", "দেন", "করো", "করেন")).isNotEmpty())
             return null
         if ("consider" in tokset && "done" in tokset) return null
-        if (listOf("lege gechi", "লেগে গেছি", "kotha dilam", "কথা দিলাম").any { it in low })
+        if (listOf("dilam na", "দিলাম না").any { it in low })
+            return "completed_action"  // negated promise
+        if (listOf("lege gechi", "লেগে গেছি", "kotha dilam", "কথা দিলাম", "hota dilam", "হতা দিলাম").any { it in low })
             return null  // "ami lege gechi" = I'm on it (assurance)
         if (NOT_YET.any { it in low } &&
             ("ni" in tokset || "নি" in tokset ||
@@ -179,10 +181,13 @@ object AgenticHeads {
         // Generic dialect -mu (khulmu/shunmu), 1st-person future.
         if (tok.all { it.code < 128 } && tok.length >= 5 &&
             tok.endsWith("mu")) return true
+        // Chattogram 1st-person future -yum (diyum).
+        if (tok.all { it.code < 128 } && tok.length >= 5 &&
+            tok.endsWith("yum")) return true
         return (tok.endsWith("ব") && tok.length >= 3) ||
             (tok.endsWith("বো") && tok.length >= 3) ||
-            ((tok.endsWith("মু") || tok.endsWith("মুই")) &&
-                tok.length >= 3)
+            ((tok.endsWith("মু") || tok.endsWith("মুই") ||
+              tok.endsWith("য়ুম")) && tok.length >= 3)
     }
 
     private fun ruleScores(low: String):
@@ -228,6 +233,26 @@ object AgenticHeads {
         if (AgenticRegex.compile("""(?<!\w)\w+(te hobe|তে হবে)(?!\w)""")
                 .matcher(low).find())
             add("task", 4, "<obligation>")
+        // Regional obligation -te oibo/oibe (Python
+        // <dialect-obligation-te>); bare self-future beside it
+        // names the task actor unless a promise phrase is present.
+        if ((scores["reminder"] ?: 0) < 4 &&
+            (AgenticRegex.compile("""(?<!\w)\w+(te oibo|te oibe)(?!\w)""")
+                .matcher(low).find() ||
+            AgenticRegex.compile(
+                """(?<![\w\u0980-\u09ff])[^\s]+তে (অইবো|অইবে)(?!\w)""")
+                .matcher(low).find())) {
+            add("task", 4, "<dialect-obligation-te>")
+            val cev = evidence["commitment"] ?: emptyList()
+            if ("<self-future-verb>" in cev &&
+                listOf("kotha dilam", "কথা দিলাম", "hota dilam",
+                       "হতা দিলাম", "promise").none { it in cev })
+                add("commitment", -4, "<future-is-obligation-actor>")
+        }
+        // Recipient + serve imperative (Python <recipient+deo>).
+        if (toks.any { it in listOf("amare", "আমারে") } &&
+            toks.any { it in listOf("deo", "দেও") })
+            add("order", 3, "<recipient+deo>")
         if (toks.isNotEmpty() && toks[0] in QUERY_INITIAL) {
             add("query", 3, "<initial-question>")
             // "kobe kisti dite hobe?" asks when (Python
