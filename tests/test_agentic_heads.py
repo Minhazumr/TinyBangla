@@ -637,6 +637,31 @@ class PseudoBlindGeneralisationTest(unittest.TestCase):
             got = analyze_agentic(text, REF)
             self.assertNotEqual(got["status"], "resolved", text)
 
+    def test_reminder_frame_and_kore_rakho_chain(self):
+        # Reminder frame + obligation content stays reminder;
+        # kore/likhe ... rakho imperative chain and ajker-kaj
+        # task lists resolve task; qty goods stay order.
+        for text, label in (
+                ("5:30 tay mone koraio namaz er por ber hote hobe",
+                 "reminder"),
+                ("kalke sokale mone korio, office e jete hobe",
+                 "reminder"),
+                ("file ta ekhoni print kore amar table e rakho",
+                 "task"),
+                ("presentation slide gula final kore drive e "
+                 "upload kore rakhis", "task"),
+                ("hisab ta likhe rakho khata te", "task"),
+                ("report likha, mail pathano, tin tai ajker kaj",
+                 "task"),
+                ("2kg chal kine rakho dokane", "order"),
+                ("ami kalke report ta print kore rakbo",
+                 "commitment")):
+            got = analyze_agentic(text, REF)
+            self.assertEqual(got["status"], "resolved", text)
+            self.assertIn(label, got["labels"], text)
+        got = analyze_agentic("mone korio na, meeting cancel", REF)
+        self.assertNotEqual(got["status"], "resolved")
+
 
 class ModelTest(unittest.TestCase):
     def test_proba_distribution(self):

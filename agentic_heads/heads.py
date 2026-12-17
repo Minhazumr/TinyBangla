@@ -264,7 +264,19 @@ def _rule_scores(low):
         evidence.setdefault("order", []).append("<bring+source>")
     # Obligation construction "<verb>te hobe / <verb>তে হবে" for any
     # verb, not only the listed ones (likhte/dekhte/porte hobe...).
-    if re.search(r"(?<!\w)\w+(te hobe|তে হবে)(?!\w)", low):
+    # Inside a reminder frame ("mone koraio, ber hote hobe") the
+    # obligation is the reminder's content, not a competing task --
+    # except a do-obligation ("mathay rekho, kaj ta korte hobe"),
+    # which is a task being noted.
+    _reminder_frame = any(p in low for p in (
+        "mathay rekho", "মাথায় রেখো", "mone rekho", "মনে রেখো",
+        "mone koriye", "মনে করিয়ে", "mone koray", "মনে করাই",
+        "mone koraio", "mone korio", "mone koraiya",
+        "মনে করাইও", "মনে করিও", "মনে করাইয়া",
+        "kheyal rekho", "খেয়াল রেখো"))
+    if re.search(r"(?<!\w)\w+(te hobe|তে হবে)(?!\w)", low) and not (
+            _reminder_frame and not any(
+                p in low for p in ("korte hobe", "করতে হবে"))):
         scores["task"] = scores.get("task", 0) + 4
         evidence.setdefault("task", []).append("<obligation>")
     # Regional obligation "<verb>te oibo/oibe / <verb>তে অইবো"
@@ -339,6 +351,22 @@ def _rule_scores(low):
     if en_imp and not _QTY.search(low) and "order" not in low:
         scores["task"] = scores.get("task", 0) + 3
         evidence.setdefault("task", []).append("<en-imperative>")
+    # Imperative chain "<verb> kore/likhe/sajiye ... rakho/rakhis/
+    # rekhe dio" (print kore table e rakho, slide final kore upload
+    # kore rakhis, hisab likhe rakho): do-and-keep errand for the
+    # other person, a task. Quantity goods ("2kg chal kine rakho")
+    # and self-future ("ami print kore rakbo") keep their labels.
+    _chain_mid = ("kore", "করে", "likhe", "লিখে", "sajiye", "সাজিয়ে",
+                  "guchiye", "গুছিয়ে", "rekhe", "রেখে")
+    _chain_end = ("rakho", "rakhis", "rakhen", "রাখো", "রাখিস",
+                  "রাখেন")
+    if not _QTY.search(low) and \
+            not any(_is_self_future(t) for t in toks) and \
+            any(t in _chain_mid for t in toks) and \
+            (any(t in _chain_end for t in toks) or
+             any(p in low for p in ("rekhe dio", "রেখে দিও"))):
+        scores["task"] = scores.get("task", 0) + 5
+        evidence.setdefault("task", []).append("<kore-rakho-chain>")
     # "koto taka/din lagbe" asks a price/duration; lagbe there is not
     # an order for goods.
     if scores.get("query", 0) >= 3 and "lagbe" in \
@@ -395,11 +423,7 @@ def _rule_scores(low):
     # A do-obligation ("... mathay rekho, kalke korte hobe") is a
     # task being noted, so the frame boost does not fire there.
     if not any(p in low for p in ("korte hobe", "করতে হবে")) and \
-            any(p in low for p in ("mathay rekho", "মাথায় রেখো",
-                              "mone rekho", "মনে রেখো",
-                              "mone koriye", "মনে করিয়ে",
-                              "mone koray", "মনে করাই",
-                              "kheyal rekho", "খেয়াল রেখো")):
+            scores.get("reminder", 0) >= 0 and _reminder_frame:
         scores["reminder"] = scores.get("reminder", 0) + 2
         evidence.setdefault("reminder", []).append("<reminder-frame>")
     # "consider <action> done" is the consider-it-done assurance

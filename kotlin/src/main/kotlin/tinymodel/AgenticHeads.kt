@@ -230,8 +230,17 @@ object AgenticHeads {
             toks.any { it in listOf("ano", "আনো", "pathao", "পাঠাও") } &&
             toks.any { it in listOf("theke", "থেকে") })
             add("order", 1, "<bring+source>")
+        // Reminder frame + non-do obligation: obligation is the
+        // reminder's content (Python _reminder_frame gate).
+        val reminderFrame = listOf(
+            "mathay rekho", "মাথায় রেখো", "mone rekho", "মনে রেখো",
+            "mone koriye", "মনে করিয়ে", "mone koray", "মনে করাই",
+            "mone koraio", "mone korio", "mone koraiya",
+            "মনে করাইও", "মনে করিও", "মনে করাইয়া",
+            "kheyal rekho", "খেয়াল রেখো").any { it in low }
         if (AgenticRegex.compile("""(?<!\w)\w+(te hobe|তে হবে)(?!\w)""")
-                .matcher(low).find())
+                .matcher(low).find() && !(reminderFrame &&
+                listOf("korte hobe", "করতে হবে").none { it in low }))
             add("task", 4, "<obligation>")
         // Regional obligation -te oibo/oibe (Python
         // <dialect-obligation-te>); bare self-future beside it
@@ -280,6 +289,18 @@ object AgenticHeads {
               toks[1] !in listOf("send", "bring", "buy", "submit")))
         if (enImp && !QTY.matcher(low).find() && "order" !in low)
             add("task", 3, "<en-imperative>")
+        // Imperative chain kore/likhe/sajiye ... rakho/rakhis/
+        // rekhe dio (Python <kore-rakho-chain>): qty goods and
+        // self-future keep their labels.
+        if (!QTY.matcher(low).find() &&
+            toks.none { isSelfFuture(it) } &&
+            toks.any { it in listOf("kore", "করে", "likhe", "লিখে",
+                "sajiye", "সাজিয়ে", "guchiye", "গুছিয়ে",
+                "rekhe", "রেখে") } &&
+            (toks.any { it in listOf("rakho", "rakhis", "rakhen",
+                "রাখো", "রাখিস", "রাখেন") } ||
+             listOf("rekhe dio", "রেখে দিও").any { it in low }))
+            add("task", 5, "<kore-rakho-chain>")
         if ((scores["query"] ?: 0) >= 3 &&
             "lagbe" in (evidence["order"] ?: emptyList()) &&
             toks.any { it in listOf("taka", "din", "somoy", "ghonta",
@@ -327,10 +348,7 @@ object AgenticHeads {
         // Explicit reminder frame: following obligation is its
         // content, not a competing task (Python <reminder-frame>).
         if (listOf("korte hobe", "করতে হবে").none { it in low } &&
-            listOf("mathay rekho", "মাথায় রেখো", "mone rekho",
-                "মনে রেখো", "mone koriye", "মনে করিয়ে",
-                "mone koray", "মনে করাই",
-                "kheyal rekho", "খেয়াল রেখো").any { it in low })
+            (scores["reminder"] ?: 0) >= 0 && reminderFrame)
             add("reminder", 2, "<reminder-frame>")
         // "consider <action> done" assurance (Python
         // <consider-action-done>); bare "consider" is not.

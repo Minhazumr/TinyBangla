@@ -88,6 +88,9 @@ CUES = {
         ("jaite oibo", 4), ("jaite oibe", 4), ("যাইতে অইবো", 4),
         ("dite oibe", 4), ("দিতে অইবে", 4), ("kam ache", 3),
         ("কাম আছে", 3),
+        # Task-list nominal ("report likha, mail pathano, tin tai
+        # ajker kaj"): the list header names the label.
+        ("ajker kaj", 5), ("আজকের কাজ", 5), ("ajker kam", 4),
     ),
     "commitment": (
         ("kotha dilam", 5), ("promise", 5), ("promis", 4),
