@@ -57,6 +57,22 @@ fun main() {
               "query" to 0.01, "ood" to 0.95))
     if (d.status == "abstain" && d.reason == "ood_mass") pass++
     else { fail++; println("FAIL decide ood: $d") }
+    // Adam dual8k txn heads parity (intent; Python test_txn_heads)
+    val txnCases = listOf(
+        Triple("bajar theke 500 takar mach kinlam", "expense", true),
+        Triple("salary 30000 taka account e dhuklo", "income", true),
+        Triple("bkash theke bank e 5000 pathalam", "transfer", true),
+        Triple("amar balance koto ache", "query", true),
+        Triple("customer 200 takar chal kinlo", "sell", false),
+        Triple("supplier theke 5000 takar mal kinlam", "purchase", false),
+        Triple("rahim 1000 taka baki rekheche", "due", false),
+        Triple("baki taka shodh kore dilo", "payment_received", false))
+    for ((text, intent, personal) in txnCases) {
+        val r = if (personal) TxnHeads.predictPersonal(text)
+                else TxnHeads.predictStore(text)
+        if (r.first == intent) pass++
+        else { fail++; println("FAIL txn $text exp $intent got $r") }
+    }
     println("AGENTIC PARITY $pass PASS, FAILURES: $fail")
     if (fail > 0) exitProcess(1)
 }

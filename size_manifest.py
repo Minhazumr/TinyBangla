@@ -13,8 +13,7 @@ Run: python3 size_manifest.py [--json] [--strict]
 """
 import hashlib, json, os, sys
 ROOT = os.path.dirname(os.path.abspath(__file__))
-ASSETS = ["kotlin/assets/model/personal_v5.tmdl2",
-          "kotlin/assets/model/store_v3.tmdl2",
+ASSETS = ["txn_heads.py", "txn_weights.py",  # Adam dual8k txn (2026-12-18 21:00, replaces personal_v5/store_v3 .tmdl2)
           "kotlin/assets/model/labels.json",
           "lexicon/lexicon.json", "taxonomy/taxonomy.json",
           "spelling/misspell_map.json",
@@ -68,7 +67,7 @@ def manifest():
             "under_budget": under,
             "reference_only_not_in_budget": ref,
             "reference_only_bytes": sum(a["bytes"] for a in ref),
-            "note": "Compiled Kotlin/DEX not counted; TMDL v2 weights + "
+            "note": "Compiled Kotlin/DEX not counted; dual8k txn weights + "
                     "shared_heads source + lexicon counted."}
 
 if __name__ == "__main__":

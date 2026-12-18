@@ -562,3 +562,29 @@ Bangla Mc vowel signs, changed pin: parity case
 Round 8 HELD until CI GREEN + Gemini GO. HARD TARGET NOT MET
 (learned strict resolved ~1103/1440, FA ~1.9% vs <=1%, fresh
 untouched >=95% unproven); no release, no interim README.
+
+## Gap 2026-12-18 19:00-21:00 — R8 untouched, dual8k txn wired
+
+R8 untouched at bb111cad: agentic 195/240=81.2% FA9, OOD ask
+110/120, txn personal 96/120 store 88/120 (raw shipped heads).
+Two-tier fallback gate + veto wired, pushed 62f0abe9+874f160d,
+CI GREEN (Gemini 21:35), plate amendment kept. Gemini pick (i):
+replace personal_v5/store_v3 .tmdl2 with Adam dual8k txn
+intent+category, Py+Kotlin parity, TinyModel API unchanged.
+Measured before wiring: dev-main at w1 (burned w3) LORO R3-R8
+personal intent 93.61% store 90.42% (burned-only 94.86/94.44) —
+dev templates hurt fresh store; dev w0.1 LORO personal
+94.86/88.47 store 95.14/82.36 intent/intent+cat, both >=
+burned-only, combined intent 1368/1440=95.0%. Final weights
+burned w3 + dev w0.1, joint compat decoding, int8 43 rows
+DIM8192: burned informed personal 720/720 intent 703/720
+intent+cat, store 720/720 both; dev informed (w0.1) personal
+3600/3600 intent 3428/3600 intent+cat, store 5275/5292 intent
+4886/5292 intent+cat. Kotlin compiler stack-overflowed on
+5,800-chunk string concat; TxnWeights.kt uses arrayOf 111
+4k-char chunks joined at runtime. Suite 307 OK, Kotlin parity
+317 PASS (309+8 txn), size 1,368,468 B (was 1,517,419; tmdl2
+636,723 B replaced by txn_heads+weights 487,772 B).
+HARD TARGET NOT MET (fresh agentic 81.2% R8, OOD 91.7%, txn
+fresh >=95 unproven — LORO intent 95.0% only); R9 held until
+Gemini CI GREEN + GO; no release, no interim README.
