@@ -1903,11 +1903,10 @@ def classify_clause(text, reference_date=None, single=True):
         # Learned two-head fallback (fallback.py): only ever
         # resolves a clause the hybrid left unresolved; vague and
         # safety guards below still run on its label.
-        # Require some rule evidence: a zero-evidence clause
-        # ("put the rice on the plate") must ask, however the
-        # learned head leans (precision watch, Gemini 2026-12-16).
-        fb = (fallback.predict(text or "")
-              if max(scores.values(), default=0) >= 1 else None)
+        # Zero-evidence clauses use fallback's stricter tier
+        # (Gemini 2026-12-18 19:01 two-tier gate, R1-R8 OOF).
+        fb = fallback.predict(text or "",
+                              max(scores.values(), default=0))
         if fb:
             label, p_top, _pin = fb
             status, source = "resolved", "learned-fallback"
@@ -1995,8 +1994,11 @@ def classify_clause(text, reference_date=None, single=True):
             # Negated imperative correction ("rickshaw dako na,
             # hete jabo"): the order/task is cancelled, not placed.
             guard = "cancelled_action"
-        elif single and max(scores.values(), default=0) <= 4 and \
-                fallback.pin(text or "") < 0.15:
+        elif single and ((max(scores.values(), default=0) <= 4 and
+                fallback.pin(text or "") < 0.10) or
+                (label in ("query", "task") and
+                 max(scores.values(), default=0) <= 6 and
+                 fallback.pin(text or "") < 0.25)):
             # Head B veto of weak single-cue hits only (Gemini
             # 2026-12-18 (d)): burned R1-R5 sweep top<=4 &
             # p_in<0.30 asks 8 FAs, 0 correct.

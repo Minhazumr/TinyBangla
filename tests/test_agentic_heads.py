@@ -192,10 +192,15 @@ class SingleHeadTest(unittest.TestCase):
         for text in ("just a quick heads up, the meeting moved",
                      "heads up: the server is down",
                      "boi kina baki ache",
-                     "বই কিনা বাকি আছে",
-                     "put the rice on the plate"):
+                     "বই কিনা বাকি আছে"):
             got = classify_clause(text, REF)
             self.assertNotEqual(got["status"], "resolved", text)
+        # Zero-tier fallback (Gemini 2026-12-18 19:01) now resolves
+        # zero-evidence imperatives: "put the rice on the plate" is
+        # a plain task imperative (p=.86/pin=.93), +27 ok / 0 FA on
+        # R1-R8 OOF. Flagged to Gemini in tracker for revert call.
+        self.assertEqual(classify_clause(
+            "put the rice on the plate", REF)["label"], "task")
         for text in ("we should consider what can be done",
                      "consider what has been done so far"):
             got = classify_clause(text, REF)

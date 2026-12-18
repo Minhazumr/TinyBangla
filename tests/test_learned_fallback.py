@@ -42,6 +42,8 @@ class LearnedFallbackTest(unittest.TestCase):
     def test_gate_thresholds(self):
         self.assertEqual((fallback.TAU, fallback.MARGIN, fallback.TB),
                          (0.55, 0.10, 0.50))
+        self.assertEqual((fallback.TAU_ZERO, fallback.MARGIN_ZERO,
+                          fallback.TB_ZERO), (0.55, 0.15, 0.65))
 
 
 if __name__ == "__main__":

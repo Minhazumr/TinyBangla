@@ -1686,10 +1686,10 @@ object AgenticHeads {
             // Learned two-head fallback (AgenticFallback.kt): only
             // ever resolves a clause the hybrid left unresolved;
             // vague and safety guards below still run on its label.
-            // Require some rule evidence: a zero-evidence clause
-            // must ask, however the learned head leans.
-            val fb = if ((scores.values.maxOrNull() ?: 0) >= 1)
-                AgenticFallback.predict(text ?: "") else null
+            // Zero-evidence clauses use fallback's stricter tier
+            // (Gemini 2026-12-18 19:01 two-tier gate, R1-R8 OOF).
+            val fb = AgenticFallback.predict(
+                text ?: "", scores.values.maxOrNull() ?: 0)
             if (fb != null) {
                 label = fb.first; status = "resolved"
                 source = "learned-fallback"
@@ -1770,8 +1770,11 @@ object AgenticHeads {
                         .containsMatchIn(low) &&
                     "mone koriye" !in low && "মনে করিয়ে" !in low ->
                     "cancelled_action"
-                single && (scores.values.maxOrNull() ?: 0) <= 4 &&
-                    AgenticFallback.pin(text ?: "") < 0.15 ->
+                single && (((scores.values.maxOrNull() ?: 0) <= 4 &&
+                    AgenticFallback.pin(text ?: "") < 0.10) ||
+                    (label in listOf("query", "task") &&
+                        (scores.values.maxOrNull() ?: 0) <= 6 &&
+                        AgenticFallback.pin(text ?: "") < 0.25)) ->
                     "ood_weak_cue"
                 ("kemon acho" in low || "কেমন আছো" in low) &&
                     tokset.intersect(setOf("hello", "hi", "হ্যালো"))

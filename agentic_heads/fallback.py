@@ -38,6 +38,12 @@ from . import fallback_weights as _w
 TAU = 0.55
 MARGIN = 0.10
 TB = 0.50
+# Zero rule-evidence tier (Gemini 2026-12-18 19:01, R1-R8 LORO OOF
+# sweep: two-tier gate +30 ok / +4 FA / OOD 95.6% vs shipped gate;
+# FA<=1.5% unreachable, rule FAs alone 1.87% pooled).
+TAU_ZERO = 0.55
+MARGIN_ZERO = 0.15
+TB_ZERO = 0.65
 _MASK = re.compile(r"\d+(?:[.,]\d+)?")
 _TOKEN = re.compile(r"[^\W_]+", re.UNICODE)
 _cache = {}
@@ -184,18 +190,24 @@ def _proba(feats, row_idx, labels):
     return {label: e / total for label, e in zip(labels, exps)}
 
 
-def predict(text):
-    """(label, p_top, p_in) if the gate passes, else None."""
+def predict(text, rule_max=1):
+    """(label, p_top, p_in) if the gate passes, else None.
+
+    rule_max is the hybrid's top rule score: zero-evidence clauses
+    use the stricter TAU_ZERO/MARGIN_ZERO/TB_ZERO tier instead of
+    being blocked outright (R8: fallback fired only 5x, 36 asks)."""
     feats = features(text)
     pa = _proba(feats, range(len(_w.LABELS_A)), _w.LABELS_A)
     ranked = sorted(pa.items(), key=lambda kv: -kv[1])
     (top, p1), (second, p2) = ranked[0], ranked[1]
-    if p1 < TAU or p1 - p2 < MARGIN:
+    tau, margin, tb = ((TAU_ZERO, MARGIN_ZERO, TB_ZERO)
+                       if rule_max == 0 else (TAU, MARGIN, TB))
+    if p1 < tau or p1 - p2 < margin:
         return None
     pin = _proba(feats, range(len(_w.LABELS_A),
                               len(_w.LABELS_A) + len(_w.LABELS_B)),
                  _w.LABELS_B)["in"]
-    if pin < TB:
+    if pin < tb:
         return None
     if {top, second} == {"task", "order"}:
         base = len(_w.LABELS_A) + len(_w.LABELS_B)

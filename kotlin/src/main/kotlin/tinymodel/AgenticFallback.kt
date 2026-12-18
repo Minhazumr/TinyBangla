@@ -24,6 +24,11 @@ internal object AgenticFallback {
     const val TAU = 0.55
     const val MARGIN = 0.10
     const val TB = 0.50
+    // Zero rule-evidence tier (Gemini 2026-12-18 19:01 two-tier
+    // gate, R1-R8 LORO OOF sweep).
+    const val TAU_ZERO = 0.55
+    const val MARGIN_ZERO = 0.15
+    const val TB_ZERO = 0.65
     private val MASK = Regex("""(?U)\d+(?:[.,]\d+)?""")
     // Python re [^\W_]+ = alphanumeric only (Bangla vowel signs
     // are Mc marks, NOT word chars); Java (?U)\w includes marks,
@@ -185,14 +190,17 @@ internal object AgenticFallback {
     }
 
     /** Triple(label, pTop, pIn) if the gate passes, else null. */
-    fun predict(text: String): Triple<String, Double, Double>? {
+    fun predict(text: String, ruleMax: Int = 1): Triple<String, Double, Double>? {
         val feats = features(text)
         val pa = proba(feats, 0..4, AgenticFallbackWeights.LABELS_A)
         val ranked = pa.entries.sortedByDescending { it.value }
         val top = ranked[0]; val second = ranked[1]
-        if (top.value < TAU || top.value - second.value < MARGIN) return null
+        val tau = if (ruleMax == 0) TAU_ZERO else TAU
+        val margin = if (ruleMax == 0) MARGIN_ZERO else MARGIN
+        val tb = if (ruleMax == 0) TB_ZERO else TB
+        if (top.value < tau || top.value - second.value < margin) return null
         val pin = proba(feats, 5..6, AgenticFallbackWeights.LABELS_B)["in"]!!
-        if (pin < TB) return null
+        if (pin < tb) return null
         var label = top.key
         if (setOf(top.key, second.key) == setOf("task", "order")) {
             val ptask = proba(feats, 7..8,
