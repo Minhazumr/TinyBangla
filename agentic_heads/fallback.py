@@ -37,7 +37,7 @@ from . import fallback_weights as _w
 
 TAU = 0.55
 MARGIN = 0.10
-TB = 0.50
+TB = 0.60  # 23:00 R1-R9 OOF: FA-3 OOD+3 ok flat vs 0.50
 # Zero rule-evidence tier (Gemini 2026-12-18 19:01, R1-R8 LORO OOF
 # sweep: two-tier gate +30 ok / +4 FA / OOD 95.6% vs shipped gate;
 # FA<=1.5% unreachable, rule FAs alone 1.87% pooled).
@@ -215,6 +215,14 @@ def predict(text, rule_max=1):
                        _w.LABELS_TO)["task"]
         top = "task" if ptask >= 0.5 else "order"
     return top, p1, pin
+
+
+def ptask(text):
+    """TO head p(task), for weak rule-fired task/order adjudication."""
+    feats = features(text)
+    base = len(_w.LABELS_A) + len(_w.LABELS_B)
+    return _proba(feats, range(base, base + len(_w.LABELS_TO)),
+                  _w.LABELS_TO)["task"]
 
 
 def pin(text):

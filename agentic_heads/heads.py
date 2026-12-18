@@ -1912,6 +1912,17 @@ def classify_clause(text, reference_date=None, single=True):
             status, source = "resolved", "learned-fallback"
             conf, reason = round(p_top, 3), None
             candidates = list(dict.fromkeys([label] + candidates))
+    if single and status == "resolved" and source != "learned-fallback" \
+            and label in ("task", "order") \
+            and max(scores.values(), default=0) <= 4:
+        # TO adjudication of weak rule-fired task/order (Gemini
+        # 22:47 bucket 1; R1-R9 LORO OOF cap<=4 thr0.9: +2 ok
+        # -2 FA; wider caps/thresholds hurt).
+        _pt = fallback.ptask(text or "")
+        if (label == "task" and _pt <= 0.10) or \
+                (label == "order" and _pt >= 0.90):
+            label = "order" if label == "task" else "task"
+            candidates = list(dict.fromkeys([label] + candidates))
     tokset = set(_TOKEN.findall(low))
     _assurance = any(x in low for x in (
         "chinta koiro na", "chinta koro na", "চিন্তা করো না",
@@ -1996,7 +2007,10 @@ def classify_clause(text, reference_date=None, single=True):
             guard = "cancelled_action"
         elif single and ((max(scores.values(), default=0) <= 4 and
                 fallback.pin(text or "") < 0.10) or
-                (label in ("query", "task") and
+                (label == "query" and
+                 max(scores.values(), default=0) <= 6 and
+                 fallback.pin(text or "") < 0.35) or
+                (label == "task" and
                  max(scores.values(), default=0) <= 6 and
                  fallback.pin(text or "") < 0.25)):
             # Head B veto of weak single-cue hits only (Gemini

@@ -1698,6 +1698,19 @@ object AgenticHeads {
                 dir = direction(low, label)
             }
         }
+        if (single && status == "resolved" &&
+            source != "learned-fallback" &&
+            label in listOf("task", "order") &&
+            (scores.values.maxOrNull() ?: 0) <= 4) {
+            // TO adjudication, weak rule-fired only (23:00 OOF).
+            val pt = AgenticFallback.ptask(text ?: "")
+            if ((label == "task" && pt <= 0.10) ||
+                (label == "order" && pt >= 0.90)) {
+                label = if (label == "task") "order" else "task"
+                candidates = (listOf(label!!) + candidates).distinct()
+                dir = direction(low, label)
+            }
+        }
         if (status == "resolved" && label != "query" &&
             sl.quantity == null && sl.amount == null) {
             val actionToks = AgenticRegex.tokens(sl.actionText ?: "")
@@ -1772,7 +1785,10 @@ object AgenticHeads {
                     "cancelled_action"
                 single && (((scores.values.maxOrNull() ?: 0) <= 4 &&
                     AgenticFallback.pin(text ?: "") < 0.10) ||
-                    (label in listOf("query", "task") &&
+                    (label == "query" &&
+                        (scores.values.maxOrNull() ?: 0) <= 6 &&
+                        AgenticFallback.pin(text ?: "") < 0.35) ||
+                    (label == "task" &&
                         (scores.values.maxOrNull() ?: 0) <= 6 &&
                         AgenticFallback.pin(text ?: "") < 0.25)) ->
                     "ood_weak_cue"

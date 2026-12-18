@@ -23,7 +23,7 @@ import kotlin.math.sqrt
 internal object AgenticFallback {
     const val TAU = 0.55
     const val MARGIN = 0.10
-    const val TB = 0.50
+    const val TB = 0.60 // 23:00 R1-R9 OOF
     // Zero rule-evidence tier (Gemini 2026-12-18 19:01 two-tier
     // gate, R1-R8 LORO OOF sweep).
     const val TAU_ZERO = 0.55
@@ -209,6 +209,10 @@ internal object AgenticFallback {
         }
         return Triple(label, top.value, pin)
     }
+
+    /** TO head p(task), weak task/order adjudication. */
+    fun ptask(text: String): Double =
+        proba(features(text), 7..8, AgenticFallbackWeights.LABELS_TO)["task"]!!
 
     /** Head B p(in-domain) alone, for the weak-cue veto. */
     fun pin(text: String): Double =

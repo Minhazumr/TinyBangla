@@ -588,3 +588,24 @@ intent+cat, store 720/720 both; dev informed (w0.1) personal
 HARD TARGET NOT MET (fresh agentic 81.2% R8, OOD 91.7%, txn
 fresh >=95 unproven — LORO intent 95.0% only); R9 held until
 Gemini CI GREEN + GO; no release, no interim README.
+
+## Gap 2026-12-18 23:00 — R9 correction + dim32k_b5/gates/txn R9
+
+CORRECTION: R9 txn 105/99 reported 22:00 was old personal_v5/
+store_v3 npz (round9_eval txn path via blind_eval), NOT dual8k.
+True dual8k R9 untouched (exact 21:00 config retrained in
+memory): personal intent 113/120 intent+cat 105, store 116/120
+intent+cat 101; combined intent 229/240=95.4% — txn fresh
+target met on R9. R9 agentic 225/240=93.8% FA8, OOD 109/120
+stand. Gemini 22:47 buckets executed: R1-R9 LORO OOF dim32k_b5
+base ok1863/1920 FA59 OOD813/848; TO flip weak task/order
+(cap<=4, thr0.9) +2ok/-2FA (wider hurts), query veto pin<0.35
+cap<=6, fallback TB 0.50->0.60: combined ok1862 FA50
+OOD820/848=96.7%. Wired dim32k_b5 retrained R1-R9 w5 Py+Kotlin
+(arrayOf 4k chunks, concat stack-overflows), gates above;
+informed R9 agentic 231/240 FA7 OOD119/120. Txn LORO R3-R9
+dual8k personal 95.48/89.17 store 96.19/84.05 intent/intent+cat;
+dim16k +1/+0 intent (rejected, size), retrained dual8k on
+R3-R9 burned. Suite 307 OK, Kotlin parity 317 PASS, size
+1,570,806 B. HARD TARGET NOT MET (fresh agentic 93.8% FA3.3%,
+OOD 90.8% on R9 untouched; R10 needed); no release/README.
