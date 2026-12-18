@@ -289,6 +289,49 @@ object AgenticHeads {
                 .any { it in low } && tokset.intersect(setOf("dao",
                 "dio", "koro", "pathao", "send", "call", "dibo",
                 "korbo", "jabo", "দাও", "করো")).isEmpty()) return true
+        // Round7 OOD: abstract/nature rhetorical, small-talk.
+        val abstract = tokset.intersect(setOf("jibon", "জীবন",
+            "life", "bhalobasha", "valobasha", "ভালোবাসা", "love",
+            "smriti", "স্মৃতি", "memory", "memories", "shopno",
+            "স্বপ্ন", "dream", "dreaming", "dreams", "sukh", "সুখ",
+            "happiness", "shanti", "শান্তি", "sorrow", "luck",
+            "coincidence", "coincidences", "hasi", "হাসি",
+            "laughter", "yawning", "nijeke", "নিজেকে", "yourself",
+            "ghum", "ঘুম", "bored", "race", "pause", "dourano",
+            "thamao", "opekkha", "অপেক্ষা", "mistakes", "bhul",
+            "ভুল", "learn", "shekhe", "শেখে")).isNotEmpty()
+        val nature = tokset.intersect(setOf("akash", "আকাশ",
+            "sky", "chand", "চাঁদ", "moon", "pakhi", "পাখি",
+            "পাখিগুলো", "birds", "bird", "batas", "বাতাসে",
+            "breeze", "winter", "শীতের", "চায়ের", "ধোঁয়া",
+            "smoke", "dawn")).isNotEmpty()
+        val rhet = "?" in low || tokset.intersect(setOf("keno",
+            "কেন", "why", "ki", "কি", "naki", "নাকি", "kivabe",
+            "কীভাবে", "how", "na", "না")).isNotEmpty() ||
+            listOf("bolo to", "বলুন তো", "tell me,", "right?",
+                "bujhla", "bujhle").any { it in low }
+        val concrete = tokset.intersect(setOf("koto", "কত",
+            "kobe", "কবে", "kothay", "কোথায়", "dam", "দাম",
+            "koytay", "কয়টায়", "available", "price", "taka",
+            "টাকা", "ticket", "টিকিট", "train", "ট্রেন", "bus",
+            "বাস")).isNotEmpty()
+        val act = tokset.intersect(setOf("dao", "dio", "koro",
+            "pathao", "ano", "দাও", "দিও", "করো", "পাঠাও", "আনো",
+            "send", "call", "order", "deliver", "lagbe", "লাগবে",
+            "diben", "দেবেন", "din", "দিন", "will", "bring",
+            "check", "fix", "korbo", "dibo", "jabo", "করব",
+            "দিব", "যাব", "promise", "pakka")).isNotEmpty()
+        if (((abstract && rhet) || (nature &&
+                (tokset.intersect(setOf("keno", "কেন", "why"))
+                    .isNotEmpty() || listOf("bolo to", "বলুন তো",
+                    "right?", "bujhla", "bujhle").any {
+                    it in low }))) && !concrete && !act) return true
+        if (listOf("how is your morning", "how is your day",
+                "khobore dekhlam", "খবরে দেখলাম", "news e dekhlam",
+                "best sound", "do not start without",
+                "does not start without", "how strange", "কত অদ্ভুত",
+                "koto odbhut").any { it in low } && !act)
+            return true
         return false
     }
 
@@ -1338,6 +1381,127 @@ object AgenticHeads {
                 add("order", -minOf(6, scores["order"]!!),
                     "<person-fetch-not-order>")
         }
+        // Round7 diagnosis frames (Python heads.py).
+        fun has(vararg w: String) =
+            tokset.intersect(w.toSet()).isNotEmpty()
+        fun sub(label: String, w: Int, ev: String) {
+            if ((scores[label] ?: 0) != 0)
+                add(label, -minOf(w, scores[label]!!), ev)
+        }
+        if (listOf("plan korechi", "plan koreci", "প্ল্যান করেছি",
+                "পরিকল্পনা করেছি", "intend to", "aim to", "plan to")
+                .any { it in low } && !interrogative)
+            add("commitment", 12, "<stated-plan>")
+        if (has("amake", "আমাকে") && has("bolo", "bolis",
+                "bolen", "বলো", "বলিস", "বলেন") && (has("ager",
+                "আগের", "age", "আগে", "rat", "রাত", "rate",
+                "রাতে", "kal", "কাল", "tay", "টায়", "sokale",
+                "সকালে", "bikale", "বিকালে") || listOf(
+                "ager din", "আগের দিন").any { it in low })) {
+            add("reminder", 10, "<tell-me-at>")
+            sub("task", 7, "<reminder-content-sub3>")
+        }
+        val info2 = has("notes", "note", "report", "file",
+            "link", "details", "photo", "picture", "copy",
+            "screenshot", "document", "info", "chobi", "ছবি",
+            "নোট", "রিপোর্ট", "ফাইল", "scan", "স্ক্যান", "chithi",
+            "চিঠি", "চিঠিটা", "email", "ইমেইলে", "ইমেইল")
+        val svcPerson = has("someone", "painter", "plumber",
+            "electrician", "mistri", "mechanic", "technician",
+            "tailor", "driver", "মিস্ত্রি", "প্লাম্বার", "ড্রাইভার")
+        if ((enFirst in setOf("deliver", "send") && !info2) ||
+            (enFirst == "send" && svcPerson) || listOf(
+                "come and fix", "come and repair",
+                "i want to replace", "i want to repair",
+                "want to get it repaired").any { it in low }) {
+            add("order", 10, "<en-dispatch>")
+            sub("task", 8, "<dispatch-not-task3>")
+            sub("query", 6, "<dispatch-not-query>")
+        }
+        val dispatchBn = (has("pouchay", "pouchiye", "pouche",
+                "পৌঁছে", "পৌঁছায়", "pathiye", "পাঠিয়ে", "baniye",
+                "বানিয়ে", "iron", "আয়রন", "delivery",
+                "ডেলিভারি") && has("din", "দিন", "diben", "দেবেন",
+                "dao", "দাও", "den", "দেন", "diyo", "দিয়ো", "dio",
+                "দিও", "jaben", "যাবেন")) ||
+            (has("eshe", "এসে", "bashay", "বাসায়", "basay") &&
+             has("meramot", "মেরামত", "thik", "ঠিক", "repair",
+                "fix") && has("jaben", "যাবেন", "diben", "দেবেন",
+                "kore", "করে")) || listOf("bodle dite chai",
+                "বদলে দিতে চাই", "bodlate chai", "বদলাতে চাই",
+                "meramot korte chai", "মেরামত করতে চাই")
+                .any { it in low }
+        if (dispatchBn && !info2 && !person && !has("sobaike",
+                "সবাইকে", "ami", "আমি") &&
+                !toks.any { isSelfFuture(it) }) {
+            add("order", 10, "<bn-dispatch>")
+            sub("task", 9, "<dispatch-not-task4>")
+            sub("commitment", 9, "<dispatch-not-self>")
+        }
+        if (has("table", "টেবিল", "টেবিলের", "rannaghor",
+                "রান্নাঘর", "fridge", "ফ্রিজ", "almari", "আলমারি",
+                "baranda", "বারান্দা", "chad", "ছাদ", "ghor", "ঘর",
+                "ঘরের", "room", "kitchen", "shelf", "cupboard",
+                "drawer", "balcony") && has("ene", "এনে", "ano",
+                "আনো", "soriye", "সরিয়ে", "namiye", "নামিয়ে") &&
+                !has("dokan", "দোকান", "bazar", "বাজার", "shop",
+                "market", "pharmacy")) {
+            add("task", 10, "<home-fetch>")
+            sub("order", 9, "<home-fetch-not-order>")
+        }
+        val chore2 = has("bati", "বাতি", "বাতিটা", "light",
+            "volume", "শব্দ", "শব্দটা", "curtain", "পর্দা", "plug",
+            "juta", "জুতা", "জুতাটা", "uthan", "উঠান", "উঠানটা",
+            "moyla", "ময়লা", "jharu", "ঝাড়ু") || enFirst in
+            setOf("pull", "plug") || (enFirst in setOf("put",
+            "take") && has("book", "paper", "file", "bag",
+            "keys", "phone", "laptop", "chair", "box")) ||
+            listOf(
+            "nibhiye dao", "নিভিয়ে দাও", "chaliye dao",
+            "চালিয়ে দাও", "komiye dao", "কমিয়ে দাও", "rekhe dao",
+            "রেখে দাও", "diye esho", "দিয়ে এসো", "porishkar koro",
+            "পরিষ্কার করো").any { it in low }
+        if (chore2 && !QTY.matcher(low).find() && !has("tailor",
+                "dorji", "দর্জি", "garage", "গ্যারেজ", "laundry",
+                "লন্ড্রি", "sarai", "সারাই", "repair", "stitched",
+                "selai", "সেলাই") &&
+                !toks.any { isSelfFuture(it) } &&
+                (scores["reminder"] ?: 0) < 9) {
+            add("task", 10, "<home-chore>")
+            sub("order", 8, "<chore-not-order2>")
+        }
+        val concQ = has("koytay", "কয়টায়", "koto", "কত",
+            "kothay", "কোথায়", "kokhon", "কখন", "kobe", "কবে",
+            "kotokhon", "কতক্ষণ", "konta", "কোনটা", "kivabe",
+            "কীভাবে")
+        val dispImp = has("pathao", "পাঠাও", "ano", "আনো",
+            "deliver", "send") && has("dao", "দাও", "din", "দিন",
+            "diben", "দেবেন")
+        if (concQ && !dispImp && !has("dekho", "দেখো", "bolo",
+                "বলো", "miliye", "মিলিয়ে", "check", "point",
+                "pore", "পড়ে", "nibo", "নিব", "pathaben",
+                "পাঠাবেন") && listOf("janiye dio", "জানিয়ে দিও",
+                "mone koriye", "মনে করিয়ে").none { it in low }) {
+            add("query", 10, "<factual-query>")
+            sub("task", 8, "<query-not-act>")
+            sub("order", 8, "<query-not-act>")
+        }
+        if (toks.isNotEmpty() && toks[0] in setOf("do", "does",
+                "is", "are", "will", "can") && has("accept",
+                "available", "closed", "open", "come", "play",
+                "size", "payment", "bkash", "bank", "shop",
+                "dress", "tomorrow", "medium", "large") &&
+                !(toks[0] == "can" && toks.size > 1 &&
+                  toks[1] == "you")) {
+            add("query", 10, "<en-yesno-query>")
+            sub("task", 8, "<query-not-task2>")
+        }
+        if (has("ki", "কি") && has("brishti", "বৃষ্টি", "hobe",
+                "হবে", "ache", "আছে", "khola", "খোলা", "bondho",
+                "বন্ধ", "jabe", "যাবে", "asbe", "আসবে") &&
+                !has("dao", "দাও", "koro", "করো", "pathao",
+                "পাঠাও") && !QTY.matcher(low).find())
+            add("query", 9, "<bn-yesno-query>")
         return scores to evidence
     }
 

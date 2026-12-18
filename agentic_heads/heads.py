@@ -314,6 +314,56 @@ def _ood_vague(low, tokset):
             "dao", "dio", "koro", "pathao", "send", "call",
             "dibo", "korbo", "jabo", "দাও", "করো"}:
         return True
+    # --- Round7 OOD classes: abstract/philosophical rhetorical
+    # question (life/love/memory/dream/happiness/time/luck class)
+    # or nature rhetorical (sky/moon/birds/breeze class) with a
+    # question/rhetorical marker and no concrete fact or act.
+    _abstract = tokset & {
+        "jibon", "জীবন", "life", "bhalobasha", "valobasha",
+        "ভালোবাসা", "love", "smriti", "স্মৃতি", "memory",
+        "memories", "shopno", "স্বপ্ন", "dream", "dreaming",
+        "dreams", "sukh", "সুখ", "happiness", "shanti", "শান্তি",
+        "sorrow", "luck", "coincidence", "coincidences", "hasi",
+        "হাসি", "laughter", "yawning", "nijeke", "নিজেকে",
+        "yourself", "ghum", "ঘুম", "bored", "race", "pause",
+        "dourano", "thamao", "opekkha", "অপেক্ষা", "mistakes",
+        "bhul", "ভুল", "learn", "shekhe", "শেখে"}
+    _nature = tokset & {
+        "akash", "আকাশ", "sky", "chand", "চাঁদ", "moon", "pakhi",
+        "পাখি", "পাখিগুলো", "birds", "bird", "batas", "বাতাসে",
+        "breeze", "winter", "শীতের",
+        "চায়ের", "ধোঁয়া", "smoke", "dawn"}
+    _rhet = ("?" in low or tokset & {
+        "keno", "কেন", "why", "ki", "কি", "naki", "নাকি",
+        "kivabe", "কীভাবে", "how", "na", "না"} or any(
+            x in low for x in ("bolo to", "বলুন তো", "tell me,",
+                               "right?", "bujhla", "bujhle")))
+    _concrete = tokset & {
+        "koto", "কত", "kobe", "কবে", "kothay", "কোথায়", "dam",
+        "দাম", "koytay", "কয়টায়", "available", "price", "taka",
+        "টাকা", "ticket", "টিকিট", "train", "ট্রেন", "bus", "বাস"}
+    _act = tokset & {
+        "dao", "dio", "koro", "pathao", "ano", "দাও", "দিও",
+        "করো", "পাঠাও", "আনো", "send", "call", "order", "deliver",
+        "lagbe", "লাগবে", "diben", "দেবেন", "din", "দিন",
+        "will", "bring", "check", "fix", "korbo", "dibo",
+        "jabo", "করব", "দিব", "যাব", "promise", "pakka"}
+    if ((_abstract and _rhet) or (_nature and (
+            tokset & {"keno", "কেন", "why"} or any(
+                x in low for x in ("bolo to", "বলুন তো",
+                                   "right?", "bujhla",
+                                   "bujhle"))))) and not _concrete \
+            and not _act:
+        return True
+    # Small-talk greeting question / preference statement /
+    # news-report statement: no act, no answerable fact.
+    if any(x in low for x in (
+            "how is your morning", "how is your day",
+            "khobore dekhlam", "খবরে দেখলাম", "news e dekhlam",
+            "best sound", "do not start without",
+            "does not start without", "how strange",
+            "কত অদ্ভুত", "koto odbhut")) and not _act:
+        return True
     return False
 
 
@@ -1516,6 +1566,171 @@ def _rule_scores(low):
         if scores.get("order"):
             scores["order"] = max(0, scores["order"] - 6)
             evidence["order"].append("<person-fetch-not-order>")
+
+    # ---- Round7 diagnosis frames (2026-12-18) ----
+    # Commitment: stated plan/intention (plan korechi, intend to).
+    if any(x in low for x in ("plan korechi", "plan koreci",
+                              "প্ল্যান করেছি", "পরিকল্পনা করেছি",
+                              "intend to", "aim to", "plan to")) \
+            and not interrogative:
+        scores["commitment"] = scores.get("commitment", 0) + 12
+        evidence.setdefault("commitment", []).append("<stated-plan>")
+    # Reminder: tell-me at a time/event (amake bolo/bolis +
+    # ager din / rat at tay / age), widening tell-me-later.
+    if tokset & {"amake", "আমাকে"} and tokset & {
+            "bolo", "bolis", "bolen", "বলো", "বলিস", "বলেন"} and (
+            tokset & {"ager", "আগের", "age", "আগে", "rat", "রাত",
+                      "rate", "রাতে", "kal", "কাল", "tay", "টায়",
+                      "sokale", "সকালে", "bikale", "বিকালে"} or
+            any(x in low for x in ("ager din", "আগের দিন"))):
+        scores["reminder"] = scores.get("reminder", 0) + 10
+        evidence.setdefault("reminder", []).append("<tell-me-at>")
+        if scores.get("task"):
+            scores["task"] = max(0, scores["task"] - 7)
+            evidence["task"].append("<reminder-content-sub3>")
+    # Order dispatch: deliver/send (EN initial or please-send),
+    # send a service person, come-and-fix, want-to-replace/repair.
+    _info2 = tokset & {"notes", "note", "report", "file", "link",
+                       "details", "photo", "picture", "copy",
+                       "screenshot", "document", "info", "chobi",
+                       "ছবি", "নোট", "রিপোর্ট", "ফাইল", "scan",
+                       "স্ক্যান", "chithi", "চিঠি", "চিঠিটা",
+                       "email", "ইমেইলে", "ইমেইল"}
+    _svc_person = tokset & {"someone", "painter", "plumber",
+                            "electrician", "mistri", "mechanic",
+                            "technician", "tailor", "driver",
+                            "মিস্ত্রি", "প্লাম্বার", "ড্রাইভার"}
+    if (_en_first in ("deliver", "send") and not _info2) or (
+            _en_first == "send" and _svc_person) or any(
+            x in low for x in ("come and fix", "come and repair",
+                               "i want to replace",
+                               "i want to repair",
+                               "want to get it repaired")):
+        scores["order"] = scores.get("order", 0) + 10
+        evidence.setdefault("order", []).append("<en-dispatch>")
+        if scores.get("task"):
+            scores["task"] = max(0, scores["task"] - 8)
+            evidence["task"].append("<dispatch-not-task3>")
+        if scores.get("query"):
+            scores["query"] = max(0, scores["query"] - 6)
+            evidence["query"].append("<dispatch-not-query>")
+    # Bangla/Banglish dispatch: pouchay/pouchiye/pathiye/baniye/
+    # iron-kore + din/diben/diben/delivery, bashay eshe repair,
+    # bodle dite chai (want a replacement service).
+    _dispatch_bn = (
+        (tokset & {"pouchay", "pouchiye", "pouche", "পৌঁছে",
+                   "পৌঁছায়", "pathiye", "পাঠিয়ে", "baniye",
+                   "বানিয়ে", "iron", "আয়রন", "delivery",
+                   "ডেলিভারি"} and tokset & {
+            "din", "দিন", "diben", "দেবেন", "dao", "দাও",
+            "den", "দেন", "diyo", "দিয়ো", "dio", "দিও",
+            "jaben", "যাবেন"}) or
+        (tokset & {"eshe", "এসে", "bashay", "বাসায়", "basay"} and
+         tokset & {"meramot", "মেরামত", "thik", "ঠিক", "repair",
+                    "fix"} and tokset & {"jaben", "যাবেন", "diben",
+                                         "দেবেন", "kore", "করে"}) or
+        any(x in low for x in ("bodle dite chai", "বদলে দিতে চাই",
+                               "bodlate chai", "বদলাতে চাই",
+                               "meramot korte chai",
+                               "মেরামত করতে চাই")))
+    if _dispatch_bn and not _info2 and not _person and not tokset & {
+            "sobaike", "সবাইকে", "ami", "আমি"} and not any(
+            _is_self_future(t) for t in toks):
+        scores["order"] = scores.get("order", 0) + 10
+        evidence.setdefault("order", []).append("<bn-dispatch>")
+        if scores.get("task"):
+            scores["task"] = max(0, scores["task"] - 9)
+            evidence["task"].append("<dispatch-not-task4>")
+        if scores.get("commitment"):
+            scores["commitment"] = max(0, scores["commitment"] - 9)
+            evidence["commitment"].append("<dispatch-not-self>")
+    # Household fetch: ene/ano from a room/furniture source is a
+    # chore, not shop fetch (dokan/bazar/pharmacy stays order).
+    _home_src = tokset & {
+        "table", "টেবিল", "টেবিলের", "rannaghor", "রান্নাঘর",
+        "fridge", "ফ্রিজ", "almari", "আলমারি", "baranda",
+        "বারান্দা", "chad", "ছাদ", "ghor", "ঘর", "ঘরের", "room",
+        "kitchen", "shelf", "cupboard", "drawer", "balcony"}
+    if _home_src and tokset & {"ene", "এনে", "ano", "আনো",
+                               "soriye", "সরিয়ে", "namiye",
+                               "নামিয়ে"} and not tokset & {
+            "dokan", "দোকান", "bazar", "বাজার", "shop", "market",
+            "pharmacy"}:
+        scores["task"] = scores.get("task", 0) + 10
+        evidence.setdefault("task", []).append("<home-fetch>")
+        if scores.get("order"):
+            scores["order"] = max(0, scores["order"] - 9)
+            evidence["order"].append("<home-fetch-not-order>")
+    # Household chore imperatives: lights/volume/curtain/plug/
+    # put/take-doc/sweep-clean/place-object classes.
+    _chore2 = tokset & {
+        "bati", "বাতি", "বাতিটা", "light", "volume", "শব্দ",
+        "শব্দটা", "curtain", "পর্দা", "plug", "juta", "জুতা",
+        "জুতাটা", "uthan", "উঠান", "উঠানটা", "moyla", "ময়লা",
+        "jharu", "ঝাড়ু"} or _en_first in ("pull", "plug") or (
+        _en_first in ("put", "take") and tokset & {
+            "book", "paper", "file", "bag", "keys", "phone",
+            "laptop", "chair", "box"}) or any(x in low for x in (
+            "nibhiye dao", "নিভিয়ে দাও", "chaliye dao",
+            "চালিয়ে দাও", "komiye dao", "কমিয়ে দাও",
+            "rekhe dao", "রেখে দাও", "diye esho", "দিয়ে এসো",
+            "porishkar koro", "পরিষ্কার করো"))
+    if _chore2 and not _QTY.search(low) and not tokset & {
+            "tailor", "dorji", "দর্জি", "garage", "গ্যারেজ",
+            "laundry", "লন্ড্রি", "sarai", "সারাই", "repair",
+            "stitched", "selai", "সেলাই"} and \
+            not any(_is_self_future(t) for t in toks) and \
+            scores.get("reminder", 0) < 9:
+        scores["task"] = scores.get("task", 0) + 10
+        evidence.setdefault("task", []).append("<home-chore>")
+        if scores.get("order"):
+            scores["order"] = max(0, scores["order"] - 8)
+            evidence["order"].append("<chore-not-order2>")
+    # Factual query: concrete interrogative anywhere (koytay/
+    # koto/kothay/kokhon class) with no dispatch imperative, or
+    # EN do/is/will + concrete availability/acceptance/event.
+    _conc_q = tokset & {
+        "koytay", "কয়টায়", "koto", "কত", "kothay", "কোথায়",
+        "kokhon", "কখন", "kobe", "কবে", "kotokhon", "কতক্ষণ",
+        "konta", "কোনটা", "kivabe", "কীভাবে"}
+    _disp_imp = tokset & {"pathao", "পাঠাও", "ano", "আনো",
+                          "deliver", "send"} and tokset & {
+        "dao", "দাও", "din", "দিন", "diben", "দেবেন"}
+    if _conc_q and not _disp_imp and not tokset & {
+            "dekho", "দেখো", "bolo", "বলো", "miliye", "মিলিয়ে",
+            "check", "point", "pore", "পড়ে", "nibo", "নিব",
+            "pathaben", "পাঠাবেন"} and not any(
+            x in low for x in (
+            "janiye dio", "জানিয়ে দিও", "mone koriye",
+            "মনে করিয়ে")):
+        scores["query"] = scores.get("query", 0) + 10
+        evidence.setdefault("query", []).append("<factual-query>")
+        for _lab in ("task", "order"):
+            if scores.get(_lab):
+                scores[_lab] = max(0, scores[_lab] - 8)
+                evidence[_lab].append("<query-not-act>")
+    if toks and toks[0] in ("do", "does", "is", "are", "will",
+                            "can") and tokset & {
+            "accept", "available", "closed", "open", "come",
+            "play", "size", "payment", "bkash", "bank", "shop",
+            "dress", "tomorrow", "medium", "large"} and not (
+            toks[0] == "can" and len(toks) > 1
+            and toks[1] == "you"):
+        scores["query"] = scores.get("query", 0) + 10
+        evidence.setdefault("query", []).append("<en-yesno-query>")
+        if scores.get("task"):
+            scores["task"] = max(0, scores["task"] - 8)
+            evidence["task"].append("<query-not-task2>")
+    # Bangla yes/no factual: event noun + ki/কি (brishti hobe ki,
+    # dokan khola ache ki) with no imperative.
+    if tokset & {"ki", "কি"} and tokset & {
+            "brishti", "বৃষ্টি", "hobe", "হবে", "ache", "আছে",
+            "khola", "খোলা", "bondho", "বন্ধ", "jabe", "যাবে",
+            "asbe", "আসবে"} and not tokset & {
+            "dao", "দাও", "koro", "করো", "pathao", "পাঠাও"} \
+            and not _QTY.search(low):
+        scores["query"] = scores.get("query", 0) + 9
+        evidence.setdefault("query", []).append("<bn-yesno-query>")
     return scores, evidence
 
 

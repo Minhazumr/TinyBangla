@@ -218,6 +218,39 @@ _FOREIGN = frozenset(
 
 def _txn_frames(s, toks):
     """Income/expense/query/transfer frames; (intent, cat, src)|None."""
+    # Round7 classes: threshold balance/spending questions,
+    # prize/lottery win, pocket-money gift, paid-back transfer,
+    # sports-ground rent.
+    if toks & {"beshi", "বেশি", "at", "least"} and toks & {
+            "ache", "আছে", "left", "wallet", "hisabe", "হিসাবে",
+            "account"} and _has(s, toks, "ki", "কি", "naki",
+                                "নাকি", "do i have", "at least"):
+        return "query", "balance_query", "frame_balance_threshold"
+    if (toks & {"khoroch", "খরচ", "expenses", "expense", "spent"}
+            and toks & {"beshi", "বেশি", "biggest", "over",
+                        "korechi", "করেছি", "month", "soptahe",
+                        "সপ্তাহে"}) and _has(
+                s, toks, "ki", "কি", "what were", "how much"):
+        return "query", "spending_query", "frame_spending_threshold"
+    if toks & {"lottery", "লটারি", "prize", "competition",
+               "প্রতিযোগিতা"} and toks & {
+            "jite", "jitlam", "won", "win", "জিতে", "জিতলাম",
+            "pelam", "পেলাম"}:
+        return "income", "business_income", "frame_prize_win"
+    if toks & {"hatkhoroch", "হাতখরচের", "হাতখরচ"} and toks & {
+            "dilen", "dilo", "দিলেন", "দিলো", "pelam", "পেলাম"}:
+        return "income", "gift", "frame_pocket_money"
+    if _has(s, toks, "paid back", "pay back", "ferot dilam",
+            "ফেরত দিলাম") and toks & {
+            "brother", "sister", "friend", "bhai", "bon",
+            "ভাই", "বোন", "bondhu", "বন্ধু", "sending", "pathiye",
+            "পাঠিয়ে"}:
+        return "transfer", "transfer", "frame_paid_back"
+    if toks & {"math", "মাঠ", "মাঠের", "ground", "field"} and toks & {
+            "bhara", "vara", "rent", "ভাড়া"} and toks & {
+            "dilam", "paid", "দিলাম", "khelte", "খেলতে",
+            "khelar", "খেলার"}:
+        return "expense", "entertainment", "frame_ground_rent"
     if _has(s, toks, "how much") and toks & {"cost", "spent",
             "spend"} and not _BALANCE_VETO.search(s):
         return "query", "spending_query", "frame_spending_query"

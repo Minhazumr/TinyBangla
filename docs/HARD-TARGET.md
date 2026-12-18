@@ -449,3 +449,28 @@ blind (4 new authors), frozen+SHA256 posted to tracker before
 eval (2/600 dup-vs-prior personal txn disclosed), NOT yet
 evaluated. Target NOT met until a fresh untouched round passes
 all gates; no release.
+
+## Gap 2026-12-18 12:00 — Round 7 untouched, then informed fix
+
+Round 7 (frozen+hashed 11:00, new authors) one clean untouched
+eval: agentic 178/240 (74.2%) FA21 — commitment 46/48, reminder
+45/48, query 35/48, task 28/48, order 24/48; OOD-hard ask
+75/120 (62.5%) FA45; txn pipeline personal intent+cat 102/120,
+store 101/120. HARD TARGET NOT MET; no release. Diagnosis:
+dispatch orders (deliver/send/pouchay/pathiye-diben/service
+person), household fetch/chores vs shop fetch, factual
+koytay/koto/kothay + yes/no queries without "?", tell-me-at
+reminder, stated plan/intend commitment, abstract/nature
+rhetorical OOD. General-class fixes (Python+Kotlin mirror;
+matcher + store frames for txn): informed Round7 agentic
+178 -> 237/240 FA1, OOD 75 -> 114/120, personal intent 120/120
+(cat 110/120; remaining 10 are author-schema utilities/other
+vs system bills/no-other), store 101 -> 117/120. Zero
+regression: blind1 114/120 FA0, blind2 115/120 FA2, fresh3
+231/240, round4 237, round5 239, round6 236, OOD sets
+99-120/120, txn sets 119-120/120. Suite 303 OK, taxonomy 14,
+size 1,387,026 B. Round 8 authored blind (4 new authors),
+frozen+SHA256 posted to tracker before eval (4/600 dup-vs-prior
+disclosed; personal utilities->bills label normalisation),
+NOT yet evaluated. Target NOT met until a fresh untouched
+round passes all gates; no release.
