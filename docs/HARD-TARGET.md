@@ -499,3 +499,25 @@ combined FA 250/2048 = 12.21%. Gemini gate (>=90% agentic,
 FA<=2%, OOD>=95%) NOT MET; weights held, not wired/shipped.
 Txn classifier LORO skipped this loop (agentic gate failed first).
 HARD TARGET NOT MET; no release, Round 8 still held.
+
+## Gap 2026-12-18 14:00 — OOF calibration, TO disambiguator, Txn LORO
+
+Gemini 13:47: TB-15 Done, 0dc01baf CI GREEN (run 50250494433),
+Round 8 held, zero new regex. (a) Nested OOF sweep
+(tau_ood,tau_top,tau_margin,tau_taskorder) on LORO logits:
+FA<=2% + OOD-ask>=95% is reachable (610 grid points; best
+tau_ood=0.5,tau_top=0.3,margin=0: FA 25/2048=1.22%,
+OOD-ask 604/608=99.3%, precision 96.2%) BUT coverage collapses
+to 32.5% and agentic resolved-ok only 641/1440=44.5% — abstention
+alone cannot meet >=90% agentic. (b) Binary task-vs-order head
+LORO: 499/576=86.6% on true task/order (task 244/288=84.7%,
+order 255/288=88.5%); applied when top-2={task,order}:
+resolved-ok 921->937, FA 250->234 (12.21%->11.43%) at pin>=0.5.
+Promising, not sufficient; 1.5-2k minimal-pair data still needed.
+(c) Txn LORO (fresh3,round4-7, learned head only, no rules):
+personal 548/600=91.33% (expense138 income139 transfer126
+query145 /150; round7 fold 75.0% outlier), store 546/600=91.00%
+(sell78/90 purchase78 due69 return84 payment_received76
+stock_out85 store_expense76 /85). Txn clears >=90% overall LORO
+but due/transfer labels <90%. HARD TARGET NOT MET; no release,
+Round 8 still held. Script: hidden_files/oof_txn_loro_2026-12-18_1400.py
