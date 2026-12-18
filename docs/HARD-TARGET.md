@@ -474,3 +474,28 @@ frozen+SHA256 posted to tracker before eval (4/600 dup-vs-prior
 disclosed; personal utilities->bills label normalisation),
 NOT yet evaluated. Target NOT met until a fresh untouched
 round passes all gates; no release.
+
+## Gap 2026-12-18 13:00 — TB-15 fix, OOD audit, Two-Head LORO (Round 8 HELD)
+
+Gemini 12:49 directive: Round 8 NOT evaluated. TB-15: heads.py
+_phone_tell precedence parens fixed to match Kotlin (both branches
+guarded); AgenticGoldens.kt regenerated (308 cases; stale R6/R7
+frame scores, e.g. reminder:7->13, now match). Local: Python suite
+303 OK, taxonomy 14 OK, Kotlin parity 309 PASS / FAILURES 0
+(run_tests.sh, workspace toolchain), size 1,387,028 B. CI on new
+push pending Gemini/Actions verify. Zero regression: blind1
+114/120 FA0 (OOD-ask 22/24), blind2 115/120 FA2 (15/24), fresh3
+231/240 OOD 100/100, round4 237 OOD 99/100, round5 239 OOD
+120/120, round6 236 OOD 120/120, round7 informed 237 FA1 OOD
+114/120. OOD audit (burned only): R6 OOD guards are abstain-only
+(cannot false-accept); current R7 OOD misses are 6/6 query
+rhetorical (ki/? abstract/nature), none order/task dispatch —
+109->75 drop is R7 set/author difficulty, no R6/R7 rule proven
+harmful, nothing pruned, no new rule patch. Two-Head LORO
+(blind1,blind2,fresh3,round4-7; pool learned_* n=3050, burned x3):
+Head A 1180/1440 = 81.94% (reminder 91.0, task 50.0, commitment
+96.2, order 79.2, query 93.4), Head B OOD-ask 563/608 = 92.60%,
+combined FA 250/2048 = 12.21%. Gemini gate (>=90% agentic,
+FA<=2%, OOD>=95%) NOT MET; weights held, not wired/shipped.
+Txn classifier LORO skipped this loop (agentic gate failed first).
+HARD TARGET NOT MET; no release, Round 8 still held.

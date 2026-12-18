@@ -1483,13 +1483,13 @@ def _rule_scores(low):
     _phone_tell = tokset & {"phone", "ফোন"} and tokset & {
         "kore", "করে"} and tokset & {"bolo", "bolis", "বলো",
                                       "বলিস"}
-    if not _phone_tell and (_service and _repair and tokset & {
+    if not _phone_tell and ((_service and _repair and tokset & {
             "dako", "dakho", "ডাকো", "send", "call", "dik",
             "দিক", "dao", "দাও", "dio", "দিও"}) or (
             _place and not tokset & {"ber", "বের"} and tokset & {
                 "drop", "take", "diye", "দিয়ে",
                                  "dao", "দাও", "eso", "esho",
-                                 "এসো", "asho", "আসো", "get"}):
+                                 "এসো", "asho", "আসো", "get"})):
         scores["order"] = scores.get("order", 0) + 9
         evidence.setdefault("order", []).append(
             "<service-dispatch2>")
