@@ -257,6 +257,38 @@ object AgenticHeads {
                 .any { it in low } && tokset.intersect(setOf("dibo",
                 "debo", "korbo", "pathabo", "asbo", "will", "দিব",
                 "দেব", "করব", "পাঠাব", "আসব")).isEmpty()) return true
+        // Round6 OOD classes.
+        if (tokset.intersect(setOf("keno", "কেন", "why")).isNotEmpty() &&
+            tokset.intersect(setOf("manush", "মানুষ", "people", "sobai",
+                "সবাই", "everyone")).isNotEmpty()) return true
+        if (listOf("tai na", "তাই না", "isnt it", "isn't it")
+                .any { it in low } && tokset.intersect(setOf("dao",
+                "dio", "koro", "pathao", "দাও", "দিও", "করো", "send",
+                "call", "order", "lagbe", "লাগবে")).isEmpty())
+            return true
+        if (tokset.intersect(setOf("shundor", "sundor", "সুন্দর",
+                "beautiful", "lovely")).isNotEmpty() &&
+            tokset.intersect(setOf("akash", "আকাশ", "sky", "din",
+                "দিন", "weather", "abhaoa", "আবহাওয়া", "nil", "নীল",
+                "brishti", "বৃষ্টি")).isNotEmpty() &&
+            tokset.intersect(setOf("dao", "koro", "দাও", "করো"))
+                .isEmpty()) return true
+        if ((tokset.intersect(setOf("somoy", "shomoy", "সময়", "time"))
+                .isNotEmpty() && tokset.intersect(setOf("chole", "চলে",
+                "flies", "jay", "যায়")).isNotEmpty()) ||
+            (listOf("valo achi", "ভালো আছি", "bhalo achi",
+                "alhamdulillah", "আলহামদুলিল্লাহ").any { it in low } &&
+             toks.size <= 7)) return true
+        if (listOf("dekha hobe", "দেখা হবে", "we will see",
+                "we'll see", "hard to say", "bola mushkil",
+                "বলা মুশকিল").any { it in low } &&
+            tokset.intersect(setOf("pore", "পর", "পরে", "kokhono",
+                "কখনো", "inshaallah", "ইনশাআল্লাহ", "what",
+                "happens", "say")).isNotEmpty()) return true
+        if (listOf("i think", "amar mone hoy", "আমার মনে হয়")
+                .any { it in low } && tokset.intersect(setOf("dao",
+                "dio", "koro", "pathao", "send", "call", "dibo",
+                "korbo", "jabo", "দাও", "করো")).isEmpty()) return true
         return false
     }
 
@@ -1164,6 +1196,147 @@ object AgenticHeads {
             if ((scores["task"] ?: 0) != 0)
                 add("task", -minOf(8, scores["task"]!!),
                     "<service-not-task>")
+        }
+        // Round6 diagnosis frames.
+        val tellMe = (tokset.intersect(setOf("bolis", "bolo",
+            "bolen", "বলিস", "বোলো", "বলো", "বলেন")).isNotEmpty() &&
+            (tokset.intersect(setOf("amake", "আমাকে")).isNotEmpty() ||
+             tokset.intersect(setOf("kal", "rate", "ratre", "age",
+                "কাল", "রাতে", "আগে")).isNotEmpty())) ||
+            "tell me" in low
+        val later = tokset.intersect(setOf("kal", "kalke", "rate",
+            "ratre", "age", "soptaho", "soptahe", "porshu",
+            "tomorrow", "tonight", "next", "before", "morning",
+            "evening", "কাল", "রাতে", "আগে", "সপ্তাহে", "পরশু",
+            "সকালে", "সন্ধ্যায়")).isNotEmpty() || listOf(
+            "ghumanor age", "ঘুমানোর আগে", "next week",
+            "porer soptaho", "পরের সপ্তাহে").any { it in low }
+        if (tellMe && later && listOf("tell me if",
+                "tell me whether").none { it in low } &&
+            tokset.intersect(setOf("koto", "কত",
+                "dam", "দাম")).isEmpty()) {
+            add("reminder", 9, "<tell-me-later>")
+            if ((scores["task"] ?: 0) != 0)
+                add("task", -minOf(7, scores["task"]!!),
+                    "<reminder-content-sub>")
+        }
+        val chore = tokset.intersect(setOf("jharu", "ঝাড়ু", "muche",
+            "muchhe", "মুছে", "mele", "মেলে", "bandho", "বাঁধো",
+            "porda", "পর্দা", "curtains", "curtain", "wipe", "sweep",
+            "tie", "draw", "mop", "dust")).isNotEmpty() || listOf(
+            "pani dio", "pani dao", "পানি দিও", "পানি দাও",
+            "water the", "dhuye felo", "ধুয়ে ফেলো", "tene dio",
+            "টেনে দিও", "alada kore", "আলাদা করে").any { it in low }
+        if (chore && (scores["reminder"] ?: 0) < 4 &&
+                (tokset.intersect(setOf("bandho", "বাঁধো", "felo",
+                    "dio", "dao", "dis", "diyo", "please", "ফেলো",
+                    "দিও", "দাও", "দিস", "দিয়ো")).isNotEmpty() ||
+                 enFirst in listOf("wipe", "sweep", "tie", "draw",
+                    "water", "mop", "dust", "hang")) &&
+                !QTY.matcher(low).find() &&
+                toks.none { isSelfFuture(it) }) {
+            add("task", 9, "<chore-task>")
+            if ((scores["order"] ?: 0) != 0)
+                add("order", -minOf(6, scores["order"]!!),
+                    "<chore-not-order>")
+            if ((scores["reminder"] ?: 0) != 0)
+                add("reminder", -minOf(6, scores["reminder"]!!),
+                    "<chore-not-reminder>")
+        }
+        val repair = tokset.intersect(setOf("meramot", "মেরামত",
+            "sarai", "সারাই", "repair", "fix", "thik", "ঠিক",
+            "selai", "সেলাই", "stitch", "stitched", "washing",
+            "dhute", "ধুতে")).isNotEmpty()
+        val place = tokset.intersect(setOf("garage", "গ্যারেজ",
+            "laundry", "লন্ড্রি", "tailor", "dorji", "দর্জি",
+            "workshop", "ওয়ার্কশপ")).isNotEmpty() || toks.any { t ->
+            listOf("garage", "গ্যারেজ", "laundry", "লন্ড্রি")
+                .any { t.startsWith(it) } }
+        val phoneTell = tokset.intersect(setOf("phone", "ফোন"))
+            .isNotEmpty() && tokset.intersect(setOf("kore", "করে"))
+            .isNotEmpty() && tokset.intersect(setOf("bolo",
+            "bolis", "বলো", "বলিস")).isNotEmpty()
+        if (!phoneTell && ((service && repair &&
+                tokset.intersect(setOf("dako", "dakho", "ডাকো",
+                    "send", "call", "dik", "দিক", "dao", "দাও",
+                    "dio", "দিও")).isNotEmpty()) ||
+                (place && tokset.intersect(setOf("ber", "বের"))
+                    .isEmpty() && tokset.intersect(setOf("drop",
+                    "take", "diye", "দিয়ে", "dao", "দাও", "eso",
+                    "esho", "এসো", "asho", "আসো", "get"))
+                    .isNotEmpty()))) {
+            add("order", 9, "<service-dispatch2>")
+            if ((scores["task"] ?: 0) != 0)
+                add("task", -minOf(9, scores["task"]!!),
+                    "<dispatch2-not-task>")
+        }
+        val person = tokset.intersect(setOf("bhai", "bon", "chele",
+            "meye", "baba", "ma", "ভাই", "বোন", "ছেলে", "মেয়ে",
+            "বাবা", "মা", "school", "স্কুল")).isNotEmpty()
+        if (tokset.intersect(setOf("dokan", "dokane", "shop",
+                "bazar", "দোকান", "দোকানে", "বাজার")).isNotEmpty() &&
+            tokset.intersect(setOf("theke", "থেকে", "from"))
+                .isNotEmpty() && tokset.intersect(setOf("niye",
+                "নিয়ে", "bring", "ano", "আনো")).isNotEmpty() &&
+            !person) {
+            add("order", 9, "<shop-fetch>")
+            if ((scores["task"] ?: 0) != 0)
+                add("task", -minOf(8, scores["task"]!!),
+                    "<shop-fetch-not-errand>")
+        }
+        if ("book" in tokset && tokset.intersect(setOf("ticket",
+                "tickets", "seat", "seats", "table", "room",
+                "hotel", "flight", "train", "bus", "cinema",
+                "movie")).isNotEmpty()) {
+            add("order", 9, "<book-noun>")
+            if ((scores["task"] ?: 0) != 0)
+                add("task", -minOf(6, scores["task"]!!),
+                    "<book-not-task2>")
+        }
+        if (listOf("kajer lok", "কাজের লোক", "kajer meye",
+                "কাজের মেয়ে").any { it in low } &&
+            tokset.intersect(setOf("thik", "ঠিক", "hire", "dao",
+                "দাও", "rakho", "রাখো", "dako", "ডাকো"))
+                .isNotEmpty()) {
+            add("order", 9, "<hire-help>")
+            if ((scores["task"] ?: 0) != 0)
+                add("task", -minOf(8, scores["task"]!!),
+                    "<hire-help-not-task>")
+        }
+        if (tokset.intersect(setOf("scan", "print", "স্ক্যান",
+                "প্রিন্ট")).isNotEmpty() && tokset.intersect(setOf(
+                "pathao", "পাঠাও", "send", "pathiye", "পাঠিয়ে"))
+                .isNotEmpty()) {
+            add("task", 9, "<doc-send>")
+            if ((scores["order"] ?: 0) != 0)
+                add("order", -minOf(7, scores["order"]!!),
+                    "<doc-send-not-order>")
+        }
+        if (tokset.intersect(setOf("kine", "কিনে", "kinna",
+                "কিন্না")).isNotEmpty() && tokset.intersect(setOf(
+                "eso", "এসো", "niye", "নিয়ে")).isNotEmpty() &&
+            toks.none { isSelfFuture(it) }) {
+            add("order", 8, "<buy-bring-eso>")
+            if ((scores["task"] ?: 0) != 0)
+                add("task", -minOf(6, scores["task"]!!),
+                    "<buy-eso-not-errand>")
+        }
+        if (listOf("mone koriye dis", "mone koriye dio",
+                "মনে করিয়ে দিস", "মনে করিয়ে দিও", "mone korai dis",
+                "মনে করাই দিস").any { it in low }) {
+            add("reminder", 6, "<reminder-frame-dis>")
+            if ((scores["task"] ?: 0) != 0)
+                add("task", -minOf(6, scores["task"]!!),
+                    "<reminder-content-sub2>")
+        }
+        if (person && tokset.intersect(setOf("niye", "নিয়ে"))
+                .isNotEmpty() && tokset.intersect(setOf("eso",
+                "esho", "asho", "এসো", "আসো", "ano", "আনো"))
+                .isNotEmpty()) {
+            add("task", 8, "<person-fetch>")
+            if ((scores["order"] ?: 0) != 0)
+                add("order", -minOf(6, scores["order"]!!),
+                    "<person-fetch-not-order>")
         }
         return scores to evidence
     }

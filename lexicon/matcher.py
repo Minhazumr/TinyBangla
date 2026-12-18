@@ -197,6 +197,7 @@ def _endpoints(s, toks):
 _MOVE_STRONG = frozenset(
     "moved shift shifted transferred deposited withdrew withdrawn "
     "soralam soriye sorano rakhlam rekhechi dhukalam dhukiye nilam "
+    "loaded gelam gelam "
     "anlam tullam tule সরিয়ে সরালাম রাখলাম রেখেছি ঢুকালাম নিলাম "
     "আনলাম তুললাম তুলে deposit transfer ট্রান্সফার ঢোকালাম "
     "ঢুকিয়েছি সরিয়েছি".split())
@@ -217,6 +218,16 @@ _FOREIGN = frozenset(
 
 def _txn_frames(s, toks):
     """Income/expense/query/transfer frames; (intent, cat, src)|None."""
+    if _has(s, toks, "how much") and toks & {"cost", "spent",
+            "spend"} and not _BALANCE_VETO.search(s):
+        return "query", "spending_query", "frame_spending_query"
+    if toks & {"mela", "melay", "মেলা", "মেলায়", "streaming",
+               "subscription", "সাবস্ক্রিপশন"} and toks & {
+            "khoroch", "cost", "খরচ", "spent", "paid"}:
+        return "expense", "entertainment", "frame_entertainment2"
+    if toks & {"atm", "এটিএম"} and toks & {"out", "withdrew",
+            "withdraw", "tullam", "তুললাম", "took"}:
+        return "transfer", "transfer", "frame_atm_withdraw"
     # spending query: how-much + money-out verb (balance vetoed)
     if _has(s, toks, "what did i spend", "how much did i spend",
             "spend on", "spent on") and not _BALANCE_VETO.search(s):

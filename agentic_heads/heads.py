@@ -280,6 +280,40 @@ def _ood_vague(low, tokset):
             "dibo", "debo", "korbo", "pathabo", "asbo", "will",
             "দিব", "দেব", "করব", "পাঠাব", "আসব"}:
         return True
+    # --- Round6 OOD classes (2026-12-18): rhetorical/philosophical,
+    # exclamation, greeting-reply, vague-meet, opinion statement ---
+    if tokset & {"keno", "কেন", "why"} and tokset & {
+            "manush", "মানুষ", "people", "sobai", "সবাই", "everyone"}:
+        return True
+    if any(x in low for x in ("tai na", "তাই না", "isnt it",
+                              "isn't it")) and not tokset & {
+            "dao", "dio", "koro", "pathao", "দাও", "দিও", "করো",
+            "send", "call", "order", "lagbe", "লাগবে"}:
+        return True
+    if tokset & {"shundor", "sundor", "সুন্দর", "beautiful",
+                 "lovely"} and tokset & {
+            "akash", "আকাশ", "sky", "din", "দিন", "weather",
+            "abhaoa", "আবহাওয়া", "nil", "নীল", "brishti",
+            "বৃষ্টি"} and not tokset & {"dao", "koro", "দাও", "করো"}:
+        return True
+    if (tokset & {"somoy", "shomoy", "সময়", "time"} and tokset & {
+            "chole", "চলে", "flies", "jay", "যায়"}) or any(
+            x in low for x in ("valo achi", "ভালো আছি",
+                               "bhalo achi", "alhamdulillah",
+                               "আলহামদুলিল্লাহ")) and len(toks) <= 7:
+        return True
+    if any(x in low for x in ("dekha hobe", "দেখা হবে",
+                              "we will see", "we'll see",
+                              "hard to say", "bola mushkil",
+                              "বলা মুশকিল")) and tokset & {
+            "pore", "পর", "পরে", "kokhono", "কখনো", "inshaallah",
+            "ইনশাআল্লাহ", "what", "happens", "say"}:
+        return True
+    if any(x in low for x in ("i think", "amar mone hoy",
+                              "আমার মনে হয়")) and not tokset & {
+            "dao", "dio", "koro", "pathao", "send", "call",
+            "dibo", "korbo", "jabo", "দাও", "করো"}:
+        return True
     return False
 
 
@@ -1333,6 +1367,155 @@ def _rule_scores(low):
         if scores.get("task"):
             scores["task"] = max(0, scores["task"] - 8)
             evidence["task"].append("<service-not-task>")
+
+    # ---- Round6 diagnosis frames (2026-12-18) ----
+    # Tell-me-later reminder: amake bolis/bolo + future time, or
+    # EN tell me + time; the korte-hobe content is subordinate.
+    _tell_me = (tokset & {"bolis", "bolo", "bolen", "বলিস",
+                           "বোলো", "বলো", "বলেন"} and (
+        tokset & {"amake", "আমাকে"} or tokset & {
+            "kal", "rate", "ratre", "age", "কাল", "রাতে",
+            "আগে"})) or "tell me" in low
+    _later = tokset & {"kal", "kalke", "rate", "ratre", "age",
+                       "soptaho", "soptahe", "porshu", "tomorrow",
+                       "tonight", "next", "before", "morning",
+                       "evening", "কাল", "রাতে", "আগে", "সপ্তাহে",
+                       "পরশু", "সকালে", "সন্ধ্যায়"} or any(
+        x in low for x in ("ghumanor age", "ঘুমানোর আগে",
+                           "next week", "porer soptaho",
+                           "পরের সপ্তাহে"))
+    if _tell_me and _later and not any(x in low for x in (
+            "tell me if", "tell me whether")) and \
+            not tokset & {"koto", "কত", "dam",
+                                              "দাম"}:
+        scores["reminder"] = scores.get("reminder", 0) + 9
+        evidence.setdefault("reminder", []).append("<tell-me-later>")
+        if scores.get("task"):
+            scores["task"] = max(0, scores["task"] - 7)
+            evidence["task"].append("<reminder-content-sub>")
+    # Household chore imperatives: sweep/wipe/water-plants/
+    # curtains/tie/hang-dry verb class + imperative.
+    _chore = tokset & {"jharu", "ঝাড়ু", "muche", "muchhe", "মুছে",
+                       "mele", "মেলে", "bandho", "বাঁধো", "porda",
+                       "পর্দা", "curtains", "curtain", "wipe",
+                       "sweep", "tie", "draw", "mop", "dust"} or any(
+        x in low for x in ("pani dio", "pani dao", "পানি দিও",
+                           "পানি দাও", "water the", "dhuye felo",
+                           "ধুয়ে ফেলো", "tene dio", "টেনে দিও",
+                           "alada kore", "আলাদা করে"))
+    if _chore and scores.get("reminder", 0) < 4 and (
+            tokset & {"bandho", "বাঁধো", "felo", "dio",
+                             "dao", "dis", "diyo",
+                             "please", "ফেলো", "দিও", "দাও", "দিস",
+                             "দিয়ো"} or _en_first in (
+            "wipe", "sweep", "tie", "draw", "water", "mop",
+            "dust", "hang")) and not _QTY.search(low) and \
+            not any(_is_self_future(t) for t in toks):
+        scores["task"] = scores.get("task", 0) + 9
+        evidence.setdefault("task", []).append("<chore-task>")
+        if scores.get("order"):
+            scores["order"] = max(0, scores["order"] - 6)
+            evidence["order"].append("<chore-not-order>")
+        if scores.get("reminder"):
+            scores["reminder"] = max(0, scores["reminder"] - 6)
+            evidence["reminder"].append("<chore-not-reminder>")
+    # Service dispatch widened: tradesperson + repair verb, EN
+    # send/call + tradesperson, garage/laundry/tailor drop-off.
+    _repair = tokset & {"meramot", "মেরামত", "sarai", "সারাই",
+                        "repair", "fix", "thik", "ঠিক", "selai",
+                        "সেলাই", "stitch", "stitched", "washing",
+                        "dhute", "ধুতে"}
+    _place = tokset & {"garage", "গ্যারেজ", "laundry", "লন্ড্রি",
+                       "tailor", "dorji", "দর্জি", "workshop",
+                       "ওয়ার্কশপ"} or any(
+        t.startswith(("garage", "গ্যারেজ", "laundry", "লন্ড্রি"))
+        for t in toks)
+    _phone_tell = tokset & {"phone", "ফোন"} and tokset & {
+        "kore", "করে"} and tokset & {"bolo", "bolis", "বলো",
+                                      "বলিস"}
+    if not _phone_tell and (_service and _repair and tokset & {
+            "dako", "dakho", "ডাকো", "send", "call", "dik",
+            "দিক", "dao", "দাও", "dio", "দিও"}) or (
+            _place and not tokset & {"ber", "বের"} and tokset & {
+                "drop", "take", "diye", "দিয়ে",
+                                 "dao", "দাও", "eso", "esho",
+                                 "এসো", "asho", "আসো", "get"}):
+        scores["order"] = scores.get("order", 0) + 9
+        evidence.setdefault("order", []).append(
+            "<service-dispatch2>")
+        if scores.get("task"):
+            scores["task"] = max(0, scores["task"] - 9)
+            evidence["task"].append("<dispatch2-not-task>")
+    # Fetch goods from a shop/source (person-fetch stays task).
+    _person = tokset & {"bhai", "bon", "chele", "meye", "baba",
+                        "ma", "ভাই", "বোন", "ছেলে", "মেয়ে",
+                        "বাবা", "মা", "school", "স্কুল"}
+    if tokset & {"dokan", "dokane", "shop", "bazar", "দোকান",
+                 "দোকানে", "বাজার"} and tokset & {
+            "theke", "থেকে", "from"} and tokset & {
+            "niye", "নিয়ে", "bring", "ano", "আনো"} and \
+            not _person:
+        scores["order"] = scores.get("order", 0) + 9
+        evidence.setdefault("order", []).append("<shop-fetch>")
+        if scores.get("task"):
+            scores["task"] = max(0, scores["task"] - 8)
+            evidence["task"].append("<shop-fetch-not-errand>")
+    # Book tickets/seats/rooms (EN book + booking noun), hire help.
+    if "book" in tokset and tokset & {"ticket", "tickets", "seat",
+                                      "seats", "table", "room",
+                                      "hotel", "flight", "train",
+                                      "bus", "cinema", "movie"}:
+        scores["order"] = scores.get("order", 0) + 9
+        evidence.setdefault("order", []).append("<book-noun>")
+        if scores.get("task"):
+            scores["task"] = max(0, scores["task"] - 6)
+            evidence["task"].append("<book-not-task2>")
+    if any(x in low for x in ("kajer lok", "কাজের লোক",
+                              "kajer meye", "কাজের মেয়ে")) and \
+            tokset & {"thik", "ঠিক", "hire", "dao", "দাও",
+                      "rakho", "রাখো", "dako", "ডাকো"}:
+        scores["order"] = scores.get("order", 0) + 9
+        evidence.setdefault("order", []).append("<hire-help>")
+        if scores.get("task"):
+            scores["task"] = max(0, scores["task"] - 8)
+            evidence["task"].append("<hire-help-not-task>")
+    # Scan/print + send (pathao form) is a doc task.
+    if tokset & {"scan", "print", "স্ক্যান", "প্রিন্ট"} and \
+            tokset & {"pathao", "পাঠাও", "send", "pathiye",
+                      "পাঠিয়ে"}:
+        scores["task"] = scores.get("task", 0) + 9
+        evidence.setdefault("task", []).append("<doc-send>")
+        if scores.get("order"):
+            scores["order"] = max(0, scores["order"] - 7)
+            evidence["order"].append("<doc-send-not-order>")
+    # Buy-and-bring eso/এসো morphology beside esho.
+    if tokset & {"kine", "কিনে", "kinna", "কিন্না"} and tokset & {
+            "eso", "এসো", "niye", "নিয়ে"} and \
+            not any(_is_self_future(t) for t in toks):
+        scores["order"] = scores.get("order", 0) + 8
+        evidence.setdefault("order", []).append("<buy-bring-eso>")
+        if scores.get("task"):
+            scores["task"] = max(0, scores["task"] - 6)
+            evidence["task"].append("<buy-eso-not-errand>")
+
+    # Reminder frame + dis/dio: content obligation subordinate.
+    if any(x in low for x in ("mone koriye dis", "mone koriye dio",
+                              "মনে করিয়ে দিস", "মনে করিয়ে দিও",
+                              "mone korai dis", "মনে করাই দিস")):
+        scores["reminder"] = scores.get("reminder", 0) + 6
+        evidence.setdefault("reminder", []).append(
+            "<reminder-frame-dis>")
+        if scores.get("task"):
+            scores["task"] = max(0, scores["task"] - 6)
+            evidence["task"].append("<reminder-content-sub2>")
+    # Person-fetch errand (bring brother/child from school/home).
+    if _person and tokset & {"niye", "নিয়ে"} and tokset & {
+            "eso", "esho", "asho", "এসো", "আসো", "ano", "আনো"}:
+        scores["task"] = scores.get("task", 0) + 8
+        evidence.setdefault("task", []).append("<person-fetch>")
+        if scores.get("order"):
+            scores["order"] = max(0, scores["order"] - 6)
+            evidence["order"].append("<person-fetch-not-order>")
     return scores, evidence
 
 

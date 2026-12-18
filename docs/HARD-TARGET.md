@@ -424,3 +424,28 @@ Kotlin parity 309 PASS, size 1,362,057 B. Push of the wired
 fallback + this batch still blocked by github push-files
 service restart (head b5dea37b); retry owed. HARD TARGET
 NOT MET until a fresh untouched Round 6 passes; no release.
+
+## Gap 2026-12-18 11:00 — Round 6 untouched, then informed fix
+
+Push retry succeeded first: 9c040b97 (wired fallback + Round5
+frames, previously blocked). Round 6 (frozen+hashed at 05:00,
+new authors) one clean untouched eval: agentic 192/240 (80.0%)
+FA 22 — commitment/query 48/48, reminder 40/48, order 30/48,
+task 26/48; OOD-hard ask 109/120 (90.8%) FA 11; txn pipeline
+(personal hybrid / store frames) personal intent 117/120,
+store intent 107/120. HARD TARGET NOT MET (agentic -15pt,
+FA 9.2% vs <=1%, OOD -4.2pt, store txn -5.8pt); no release.
+Diagnosis: task<->order boundary again (service dispatch,
+shop-fetch, book-tickets, hire-help vs household chores,
+person-fetch, doc-send), tell-me-later reminders, rhetorical/
+opinion OOD, own-account transfer + due/payment store frames.
+General-class fixes (Python+Kotlin mirror): informed Round6
+agentic 192 -> 236/240 FA2, OOD 109 -> 120/120, txn personal
+120/120 + store 120/120 intent+cat. Zero regression:
+blind1 114/120 FA0, blind2 115/120 FA2, fresh3 230 FA0,
+round4 237 FA1, round5 239 FA0, OOD sets 100%, txn sets
+119-120/120. Suite 303 OK, size 1,373,302 B. Round 7 authored
+blind (4 new authors), frozen+SHA256 posted to tracker before
+eval (2/600 dup-vs-prior personal txn disclosed), NOT yet
+evaluated. Target NOT met until a fresh untouched round passes
+all gates; no release.
