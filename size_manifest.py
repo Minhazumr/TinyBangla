@@ -23,7 +23,9 @@ ASSETS = ["kotlin/assets/model/personal_v5.tmdl2",
           "shared_heads/lexicon.py",
           "agentic_heads/__init__.py", "agentic_heads/clauses.py",
           "agentic_heads/heads.py", "agentic_heads/lexicon.py",
-          "agentic_heads/model.py", "agentic_heads/weights.py"]
+          "agentic_heads/model.py", "agentic_heads/weights.py",
+          "agentic_heads/fallback.py",
+          "agentic_heads/fallback_weights.py"]
 # Python-reference-only today; must enter budget when ported to Kotlin.
 REFERENCE_ONLY = ["lexicon/matcher.py", "store_direction/frames.py",
                   "normalisation.py", "normalisation_tables.py",

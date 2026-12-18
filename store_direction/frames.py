@@ -24,26 +24,26 @@ _PRODUCT_INTENTS = frozenset({"sell", "purchase", "stock_out", "return"})
 # the text wins, so a mixed basket follows its first named item.
 _PRODUCTS = {
     "medicine": "napa paracetamol tablet oshudh osudh antacid gastric "
-                "syrup vitamin bandage capsule inhaler antibiotics "
+                "syrup vitamin bandage capsule inhaler antibiotics saline "
                 "antibiotic insulin নাপা ট্যাবলেট ওষুধ এন্টাসিড "
                 "গ্যাস্ট্রিক সিরাপ ভিটামিন ব্যান্ডেজ প্যারাসিটামল "
                 "ক্যাপসুল অ্যান্টিবায়োটিক ইনসুলিন".split(),
     "cosmetics": "lipstick cream shade shampoo soap saban perfume "
-                 "fairness facewash mehdi লিপস্টিক ক্রিম শেড শ্যাম্পু "
+                 "fairness facewash mehdi mehndi লিপস্টিক ক্রিম শেড শ্যাম্পু "
                  "সাবান পারফিউম ফেয়ারনেস ফেসওয়াশ মেহেদি মেহদি".split(),
-    "stationery": "khata kolom pen notebook paper geometry stationery "
+    "stationery": "khata kolom pen notebook paper geometry stationery kagoj ream "
                   "খাতা কলম কাগজ জ্যামিতি নোটবুক".split(),
-    "clothing": "panjabi jeans shirt juta saree pant tshirt size "
+    "clothing": "panjabi jeans shirt juta saree pant tshirt "
                 "jacket পাঞ্জাবি জুতা শাড়ি শার্ট প্যান্ট সাইজ জিন্স "
                 "জ্যাকেট".split(),
-    "electronics": "battery charger earphone bulb fan tv headphone চার্জার "
+    "electronics": "battery charger earphone earphones bulb fan tv headphone speaker mouse keyboard চার্জার ব্যাটারি স্পিকার মাউস "
                    "ইয়ারফোন বাল্ব ফ্যান টিভি হেডফোন".split(),
-    "hardware": "screw perek kabja haturi pipe cement paint switch "
-                "hammer pliers rod tala পেরেক কবজা হাতুড়ি পাইপ "
-                "সিমেন্ট রঙ সুইচ হাতুড়ি তালা রড".split(),
+    "hardware": "screw perek kabja haturi pipe cement switch padlock padlocks drill screwdriver screwdrivers "
+                "hammer pliers rod tala পেরেক কবজা হাতুড়ি পাইপ তালা "
+                "সিমেন্ট সুইচ হাতুড়ি রড".split(),
     "grocery_goods": "chal biscuit chini ata dal dim lobon moshla "
                      "চাল বিস্কুট চিনি আটা ডাল ডিম লবণ মসলা".split(),
-    "general_goods": "khelna chata chair bucket balti towel umbrella "
+    "general_goods": "khelna chata chhata chair bucket balti towel umbrella "
                      "torch bag খেলনা ছাতা চেয়ার বালতি "
                      "তোয়ালে টর্চ ব্যাগ".split(),
 }
@@ -134,8 +134,15 @@ def store_frame_prediction(text, model_intent, model_category):
                       "mas sheshe debe", "mas sheshe dibe",
                       "sheshe debe", "মাস শেষে দেবে", "মাস শেষে দিবে",
                       "শেষে দেবে", "debe bole", "দেবে বলে")
+    # credit money returned by a customer is payment_received
+    if toks & {"ferot", "ফেরত"} and toks & {"pelam", "পেলাম",
+                                            "received"} and toks & {
+            "udhar", "baki", "customer", "ধার", "বাকি", "কাস্টমার"}:
+        return "payment_received", "payment_account", \
+            "frame_credit_money_back"
     # return: goods come/go back, defect or expiry mentioned or not
-    if (toks & {"ferot", "returned", "return", "ফেরত"} or
+    if (toks & {"ferot", "returned", "return", "ফেরত",
+                "refunded"} or _has(s, toks, "brought back") or
             _has(s, toks, "fire elo", "fire eseche", "ফিরে এলো",
                  "ফিরে এসেছে", "sent back", "back to supplier",
                  "firiye nilo", "ফিরিয়ে নিল", "reversed")) and \
@@ -162,7 +169,8 @@ def store_frame_prediction(text, model_intent, model_category):
             ("ডেলিভারি" in toks and _stem(toks, "ছেলে")) or \
             ("delivery" in toks and _stem(toks, "chele")):
         if toks & {"beton", "mojuri", "advance", "dilam", "taka",
-                   "বেতন", "মজুরি", "দিলাম", "টাকা"}:
+                   "paid", "salary", "বেতন", "মজুরি", "দিলাম",
+                   "টাকা"}:
             return "store_expense", "staff_salary", "frame_staff"
     if toks & {"bill", "বিল"} and toks & {
             "internet", "pani", "panir", "gas", "biddut", "electricity",
@@ -175,11 +183,26 @@ def store_frame_prediction(text, model_intent, model_category):
     if (_has(s, toks, "dokaner", "দোকানের", "dokaner jonno",
              "দোকানের জন্য") and toks & {
                 "bag", "jharu", "polythine", "jhuri", "ব্যাগ", "ঝাড়ু",
-                "পলিথিন", "ঝুড়ি"}):
+                "পলিথিন", "ঝুড়ি"} and not toks & {
+                    "stock", "স্টক"}):
         return "store_expense", "other_store", "frame_shop_other"
     if toks & {"poribohon", "transport", "পরিবহন"} and toks & {
-            "dokan", "khoroch", "ber", "দোকান", "খরচ", "বের"}:
+            "dokan", "khoroch", "ber", "paid", "charge", "cost",
+            "দোকান", "খরচ", "বের"}:
         return "store_expense", "transport_cost", "frame_transport"
+    if toks & {"courier", "কুরিয়ার"} and toks & {
+            "charge", "laglo", "paid", "চার্জ", "লাগল"}:
+        return "store_expense", "transport_cost", "frame_transport"
+    # godown/warehouse rent paid to owner is shop rent
+    if toks & {"godown", "gudam", "গুদাম", "গোডাউন"} and toks & {
+            "vara", "bhara", "rent", "ভাড়া"}:
+        return "store_expense", "shop_rent", "frame_shop_rent"
+    # shop consumables bought for the shop (not stock for resale)
+    if _has(s, toks, "for the shop", "dokaner jonno",
+            "দোকানের জন্য") and toks & {
+            "cleaning", "packaging", "supplies", "polythine",
+            "পলিথিন"} and not toks & {"stock", "স্টক"}:
+        return "store_expense", "other_store", "frame_shop_other"
     # generic shop-overhead wording: category from the expense item
     if _has(s, toks, "dokan chalanor khoroch", "দোকান চালানোর খরচ",
             "store overhead", "dokaner khoroch", "দোকানের খরচ",
@@ -193,7 +216,8 @@ def store_frame_prediction(text, model_intent, model_category):
                 return "store_expense", cat, "frame_shop_overhead"
         if _has(s, toks, "onno khoroch", "অন্য খরচ", "other cost",
                 "dokan chalanor khoroch", "দোকান চালানোর খরচ",
-                "store overhead"):
+                "store overhead", "dokaner khoroch",
+                "দোকানের খরচ"):
             return "store_expense", "other_store", "frame_shop_overhead"
     # payment received: due settled / payment in / advance received /
     # counter deposit / partial payment with remainder still owed
@@ -232,13 +256,24 @@ def store_frame_prediction(text, model_intent, model_category):
             _has(s, toks, "customer paid", "paid due", "due collected",
                  "dam babod", "দাম বাবদ", "damer taka", "দামের টাকা",
                  "toward his balance", "toward her balance",
-                 "towards balance") or
+                 "towards balance", "toward his outstanding",
+                 "toward her outstanding", "towards outstanding",
+                 "for his dues", "for her dues", "for dues") or
+            (toks & {"transferred", "transfer"} and toks & {
+                "dues", "due", "baki", "account", "বাকি"}) or
+            (toks & {"paid"} and toks & {"outstanding", "balance"}) or
             ("paid" in toks and due_word) or
             (gave and toks & {"dam", "দাম"} and toks & {
                 "customer", "cash", "কাস্টমার", "ক্যাশ"}) or
             (gave and _has(s, toks, "mobile banking",
                            "মোবাইল ব্যাংকিংয়ে", "মোবাইল ব্যাংকিং"))):
         return "payment_received", "payment_account", "frame_payment_in"
+    # stock none-left beats due wording ("battery ektao baki nei")
+    if prod and toks & {"nei", "nai", "নেই", "নাই"} and not toks & {
+            "taka", "tk", "টাকা", "customer", "কাস্টমার"}:
+        return done("stock_out", model_category
+                    if model_category in _PRODUCTS
+                    else "general_goods", "frame_stock_out")
     # due: amount owed, goods on credit, future payment promise
     if due_word and not (toks & {"nei", "nai", "নেই", "নাই",
                                   "collected", "received", "paid"}) and (
@@ -251,6 +286,11 @@ def store_frame_prediction(text, model_intent, model_category):
             return "due", "due_account", "frame_due"
     if _has(s, toks, "pawna ache", "paona ache", "পাওনা আছে"):
         return "due", "due_account", "frame_due"
+    if (toks & {"promised", "promise"} and toks & {
+            "clear", "pay", "balance", "dues", "due"}) or (
+            toks & {"dues"} and toks & {"reached", "total",
+                                        "customer", "customers"}):
+        return "due", "due_account", "frame_due_promise"
     if future_pay and toks & {"nilo", "nilam", "nilen", "নিল", "নিলাম",
                                "নিলেন", "taka", "টাকা", "mal", "মাল"}:
         return "due", "due_account", "frame_due_future"
@@ -259,13 +299,16 @@ def store_frame_prediction(text, model_intent, model_category):
                "expired", "নেই", "নাই",
                "শেষ", "ফুরিয়ে", "নষ্ট"} or _has(
                    s, toks, "stock out", "stock finished", "স্টক আউট",
-                   "stock sesh", "স্টক শেষ", "sold out"):
+                   "stock sesh", "স্টক শেষ", "sold out", "out of",
+                   "are finished", "is finished", "stock is empty",
+                   "is empty", "are empty"):
         if prod or toks & {"stock", "স্টক", "স্টকে"}:
             return done("stock_out", model_category
                         if model_category in _PRODUCTS
                         else "general_goods", "frame_stock_out")
     # purchase: I/we bought, wholesale/stock-in, supplier delivered
-    if toks & {"kinlam", "কিনলাম", "kroy", "ক্রয়", "purchase",
+    if toks & {"kinlam", "কিনলাম", "কিনেছি", "kinechi", "kroy",
+               "ক্রয়", "purchase",
                "purchased", "wholesale", "paikari", "পাইকারি"} or (
             "ordered" in toks and toks & {
                 "wholesale", "wholesaler", "supplier", "distributor",

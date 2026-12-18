@@ -313,4 +313,6 @@ EN_IMPERATIVE = frozenset(
     "keep scan photocopy store forward drop fix help lock throw "
     "wash iron sign move delete remove open close "
     "water feed edit transfer start stop turn switch collect "
-    "charge pick hire book get".split())
+    "charge pick hire book get sort fold pack organise summarise "
+    "format tidy dust mop sweep hang lay stack file recharge "
+    "arrange".split())

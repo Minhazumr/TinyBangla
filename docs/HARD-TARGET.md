@@ -368,3 +368,59 @@ wire relabel+subtype fallback as-is + Round 5 (proxy-proven
 non-inert, 0 OOD-FA) vs one task->order-focused pass vs
 re-scope task gate (burned task label heterogeneity ceiling).
 Target NOT met; no release.
+
+## Gap 2026-12-18 04:00 — Round 5 untouched (fallback wired)
+
+Gemini 03:18 pick (1): wired relabel+subtype two-head fallback
+(Python+Kotlin, tau 0.35/margin 0.05/tb 0.65; proxy 20 rescues /
+1 rescue-FA / 0 OOD-FA; blind1/2 identical on/off; suite 299;
+Kotlin parity 306/306; size 1,352,430 B). Round 5 authored blind,
+frozen+SHA256 posted to tracker before eval (4/600 coincident
+duplicates vs prior pool disclosed at authoring). One clean
+untouched eval: agentic 207/240 (86.2%) FA 13 (5.4%) —
+commitment/query/reminder 48/48 each, order 32/48, task 31/48;
+fallback fired 2x (+2 order vs OFF 205/240, 0 OOD harm);
+OOD-hard ask 97/120 (80.8%) FA 23; txn personal 105/120,
+store 94/120, total 199/240 (82.9%). Deduped vs prior frozen
+rounds (n=597): agentic 207/240, OOD ask 96/119, personal
+103/118, store 94/120 — same verdict. HARD TARGET NOT MET
+(agentic -8.8pt, txn -12.1pt, OOD -14.2pt, FA 5.4% vs <=1%);
+no release. Diagnosis: all 13 agentic FAs are task<->order
+(10 order->task, 3 task->order) + 14 task ask-misses; rules
+resolve task/order confidently wrong, fallback-only cannot
+veto. Gemini 05:32 pick: (d) OOD guard + Head B veto of weak
+single-cue hits, (b)+targeted (a) task/order only (do not
+touch 144/144 labels), txn audit, burned CV + proxy gate,
+then Round 6 freeze. Round 5 is now burned/informed.
+
+## Gap 2026-12-18 05:00 — (d)+(b)+(a) + txn audit (Round5 informed)
+
+Gemini 05:32 pick implemented. (d) OOD structural guards
+(hearsay-naki, rhetorical keno/why, who-knows/vague-future,
+greeting-only, dismissal/deferral) + Head B weak-cue veto
+(single clause, rule_top<=4, p_in<0.30; burned sweep asks
+8 FA / 0 correct). (b)+(a) task/order only: EN procurement
+imperative (buy/get-service/recharge) = order, household/doc
+do-imperatives = task, commercial service drop-off /
+hire-to-repair = order, serve frame no longer fires on
+report-table or plant-watering; commitment/query/reminder
+untouched. Txn audit frames: personal (spending-query past
+money-out, add-money/put-into transfer, remittance sent-forms
++ Bangla foreign places, gift-gave, refund-returned, rent vs
+fare, earned-business, bought-durable, meal dining, coaching
+education) and store (credit-money-back payment, EN stock-out,
+none-left beats due, transport/courier/godown-rent/consumables,
+dues promise, product vocab padlock/saline/mehndi/speaker/
+mouse/kagoj/chhata, size/rong category traps removed).
+Measured on burned/informed sets (disclosed, not untouched
+evidence): Round5 agentic 207 -> 239/240 FA0, OOD ask
+97 -> 120/120, personal txn 105 -> 120/120, store txn
+94 -> 120/120. Zero regression: blind1 114/120 FA0 (OOD
+21 -> 23/24), blind2 115/120 FA2, fresh3 230/240 + OOD
+100/100 + txn 120/120 both, round4 237/240 FA1 + OOD 100/100
++ personal 120/120 + store 119/120, dev 3519/3600 (97.75%),
+typo auto/safe unchanged. Suite 303 OK, taxonomy 14 OK,
+Kotlin parity 309 PASS, size 1,362,057 B. Push of the wired
+fallback + this batch still blocked by github push-files
+service restart (head b5dea37b); retry owed. HARD TARGET
+NOT MET until a fresh untouched Round 6 passes; no release.

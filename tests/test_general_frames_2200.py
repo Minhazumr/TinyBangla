@@ -143,3 +143,36 @@ class StoreFramesTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Round6PrepFramesTest(unittest.TestCase):
+    """2026-12-18 (d)+(b)+(a): fresh invented variants only."""
+
+    def label(self, text):
+        a = analyze_agentic(text)
+        return a["status"], a["labels"]
+
+    def test_en_procurement_is_order(self):
+        self.assertEqual(self.label("Buy notebooks from the stationery shop."),
+                         ("resolved", ["order"]))
+        self.assertEqual(self.label("Get a plumber to fix the tap."),
+                         ("resolved", ["order"]))
+
+    def test_household_task(self):
+        self.assertEqual(
+            self.label("Please sort the desk papers by month."),
+            ("resolved", ["task"]))
+        self.assertEqual(
+            self.label("dorja janala muche porishkar koro"),
+            ("resolved", ["task"]))
+
+    def test_service_order(self):
+        self.assertEqual(
+            self.label("dorjir kache shirt selai korte dao"),
+            ("resolved", ["order"]))
+
+    def test_ood_rhetorical_hearsay_ask(self):
+        for text in ("keno emon hoy bujhi na",
+                     "shunlam tara naki onno shohore jabe",
+                     "who knows what will happen"):
+            self.assertNotEqual(self.label(text)[0], "resolved", text)

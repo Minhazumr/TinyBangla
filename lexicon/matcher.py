@@ -210,7 +210,9 @@ _FOREIGN = frozenset(
     "probashi probash bidesh remittance qatar saudi dubai malaysia "
     "singapore italy london america canada kuwait oman bahrain korea "
     "japan australia germany france spain portugal greece প্রবাসী "
-    "প্রবাস বিদেশ রেমিট্যান্স কাতার সৌদি দুবাই মালয়েশিয়া".split())
+    "প্রবাস বিদেশ রেমিট্যান্স কাতার সৌদি দুবাই মালয়েশিয়া কানাডা "
+    "আমেরিকা লন্ডন ইতালি সিঙ্গাপুর জাপান কোরিয়া অস্ট্রেলিয়া "
+    "জার্মানি ফ্রান্স স্পেন কুয়েত ওমান বাহরাইন".split())
 
 
 def _txn_frames(s, toks):
@@ -222,17 +224,22 @@ def _txn_frames(s, toks):
     if _has(s, toks, "koto", "how much", "কত") and toks & {
             "gelo", "lagse", "laglo", "jacche", "jay", "khoroch",
             "berolo", "beriyeche", "spent", "গেল", "লাগছে", "লাগল",
+            "geche", "গেছে", "diyechi", "দিয়েছি", "dilam", "দিলাম",
             "যাচ্ছে", "যায়", "খরচ"} and not _BALANCE_VETO.search(s):
         return "query", "spending_query", "frame_spending_query"
     # remittance beats transfer: foreign source + sent/received
     if (toks & _FOREIGN or _has(s, toks, "western union",
                                 "ওয়েস্টার্ন ইউনিয়ন")) and toks & (
             _RECEIVE | {"pathaise", "pathiyeche", "pathalo", "pathaisen",
-                        "pathano", "tullam", "পাঠাইছে", "পাঠিয়েছে",
+                        "pathano", "tullam", "sent", "pathalen",
+                        "পাঠাইছে", "পাঠিয়েছে", "পাঠালেন",
                         "পাঠালো", "পাঠানো", "পাঠিয়েছেন"}):
         return "income", "remittance", "frame_remittance"
     # refund: refund word received, or advance/deposit returned
-    if (_has(s, toks, "refund", "রিফান্ড") and toks & (
+    if (toks & {"returned", "refunded"} and _has(
+            s, toks, "taka", "tk", "টাকা") and not toks & {
+                "ami", "আমি", "i"}) or (
+            _has(s, toks, "refund", "রিফান্ড") and toks & (
             _RECEIVE | {"back", "ferot", "ফেরত"})) or (
             _has(s, toks, "ferot", "ফেরত") and toks & {
                 "dilo", "dilen", "দিলো", "দিলেন", "দিল"} and
@@ -246,6 +253,7 @@ def _txn_frames(s, toks):
     # gift: gift noun received, or gladly sent with no return owed
     if (_has(s, toks, "upohar", "gift", "salami", "উপহার", "সালামি")
             and toks & (_RECEIVE | {"pathalo", "dilo", "barlo", "in",
+                                    "gave", "given", "diyeche",
                                     "diyechen", "dilen", "পাঠালো",
                                     "দিলো", "দিয়েছেন", "দিলেন"})) or (
             _has(s, toks, "khushi hoye", "খুশি হয়ে") and toks & {
@@ -254,8 +262,10 @@ def _txn_frames(s, toks):
     # education expense beats salary: school/college fee paid out
     if toks & {"school", "college", "madrasa", "coaching", "স্কুলের",
                "কলেজের", "মাদ্রাসার", "স্কুল", "কলেজ"} and toks & {
-            "beton", "fee", "bhorti", "বেতন", "ফি", "ভর্তি"} and toks & {
-            "dilam", "diyechi", "joma", "porishodh", "দিলাম", "দিয়েছি",
+            "beton", "fee", "bhorti", "coaching", "exam",
+            "বেতন", "ফি", "ভর্তি", "পরীক্ষা"} and toks & {
+            "dilam", "diyechi", "joma", "porishodh", "paid",
+            "দিলাম", "দিয়েছি",
             "জমা", "পরিশোধ"} and not toks & {"asche", "pelam", "আসছে",
                                               "পেলাম"}:
         return "expense", "education", "frame_education_fee"
@@ -284,6 +294,35 @@ def _txn_frames(s, toks):
             (toks & {"ay", "আয়"} and toks & {"holo", "হলো", "hoyeche",
                                               "হয়েছে"})):
         return "income", "business_income", "frame_business_in"
+    # dining: meal noun + spend/paid (friends beside it is context)
+    if toks & {"dinner", "lunch", "breakfast", "brunch", "ডিনার",
+               "লাঞ্চ"} and toks & {"khoroch", "spent", "paid",
+                                    "খরচ", "holo", "হলো", "dilam",
+                                    "দিলাম"}:
+        return "expense", "dining", "frame_dining_meal"
+    # rent paid out (house/flat/month rent), not rent received
+    if (("rent" in toks) or (toks & {"bhara", "vara", "ভাড়া"} and
+            toks & {"basha", "basa", "house", "flat", "ghor",
+                    "masher", "month", "বাসা", "ঘর", "মাসের"})) \
+            and toks & {
+            "paid", "dilam", "diyechi", "দিলাম", "দিয়েছি",
+            "porishodh", "পরিশোধ"} and not toks & {
+                "pelam", "পেলাম", "received"}:
+        return "expense", "rent", "frame_rent_paid"
+    # earned from selling/orders/services is business income
+    if toks & {"earned", "earn"} and toks & {
+            "selling", "sold", "orders", "order", "catering",
+            "freelance", "freelancing", "tuition", "online",
+            "business", "shop", "page"}:
+        return "income", "business_income", "frame_earned_business"
+    # bought durable/personal goods is shopping, not groceries
+    if toks & {"bought", "kinlam", "কিনলাম"} and toks & {
+            "backpack", "bag", "shoes", "shoe", "watch", "sunglasses",
+            "jacket", "dress", "shirt", "pant", "saree", "panjabi",
+            "headphone", "earphone", "charger", "ব্যাগ", "জুতা",
+            "ঘড়ি", "জ্যাকেট", "শাড়ি", "পাঞ্জাবি"} and not toks & {
+                "customer", "kreta", "ক্রেতা"}:
+        return "expense", "shopping", "frame_bought_durable"
     # entertainment: adda / friends + tea-snacks spend
     if (toks & {"adda", "আড্ডা"} or _has(
             s, toks, "bondhuder sathe", "with friends",
@@ -313,7 +352,9 @@ def _txn_frames(s, toks):
                "amar vag", "আমার ভাগ")
     cash_move = _has(s, toks, "cash in", "cashed out", "cash out",
                      "ক্যাশ ইন", "ক্যাশ আউট", "move korlam",
-                     "মুভ করলাম")
+                     "মুভ করলাম", "add money", "added money") or (
+        toks & {"put", "added", "deposit", "deposited"} and
+        _has(s, toks, "into", "in") and ends)
     expense_noun = toks & {"bill", "bhara", "vara", "fee", "recharge",
                            "বিল", "ভাড়া", "ফি", "রিচার্জ"}
     if ends and not (expense_noun and not own):

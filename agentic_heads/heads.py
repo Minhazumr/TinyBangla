@@ -23,7 +23,7 @@ import re
 from shared_heads import extract_temporal
 from shared_heads.intent import normalise
 
-from . import model
+from . import fallback, model
 from .lexicon import (BUY_VERBS, CONDITIONALS, CUES, GIVE_VERBS, LABELS,
                       NEGATIONS, OBLIGATION, OTHER_IMPERATIVE,
                       OTHER_SUBJECTS, RECEIVE_VERBS, SELF_FUTURE,
@@ -225,6 +225,60 @@ def _ood_vague(low, tokset):
             "eta", "eita", "ota", "oita", "sheta", "seta",
             "এটা", "ওটা", "ওইটা", "সেটা"} and any(
             t.endswith(("so", "cho", "ছো")) for t in toks):
+        return True
+    # --- Round5 OOD classes (2026-12-18): structural, no strings ---
+    # Greeting-only in any script, whatever label it leaned to.
+    if any(low.startswith(x) for x in (
+            "shuvo sokal", "শুভ সকাল", "good morning",
+            "assalamu alaikum", "আসসালামু আলাইকুম")) \
+            and len(toks) <= 7 and not tokset & {
+                "dao", "dio", "koro", "pathao", "ano", "দাও", "দিও",
+                "করো", "পাঠাও", "আনো", "send", "call", "order",
+                "delivery", "ডেলিভারি", "parben", "পারবেন", "lagbe",
+                "লাগবে", "hobe", "হবে"}:
+        return True
+    # Hearsay report: naki + reported verb, no imperative/question
+    # directed at the app ("se naki kal geche", "shunlam ora naki").
+    if tokset & {"naki", "নাকি"} and tokset & {
+            "bollo", "bolse", "shunlam", "shunechi", "বলল", "শুনলাম",
+            "শুনেছি", "শুনলাম"} and "?" not in low:
+        return True
+    # Rhetorical why/how-come with vague manner, no concrete fact.
+    if (tokset & {"keno", "কেন", "why"} and tokset & {
+            "emon", "এমন", "always", "sobai", "সবাই"}) or any(
+            x in low for x in ("how come", "why does this",
+                               "keno emon", "কেন এমন", "emon hoy keno",
+                               "এমন হয় কেন", "sob kichu emon",
+                               "সবকিছু এমন")):
+        if not tokset & {"koto", "kobe", "kothay", "কত", "কবে",
+                         "কোথায়", "dam", "দাম"}:
+            return True
+    # Vague future / who-knows / might-sometime.
+    if any(x in low for x in ("who knows", "কে জানে",
+                              "ke jane", "what will happen",
+                              "ki hobe pore", "কি হবে পরে",
+                              "not sure when", "sometime",
+                              "kokhono sujog hole",
+                              "কখনো সুযোগ হলে", "sujog hole")):
+        return True
+    if "jani" in tokset and "ki" in tokset and len(toks) <= 6:
+        return True
+    if tokset & {"might", "maybe", "hoyto", "হয়তো"} and not tokset & {
+            "dao", "dio", "koro", "pathao", "দাও", "করো", "send",
+            "call", "jabo", "dibo", "korbo", "asbo", "যাবো",
+            "দিবো", "করবো"} and "?" not in low:
+        return True
+    # Dismissal / deferral / rhetorical confirmation.
+    if any(x in low for x in ("never mind", "forget what i said",
+                              "forget it", "pore kotha hobe",
+                              "পরে কথা হবে", "is that really",
+                              "asolei ki tai", "আসলেই কি তাই",
+                              "cha khaba naki", "চা খাবা নাকি")):
+        return True
+    if any(x in low for x in ("bole disi", "বলে দিছি",
+                              "bole diyechi")) and not tokset & {
+            "dibo", "debo", "korbo", "pathabo", "asbo", "will",
+            "দিব", "দেব", "করব", "পাঠাব", "আসব"}:
         return True
     return False
 
@@ -902,7 +956,13 @@ def _rule_scores(low):
                       "singara", "samosa", "pani", "cake", "burger",
                       "pizza", "চা", "কফি", "বিরিয়ানি", "সিঙ্গারা",
                       "পানি", "কেক", "বোরহানি", "borhani"}
-    if _serve and (_food or tokset & {"table", "টেবিলে", "টেবিল"}):
+    _doc_table = tokset & {"report", "file", "data", "রিপোর্ট",
+                           "ফাইল", "sajiye", "সাজিয়ে", "format"}
+    _plant = tokset & {"gach", "gachh", "plant", "plants", "গাছ",
+                       "গাছে", "গাছগুলোতে", "balcony", "বারান্দা",
+                       "বারান্দার"}
+    if _serve and (_food or tokset & {"table", "টেবিলে", "টেবিল"}) \
+            and not _doc_table and not _plant:
         scores["order"] = scores.get("order", 0) + 6
         evidence.setdefault("order", []).append("<serve-order>")
     # Ticket purchase ("train ticket kete dao") is an order;
@@ -1198,6 +1258,81 @@ def _rule_scores(low):
         scores["commitment"] = scores.get("commitment", 0) + 3
         evidence.setdefault("commitment", []).append(
             "<preparatory-self>")
+    # ---- task/order rebalance (2026-12-18, Round5 diagnosis) ----
+    # Classes only. EN procurement imperative (buy/get/book/hire/
+    # recharge + goods/service) is an order, not a generic task;
+    # household/doc do-imperatives are tasks; commercial service
+    # drop-off and hire-to-repair are orders.
+    _en_first = toks[1] if toks and toks[0] in ("please", "plz") \
+        and len(toks) > 1 else (toks[0] if toks else "")
+    if _en_first in ("buy", "recharge") or (
+            _en_first == "get" and (tokset & {
+                "tailor", "electrician", "plumber", "mistri",
+                "mechanic", "technician", "doctor"} or
+                "from" in tokset or "me" in tokset)):
+        scores["order"] = scores.get("order", 0) + 8
+        evidence.setdefault("order", []).append("<en-procurement>")
+        if scores.get("task"):
+            scores["task"] = max(0, scores["task"] - 5)
+            evidence["task"].append("<procurement-not-task>")
+    # Household/doc task imperatives: clean/put-away/calculate/
+    # arrange chains in Banglish, Bangla script and English.
+    _house_obj = tokset & {
+        "gach", "gachh", "plant", "plants", "kapor", "clothes",
+        "janala", "window", "windows", "fridge", "almari",
+        "cupboard", "desk", "file", "files", "folder", "folders",
+        "photo", "photos", "chobi", "bag", "report", "table",
+        "notes", "note", "ghor", "room", "basar", "bashar",
+        "hisab", "khata", "khoroch", "homework",
+        "গাছ", "গাছের", "কাপড়", "জানালা", "ফ্রিজ", "আলমারি",
+        "ফাইল", "ছবি", "ছবিগুলো", "খাতায়", "হিসাব", "বারান্দার",
+        "পাতাগুলো", "খাবারগুলো", "কাপড়গুলো"}
+    _task_verb = tokset & {
+        "porishkar", "muche", "kete", "sajiye", "guchiye", "rakho",
+        "রাখো", "পরিষ্কার", "মুছে", "কেটে", "সাজিয়ে", "গুছিয়ে",
+        "ফেলো", "felo", "ber", "hisab", "হিসাব", "sort", "fold",
+        "pack", "organise", "organize", "summarise", "summarize",
+        "format", "tidy", "arrange"}
+    _imp_any = tokset & {"koro", "koren", "dao", "dio", "rakho",
+                         "rakhen", "felo", "করো", "করেন", "দাও",
+                         "দিও", "রাখো", "রাখেন", "ফেলো"} or \
+        _en_first in ("sort", "fold", "pack", "organise",
+                      "organize", "summarise", "summarize",
+                      "format", "tidy", "arrange", "clean")
+    if _house_obj and _task_verb and _imp_any and \
+            not _QTY.search(low) and \
+            not any(_is_self_future(t) for t in toks) and \
+            not tokset & {"kine", "কিনে", "kinna", "কিন্না"}:
+        scores["task"] = scores.get("task", 0) + 8
+        evidence.setdefault("task", []).append("<household-task>")
+        if scores.get("order"):
+            scores["order"] = max(0, scores["order"] - 5)
+            evidence["order"].append("<household-not-order>")
+    # Commercial service: tradesperson/tailor/laundry class +
+    # book/drop-off/hire-to-repair dispatch is an order.
+    _service = tokset & {
+        "tailor", "dorji", "দর্জি", "দর্জির", "laundry", "লন্ড্রি",
+        "technician", "টেকনিশিয়ান", "electrician", "ইলেকট্রিশিয়ান",
+        "plumber", "প্লাম্বার", "mistri", "মিস্ত্রি", "mechanic",
+        "মেকানিক"} or any(t.startswith(("dorji", "দর্জি", "mistri",
+                                        "মিস্ত্রি", "plumber",
+                                        "প্লাম্বার", "electrician",
+                                        "ইলেকট্রিশিয়ান",
+                                        "technician", "টেকনিশিয়ান"))
+                    for t in toks)
+    _dispatch2 = tokset & {"book", "বুক", "korao", "করাও", "bolo",
+                           "বলো"} or any(x in low for x in (
+        "korte dao", "করতে দাও", "selai korte", "সেলাই করতে",
+        "eshe", "এসে", "bodle dao", "বদলে দাও", "thik korao",
+        "ঠিক করাও", "sarate bolo", "সারাতে বলো", "servicing",
+        "সার্ভিসিং", "সার্ভিসিংয়ের"))
+    if _service and _dispatch2 and not tokset & {
+            "dekhiye", "দেখিয়ে", "dekhao", "দেখাও"}:
+        scores["order"] = scores.get("order", 0) + 8
+        evidence.setdefault("order", []).append("<service-order>")
+        if scores.get("task"):
+            scores["task"] = max(0, scores["task"] - 8)
+            evidence["task"].append("<service-not-task>")
     return scores, evidence
 
 
@@ -1346,7 +1481,7 @@ def _slots(text, low, reference_date):
     }
 
 
-def classify_clause(text, reference_date=None):
+def classify_clause(text, reference_date=None, single=True):
     """Classify one clause. See module docstring for the contract."""
     low = normalise(text or "")
     scores, evidence = _rule_scores(low)
@@ -1364,6 +1499,18 @@ def classify_clause(text, reference_date=None):
                 "needs_confirmation": ["insufficient_evidence"]}
     proba = model.predict_proba(text or "")
     label, status, source, conf, candidates, reason = _decide(scores, proba)
+    if status != "resolved" and reason in (
+            "insufficient_evidence", "rule_model_disagree",
+            "close_evidence"):
+        # Learned two-head fallback (fallback.py): only ever
+        # resolves a clause the hybrid left unresolved; vague and
+        # safety guards below still run on its label.
+        fb = fallback.predict(text or "")
+        if fb:
+            label, p_top, _pin = fb
+            status, source = "resolved", "learned-fallback"
+            conf, reason = round(p_top, 3), None
+            candidates = list(dict.fromkeys([label] + candidates))
     tokset = set(_TOKEN.findall(low))
     _assurance = any(x in low for x in (
         "chinta koiro na", "chinta koro na", "চিন্তা করো না",
@@ -1439,6 +1586,12 @@ def classify_clause(text, reference_date=None):
             guard = "past_action"
         elif _completed_guard(low, toks, tokset, label):
             guard = _completed_guard(low, toks, tokset, label)
+        elif single and max(scores.values(), default=0) <= 4 and \
+                fallback.pin(text or "") < 0.30:
+            # Head B veto of weak single-cue hits only (Gemini
+            # 2026-12-18 (d)): burned R1-R5 sweep top<=4 &
+            # p_in<0.30 asks 8 FAs, 0 correct.
+            guard = "ood_weak_cue"
         elif ("kemon acho" in low or "কেমন আছো" in low) and \
                 any(t in tokset for t in ("hello", "hi", "হ্যালো")):
             guard = "smalltalk"

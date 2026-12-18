@@ -99,8 +99,10 @@ def analyze_agentic(text, reference_date=None):
     (source "hybrid+inherited"); otherwise "unknown" stays unknown.
     """
     clauses = []
-    for part in split_clauses(text):
-        result = classify_clause(part["text"], reference_date)
+    parts = split_clauses(text)
+    for part in parts:
+        result = classify_clause(part["text"], reference_date,
+                                 single=len(parts) == 1)
         prev = clauses[-1] if clauses else None
         # Multi-clause inheritance: a later clause that is ambiguous
         # but carries some evidence for the previous clause's label
