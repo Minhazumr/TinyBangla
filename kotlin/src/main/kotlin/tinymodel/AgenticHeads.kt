@@ -1686,7 +1686,10 @@ object AgenticHeads {
             // Learned two-head fallback (AgenticFallback.kt): only
             // ever resolves a clause the hybrid left unresolved;
             // vague and safety guards below still run on its label.
-            val fb = AgenticFallback.predict(text ?: "")
+            // Require some rule evidence: a zero-evidence clause
+            // must ask, however the learned head leans.
+            val fb = if ((scores.values.maxOrNull() ?: 0) >= 1)
+                AgenticFallback.predict(text ?: "") else null
             if (fb != null) {
                 label = fb.first; status = "resolved"
                 source = "learned-fallback"
@@ -1762,8 +1765,13 @@ object AgenticHeads {
                         .isEmpty() -> "past_action"
                 completedGuard(low, toks, tokset, label) != null ->
                     completedGuard(low, toks, tokset, label)
+                label in listOf("task", "order") &&
+                    Regex("(?U)(?<!\\w)(dako|ডাকো|dao|দাও|pathao|পাঠাও|koro|করো|ano|আনো|dio|দিও|den|দেন)\\s+(na|না)(?!\\w)")
+                        .containsMatchIn(low) &&
+                    "mone koriye" !in low && "মনে করিয়ে" !in low ->
+                    "cancelled_action"
                 single && (scores.values.maxOrNull() ?: 0) <= 4 &&
-                    AgenticFallback.pin(text ?: "") < 0.30 ->
+                    AgenticFallback.pin(text ?: "") < 0.15 ->
                     "ood_weak_cue"
                 ("kemon acho" in low || "কেমন আছো" in low) &&
                     tokset.intersect(setOf("hello", "hi", "হ্যালো"))

@@ -373,7 +373,10 @@ class CompoundTest(unittest.TestCase):
         got = analyze_agentic(
             "taka pathiye dibo ebong phone kore janabo", REF)
         self.assertEqual(got["labels"], ["commitment", "commitment"])
-        self.assertEqual(got["clauses"][1]["source"], "hybrid+inherited")
+        # Adam dual16k fallback (2026-12-18) resolves clause 2
+        # directly; inheritance remains the fallback path.
+        self.assertIn(got["clauses"][1]["source"],
+                      ("hybrid+inherited", "learned-fallback"))
 
     def test_spans_index_original(self):
         text = "ami dibo ar tumi mone koriye dio"

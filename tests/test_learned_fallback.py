@@ -14,9 +14,9 @@ class LearnedFallbackTest(unittest.TestCase):
     def test_weights_shape(self):
         import base64
         raw = base64.b85decode(FW.WEIGHTS_B85)
-        self.assertEqual(len(raw), 7 * FW.DIM)
-        self.assertEqual(len(FW.SCALES), 7)
-        self.assertEqual(len(FW.BIASES), 7)
+        self.assertEqual(len(raw), 9 * (FW.DIM + FW.STRUCT_DIMS))
+        self.assertEqual(len(FW.SCALES), 9)
+        self.assertEqual(len(FW.BIASES), 9)
 
     def test_kotlin_weights_verbatim(self):
         kt = KT.read_text(encoding="utf-8")
@@ -41,7 +41,7 @@ class LearnedFallbackTest(unittest.TestCase):
 
     def test_gate_thresholds(self):
         self.assertEqual((fallback.TAU, fallback.MARGIN, fallback.TB),
-                         (0.35, 0.05, 0.65))
+                         (0.55, 0.10, 0.50))
 
 
 if __name__ == "__main__":

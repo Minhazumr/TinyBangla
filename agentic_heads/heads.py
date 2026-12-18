@@ -1903,7 +1903,11 @@ def classify_clause(text, reference_date=None, single=True):
         # Learned two-head fallback (fallback.py): only ever
         # resolves a clause the hybrid left unresolved; vague and
         # safety guards below still run on its label.
-        fb = fallback.predict(text or "")
+        # Require some rule evidence: a zero-evidence clause
+        # ("put the rice on the plate") must ask, however the
+        # learned head leans (precision watch, Gemini 2026-12-16).
+        fb = (fallback.predict(text or "")
+              if max(scores.values(), default=0) >= 1 else None)
         if fb:
             label, p_top, _pin = fb
             status, source = "resolved", "learned-fallback"
@@ -1984,8 +1988,15 @@ def classify_clause(text, reference_date=None, single=True):
             guard = "past_action"
         elif _completed_guard(low, toks, tokset, label):
             guard = _completed_guard(low, toks, tokset, label)
+        elif label in ("task", "order") and re.search(
+                r"(?<!\w)(dako|ডাকো|dao|দাও|pathao|পাঠাও|koro|করো|"
+                r"ano|আনো|dio|দিও|den|দেন)\s+(na|না)(?!\w)", low) and \
+                "mone koriye" not in low and "মনে করিয়ে" not in low:
+            # Negated imperative correction ("rickshaw dako na,
+            # hete jabo"): the order/task is cancelled, not placed.
+            guard = "cancelled_action"
         elif single and max(scores.values(), default=0) <= 4 and \
-                fallback.pin(text or "") < 0.30:
+                fallback.pin(text or "") < 0.15:
             # Head B veto of weak single-cue hits only (Gemini
             # 2026-12-18 (d)): burned R1-R5 sweep top<=4 &
             # p_in<0.30 asks 8 FAs, 0 correct.

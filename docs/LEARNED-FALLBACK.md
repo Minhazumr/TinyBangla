@@ -47,3 +47,33 @@ frozen and hashed before eval. Candidate transaction weights and
 the Kotlin txn-frame port stay held until Round 5 passes and
 Minhaz gives the ship go-ahead. No release before the hard target
 (docs/HARD-TARGET.md) is met and Gemini verifies.
+
+## Adam dual16k upgrade (2026-12-18 17:00, Gemini 16:39 approve)
+
+- Sweep on clean R1-R7 LORO (zero new data, Round 8 held):
+  baseline dual16k 91.67% HeadA+TO / HeadB recall@OOD95 87.8%;
+  l2=1e-4 92.71%/90.6%; l2=3e-5 92.78%/90.8%; epochs450 no gain;
+  struct_w=0.1 + l2=1e-4 **93.12% / 90.5%** (task 251/288,
+  order 253/288, reminder 274, commitment 283, query 280) — kept
+  per Gemini rule (strictly beats baseline, struct_w<=0.1).
+- Txn bonus: Adam+dual16k LORO personal 562/600=93.67% and store
+  562/600=93.67% (GD dim8192 was 91.33%/91.00%; Adam dim8192
+  control 93.50%/92.50%). Txn heads not rewired this loop.
+- Wired: Head A + Head B + TO head, DIM=16384 dual-view
+  Bangla->Latin grams + 28 structural features (w=0.1), int8,
+  trained burned R1-R7 (w3) + learned pool (w1), Python+Kotlin
+  parity, AgenticGoldens.kt regenerated (308 cases).
+- Operating point tau=0.55 / margin=0.10 / tb=0.50; weak-cue
+  HeadB veto pin<0.15 (0.30 vetoed concrete weak cues
+  "chal lagbe" pin=0.182, conditional commitment pin=0.183);
+  fallback requires >=1 rule evidence (zero-evidence literal
+  "put the rice on the plate" must ask); negated-imperative
+  correction guard ("rickshaw dako na") added Py+Kotlin.
+- Informed pooled burned R1-R7 hybrid: ok 1396->1400/1440,
+  FA 42->38/2048, OOD-ask 585->589/608, fallback rescues 16/16.
+  Learned-only LORO strict policy (pin>=0.6/top>=0.5/margin>=0.25
+  on l2=1e-4 OOF): resolved-ok 1103/1440, FA 1.90%, OOD-ask
+  599/608 — hard target (95% resolved) NOT met, Round 8 held
+  for Gemini GO after CI GREEN.
+- Suite 303 OK, complete assets 1,516,497 B (headroom 483,503 B
+  under 2 MB cap).
