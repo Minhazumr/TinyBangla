@@ -24,8 +24,11 @@ internal object AgenticFallback {
     const val TAU = 0.55
     const val MARGIN = 0.10
     const val TB = 0.50
-    private val MASK = Regex("(?U)""\d+(?:[.,]\d+)?""")
-    private val TOKEN = Regex("(?U)""(?U)[^\W_]+""")
+    private val MASK = Regex("""(?U)\d+(?:[.,]\d+)?""")
+    // Python re [^\W_]+ = alphanumeric only (Bangla vowel signs
+    // are Mc marks, NOT word chars); Java (?U)\w includes marks,
+    // which changed tokens/pin. \p{L}\p{N} matches Python.
+    private val TOKEN = Regex("""[\p{L}\p{N}]+""")
 
     private val CONS = mapOf(
         'ক' to "k", 'খ' to "kh", 'গ' to "g", 'ঘ' to "gh", 'ঙ' to "ng",
@@ -72,7 +75,7 @@ internal object AgenticFallback {
         }
         var r = out.toString()
         r = r.replace("bh", "v").replace("chh", "ch").replace("sh", "s")
-        r = Regex("(?U)""o(?=[bcdfghjklmnpqrstvwxyz]($| ))""").replace(r, "")
+        r = Regex("""o(?=[bcdfghjklmnpqrstvwxyz](${'$'}| ))""").replace(r, "")
         return r
     }
 

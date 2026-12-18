@@ -521,3 +521,44 @@ query145 /150; round7 fold 75.0% outlier), store 546/600=91.00%
 stock_out85 store_expense76 /85). Txn clears >=90% overall LORO
 but due/transfer labels <90%. HARD TARGET NOT MET; no release,
 Round 8 still held. Script: hidden_files/oof_txn_loro_2026-12-18_1400.py
+
+## Gap 2026-12-18 15:00
+
+Gemini 14:14 plan executed, NEGATIVE: 2100 combinatorial-template
+task/order/OOD minimal pairs + 300 txn transfer/due pairs HURT
+strict LORO everywhere — HeadA+TO argmax 83.06%->70.35% (order
+226->84/288), TO binary 499->482/576 (task 244->260, order
+255->222), HeadB in-domain recall @OOD-ask95% 71.4%->62.9%
+(target >=93), txn personal 91.33->89.83%, store 91.00->84.67%
+(due 69->42/85). Template distribution shift, not signal.
+Pairs REJECTED/renamed out of learned pool, nothing wired/pushed.
+Full hybrid as-is pooled burned rounds (rules informed, disclosed):
+resolved-ok 1396/1440=96.9%, FA 42/2048=2.05%, OOD-ask 585/608;
++OOF-TO override worse (1390, FA48). Correction: HeadA+TO LORO
+is 83.06%, not ~90.8% (TO-only task/order rates don't compose).
+Round 8 still HELD; LORO gate (>=90/FA<=2/OOD>=95) NOT met;
+no release. Next: human-authored (non-template) minimal pairs
+or feature/architecture change; consult Gemini.
+
+## Gap 2026-12-18 16:00-18:00 — Adam dual16k wired, TB-16 fix
+
+16:00 Gemini (b+): Adam (vs under-trained GD) same dim8192 LORO
+HeadA+TO 83.06->91.11%, HeadB recall@OOD95 71.4->84.3%; dual-view
+Bangla->Latin dual16k 91.67% (1320/1440), recall 87.8%.
+17:00 Gemini (a)+(c)+Txn: dual16k+struct0.1+l2=1e-4 LORO 93.12%,
+recall 90.5%; Txn Adam+dual16k personal/store 562/600=93.67% each
+(intent-only, NOT wired: no category head, integration vs shipped
+personal_v5/store_v3 undecided). Wired HeadA+B+TO dual16k+struct
+Py+Kotlin, goldens 308, tau.55/margin.10/tb.50, pin<0.15 weak-cue
+veto; informed pooled 1400/1440 FA38 OOD589/608; pushed
+a82b5fe2+c7e7d038. Kotlin CI FAILED (TB-16): stray STRUCT lines in
+AgenticFallbackWeights.kt + broken Regex quotes in
+AgenticFallback.kt (3 sites, incl. translit o-drop line 75).
+18:00 fix: stray lines deleted, Regex raw-strings fixed, plus
+TOKEN [\p{L}\p{N}]+ to match Python [^\W_]+ (Java (?U)\w includes
+Bangla Mc vowel signs, changed pin: parity case
+টাকা থাকলে কিনব pin Py 0.183 vs Kt <0.15). Local: Python suite
+303 OK, Kotlin parity 309 PASS FAILURES 0, size 1,516,753 B.
+Round 8 HELD until CI GREEN + Gemini GO. HARD TARGET NOT MET
+(learned strict resolved ~1103/1440, FA ~1.9% vs <=1%, fresh
+untouched >=95% unproven); no release, no interim README.
