@@ -1912,15 +1912,22 @@ def classify_clause(text, reference_date=None, single=True):
             status, source = "resolved", "learned-fallback"
             conf, reason = round(p_top, 3), None
             candidates = list(dict.fromkeys([label] + candidates))
+    _errand_fetch = bool(re.search(
+        r"niye (asho|aso|asis|esho|ashish|aishis|aisho)|"
+        r"tule (ano|asho)|নিয়ে (আসো|আসিস|এসো|আয়)|"
+        r"তুলে (আনো|আসো)|(?<!\w)(bring|fetch)(?!\w)", low))
     if single and status == "resolved" and source != "learned-fallback" \
             and label in ("task", "order") \
-            and max(scores.values(), default=0) <= 4:
-        # TO adjudication of weak rule-fired task/order (Gemini
-        # 22:47 bucket 1; R1-R9 LORO OOF cap<=4 thr0.9: +2 ok
-        # -2 FA; wider caps/thresholds hurt).
+            and (_errand_fetch or max(scores.values(), default=0) <= 4):
+        # TO adjudication of weak rule-fired task/order (cap<=4
+        # thr0.9), plus errand-fetch bypass (Gemini 2026-12-19
+        # 10:51: <errand-fetch> task+5 blocked cap; R1-R10 LORO
+        # OOF TO-only contrast thr0.6 + TB0.70: ok2094/2160
+        # FA45=1.44% OOD944/968 order407 task410).
         _pt = fallback.ptask(text or "")
-        if (label == "task" and _pt <= 0.10) or \
-                (label == "order" and _pt >= 0.90):
+        _thr = 0.40 if _errand_fetch else 0.10
+        if (label == "task" and _pt <= _thr) or \
+                (label == "order" and _pt >= 1 - _thr):
             label = "order" if label == "task" else "task"
             candidates = list(dict.fromkeys([label] + candidates))
     tokset = set(_TOKEN.findall(low))

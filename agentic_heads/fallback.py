@@ -37,7 +37,7 @@ from . import fallback_weights as _w
 
 TAU = 0.55
 MARGIN = 0.10
-TB = 0.60  # 23:00 R1-R9 OOF: FA-3 OOD+3 ok flat vs 0.50
+TB = 0.70  # 2026-12-19 R1-R10 OOF: FA45/3128=1.44% OOD97.5% (0.60: FA48)
 # Zero rule-evidence tier (Gemini 2026-12-18 19:01, R1-R8 LORO OOF
 # sweep: two-tier gate +30 ok / +4 FA / OOD 95.6% vs shipped gate;
 # FA<=1.5% unreachable, rule FAs alone 1.87% pooled).
