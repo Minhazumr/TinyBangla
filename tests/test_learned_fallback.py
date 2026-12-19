@@ -20,7 +20,7 @@ class LearnedFallbackTest(unittest.TestCase):
 
     def test_kotlin_weights_verbatim(self):
         kt = KT.read_text(encoding="utf-8")
-        chunks = re.findall(r'^\s+"((?:[^"\\]|\\.)*)"\s*[,+]?$', kt, re.M)
+        chunks = re.findall(r'append\("((?:[^"\\]|\\.)*)"\)', kt)
         joined = "".join(c.replace("\\$", "$").replace('\\"', '"').replace("\\\\", "\\") for c in chunks)
         self.assertEqual(joined, FW.WEIGHTS_B85)
         for scale in FW.SCALES:
