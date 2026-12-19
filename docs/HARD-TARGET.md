@@ -609,3 +609,32 @@ dim16k +1/+0 intent (rejected, size), retrained dual8k on
 R3-R9 burned. Suite 307 OK, Kotlin parity 317 PASS, size
 1,570,806 B. HARD TARGET NOT MET (fresh agentic 93.8% FA3.3%,
 OOD 90.8% on R9 untouched; R10 needed); no release/README.
+
+## Gap 2026-12-19 11:00 — R10 untouched + errand-fetch fix (Gemini 10:51)
+
+R10 UNTOUCHED at 49194b87: agentic 226/240=94.2% FA7 ask7
+(order 42/48, order->task bring/fetch 5/7 FA), OOD 117/120=
+97.5% MET, txn dual8k direct personal 118/120 store 116/120
+combined 234/240=97.5% MET. Gemini 10:51 approved (a)+(b) +
+errand-fetch rule fix, GO R11 after CI GREEN.
+Executed: R1-R10 LORO OOF dim32k_b5. Bring/fetch contrast
+(330 rows, consumables=order vs doc/personal pickup=task) in
+all heads hurt task (408 vs 411); TO-head-only contrast w2 +
+errand-fetch TO bypass thr0.6 (cap bypass when niye asho/
+tule ano/bring/fetch fires) + fallback TB 0.60->0.70:
+OOF ok2094/2160=96.9% FA45/3128=1.44% OOD944/968=97.5%
+order407/432 task410/432 — Gemini gate (FA<=1.5, OOD>=95,
+order/task>=90) MET. Wired Py+Kotlin; fallback retrained
+R1-R10 w5+pool, TO +contrast w2. Txn LORO R3-R10 dual8k
+personal 918/960 store 922/960; +due/payment polarity
+contrast w5 store 924/960 (due124->126), wired retrain
+R3-R10. Informed R10: agentic 237/240 FA2 OOD119/120 txn
+240/240. Blind1 115/120 FA0; blind2 116/120 FA2 (measured-
+goods errand gold task vs same sentence R10 gold order —
+label conflict, noted). Suite 307 OK (TB test updated;
+"oi jinishta 2 ta lagbe" now asks, pin0.0997 veto), Kotlin
+parity 322 PASS (goldens +5 errand cases; Kt weights
+buildString append — concat stack-overflows local compiler),
+size 1,571,453 B. HARD TARGET NOT MET on fresh R10
+(agentic 94.2% FA2.92% order87.5%); R11 after CI GREEN;
+no release/README/WhatsApp.
