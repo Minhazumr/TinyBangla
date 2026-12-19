@@ -2024,6 +2024,12 @@ def classify_clause(text, reference_date=None, single=True):
             # 2026-12-18 (d)): burned R1-R5 sweep top<=4 &
             # p_in<0.30 asks 8 FAs, 0 correct.
             guard = "ood_weak_cue"
+        elif single and fallback.disagrees(text or "", label):
+            # Per-label learned-disagree veto (Gemini 2026-12-20
+            # 00:05): Head A top != resolved label at/above the
+            # label threshold -> ask. Clean R1-R11 LORO nested
+            # ok2280 FA51 OOD96.8% (fallback.DISAGREE_THR).
+            guard = "learned_disagree"
         elif ("kemon acho" in low or "কেমন আছো" in low) and \
                 any(t in tokset for t in ("hello", "hi", "হ্যালো")):
             guard = "smalltalk"

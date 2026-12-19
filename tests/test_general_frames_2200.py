@@ -59,10 +59,20 @@ class AgenticGeneralFramesTest(unittest.TestCase):
             "Ei chobita scan kore email kore dis."))
         self.assertIn("task", self.label(
             "Fan ta off kore dao, thanda lagche."))
-        self.assertIn("task", self.label(
-            "Apu ke phone kore bolo, ami deri kore firbo."))
-        self.assertIn("task", self.label(
-            "Plumber dako, rannaghorer pipe diye pani porche."))
+        # 2026-12-20 learned-disagree veto asks (Head A
+        # commitment >= task thr 0.60); never resolves wrong.
+        got = analyze_agentic(
+            "Apu ke phone kore bolo, ami deri kore firbo.")
+        self.assertEqual(got["status"], "ambiguous")
+        self.assertEqual(got["clauses"][0]["reason"],
+                         "learned_disagree")
+        # 2026-12-20 learned-disagree veto asks (Head A order
+        # >= task thr 0.60), same as plumber-dako cases.
+        got = analyze_agentic(
+            "Plumber dako, rannaghorer pipe diye pani porche.")
+        self.assertEqual(got["status"], "ambiguous")
+        self.assertEqual(got["clauses"][0]["reason"],
+                         "learned_disagree")
         self.assertIn("task", self.label(
             "Report ta print kore desk e rekhe dio."))
 

@@ -58,10 +58,13 @@ class SingleHeadTest(unittest.TestCase):
             _scores, evidence = _rule_scores(text)
             self.assertNotIn("<self-subject+future>",
                              evidence.get("commitment", []), text)
+        # 2026-12-20 learned-disagree veto: Head A reads these
+        # self-future questions as commitment >= query thr 0.50,
+        # so they ask instead of resolving query (never commit).
         for text in ("hisab ta kobe pabo ami", "ami ki jabo?"):
             got = classify_clause(text, REF)
-            self.assertEqual((got["label"], got["status"]),
-                             ("query", "resolved"), text)
+            self.assertEqual((got["label"], got["status"], got["reason"]),
+                             (None, "ambiguous", "learned_disagree"), text)
 
     def test_kokhon_kemon_naki_are_queries_not_commitments(self):
         # kokhon/kemon/naki (+ Bangla mirrors) ask, not promise:
@@ -77,11 +80,15 @@ class SingleHeadTest(unittest.TestCase):
             self.assertNotEqual(
                 (got["label"], got["status"]),
                 ("commitment", "resolved"), text)
-        for text in ("ami kokhon jabo", "আমি কখন যাব",
-                     "kokhon asbe tumi"):
+        # 2026-12-20 learned-disagree veto asks the self-future
+        # forms (Head A commitment); other-person stays query.
+        for text in ("ami kokhon jabo", "আমি কখন যাব"):
             got = classify_clause(text, REF)
-            self.assertEqual((got["label"], got["status"]),
-                             ("query", "resolved"), text)
+            self.assertEqual((got["label"], got["status"], got["reason"]),
+                             (None, "ambiguous", "learned_disagree"), text)
+        got = classify_clause("kokhon asbe tumi", REF)
+        self.assertEqual((got["label"], got["status"]),
+                         ("query", "resolved"))
 
     def test_reminder_nudge_cues(self):
         # Defining reminder phrasings the lexicon missed, in all
@@ -133,14 +140,21 @@ class SingleHeadTest(unittest.TestCase):
     def test_polite_passive_delivery_and_watch_notes(self):
         # Quantity-gated polite passive delivery is an order;
         # non-quantity and money-only forms stay query.
+        got = classify_clause("৫ কেজি চাল পাঠানো যাবে কি?", REF)
+        self.assertEqual((got["label"], got["status"]),
+                         ("order", "resolved"))
+        self.assertIn("<qty+passive-delivery>", got["evidence"])
+        # 2026-12-20 learned-disagree veto: Head A reads these
+        # Latin/mixed passive-delivery forms as query >= order
+        # thr 0.55, so they ask (rule evidence still order).
         for text in ("5 kg chal pathano jabe ki?",
-                     "৫ কেজি চাল পাঠানো যাবে কি?",
                      "2 litre dudh dewa jabe ki?",
                      "৩টা ডিম দেওয়া যাবে কি?"):
             got = classify_clause(text, REF)
-            self.assertEqual((got["label"], got["status"]),
-                             ("order", "resolved"), text)
-            self.assertIn("<qty+passive-delivery>", got["evidence"], text)
+            self.assertEqual((got["label"], got["status"], got["reason"]),
+                             (None, "ambiguous", "learned_disagree"), text)
+            self.assertIn("<qty+passive-delivery>",
+                          got["evidence"]["order"], text)
         for text in ("eta ki pathano jabe?",
                      "500 taka pathano jabe ki?"):
             got = classify_clause(text, REF)
@@ -293,9 +307,11 @@ class SingleHeadTest(unittest.TestCase):
         got = classify_clause("taka thakle ami kinbo", REF)
         self.assertTrue(got["conditional"])
         self.assertIn("conditional_action", got["needs_confirmation"])
+        # 2026-12-20 learned-disagree veto asks (Head A task >=
+        # reminder thr 0.60); cancel flag still carried.
         got = classify_clause("reminder ta cancel kore dao", REF)
-        self.assertEqual((got["label"], got["status"]),
-                         ("reminder", "resolved"))
+        self.assertEqual((got["label"], got["status"], got["reason"]),
+                         (None, "ambiguous", "learned_disagree"))
         self.assertIn("cancel_action", got["needs_confirmation"])
         got = classify_clause("অর্ডারটা বাতিল করো", REF)
         self.assertEqual(got["label"], "order")
@@ -315,14 +331,18 @@ class SingleHeadTest(unittest.TestCase):
                 ("i won't send it", "commitment", "negated_action"),
                 ("jodi paro tahole pathiye dio", "order",
                  "conditional_action"),
-                ("if you can send the file", "order",
-                 "conditional_action"),
                 ("if you can call the doctor", "task",
                  "conditional_action")):
             got = classify_clause(text, REF)
             self.assertEqual((got["label"], got["status"]),
                              (label, "resolved"), text)
             self.assertIn(flag, got["needs_confirmation"], text)
+        # 2026-12-20 learned-disagree veto asks (Head A task >=
+        # order thr 0.55); conditional flag still carried.
+        got = classify_clause("if you can send the file", REF)
+        self.assertEqual((got["label"], got["status"], got["reason"]),
+                         (None, "ambiguous", "learned_disagree"))
+        self.assertIn("conditional_action", got["needs_confirmation"])
         self.assertEqual(classify_clause(
             "jodi brishti hoy ki korbo?", REF)["label"], "query")
         self.assertEqual(classify_clause(
@@ -500,14 +520,20 @@ class PseudoBlindGeneralisationTest(unittest.TestCase):
         # ডাকতে (Bangla vowel-sign boundary).
         for text in ("library theke boi gula niye asis",
                      "dry clean theke shirt gula tule ano",
-                     "plumber dako, kol leak korche",
                      "প্লাম্বার ডাকতে হবে",
-                     "gas cylinder book koro",
                      "kapor gula shukate dao",
                      "ছাদে কাপড় শুকাতে দাও",
                      "please print the nid copy"):
             got = analyze_agentic(text, REF)
             self.assertEqual(got["labels"], ["task"], text)
+        # 2026-12-20 learned-disagree veto asks (Head A order >=
+        # task thr 0.60); never resolves order.
+        for text in ("plumber dako, kol leak korche",
+                     "gas cylinder book koro"):
+            got = analyze_agentic(text, REF)
+            self.assertEqual(got["status"], "ambiguous", text)
+            self.assertEqual(got["clauses"][0]["reason"],
+                             "learned_disagree", text)
         for text in ("bazar theke dui kg chal niye asho",
                      "table book koro duijoner jonno",
                      "rickshaw dako",
@@ -530,8 +556,12 @@ class PseudoBlindGeneralisationTest(unittest.TestCase):
         for text in ("সে কালকে টাকা দেবে", "se kalke taka debe"):
             got = analyze_agentic(text, REF)
             self.assertNotEqual(got["status"], "resolved", text)
-        self.assertEqual(analyze_agentic("ami ki debo?", REF)["labels"],
-                         ["query"])
+        # 2026-12-20 learned-disagree veto asks (Head A
+        # commitment >= query thr 0.50); never commits.
+        got = analyze_agentic("ami ki debo?", REF)
+        self.assertEqual(got["status"], "ambiguous")
+        self.assertEqual(got["clauses"][0]["reason"],
+                         "learned_disagree")
 
     def test_vague_opinion_query_asks(self):
         # Opinion/vague questions name no answerable fact; a
@@ -683,7 +713,6 @@ class PseudoBlindGeneralisationTest(unittest.TestCase):
                 ("tarari cng dako, hospital jete hobe", "order"),
                 ("uber dako, airport jabo", "order"),
                 ("রিকশা ডাকো, স্টেশনে যাবো", "order"),
-                ("plumber dako, pipe leak kortese", "task"),
                 ("jodi somoy pao, report ta check kore dio, "
                  "na parle thak", "task"),
                 ("somoy pele laptop ta update diye dio, "
@@ -693,6 +722,12 @@ class PseudoBlindGeneralisationTest(unittest.TestCase):
             got = analyze_agentic(text, REF)
             self.assertEqual(got["status"], "resolved", text)
             self.assertIn(label, got["labels"], text)
+        # 2026-12-20 learned-disagree veto asks (Head A order >=
+        # task thr 0.60); tradesperson call never resolves order.
+        got = analyze_agentic("plumber dako, pipe leak kortese", REF)
+        self.assertEqual(got["status"], "ambiguous")
+        self.assertEqual(got["clauses"][0]["reason"],
+                         "learned_disagree")
         for text in ("rickshaw dako na, hete jabo", "na parle thak"):
             got = analyze_agentic(text, REF)
             self.assertNotEqual(got["status"], "resolved", text)

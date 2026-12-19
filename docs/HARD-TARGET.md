@@ -638,3 +638,31 @@ buildString append — concat stack-overflows local compiler),
 size 1,571,453 B. HARD TARGET NOT MET on fresh R10
 (agentic 94.2% FA2.92% order87.5%); R11 after CI GREEN;
 no release/README/WhatsApp.
+
+## Gap 2026-12-20 00:00 — R11 regression, split-contrast wiring (Gemini 00:05)
+
+R11 UNTOUCHED at 254265be: agentic 214/240=89.2% FA15=6.25%
+(task 30/48), OOD 112/120=93.3% FA8, txn personal 117/120
+store 104/120 (sell 9/18 customer-perspective) combined
+221/240=92.1%. HARD TARGET NOT MET. Offline clean R1-R11 LORO
+(2026-12-19 13:00-23:00): split contrasts task330->A w2 +
+ruleFA306->B pin w1 + TO w2 + per-label disagree veto
+(query0.50/order0.55/task0.60/reminder0.60/commitment0.70)
+nested ok2280/2400=95.00% FA51/3488=1.46% OOD1053/1088=96.8%
+gate PASS; contrast-v2, hyper variants, bagging, class
+weighting (2026-12-20 00:00: A task/order x1.5/x2 FA52,
+B ood x1.5/x2 ok2273/2266) all rejected. Txn sell_w1 LORO
+store 1037/1080=96.02% sell158/162, personal unchanged.
+Gemini 2026-12-20 00:05 APPROVED wiring all three. Wired
+Py+Kotlin: fallback retrained R1-R11 split-contrast, disagree
+veto in heads.py/AgenticHeads.kt (reason learned_disagree),
+txn retrained R3-R11 + due w5 + sell w1. Informed R11:
+agentic 221/240 FA3 OOD117/120, txn personal 120/120 store
+119/120; blind1 115/120 FA0, blind2 116/120 FA2 unchanged.
+Suite 307 OK (9 canonical tests updated: veto asks those
+texts, never wrong-label; rmax cap measured FA51->56-64,
+rejected), taxonomy 14 OK, goldens 313, size 1,572,741 B.
+Next: push split -> CI GREEN -> untouched Round 12
+2026-12-20, store reported separately. HARD TARGET NOT MET
+until R12 passes all incl. store>=95%; no release/README/
+WhatsApp.

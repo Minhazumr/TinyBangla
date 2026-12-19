@@ -1799,6 +1799,10 @@ object AgenticHeads {
                         (scores.values.maxOrNull() ?: 0) <= 6 &&
                         AgenticFallback.pin(text ?: "") < 0.25)) ->
                     "ood_weak_cue"
+                single && AgenticFallback.disagrees(text ?: "", label) ->
+                    // Per-label learned-disagree veto (Gemini
+                    // 2026-12-20 00:05, heads.py mirror).
+                    "learned_disagree"
                 ("kemon acho" in low || "কেমন আছো" in low) &&
                     tokset.intersect(setOf("hello", "hi", "হ্যালো"))
                         .isNotEmpty() -> "smalltalk"

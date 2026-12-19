@@ -217,4 +217,24 @@ internal object AgenticFallback {
     /** Head B p(in-domain) alone, for the weak-cue veto. */
     fun pin(text: String): Double =
         proba(features(text), 5..6, AgenticFallbackWeights.LABELS_B)["in"]!!
+
+    // Per-final-label disagree veto (Gemini 2026-12-20 00:05;
+    // clean R1-R11 LORO nested ok2280 FA51 OOD96.8%, fallback.py).
+    val DISAGREE_THR = mapOf("query" to 0.50, "order" to 0.55,
+        "task" to 0.60, "reminder" to 0.60, "commitment" to 0.70)
+
+    /** Head A (top label, pTop) alone, for the disagree veto. */
+    fun atop(text: String): Pair<String, Double> {
+        val pa = proba(features(text), 0..4,
+                       AgenticFallbackWeights.LABELS_A)
+        val top = pa.entries.maxByOrNull { it.value }!!
+        return top.key to top.value
+    }
+
+    /** True when Head A top != label at/above label's threshold. */
+    fun disagrees(text: String, label: String?): Boolean {
+        val thr = DISAGREE_THR[label] ?: return false
+        val (top, p1) = atop(text)
+        return top != label && p1 >= thr
+    }
 }

@@ -231,3 +231,28 @@ def pin(text):
     return _proba(feats, range(len(_w.LABELS_A),
                                len(_w.LABELS_A) + len(_w.LABELS_B)),
                   _w.LABELS_B)["in"]
+
+
+# Per-final-label disagree veto (Gemini 2026-12-20 00:05 approved
+# wiring; clean R1-R11 LORO nested PASS ok2280/2400=95.00%,
+# FA51/3488=1.46%, OOD-ask 1053/1088=96.8%): when Head A's top
+# label disagrees with the resolved label at/above the resolved
+# label's threshold, heads.py asks instead of resolving.
+DISAGREE_THR = {"query": 0.50, "order": 0.55, "task": 0.60,
+                "reminder": 0.60, "commitment": 0.70}
+
+
+def atop(text):
+    """Head A (top label, p_top) alone, for the disagree veto."""
+    feats = features(text)
+    pa = _proba(feats, range(len(_w.LABELS_A)), _w.LABELS_A)
+    return max(pa.items(), key=lambda kv: kv[1])
+
+
+def disagrees(text, label):
+    """True when Head A top != label at/above label's threshold."""
+    thr = DISAGREE_THR.get(label)
+    if thr is None:
+        return False
+    top, p1 = atop(text)
+    return top != label and p1 >= thr
