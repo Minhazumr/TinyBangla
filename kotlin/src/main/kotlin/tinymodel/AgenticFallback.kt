@@ -23,7 +23,7 @@ import kotlin.math.sqrt
 internal object AgenticFallback {
     const val TAU = 0.55
     const val MARGIN = 0.10
-    const val TB = 0.60 // 23:00 R1-R9 OOF
+    const val TB = 0.70 // 2026-12-19 R1-R10 OOF FA1.44% OOD97.5%
     // Zero rule-evidence tier (Gemini 2026-12-18 19:01 two-tier
     // gate, R1-R8 LORO OOF sweep).
     const val TAU_ZERO = 0.55

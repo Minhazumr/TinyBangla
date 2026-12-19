@@ -1698,14 +1698,21 @@ object AgenticHeads {
                 dir = direction(low, label)
             }
         }
+        val errandFetch = Regex(
+            "niye (asho|aso|asis|esho|ashish|aishis|aisho)|" +
+            "tule (ano|asho)|নিয়ে (আসো|আসিস|এসো|আয়)|" +
+            "তুলে (আনো|আসো)|(?<![\\p{L}\\p{N}])(bring|fetch)" +
+            "(?![\\p{L}\\p{N}])").containsMatchIn(low)
         if (single && status == "resolved" &&
             source != "learned-fallback" &&
             label in listOf("task", "order") &&
-            (scores.values.maxOrNull() ?: 0) <= 4) {
-            // TO adjudication, weak rule-fired only (23:00 OOF).
+            (errandFetch || (scores.values.maxOrNull() ?: 0) <= 4)) {
+            // TO adjudication weak cap<=4 thr0.9 + errand-fetch
+            // bypass thr0.6 (2026-12-19 R1-R10 OOF, heads.py).
             val pt = AgenticFallback.ptask(text ?: "")
-            if ((label == "task" && pt <= 0.10) ||
-                (label == "order" && pt >= 0.90)) {
+            val thr = if (errandFetch) 0.40 else 0.10
+            if ((label == "task" && pt <= thr) ||
+                (label == "order" && pt >= 1 - thr)) {
                 label = if (label == "task") "order" else "task"
                 candidates = (listOf(label!!) + candidates).distinct()
                 dir = direction(low, label)
