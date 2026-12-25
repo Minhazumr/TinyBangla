@@ -15,7 +15,7 @@ Structured understanding for informal Bangla, Banglish, and English — on-devic
 TinyBangla turns short, informal text into **structured data an app can
 act on**: the label, the values present, who acts / who is owed, what is
 missing, and whether the app should ask instead of guessing. Complete
-assets are 1,387,028 B (~1.39 MB); inference runs on-device with no
+assets are 1,570,806 B (~1.57 MB); inference runs on-device with no
 server, upload code, or telemetry in this repo. Fetching release weights
 uses the network once; inference does not.
 
@@ -29,16 +29,16 @@ must not be conflated: **synthetic selection** (template split, near
 ceiling) and **pseudo-blind held-out** (agent-authored unseen phrasing,
 frozen before eval — not real-user blind).
 
-| Capability | Example input | Output (paraphrased; exact schema in docs) | Synthetic* | Fresh untouched R7† |
-|---|---|---|---:|---:|
-| **Reminder** — nudge me later | `kal sokale mone koriye dio` · `কাল সকালে মনে করিয়ে দিও` · `remind me tomorrow morning` | `labels: [reminder], status: resolved` | 100% (1,500/1,500) | 93.8% (45/48) |
-| **Task** — something to do / owed | `Arif ke 500 taka dite hobe` | `labels: [task], amount: 500, direction: self → Arif` | 100% (1,500/1,500) | 58.3% (28/48) |
-| **Commitment** — I will do it | `ami kal report ta pathiye dibo` | `labels: [commitment], direction: self → other` | 100% (1,500/1,500) | 95.8% (46/48) |
-| **Order** — quantified supply request | `5 kg chal pathano jabe ki?` | `labels: [order], quantity: 5 kg` | 100% (1,500/1,500) | 50.0% (24/48) |
-| **Query** — unquantified question | `dam koto hobe?` · `eta ki pathano jabe?` | `labels: [query], status: resolved` | 100% (1,500/1,500) | 72.9% (35/48) |
-| **Compound clauses** | `ami taka pathiye dibo, tumi mone koriye dio` | `labels: [commitment, reminder]` | probe 24/24 | — |
-| **Directionality** — who owes / who acts | `Arif ke 500 taka dite hobe` | `actor: self, recipient: Arif` | probe 20/20 | — |
-| **Abstention** — ask, don't guess | `customer baki 1200 taka` | `labels: [None], status: ambiguous, needs_confirmation: [rule_model_disagree]` | OOD abstain 94.2% | asked 75/120† |
+| Capability | Example input | Output (paraphrased; exact schema in docs) | Synthetic* |
+|---|---|---|---:|
+| **Reminder** — nudge me later | `kal sokale mone koriye dio` · `কাল সকালে মনে করিয়ে দিও` · `remind me tomorrow morning` | `labels: [reminder], status: resolved` | 100% (1,500/1,500) |
+| **Task** — something to do / owed | `Arif ke 500 taka dite hobe` | `labels: [task], amount: 500, direction: self → Arif` | 100% (1,500/1,500) |
+| **Commitment** — I will do it | `ami kal report ta pathiye dibo` | `labels: [commitment], direction: self → other` | 100% (1,500/1,500) |
+| **Order** — quantified supply request | `5 kg chal pathano jabe ki?` | `labels: [order], quantity: 5 kg` | 100% (1,500/1,500) |
+| **Query** — unquantified question | `dam koto hobe?` · `eta ki pathano jabe?` | `labels: [query], status: resolved` | 100% (1,500/1,500) |
+| **Compound clauses** | `ami taka pathiye dibo, tumi mone koriye dio` | `labels: [commitment, reminder]` | probe 24/24 |
+| **Directionality** — who owes / who acts | `Arif ke 500 taka dite hobe` | `actor: self, recipient: Arif` | probe 20/20 |
+| **Abstention** — ask, don't guess | `customer baki 1200 taka` | `labels: [None], status: ambiguous, needs_confirmation: [rule_model_disagree]` | OOD abstain 94.2% |
 
 \* Synthetic selection/template split: overall shipped 99.0%
 (8,913/9,000 incl. 1,500 OOD); held candidate 99.9% (8,987/9,000).
@@ -46,7 +46,7 @@ Near-ceiling template figures show construction coverage, not
 real-world accuracy. Probe (self-authored): 100/100, 24/24, 20/20.
 
 † Pseudo-blind held-out (agent-authored, frozen + hashed before eval;
-**not real-user blind**). Per-label column is Round 7 untouched.
+**not real-user blind**).
 **Release v0.2.0 is the Round 10 build** (`49194b87`), evaluated fresh
 untouched — examples not trained or tuned on before eval: agentic
 **94.2% (226/240, FA 7)**, OOD ask **97.5% (117/120)**, transactions
@@ -61,15 +61,15 @@ Details: [docs/HARD-TARGET.md](docs/HARD-TARGET.md) ·
 Shipped agentic behaviour = cue lexicon + structural rules + a small
 embedded trained component, plus a learned two-head **fallback** wired
 2026-12-18 (fires only when rules are unsure; Python + Kotlin parity).
-Candidate transaction weights remain **held** until the hard target is
-met and verified; no new release before then.
+Transaction heads in this tree are the dual8k heads evaluated in
+Round 10; confirm before recording — never silent auto-record.
 
 ### Transactions and shared core
 
 | Capability | What you get | Status |
 |---|---|---|
-| **Personal transactions** | intent + category, person, account, amount — `Ammur osudh 450 taka` → expense · health · Ammu · 450 | Personal v5 shipped; 97.8% dev (3,519/3,600) — confirm before recording |
-| **Store transactions** | sell / due / purchase, item, quantity, amount — `Dokane 10 ta shirt bikri 5000 taka` → sell · shirt ×10 · 5,000 | Store v3 shipped; 71.0% dev — **confirm before recording** |
+| **Personal transactions** | intent + category, person, account, amount — `Ammur osudh 450 taka` → expense · health · Ammu · 450 | dual8k head in tree; part of R10 fresh transactions 97.5% (234/240 combined) — confirm before recording |
+| **Store transactions** | sell / due / purchase, item, quantity, amount — `Dokane 10 ta shirt bikri 5000 taka` → sell · shirt ×10 · 5,000 | dual8k head in tree; part of R10 fresh transactions 97.5% (234/240 combined) — **confirm before recording, never auto-record** |
 | **Extraction** | `Arif ke bkash e 200 pathailam` → person Arif · account bKash · amount 200; also quantity/date/brand, deterministic | Python + Kotlin, opt-in, parity-tested |
 | **Normalisation** | Bangla numerals, lakh/crore, `500taka`, spelling variants, বাংলা/Banglish/EN | Python + Kotlin, opt-in |
 | **Abstention** | `resolved / ambiguous / abstain` status plus a `needs_confirmation` list | Python + Kotlin |
@@ -85,10 +85,12 @@ their records never mix.
 ```bash
 git clone https://github.com/Minhazumr/TinyBangla && cd TinyBangla
 pip install -r requirements.txt   # numpy + scipy; rest is stdlib
-./fetch_weights.sh                # transaction release weights, checksum-verified
+./fetch_weights.sh                # optional: legacy v0.1.0 binary weights, checksum-verified
 ```
 
-Agentic analysis needs no fetched weights; transaction heads do.
+Agentic analysis and the dual8k transaction heads need no fetched
+weights (in-tree); `fetch_weights.sh` only fetches the legacy
+v0.1.0 personal/store binaries some experiments still use.
 
 ```python
 from agentic_heads import analyze_agentic
@@ -105,8 +107,8 @@ val result = AgenticHeads.analyzeAgentic("ami taka pathiye dibo, tumi mone koriy
 result.labels      // [commitment, reminder] — same input/output as Python
 ```
 
-Verify (expect Python suite 303 OK, Kotlin parity 309 PASS; without
-fetched weights, weight-dependent tests skip):
+Verify (expect Python suite 307 OK, 16 skipped without fetched
+weights; Kotlin parity 309 PASS):
 
 ```bash
 python3 -m unittest discover -s tests -v
@@ -122,11 +124,10 @@ Training/eval: [`experiments/`](experiments/README.md) · [EVAL.md](EVAL.md)
 
 | Head | Synthetic test | Independently phrased dev |
 |---|---:|---:|
-| Personal transactions | 99.0% (n=7,200) | 97.8% dev; 91.3% learned-head LORO |
-| Store transactions (shipped head) | 99.6% (n=9,450) | 71.0% dev; 91.0% learned-head LORO |
+| Personal + Store transactions (dual8k) | — | **97.5% (234/240) fresh untouched Round 10, combined** |
 | Agentic, 5 heads (each) | 100% synthetic selection | order 87.5% (42/48) weakest, fresh untouched Round 10 |
 | Agentic overall | 99.0% synthetic selection | **94.2% (226/240) fresh untouched Round 10** (target ≥95%, not met) |
-| Agentic false-accepts | — | 7/240 (2.92%) fresh untouched Round 10 (target ≤1%, not met) |
+| Agentic false-accepts | 7/240 (2.92%) fresh untouched Round 10 (target ≤1%, not met) |
 | OOD abstention | 94.2% shipped synthetic | asked **117/120 (97.5%)** fresh untouched Round 10 |
 
 - **Size:** 1,570,806 B complete assets, under the ≤2 MB cap
@@ -176,8 +177,8 @@ Architecture: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) ·
 
 ## Status & limits
 
-Prototype, pre-1.0. Hard target not met (see Results); candidate
-transaction weights and the Store v7 head held, no new release yet. Pending: shared intent/context Kotlin port,
+Prototype, pre-1.0. Latest release v0.2.0 is the Round 10 build;
+hard target not met (see Results). Pending: shared intent/context Kotlin port,
 canonical-ID emission. Nothing is collected today; a community
 improvement pipeline is proposed only — not launched, not legally
 reviewed ([MODEL-CARD.md](MODEL-CARD.md)).
