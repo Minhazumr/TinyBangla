@@ -1,0 +1,8 @@
+{"trunk": {"file": "trunk.tb", "sha256": "<pin>", "version": "2.1.0",
+ "feature_spec": {"normaliser": "v1", "hash": "crc32", "char_ngrams": [3,6],
+  "dual_view_transliteration_hash": "<pin>"}},
+ "heads": [{"name": "personal_intent", "file": "head-personal.tbh",
+   "version": "0.1.0", "labels_hash": "<pin>", "temperature": 1.0,
+   "abstain": {"tau_top": 0.0, "tau_margin": 0.0, "tau_ood": 0.0},
+   "train_data_hash": "<pin>", "eval_report_hash": "<pin>"}],
+ "runtime_rule": "refuse head on trunk/feature hash mismatch"}
