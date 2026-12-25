@@ -37,7 +37,7 @@ from . import fallback_weights as _w
 
 TAU = 0.55
 MARGIN = 0.10
-TB = 0.70  # 2026-12-19 R1-R10 OOF: FA45/3128=1.44% OOD97.5% (0.60: FA48)
+TB = 0.60  # 23:00 R1-R9 OOF: FA-3 OOD+3 ok flat vs 0.50
 # Zero rule-evidence tier (Gemini 2026-12-18 19:01, R1-R8 LORO OOF
 # sweep: two-tier gate +30 ok / +4 FA / OOD 95.6% vs shipped gate;
 # FA<=1.5% unreachable, rule FAs alone 1.87% pooled).
@@ -231,28 +231,3 @@ def pin(text):
     return _proba(feats, range(len(_w.LABELS_A),
                                len(_w.LABELS_A) + len(_w.LABELS_B)),
                   _w.LABELS_B)["in"]
-
-
-# Per-final-label disagree veto (Gemini 2026-12-20 00:05 approved
-# wiring; clean R1-R11 LORO nested PASS ok2280/2400=95.00%,
-# FA51/3488=1.46%, OOD-ask 1053/1088=96.8%): when Head A's top
-# label disagrees with the resolved label at/above the resolved
-# label's threshold, heads.py asks instead of resolving.
-DISAGREE_THR = {"query": 0.50, "order": 0.55, "task": 0.60,
-                "reminder": 0.60, "commitment": 0.70}
-
-
-def atop(text):
-    """Head A (top label, p_top) alone, for the disagree veto."""
-    feats = features(text)
-    pa = _proba(feats, range(len(_w.LABELS_A)), _w.LABELS_A)
-    return max(pa.items(), key=lambda kv: kv[1])
-
-
-def disagrees(text, label):
-    """True when Head A top != label at/above label's threshold."""
-    thr = DISAGREE_THR.get(label)
-    if thr is None:
-        return False
-    top, p1 = atop(text)
-    return top != label and p1 >= thr

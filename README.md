@@ -8,7 +8,7 @@ Structured understanding for informal Bangla, Banglish, and English — on-devic
 
 [Capabilities](#capabilities) · [Use it](#use-it) · [Results](#results) · [How it works](#how-it-works) · [Status & limits](#status--limits)
 
-[![License Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE) [![CI passing](https://github.com/Minhazumr/TinyBangla/actions/workflows/ci.yml/badge.svg)](https://github.com/Minhazumr/TinyBangla/actions/workflows/ci.yml) [![GitHub stars](https://img.shields.io/github/stars/Minhazumr/TinyBangla)](https://github.com/Minhazumr/TinyBangla/stargazers) [![Assets 1.387 MB, under 2 MB](https://img.shields.io/badge/assets-1.387%20MB%20%C2%B7%20%E2%89%A42%20MB-green.svg)](#results) [![Languages Bangla Banglish English](https://img.shields.io/badge/languages-%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%20%C2%B7%20Banglish%20%C2%B7%20EN-orange.svg)](#capabilities) [![Offline on-device](https://img.shields.io/badge/offline-on--device-brightgreen.svg)](#how-it-works) [![Agentic heads](https://img.shields.io/badge/agentic-5%20heads-blue.svg)](#capabilities) [![Transactions Personal and Store](https://img.shields.io/badge/transactions-Personal%20%2B%20Store-blue.svg)](#capabilities) [![Python Kotlin parity 309 PASS](https://img.shields.io/badge/Python%20%2B%20Kotlin%2FAndroid%20parity-309%20PASS-brightgreen.svg)](#how-it-works) [![Structured output, abstains when unsure](https://img.shields.io/badge/output-structured%20%C2%B7%20abstains-purple.svg)](#how-it-works)
+[![License Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE) [![CI passing](https://github.com/Minhazumr/TinyBangla/actions/workflows/ci.yml/badge.svg)](https://github.com/Minhazumr/TinyBangla/actions/workflows/ci.yml) [![GitHub stars](https://img.shields.io/github/stars/Minhazumr/TinyBangla)](https://github.com/Minhazumr/TinyBangla/stargazers) [![Assets 1.571 MB, under 2 MB](https://img.shields.io/badge/assets-1.571%20MB%20%C2%B7%20%E2%89%A42%20MB-green.svg)](#results) [![Languages Bangla Banglish English](https://img.shields.io/badge/languages-%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%20%C2%B7%20Banglish%20%C2%B7%20EN-orange.svg)](#capabilities) [![Offline on-device](https://img.shields.io/badge/offline-on--device-brightgreen.svg)](#how-it-works) [![Agentic heads](https://img.shields.io/badge/agentic-5%20heads-blue.svg)](#capabilities) [![Transactions Personal and Store](https://img.shields.io/badge/transactions-Personal%20%2B%20Store-blue.svg)](#capabilities) [![Python Kotlin parity 309 PASS](https://img.shields.io/badge/Python%20%2B%20Kotlin%2FAndroid%20parity-309%20PASS-brightgreen.svg)](#how-it-works) [![Structured output, abstains when unsure](https://img.shields.io/badge/output-structured%20%C2%B7%20abstains-purple.svg)](#how-it-works)
 
 </div>
 
@@ -46,15 +46,15 @@ Near-ceiling template figures show construction coverage, not
 real-world accuracy. Probe (self-authored): 100/100, 24/24, 20/20.
 
 † Pseudo-blind held-out (agent-authored, frozen + hashed before eval;
-**not real-user blind**). Latest fresh untouched rounds (n=240 agentic
-+ 120 OOD-hard each): Round 5 agentic 86.2% (207/240, FA 13), OOD ask
-80.8%; Round 6 80.0% (192/240, FA 22), OOD ask 90.8%; Round 7 74.2%
-(178/240, FA 21), OOD ask 62.5%. Per-label column is Round 7 untouched.
-After general-class fixes those same rounds score 236–239/240 — but
-they are then burned/informed, not untouched evidence. **Hard target
-(≥95% on a fresh untouched round, FA ≤1%, OOD ask ≥95%) is NOT met
-yet**; Round 8 is frozen and held pending a learned-head gate. Older
-blind1 114/120 FA0, blind2 115/120 FA2 (corrected-label 116/120 FA1).
+**not real-user blind**). Per-label column is Round 7 untouched.
+**Release v0.2.0 is the Round 10 build** (`49194b87`), evaluated fresh
+untouched — examples not trained or tuned on before eval: agentic
+**94.2% (226/240, FA 7)**, OOD ask **97.5% (117/120)**, transactions
+**97.5% (234/240)**; weakest head order 87.5% (42/48). **Hard target
+(≥95% per head on a fresh untouched round, FA ≤1%, OOD ask ≥95%) is
+NOT met yet** — this release is the best verified build so far, not a
+95% claim. Older blind1 114/120 FA0, blind2 115/120 FA2
+(corrected-label 116/120 FA1).
 Details: [docs/HARD-TARGET.md](docs/HARD-TARGET.md) ·
 [docs/PSEUDO-BLIND-EVAL.md](docs/PSEUDO-BLIND-EVAL.md).
 
@@ -124,16 +124,16 @@ Training/eval: [`experiments/`](experiments/README.md) · [EVAL.md](EVAL.md)
 |---|---:|---:|
 | Personal transactions | 99.0% (n=7,200) | 97.8% dev; 91.3% learned-head LORO |
 | Store transactions (shipped head) | 99.6% (n=9,450) | 71.0% dev; 91.0% learned-head LORO |
-| Agentic, 5 heads (each) | 100% synthetic selection | 50.0–95.8% fresh untouched Round 7 |
-| Agentic overall | 99.0% synthetic selection | fresh untouched R5 86.2% · R6 80.0% · R7 74.2% (target ≥95%, not met) |
-| Agentic false-accepts | — | R5 13/240 · R6 22/240 · R7 21/240 untouched (target ≤1%) |
-| OOD abstention | 94.2% shipped synthetic | asked R5 97/120 · R6 109/120 · R7 75/120 untouched |
+| Agentic, 5 heads (each) | 100% synthetic selection | order 87.5% (42/48) weakest, fresh untouched Round 10 |
+| Agentic overall | 99.0% synthetic selection | **94.2% (226/240) fresh untouched Round 10** (target ≥95%, not met) |
+| Agentic false-accepts | — | 7/240 (2.92%) fresh untouched Round 10 (target ≤1%, not met) |
+| OOD abstention | 94.2% shipped synthetic | asked **117/120 (97.5%)** fresh untouched Round 10 |
 
-- **Size:** 1,387,028 B complete assets, under the ≤2 MB cap
+- **Size:** 1,570,806 B complete assets, under the ≤2 MB cap
   (`python3 size_manifest.py` for the breakdown; runtime/host-app size
   excluded).
-- **Tests:** Python suite 303 OK, taxonomy 14/14, Kotlin differential
-  parity 309 PASS.
+- **Tests:** Python suite 307 OK (16 skipped) at the R10 build;
+  Kotlin differential parity 309 PASS.
 - **Weak spots:** unseen brands/items and unseen synonyms; Store
   confidence does not transfer to new phrasings — Store must not
   auto-record without confirmation. Unknowns trigger a question, never

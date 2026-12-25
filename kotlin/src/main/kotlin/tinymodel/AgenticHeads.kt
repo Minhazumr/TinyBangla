@@ -1698,21 +1698,14 @@ object AgenticHeads {
                 dir = direction(low, label)
             }
         }
-        val errandFetch = Regex(
-            "niye (asho|aso|asis|esho|ashish|aishis|aisho)|" +
-            "tule (ano|asho)|নিয়ে (আসো|আসিস|এসো|আয়)|" +
-            "তুলে (আনো|আসো)|(?<![\\p{L}\\p{N}])(bring|fetch)" +
-            "(?![\\p{L}\\p{N}])").containsMatchIn(low)
         if (single && status == "resolved" &&
             source != "learned-fallback" &&
             label in listOf("task", "order") &&
-            (errandFetch || (scores.values.maxOrNull() ?: 0) <= 4)) {
-            // TO adjudication weak cap<=4 thr0.9 + errand-fetch
-            // bypass thr0.6 (2026-12-19 R1-R10 OOF, heads.py).
+            (scores.values.maxOrNull() ?: 0) <= 4) {
+            // TO adjudication, weak rule-fired only (23:00 OOF).
             val pt = AgenticFallback.ptask(text ?: "")
-            val thr = if (errandFetch) 0.40 else 0.10
-            if ((label == "task" && pt <= thr) ||
-                (label == "order" && pt >= 1 - thr)) {
+            if ((label == "task" && pt <= 0.10) ||
+                (label == "order" && pt >= 0.90)) {
                 label = if (label == "task") "order" else "task"
                 candidates = (listOf(label!!) + candidates).distinct()
                 dir = direction(low, label)
@@ -1799,10 +1792,6 @@ object AgenticHeads {
                         (scores.values.maxOrNull() ?: 0) <= 6 &&
                         AgenticFallback.pin(text ?: "") < 0.25)) ->
                     "ood_weak_cue"
-                single && AgenticFallback.disagrees(text ?: "", label) ->
-                    // Per-label learned-disagree veto (Gemini
-                    // 2026-12-20 00:05, heads.py mirror).
-                    "learned_disagree"
                 ("kemon acho" in low || "কেমন আছো" in low) &&
                     tokset.intersect(setOf("hello", "hi", "হ্যালো"))
                         .isNotEmpty() -> "smalltalk"
