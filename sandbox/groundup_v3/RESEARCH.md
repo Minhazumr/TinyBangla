@@ -186,3 +186,24 @@ Gap closes with: store schema fix + rubric lock + ~25k consented
 human train rows (agentic 2k/label + OOD 2k, personal 1.5k/intent,
 store 1k/intent, ≥100 contributors, counsel/consent) + ~2.2k sealed
 fresh eval. Parameters buy capacity; human data buys the miles.
+
+## Tiny-LLM evidence update (2026-12-25, DDEP-13 G106)
+Owner saw a few-KB LLM that chats. Verified examples: Tiny LM 64KB
+program, rules + 11,232-param chat model, 4MB tier = 3.9M-param int8
+transformer; LLamaTritLLM ternary 106k params, 28.9KB file; USTM-1
+155k params ~98KB MXFP4, chats on Casio calculator 1.1 tok/s;
+stories260K 260k params ~1MB fp32 coherent narrow-domain stories.
+Implication: size-infeasibility against (d) tiny transformer is dead
+at 4MB cap (int8 ~3.9M params, int4/ternary 2–8x more). Ranking
+re-examined: (d) #5 -> #3 challenger as per-domain tiny transformer
+specialists, tiny char/byte vocab (Bangla/Banglish/EN), LLM-teacher
+distilled, classification/abstain heads primary. Specialists+veto+
+prototypes stay #1 (only template-heldout evidence), trunk #2, R10
+evolved #4 fallback, kNN layer #5, frozen LM #6 teacher-only.
+Caveats unchanged: chat coherence != FA≤1% structured classification;
+English tiny-vocab examples, Bangla tokenisation unproven; synthetic
+data gate stands (~25k human + 2.2k sealed fresh); shared transformer
+re-imports interference. EXP1 arm D upgraded: equal-budget tiny
+transformer specialists ≤3.6MB int8 (+int4 arm D2), same decision
+rule (≥B+3pt macro). No EXP1/build until Minhaz authority
+confirmation + Gemini judgment.
